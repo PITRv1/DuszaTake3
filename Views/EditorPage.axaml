@@ -16,11 +16,15 @@
 
     <!-- Blocks Panel -->
     <Grid RowDefinitions="Auto, *" Width="200">
-      <Label Content="Blocks"></Label>
+      <StackPanel>
+        <Button Content="H/S"></Button>
+        <Label Content="Blocks"></Label>
+      </StackPanel>
 
       <ScrollViewer Grid.Row="1"
                     HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
-                    >
+        >
+
         <Grid RowDefinitions="Auto, Auto, Auto">
 
           <Grid RowDefinitions="Auto, Auto">
@@ -46,19 +50,65 @@
     </Grid>
 
     <!-- Main -->
-    <Grid Grid.Column="1" RowDefinitions="75, *, 300"
+    <Grid Grid.Column="1" RowDefinitions="50, *, 300"
           HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-    >
-      <StackPanel Orientation="Horizontal" >
+      >
+
+      <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, *" ColumnSpacing="10"
+            HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+        >
+
         <Button Content="Text view"></Button>
-        <Button Content="Block view"></Button>
-        <Button Content="Run"></Button>
-        <CheckBox Content="Slow run, no tracing"></CheckBox>
-        <Button Content="Show output file"></Button>
-        <Label Content="Lines: 0/1000" HorizontalAlignment="Right"></Label>
-      </StackPanel>
+        <Button Grid.Column="1" Content="Block view"></Button>
+        <Button Grid.Column="2" Content="Run"></Button>
+        <CheckBox Grid.Column="3" Content="Slow run, no tracing"></CheckBox>
+        <Button Grid.Column="4" Content="Show output file"></Button>
+        <Label Grid.Column="5" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
+
+      </Grid>
+
+      <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <ScrollViewer>
+          <ItemsControl>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+
+      <Grid Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" RowDefinitions="Auto, *">
+        <StackPanel Orientation="Horizontal">
+          <Button Content="H/S"></Button>
+          <Label Content="Output"></Label>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+          <ItemsControl>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+
     </Grid>
 
+    <!-- Robot Stuff -->
+    <Grid Grid.Column="2" RowDefinitions="Auto, *" Width="200">
+      <StackPanel>
+        <Button Content="H/S"></Button>
+        <Label Content="Robot"></Label>
+      </StackPanel>
+
+      <ScrollViewer Grid.Row="1">
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto">
+          <Grid RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*">
+          </Grid>
+
+          <CheckBox Grid.Row="1" Content="Manual override"></CheckBox>
+
+          <Label Grid.Row="2" Content="Bla bla bla labla bla"></Label>
+
+          <Grid Grid.Row="3">
+          </Grid>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
 
   </Grid>
 </UserControl>
