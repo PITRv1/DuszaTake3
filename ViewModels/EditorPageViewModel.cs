@@ -1,4 +1,6 @@
 using System;
+using System.Collections.ObjectModel;
+using System.Linq;
 using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -30,11 +32,27 @@ public partial class EditorPageViewModel : ViewModelBase
     [ObservableProperty]
     public partial int RobotMenuWidth {set; get;} = MENUMAXSIZE;
 
+
     [ObservableProperty]
     public partial bool CodeViewVisibility {set; get;} = false;
 
     [ObservableProperty]
     public partial string CodeViewCode {set; get;} = "";
+
+
+    public ObservableCollection<string> OutputLogs {get; set;} = new();
+
+
+    public EditorPageViewModel()
+    {
+        foreach (string line in Global.inputMapData)
+        {
+            CodeViewCode += "\n"+line;
+        }
+
+        PushLogMessage(Global.inputMapData.Length.ToString());
+    }
+
 
     [RelayCommand]
     private void ShowOrHideCodeView(string yesOrNo)
@@ -46,6 +64,7 @@ public partial class EditorPageViewModel : ViewModelBase
     [RelayCommand]
     private void HideOrShowMenu(string menuName)
     {
+        PushLogMessage("lol");
         switch (menuName)
         {
             case "block":
@@ -61,5 +80,10 @@ public partial class EditorPageViewModel : ViewModelBase
                 RobotMenuWidth = RobotMenuVisibility ? MENUMAXSIZE : MENUMINSIZE;
                 break;
         }
+    }
+
+    private void PushLogMessage(string message)
+    {
+        OutputLogs.Add(message);
     }
 }

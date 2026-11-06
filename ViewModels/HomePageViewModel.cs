@@ -19,7 +19,7 @@ public partial class HomePageViewModel : ViewModelBase
 
         if (files.Count == 0) return;
         
-        Global.LoadInputMapData(files[0].Name);
+        Global.LoadInputMapData(files[0].Path.LocalPath);
         await Dispatcher.UIThread.InvokeAsync(() => MainViewModel.ChangeToEditor());
     }
 }

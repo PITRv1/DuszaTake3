@@ -74,7 +74,7 @@
         </ScrollViewer>
 
         <ScrollViewer IsVisible="{Binding CodeViewVisibility}">
-          <TextBlock>
+          <TextBlock Text="{Binding CodeViewCode}">
           </TextBlock>
         </ScrollViewer>
       </Grid>
@@ -85,8 +85,10 @@
           <Label Content="Output"></Label>
         </StackPanel>
 
-        <ScrollViewer Grid.Row="1" IsVisible="{Binding OutputMenuVisibility}" MinHeight="{Binding OutputMenuHeight}">
-          <ItemsControl>
+        <ScrollViewer Grid.Row="1" IsVisible="{Binding OutputMenuVisibility}" Height="{Binding OutputMenuHeight}"
+                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+        >
+          <ItemsControl ItemsSource="{Binding OutputLogs}">
           </ItemsControl>
         </ScrollViewer>
       </Grid>
