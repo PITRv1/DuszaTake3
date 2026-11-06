@@ -11,8 +11,18 @@ sealed class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        BasicProgramVersion.Run(args);
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        if (args.Length > 0)
+        {
+            if (args[0] == "-q")
+            {
+                BasicProgramVersion.Run(args);
+            } else
+            {
+                if (args.Length >= 1) Global.LoadInputMapData(args[0]);
+                BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
+            }
+        }
+        BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.

@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:DuszaTake3.ViewModels"
+             x:Class="DuszaTake3.Views.EditorPage"
+             x:DataType="vm:EditorPageViewModel"
+             x:CompileBindings="False"
+             mc:Ignorable="d">
+
+  <UserControl.DataContext>
+    <vm:EditorPageViewModel/>
+  </UserControl.DataContext>
+  
+  <Grid ColumnDefinitions="Auto, *, Auto">
+
+    <!-- Blocks Panel -->
+    <Grid RowDefinitions="Auto, *" Width="200">
+      <Label Content="Blocks"></Label>
+
+      <ScrollViewer Grid.Row="1"
+                    HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
+                    >
+        <Grid RowDefinitions="Auto, Auto, Auto">
+
+          <Grid RowDefinitions="Auto, Auto">
+            <Button Content="Command Blocks"></Button>
+            <StackPanel Grid.Row="1">
+            </StackPanel>
+          </Grid>
+
+          <Grid Grid.Row="1" RowDefinitions="Auto, Auto">
+            <Button Content="Control Blocks"></Button>
+            <StackPanel Grid.Row="1">
+            </StackPanel>
+          </Grid>
+
+          <Grid Grid.Row="2" RowDefinitions="Auto, Auto">
+            <Button Content="Value Blocks"></Button>
+            <StackPanel Grid.Row="1">
+            </StackPanel>
+          </Grid>
+
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- Main -->
+    <Grid Grid.Column="1" RowDefinitions="75, *, 300"
+          HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+    >
+      <StackPanel Orientation="Horizontal" >
+        <Button Content="Text view"></Button>
+        <Button Content="Block view"></Button>
+        <Button Content="Run"></Button>
+        <CheckBox Content="Slow run, no tracing"></CheckBox>
+        <Button Content="Show output file"></Button>
+        <Label Content="Lines: 0/1000" HorizontalAlignment="Right"></Label>
+      </StackPanel>
+    </Grid>
+
+
+  </Grid>
+</UserControl>
