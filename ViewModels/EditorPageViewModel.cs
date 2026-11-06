@@ -41,16 +41,22 @@ public partial class EditorPageViewModel : ViewModelBase
 
 
     public ObservableCollection<string> OutputLogs {get; set;} = new();
+    public ObservableCollection<ItemsControl> CodeBlocks {get; set;} = new();
 
 
     public EditorPageViewModel()
     {
-        foreach (string line in Global.inputMapData)
+        foreach (string line in Global.CodeData)
         {
             CodeViewCode += "\n"+line;
         }
 
-        PushLogMessage(Global.inputMapData.Length.ToString());
+        foreach (var item in UIInterpreter.CodeToBlock(Global.CodeData))
+        {
+            CodeBlocks.Add(item);
+        }
+
+        PushLogMessage(Global.CodeData.Length.ToString());
     }
 
 

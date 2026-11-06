@@ -19,11 +19,11 @@ sealed class Program
                 BasicProgramVersion.Run(args);
             } else
             {
-                if (args.Length >= 1) Global.LoadInputMapData(args[0]);
+                if (args.Length >= 1) Global.LoadInputData(args[0]);
                 BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
             }
         }
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
+        // BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.

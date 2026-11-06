@@ -1,3 +1,2 @@
 @echo off
-dotnet build && dotnet run
-exit
+dotnet build && dotnet run test_code.txt

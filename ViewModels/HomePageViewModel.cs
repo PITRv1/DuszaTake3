@@ -14,12 +14,12 @@ public partial class HomePageViewModel : ViewModelBase
     private async Task SelectFile()
     {
         var storage = Global.Window!.StorageProvider;
-        FilePickerOpenOptions options = new(){ Title = "Bemeneti fájl kiválasztása" };
+        FilePickerOpenOptions options = new(){ Title = "Choose input file" };
         var files = await storage.OpenFilePickerAsync(options);
 
         if (files.Count == 0) return;
         
-        Global.LoadInputMapData(files[0].Path.LocalPath);
+        Global.LoadInputData(files[0].Path.LocalPath);
         await Dispatcher.UIThread.InvokeAsync(() => MainViewModel.ChangeToEditor());
     }
 }
