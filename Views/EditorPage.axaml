@@ -15,13 +15,13 @@
   <Grid ColumnDefinitions="Auto, *, Auto">
 
     <!-- Blocks Panel -->
-    <Grid RowDefinitions="Auto, *" Width="200">
+    <Grid RowDefinitions="Auto, *" MinWidth="{Binding BlockMenuWidth}">
       <StackPanel>
-        <Button Content="H/S"></Button>
+        <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"></Button>
         <Label Content="Blocks"></Label>
       </StackPanel>
 
-      <ScrollViewer Grid.Row="1"
+      <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
                     HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
         >
 
@@ -50,7 +50,7 @@
     </Grid>
 
     <!-- Main -->
-    <Grid Grid.Column="1" RowDefinitions="50, *, 300"
+    <Grid Grid.Column="1" RowDefinitions="50, *, Auto"
           HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
       >
 
@@ -58,8 +58,8 @@
             HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
         >
 
-        <Button Content="Text view"></Button>
-        <Button Grid.Column="1" Content="Block view"></Button>
+        <Button Content="Text view" Command="ShowOrHideCodeViewCommand" CommandParameter="yes"></Button>
+        <Button Grid.Column="1" Content="Block view" Command="ShowOrHideCodeViewCommand" CommandParameter="hellnah"></Button>
         <Button Grid.Column="2" Content="Run"></Button>
         <CheckBox Grid.Column="3" Content="Slow run, no tracing"></CheckBox>
         <Button Grid.Column="4" Content="Show output file"></Button>
@@ -67,20 +67,25 @@
 
       </Grid>
 
-      <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+      <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Gray">
         <ScrollViewer>
           <ItemsControl>
           </ItemsControl>
+        </ScrollViewer>
+
+        <ScrollViewer IsVisible="{Binding CodeViewVisibility}">
+          <TextBlock>
+          </TextBlock>
         </ScrollViewer>
       </Grid>
 
       <Grid Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" RowDefinitions="Auto, *">
         <StackPanel Orientation="Horizontal">
-          <Button Content="H/S"></Button>
+          <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="output"></Button>
           <Label Content="Output"></Label>
         </StackPanel>
 
-        <ScrollViewer Grid.Row="1">
+        <ScrollViewer Grid.Row="1" IsVisible="{Binding OutputMenuVisibility}" MinHeight="{Binding OutputMenuHeight}">
           <ItemsControl>
           </ItemsControl>
         </ScrollViewer>
@@ -89,13 +94,13 @@
     </Grid>
 
     <!-- Robot Stuff -->
-    <Grid Grid.Column="2" RowDefinitions="Auto, *" Width="200">
+    <Grid Grid.Column="2" RowDefinitions="Auto, *" MinWidth="{Binding RobotMenuWidth}">
       <StackPanel>
-        <Button Content="H/S"></Button>
+        <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="robot"></Button>
         <Label Content="Robot"></Label>
       </StackPanel>
 
-      <ScrollViewer Grid.Row="1">
+      <ScrollViewer Grid.Row="1" IsVisible="{Binding RobotMenuVisibility}">
         <Grid RowDefinitions="Auto, Auto, Auto, Auto">
           <Grid RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*">
           </Grid>
