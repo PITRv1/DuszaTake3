@@ -14,6 +14,7 @@ sealed class Program
         if (args.Length > 0)
         {
             if (args[0] == "-q")
+            // if (true)
             {
                 BasicProgramVersion.Run(args);
             } else

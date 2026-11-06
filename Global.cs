@@ -8,7 +8,9 @@ using DuszaTake3.ViewModels;
 static class Global 
 {
     public static Window? Window;
-    public static string[]? inputMapData {private set; get;}
+    public static string[]? inputData {private set; get;}
+
+    
 
     public static void LoadInputMapData(string filePath)
     {   
@@ -20,7 +22,7 @@ static class Global
 
         Console.WriteLine("Loaded input file: "+filePath);
 
-        inputMapData = File.ReadAllLines(filePath);
+        inputData = File.ReadAllLines(filePath);
 
         MainViewModel.ChangeToEditor();
     }
