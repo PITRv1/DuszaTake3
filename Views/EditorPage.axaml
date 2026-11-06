@@ -58,8 +58,8 @@
             HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
         >
 
-        <Button Content="Text view" Command="ShowOrHideCodeViewCommand" CommandParameter="yes"></Button>
-        <Button Grid.Column="1" Content="Block view" Command="ShowOrHideCodeViewCommand" CommandParameter="hellnah"></Button>
+        <Button Content="Text view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="yes"></Button>
+        <Button Grid.Column="1" Content="Block view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah"></Button>
         <Button Grid.Column="2" Content="Run"></Button>
         <CheckBox Grid.Column="3" Content="Slow run, no tracing"></CheckBox>
         <Button Grid.Column="4" Content="Show output file"></Button>
