@@ -29,6 +29,18 @@ namespace Minescript
             "if", "then", "else",            // if
             "while"                          // loop
         };
+        private StreamWriter _log;
+        private string _cur;
+
+        private class LimitExceeded : Exception { }
+
+        private void BeginLine(int pc)
+        {
+            if (_currLines >= MAX_LINES) throw new LimitExceeded();
+            _currLines++;
+            _cur = (pc + 1).ToString();
+        }
+        private void EndLine() { _log.WriteLine(_cur); }
         public Compiler(string inputPath, string outputPath)
         {
             _inputPath = inputPath;
@@ -54,16 +66,23 @@ namespace Minescript
             _robot = new Robot(_map.GetRobotRotation(robotPos), robotPos);
             
             var lines = new List<string>();
-            while (!sr.EndOfStream) lines.Add(sr.ReadLine());
+            while (!sr.EndOfStream) lines.Add(sr.ReadLine().Replace("\t", " "));
             _lines = lines.ToArray();
 
             try
             {
                 ExecuteBlock(0, _lines.Length);
+                _log.WriteLine("EOR");
             }
-            catch (E_BAD_OPERAND e)
+            catch (LimitExceeded)
             {
-                sw.WriteLine(e.ErrorCode);
+                _log.WriteLine("INSTRUCTION_COUNT_LIMIT_EXCEEDED");
+            }
+            catch (MineScriptError e)
+            {
+                _cur += " " + e.ErrorCode;
+                EndLine();
+                _log.WriteLine("EOR");
             }
 
             sr.Close();
@@ -77,39 +96,78 @@ namespace Minescript
             while (pc < end)
             {
                 var line = _lines[pc];
-                if (string.IsNullOrWhiteSpace(line)) { pc++; continue; }
-
-                if (++_currLines > MAX_LINES)
-                    throw new E_TOO_LONG();
-
                 var tokens = Tokenizer.Tokenize(line);
                 int bodyEnd = FindBlockEnd(pc);
 
                 switch (tokens[0])
                 {
                     case "if":
-                        pc = If(tokens, pc, bodyEnd, end);
+                    {
+                        BeginLine(pc);
+                        bool cond = EvalCondition(tokens[1]);
+                        EndLine();
+                        if (cond) ExecuteBlock(pc + 1, bodyEnd);
+
+                        bool hasElse = bodyEnd < end
+                            && GetIndentLevel(_lines[bodyEnd]) == GetIndentLevel(line)
+                            && Tokenizer.Tokenize(_lines[bodyEnd])[0] == "else";
+                        if (hasElse)
+                        {
+                            int elseEnd = FindBlockEnd(bodyEnd);
+                            if (!cond)
+                            {
+                                BeginLine(bodyEnd);
+                                EndLine();
+                                ExecuteBlock(bodyEnd + 1, elseEnd);
+                            }
+                            pc = elseEnd;
+                        }
+                        else pc = bodyEnd;
                         break;
+                    }
                     case "while":
-                        While(tokens, pc, bodyEnd);
+                        while (true)
+                        {
+                            BeginLine(pc);
+                            bool c = EvalCondition(tokens[1]);
+                            EndLine();
+                            if (!c) break;
+                            ExecuteBlock(pc + 1, bodyEnd);
+                        }
                         pc = bodyEnd;
                         break;
-                    case "else":
-                        throw new E_ELSE_WITHOUT_IF();
                     default:
-                        CompileLine(tokens, line);
+                        BeginLine(pc);
+                        CompileLine(tokens);
+                        EndLine();
                         pc++;
                         break;
                 }
             }
         }
 
-        public void CompileLine(string[] tokens, string line)
+        private bool EvalCondition(string token)
+        {
+            var o = StringToObject(token); 
+            if (o.GetObjectType() != M_TYPES.M_BOOLEAN_LIT) throw new E_NON_BOOL_CONDITION(); 
+            return (bool)o.GetValue();
+        }
+
+        public void CompileLine(string[] tokens)
         {
             switch (tokens[0])
             {
                 case "set":
                     Set(tokens.Skip(1).ToArray());
+                    break;
+                case "print":
+                    Print(tokens[1]);
+                    break;
+                case "turn":
+                    TurnBy(tokens[2]);
+                    break;
+                case "mine":
+                    MineHere();
                     break;
             }
         }
@@ -122,41 +180,6 @@ namespace Minescript
                    (string.IsNullOrWhiteSpace(_lines[i]) || GetIndentLevel(_lines[i]) > indent))
                 i++;
             return i;
-        }
-
-        private bool EvalCondition(string[] tokens)
-        {
-            var expr = tokens.Skip(1).ToList();
-            if (expr.Count > 0 && expr[^1] == "then") expr.RemoveAt(expr.Count - 1);
-
-            if (!bool.TryParse(ComputeExpression(expr), out bool b))
-                throw new E_NON_BOOL_CONDITION();
-            return b;
-        }
-
-        private int If(string[] tokens, int pc, int bodyEnd, int end)
-        {
-            bool cond = EvalCondition(tokens);
-            if (cond) ExecuteBlock(pc + 1, bodyEnd);
-
-            bool hasElse = bodyEnd < end
-                && GetIndentLevel(_lines[bodyEnd]) == GetIndentLevel(_lines[pc])
-                && Tokenizer.Tokenize(_lines[bodyEnd])[0] == "else";
-
-            if (!hasElse) return bodyEnd;
-
-            int elseEnd = FindBlockEnd(bodyEnd);
-            if (!cond) ExecuteBlock(bodyEnd + 1, elseEnd);
-            return elseEnd;
-        }
-
-        private void While(string[] tokens, int pc, int bodyEnd)
-        {
-            while (EvalCondition(tokens))
-            {
-                ExecuteBlock(pc + 1, bodyEnd);
-                if (++_currLines > MAX_LINES) throw new E_TOO_LONG();
-            }
         }
 
         public int GetIndentLevel(string line)
@@ -187,50 +210,72 @@ namespace Minescript
             _variables[name] = M_Object.STRING_TO_OBJECT(value);
         }
 
-        public void Print(string var)
+        public void Print(string token)
         {
-            if (_variables.ContainsKey(var))
-            {
-                Console.WriteLine(_variables[var].GetValue());
-            }
-            else if (bool.TryParse(var, out bool b))
-            {
-                Console.WriteLine(b);
-            }
-            else if (int.TryParse(var, out int i))
-            {
-                Console.WriteLine(i);
-            }
-            else
-            {
-                throw new E_UNINITIALIZED();
-            }
+            LogAdd("print");
+            var v = StringToObject(token);
+            string s = v.ToString().ToLower();
+            LogAdd(s);
+            Console.WriteLine(s);
         }
+        
+        private void LogAdd(string s) { _cur += " " + s; }
         
         public bool IsThere(int val)
         {
+            LogAdd("isThere");
+            bool result;
             switch (val)
             {
                 case 0:
-                    if (!_map.IsInBounds(_robot.InFront())) return false;
-                    return _map.GetCharAt(_robot.InFront()) == '.';
+                    if (!_map.IsInBounds(_robot.InFront()))
+                    {
+                        LogAdd("false");
+                        return false;
+                    }
+
+                    result = _map.GetCharAt(_robot.InFront()) == '.';
+                    LogAdd(result.ToString());
+                    return result;
                 case 1:
-                    if (!_map.IsInBounds(_robot.InFront())) return true;
-                    return _map.GetCharAt(_robot.InFront()) == '#';
+                    if (!_map.IsInBounds(_robot.InFront()))
+                    {
+                        LogAdd("true");
+                        return true;
+                    }
+
+                    result = _map.GetCharAt(_robot.InFront()) == '#';
+                    LogAdd(result.ToString());
+                    return result;
                 case 2:
-                    if (!_map.IsInBounds(_robot.InFront())) return true;
-                    return _map.GetCharAt(_robot.InFront()) == '@';
+                    if (!_map.IsInBounds(_robot.InFront()))
+                    {
+                        LogAdd("false");
+                        return false;
+                    }
+
+                    result = _map.GetCharAt(_robot.InFront()) == '@';
+                    LogAdd(result.ToString());
+                    return result;
                 default:
                     throw new E_BAD_ARG();
             }
         }
 
-        public void StepForward(int n)
+        public void StepForward(string token)
         {
-            for (int i = 0; i < n; i++)
+            LogAdd("step forward");
+            var n = StringToObject(token);
+            LogAdd(n.ToString());
+            if (n.GetObjectType() == M_TYPES.M_BOOLEAN_LIT) throw new E_BAD_ARG();
+
+            for (int i = 0; i < (int)n.GetValue(); i++)
             {
+                var next = _robot.InFront();
+                if (!_map.IsInBounds(next) || _map.GetCharAt(next) == '#')
+                    throw new E_BEDROCK_HIT();
                 _robot.StepForward();
-                if (_map.ValidPosition(_robot.GetPosition())) throw new E_BEDROCK_HIT();
+                _map.MarkExplored(_robot.GetPosition());
             }
         }
 
@@ -250,9 +295,13 @@ namespace Minescript
             }
         }
 
-        public void TurnBy(int n)
+        public void TurnBy(string token)
         {
-            for (int i = 0; i < n; i++)
+            LogAdd("turn by");
+            var obj = StringToObject(token);
+            LogAdd(obj.ToString());
+            if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            for (int i = 0; i < (int)obj.GetValue(); i++)
             {
                 _robot.Rotate();
             }
@@ -310,13 +359,13 @@ namespace Minescript
                 tokens.Insert(index - 1, value);
             }
 
-            while (tokens.IndexOf("=")  == -1  || tokens.IndexOf("!=") == -1 || 
-                   tokens.IndexOf("<")  == -1 || tokens.IndexOf(">")  == -1 ||
-                   tokens.IndexOf("<=") == -1 || tokens.IndexOf(">=") == -1 ||
-                   tokens.IndexOf("<>") == -1)
+            while (tokens.IndexOf("=")  == -1  || tokens.IndexOf("<>") == -1 || 
+                   tokens.IndexOf("<")  == -1 || tokens.IndexOf(">")  == -1  ||
+                   tokens.IndexOf("<=") == -1 || tokens.IndexOf(">=") == -1    )
+
             {
-                var equals = tokens.IndexOf("=") == -1 ? tokens.IndexOf("<>") : tokens.IndexOf("=");
-                var notEquals = tokens.IndexOf("!=");
+                var equals = tokens.IndexOf("=");
+                var notEquals = tokens.IndexOf("<>");
                 var less = tokens.IndexOf("<");
                 var more = tokens.IndexOf(">");
                 var lessEq = tokens.IndexOf("<=");
@@ -331,11 +380,10 @@ namespace Minescript
                 switch (operand)
                 {
                     case "=":
-                    case "<>":
                         tokens.RemoveRange(index - 1, 3);
                         tokens.Insert(index - 1, (l == r).ToString());
                         break;
-                    case "!=":
+                    case "<>":
                         tokens.RemoveRange(index - 1, 3);
                         tokens.Insert(index - 1, (l != r).ToString());
                         break;

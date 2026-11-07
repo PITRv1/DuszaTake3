@@ -13,7 +13,7 @@ namespace Minescript
 
         public static string[] Tokenize(string line)
         {
-            return line.Split(' ');
+            return line.Trim().Split(' ');
         }
     }
 }

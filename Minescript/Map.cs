@@ -10,6 +10,15 @@ public class Map
         return _map[y][x];
     }
     
+    private HashSet<(int, int)> _explored;
+
+    public void MarkExplored(Vector2 pos)
+    {
+        if (IsInBounds(pos)) _explored.Add((pos.x, pos.y));
+    }
+
+    public bool IsExplored(Vector2 pos) => _explored.Contains((pos.x, pos.y));
+    
     public char GetCharAt(Vector2 position)
     {
         return _map[position.y][position.x];
