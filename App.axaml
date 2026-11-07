@@ -58,11 +58,11 @@
                 <GradientStop Offset="1.0"  Color="#1A4DD7E9"/>
         </LinearGradientBrush>
 
-        <LinearGradientBrush x:Key="BorderGradient" StartPoint="0%,0%" EndPoint="100%,100%">
-            <GradientStop Offset="0" Color="Red"/>
-            <GradientStop Offset="0.5" Color="Red"/>
-            <GradientStop Offset="0.5" Color="Blue"/>
-            <GradientStop Offset="1" Color="Blue"/>
+        <LinearGradientBrush x:Key="LeftRightLightToDark" StartPoint="0%,50%" EndPoint="100%,50%">
+            <GradientStop Offset="0" Color="Transparent"/>
+            <GradientStop Offset="0.5" Color="#88000000"/>
+
+            <GradientStop Offset="1" Color="#88000000"/>
         </LinearGradientBrush>
 
     </Application.Resources>

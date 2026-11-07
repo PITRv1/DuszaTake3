@@ -25,7 +25,7 @@
     <KeyBinding Gesture="Down" Command="{Binding MoveDownSelectedBlockCommand}" />
   </UserControl.KeyBindings>
   
-  <Border Margin="5,0,5,5">
+  <Border Margin="5,0,0,0">
     <Grid ColumnDefinitions="Auto, *, Auto">
 
         <Grid MinWidth="{Binding BlockMenuWidth}" ColumnDefinitions="*, Auto">
@@ -141,7 +141,16 @@
       </Grid>
 
       <!-- Robot Stuff -->
-      <Grid Grid.Column="2" RowDefinitions="Auto, *" MinWidth="{Binding RobotMenuWidth}">
+      <Grid Grid.Column="2" RowDefinitions="Auto, *" MinWidth="{Binding RobotMenuWidth}"
+            Background="#2F000000"
+      >
+        <Grid.Effect>
+          <DropShadowEffect BlurRadius="8"
+                          OffsetX="-5"
+                          OffsetY="5"
+                          Color="Black"
+                          Opacity="0.5"/>
+        </Grid.Effect>
         <StackPanel>
           <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="robot"></Button>
           <Label Content="Robot"></Label>
