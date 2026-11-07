@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
@@ -8,35 +9,74 @@ namespace DuszaTake3;
 
 public static class UIInterpreter
 {
-    public static List<ItemsControl> CodeToBlock(string[] code)
+    public static List<SimpleBlockChain> CodeToBlock(string[] code)
     {
-        List<ItemsControl> codeBlocks = new();
+        List<SimpleBlockChain> blockChainList = new();
+        List<SimpleBlockChain> CodeBlockHierarchyList = new();
 
-        foreach (string line in code)
+        foreach (string currentLine in code)
         {
-            codeBlocks.Add(MatchCodeToBlock(line.Split(' ')));
+            int hierarchyNumber = 0;
+
+            foreach (string currentWord in currentLine.Replace("    ", " ").Split()) if (currentWord == "") hierarchyNumber += 1;
+
+            var currentBlock = new SimpleBlockChain(currentLine, hierarchyNumber);
+
+            blockChainList.Add(currentBlock);
         }
 
-        return codeBlocks;
+
+        for (int i = 0; i < blockChainList.Count; i++)
+        {
+            var currentElement = blockChainList[i];
+
+            if (currentElement.HierarchyNumber == 0)
+            {
+                CodeBlockHierarchyList.Add(currentElement);
+                continue;
+            }
+
+            var parent = blockChainList.FindLast(x => blockChainList.IndexOf(x) < i && x.HierarchyNumber == currentElement.HierarchyNumber-1);
+
+            parent?.AddChild(currentElement);
+        }
+
+        return CodeBlockHierarchyList;
     }
 
-    private static ItemsControl MatchCodeToBlock(string[] codeLine)
+    public static ItemsControl MatchCodeToBlock(string codeLine)
     {
+        string[] codeLineArray = codeLine.Trim().Split();
+
         var codeBlock = new ItemsControl
         {
-            Background = CreateColorBrush(Colors.Black),
+            Background = CreateColorBrush("#006dac"),
             MinWidth = 250,
             MinHeight = 50,
-            Margin = new Thickness(10),
+            Margin = new Thickness(20, 10, 10, 10),
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left
         };
 
-        Console.WriteLine(codeLine[0]);
-
-        switch (codeLine[0])
+        var codeBlockText = new TextBlock
         {
+            Text = string.Join(" ", codeLine)
+        };
+
+        codeBlock.Items.Add(codeBlockText);
+
+        switch (codeLineArray[0])
+        {
+            case "step":
+            case "turn":
+            case "mine":
+            case "print":
             case "set":
-                codeBlock.Background = CreateColorBrush(Colors.Yellow);
+                codeBlock.Background = CreateColorBrush("#7c8323");
+                return codeBlock;
+            case "if":
+            case "else":
+            case "while":
+                codeBlock.Background = CreateColorBrush("#750099");
                 return codeBlock;
             default:
                 return codeBlock;
@@ -46,5 +86,10 @@ public static class UIInterpreter
     private static SolidColorBrush CreateColorBrush(Color color)
     {
         return new SolidColorBrush(color);
+    }
+
+    private static SolidColorBrush CreateColorBrush(string hex)
+    {
+        return new SolidColorBrush(Color.Parse(hex));
     }
 }
