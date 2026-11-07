@@ -1,0 +1,86 @@
+﻿namespace Minescript;
+
+public class Map
+{
+    private List<List<char>> _map = new();
+    private Vector2 _size;
+
+    public char GetCharAt(int x, int y)
+    {
+        return _map[y][x];
+    }
+    
+    public char GetCharAt(Vector2 position)
+    {
+        return _map[position.y][position.x];
+    }
+
+    public bool MineAt(Vector2 position)
+    {
+        if (_map[position.y][position.x] == '@')
+        {
+            _map[position.y][position.x] = '.';
+            return true;
+        }
+        return false;
+    }
+
+    public bool IsInBounds(Vector2 position)
+    {
+        return position.x >= 0 && position.y >= 0 && position.x < _size.x;
+    }
+
+    public bool ValidPosition(Vector2 position)
+    {
+        if (_map[position.y][position.x] == '#' || IsInBounds(position)) return false;
+        return true;
+    }
+
+    public Map(string[] map, int width, int height)
+    {
+        _map = map.Select(x => x.ToList()).ToList();
+        _size = new Vector2(width, height);
+    }
+
+    // public Rotation GetRobotRotation()
+    // {
+    //     
+    // }
+    
+    public Vector2 GetRobotRotationVector(Vector2 position)
+    {
+        return _map[position.y][position.x] switch
+        {
+            '>' => new Vector2(-1, 0),
+            'v' => new Vector2(0, 1),
+            '<' => new Vector2(1, 0),
+            '^' => new Vector2(0, -1)
+        };
+    }
+    
+    public Rotation GetRobotRotation(Vector2 position)
+    {
+        return _map[position.y][position.x] switch
+        {
+            '>' => Rotation.RIGHT,
+            'v' => Rotation.DOWN,
+            '<' => Rotation.LEFT,
+            '^' => Rotation.UP
+        };
+    }
+
+    public Vector2 GetRobotPosition()
+    {
+        for (int i = 0; i < _size.y; i++)
+        {
+            for (int j = 0; j < _size.x; j++)
+            {
+                if (_map[i][j] != '.' && _map[i][j] != '#' && _map[i][j] != '@')
+                {
+                    return new Vector2(j, i);
+                }
+            }
+        }
+        throw new Exception("Invalid robot position");
+    }
+}
