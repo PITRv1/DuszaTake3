@@ -29,6 +29,9 @@ public partial class EditorPage : UserControl
     public EditorPage()
     {
         InitializeComponent();
+
+        Global.compilerInstance?.OnMapChange += OnMapChanged;
+
         PopulateGridMap(Global.MapData);
     }
 
@@ -199,25 +202,21 @@ public partial class EditorPage : UserControl
 
     private void Check_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        string line = "isThere " + checkType.Value.ToString();
-        Global.compilerInstance?.CompileLine(Minescript.Tokenizer.Tokenize(line));
+        Global.compilerInstance?.IsThere(checkType.Value.ToString());
     }
 
     private void Turn_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        string line = "turn by " + turnAmount.Value.ToString();
-        Global.compilerInstance?.CompileLine(Minescript.Tokenizer.Tokenize(line));
+        Global.compilerInstance?.ManualTurn(Convert.ToInt32(turnAmount.Value));
     }
 
     private void Move_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        string line = "step forward " + moveAmount.Value.ToString();
-        Global.compilerInstance?.CompileLine(Minescript.Tokenizer.Tokenize(line));
+        Global.compilerInstance?.ManualStep(Convert.ToInt32(moveAmount.Value));
     }
 
     private void Mine_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        string line = "mine here";
-        Global.compilerInstance?.CompileLine(Minescript.Tokenizer.Tokenize(line));
+        Global.compilerInstance?.ManualMine();
     }
 }
