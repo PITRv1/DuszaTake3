@@ -68,25 +68,27 @@ namespace Minescript
             var lines = new List<string>();
             while (!sr.EndOfStream) lines.Add(sr.ReadLine().Replace("\t", " "));
             _lines = lines.ToArray();
-            Console.WriteLine("aura");
             try
             {
-                ExecuteBlock(0, _lines.Length);
-                _log.WriteLine("EOR");
+                try
+                {
+                    ExecuteBlock(0, _lines.Length);
+                    _log.WriteLine("EOR");
+                }
+                catch (LimitExceeded) { _log.WriteLine("INSTRUCTION_COUNT_LIMIT_EXCEEDED"); }
+                catch (MineScriptError e)
+                {
+                    _cur += " " + e.ErrorCode;
+                    EndLine();
+                    _log.WriteLine("EOR");
+                }
             }
-            catch (LimitExceeded)
+            finally
             {
-                _log.WriteLine("INSTRUCTION_COUNT_LIMIT_EXCEEDED");
-            }
-            catch (MineScriptError e)
-            {
-                _cur += " " + e.ErrorCode;
-                EndLine();
-                _log.WriteLine("EOR");
+                sr.Close();
+                _log.Close();
             }
 
-            sr.Close();
-            _log.Close();
             return 0;
         }
         
@@ -105,7 +107,6 @@ namespace Minescript
                     {
                         BeginLine(pc);
                         bool cond = EvalCondition(tokens[1]);
-                        Console.WriteLine($"Condition: {cond}");
                         EndLine();
                         if (cond) ExecuteBlock(pc + 1, bodyEnd);
 
@@ -170,6 +171,9 @@ namespace Minescript
                 case "mine":
                     MineHere();
                     break;
+                case "step":
+                    StepForward(tokens[2]);
+                    break;
             }
         }
 
@@ -197,18 +201,11 @@ namespace Minescript
 
         public void Set(string[] tokens)
         {
-            string name = tokens[0];
-            var after_to = tokens.Skip(2).ToList();
-            string value = after_to.Count == 1 ? after_to[0] : ComputeExpression(after_to);
-            if (_variables.ContainsKey(name))
-            {
-                var new_type = M_TYPES_CONVERTER.STRING_TO_MTYPES(value);
-                if (_variables[name].GetObjectType() != new_type)
-                {
-                    throw new E_TYPE_MISMATCH();
-                }
-            }
-            _variables[name] = M_Object.STRING_TO_OBJECT(value);
+            var value = Evaluate(tokens.Skip(2).ToArray());
+            if (_variables.TryGetValue(tokens[0], out var old) &&
+                old.GetObjectType() != value.GetObjectType())
+                throw new E_TYPE_MISMATCH();
+            _variables[tokens[0]] = value;
         }
 
         public void Print(string token)
@@ -217,17 +214,18 @@ namespace Minescript
             var v = StringToObject(token);
             string s = v.ToString().ToLower();
             LogAdd(s);
-            Console.WriteLine(s);
         }
         
         private void LogAdd(string s) { _cur += " " + s; }
         
-        public bool IsThere(int val)
+        public bool IsThere(string token)
         {
             LogAdd("isThere");
             bool result;
-            LogAdd(val.ToString());
-            switch (val)
+            var obj = StringToObject(token);
+            LogAdd(obj.ToString());
+            if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            switch ((int)obj.GetValue())
             {
                 case 0:
                     if (!_map.IsInBounds(_robot.InFront()))
@@ -291,10 +289,15 @@ namespace Minescript
 
         public void MineHere()
         {
+            LogAdd("mine here");
+            
             if (!_map.MineAt(_robot.GetPosition()))
             {
                 throw new E_NO_GOLD();
             }
+            
+            _goldMined++;
+            _map.MarkExplored(_robot.GetPosition());
         }
 
         public void TurnBy(string token)
@@ -319,13 +322,15 @@ namespace Minescript
                 tokens.RemoveRange(index, 2);
                 tokens.Insert(index, value);
             }
-
+        
             while (tokens.IndexOf("isThere") != -1)
             {
                 var index = tokens.IndexOf("isThere");
-                var value = tokens[index + 1];
+                
+                var obj = StringToObject(tokens[index + 1]);
+                if (obj.GetObjectType() !=  M_TYPES.M_NUMBER) throw new E_BAD_ARG();
                 tokens.RemoveRange(index, 2);
-                tokens.Insert(index, IsThere(int.Parse(value)).ToString());
+                tokens.Insert(index, IsThere(((int)obj.GetValue()).ToString()).ToString());
             }
             
             while (tokens.IndexOf("*") != -1)
@@ -354,18 +359,18 @@ namespace Minescript
                 {
                     throw new E_BAD_OPERAND();
                 }
-
+        
                 var l = StringToObject(tokens[index - 1]);
                 var r = StringToObject(tokens[index + 1]);
                 var value = operand == "+" ? (l + r).ToString() : (l - r).ToString();
                 tokens.RemoveRange(index - 1, 3);
                 tokens.Insert(index - 1, value);
             }
-
+        
             while (tokens.IndexOf("=")  != -1  || tokens.IndexOf("<>") != -1 || 
                    tokens.IndexOf("<")  != -1 || tokens.IndexOf(">")  != -1  ||
                    tokens.IndexOf("<=") != -1 || tokens.IndexOf(">=") != -1    )
-
+        
             {
                 var equals = tokens.IndexOf("=");
                 var notEquals = tokens.IndexOf("<>");
@@ -373,10 +378,10 @@ namespace Minescript
                 var more = tokens.IndexOf(">");
                 var lessEq = tokens.IndexOf("<=");
                 var moreEq = tokens.IndexOf(">=");
-
+        
                 var index = new List<int> { equals, notEquals, less, more, lessEq, moreEq }.Where(i => i != -1).Order().Take(1).ToList()[0];
                 var operand = tokens[index];
-
+        
                 var l = StringToObject(tokens[index - 1]);
                 var r = StringToObject(tokens[index + 1]);
                 
@@ -408,7 +413,7 @@ namespace Minescript
                         break;
                 } 
             }
-
+        
             while (tokens.IndexOf("and") != -1)
             {
                 var index = tokens.IndexOf("and");
@@ -419,7 +424,7 @@ namespace Minescript
                 tokens.RemoveRange(index - 1, 3);
                 tokens.Insert(index - 1, value);
             }
-
+        
             while (tokens.IndexOf("or") != -1)
             {
                 var index = tokens.IndexOf("or");
@@ -430,8 +435,52 @@ namespace Minescript
                 tokens.RemoveRange(index - 1, 3);
                 tokens.Insert(index - 1, value);
             }
-
+        
             return tokens[0].ToLower();
+        }
+        private M_Object Evaluate(string[] rhs)
+        {
+            if (rhs.Length == 1) return StringToObject(rhs[0]);
+            if (rhs[0] == "isThere") return new M_Object(IsThere(rhs[1]));
+        
+            if (rhs[0] == "not")
+            {
+                var v = StringToObject(rhs[1]);
+                if (v.GetObjectType() != M_TYPES.M_BOOLEAN_LIT) throw new E_BAD_OPERAND();
+                return new M_Object(!(bool)v.GetValue());
+            }
+        
+            string op = rhs[1];
+            bool isEq   = op == "=" || op == "<>";
+            bool wantInt = op is "+" or "-" or "*" or "<" or "<=" or ">" or ">=";
+            var want = wantInt ? M_TYPES.M_NUMBER : M_TYPES.M_BOOLEAN_LIT;
+        
+            var l = StringToObject(rhs[0]);
+            if (!isEq && l.GetObjectType() != want) throw new E_BAD_OPERAND();  // before reading r
+            var r = StringToObject(rhs[2]);
+            if (l.GetObjectType() != r.GetObjectType()) throw new E_BAD_OPERAND();
+        
+            if (wantInt)
+            {
+                int a = (int)l.GetValue(), b = (int)r.GetValue();
+                return op switch
+                {
+                    "+" => new M_Object(a + b),
+                    "-" => new M_Object(a - b),
+                    "*" => new M_Object(a * b),
+                    "<" => new M_Object(a < b),
+                    "<=" => new M_Object(a <= b),
+                    ">" => new M_Object(a > b),
+                    _ => new M_Object(a >= b),
+                };
+            }
+            if (isEq)
+            {
+                bool same = l.GetValue().Equals(r.GetValue());
+                return new M_Object(op == "=" ? same : !same);
+            }
+            bool x = (bool)l.GetValue(), y = (bool)r.GetValue();
+            return new M_Object(op == "and" ? x && y : x || y);
         }
     }
 }

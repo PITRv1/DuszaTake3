@@ -14,18 +14,16 @@ public enum M_ERROR
     E_ELSE_WITHOUT_IF,
 }
 
-public abstract class MineScriptError  : Exception
+public abstract class MineScriptError : Exception
 {
     public M_ERROR ErrorCode { get; }
-};
+    protected MineScriptError(M_ERROR code) { ErrorCode = code; }
+}
 
-public class E_TYPE_MISMATCH : MineScriptError{ public M_ERROR ErrorCode { get; } = M_ERROR.E_TYPE_MISMATCH; }
-public class E_UNINITIALIZED : MineScriptError{ public M_ERROR ErrorCode { get; } = M_ERROR.E_UNINITIALIZED; }
-public class E_NON_BOOL_CONDITION : MineScriptError{ public M_ERROR ErrorCode { get; }  = M_ERROR.E_NON_BOOL_CONDITION; }
-public class E_BAD_OPERAND : MineScriptError{ public M_ERROR ErrorCode { get; }  = M_ERROR.E_BAD_OPERAND; }
-public class E_BEDROCK_HIT : MineScriptError{ public M_ERROR ErrorCode { get; }  = M_ERROR.E_BEDROCK_HIT; }
-public class E_NO_GOLD : MineScriptError{ public M_ERROR ErrorCode { get; }  = M_ERROR.E_NO_GOLD; }
-public class E_BAD_ARG : MineScriptError{ public M_ERROR ErrorCode { get; }  = M_ERROR.E_BAD_ARG; }
-public class E_NO_ERROR : MineScriptError{ public M_ERROR ErrorCode { get; } = M_ERROR.E_NO_ERROR; }
-public class E_TOO_LONG : MineScriptError{ public M_ERROR ErrorCode { get; } = M_ERROR.E_TOO_LONG; }
-public class E_ELSE_WITHOUT_IF : MineScriptError{ public M_ERROR ErrorCode { get; } = M_ERROR.E_ELSE_WITHOUT_IF; }
+public class E_TYPE_MISMATCH     : MineScriptError { public E_TYPE_MISMATCH()     : base(M_ERROR.E_TYPE_MISMATCH) {} }
+public class E_UNINITIALIZED     : MineScriptError { public E_UNINITIALIZED()     : base(M_ERROR.E_UNINITIALIZED) {} }
+public class E_NON_BOOL_CONDITION: MineScriptError { public E_NON_BOOL_CONDITION(): base(M_ERROR.E_NON_BOOL_CONDITION) {} }
+public class E_BAD_OPERAND       : MineScriptError { public E_BAD_OPERAND()       : base(M_ERROR.E_BAD_OPERAND) {} }
+public class E_BEDROCK_HIT       : MineScriptError { public E_BEDROCK_HIT()       : base(M_ERROR.E_BEDROCK_HIT) {} }
+public class E_NO_GOLD           : MineScriptError { public E_NO_GOLD()           : base(M_ERROR.E_NO_GOLD) {} }
+public class E_BAD_ARG           : MineScriptError { public E_BAD_ARG()           : base(M_ERROR.E_BAD_ARG) {} }
