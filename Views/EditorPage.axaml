@@ -130,7 +130,7 @@
                 <NumericUpDown x:Name="moveAmount" Classes="numInput"  Grid.Column="1" Margin="10,0,0,0" HorizontalAlignment="Center"/>                  
             </Grid>
             
-            <Button Grid.Row="3" x:Name="mineBtn" Click="Mine_Button_Click" Content="Mine" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />G
+            <Button Grid.Row="3" x:Name="mineBtn" Click="Mine_Button_Click" Content="Mine" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
           </Grid>
 
           <Label Grid.Row="2">Gold amount displaying</Label>
