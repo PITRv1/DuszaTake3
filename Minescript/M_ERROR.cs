@@ -1,4 +1,6 @@
-﻿namespace Minescript;
+﻿using System;
+
+namespace Minescript;
 
 public enum M_ERROR
 {
