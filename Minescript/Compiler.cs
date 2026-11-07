@@ -50,7 +50,7 @@ namespace Minescript
         public int Compile()
         {
             var sr = new StreamReader(_inputPath);
-            var sw = new StreamWriter(_outputPath);
+            _log = new StreamWriter(_outputPath);
 
             var firstLine = sr.ReadLine().Split(' ');
             var height = int.Parse(firstLine[0]);
@@ -68,7 +68,7 @@ namespace Minescript
             var lines = new List<string>();
             while (!sr.EndOfStream) lines.Add(sr.ReadLine().Replace("\t", " "));
             _lines = lines.ToArray();
-
+            Console.WriteLine("aura");
             try
             {
                 ExecuteBlock(0, _lines.Length);
@@ -86,7 +86,7 @@ namespace Minescript
             }
 
             sr.Close();
-            sw.Close();
+            _log.Close();
             return 0;
         }
         
@@ -105,6 +105,7 @@ namespace Minescript
                     {
                         BeginLine(pc);
                         bool cond = EvalCondition(tokens[1]);
+                        Console.WriteLine($"Condition: {cond}");
                         EndLine();
                         if (cond) ExecuteBlock(pc + 1, bodyEnd);
 
@@ -225,6 +226,7 @@ namespace Minescript
         {
             LogAdd("isThere");
             bool result;
+            LogAdd(val.ToString());
             switch (val)
             {
                 case 0:
@@ -235,7 +237,7 @@ namespace Minescript
                     }
 
                     result = _map.GetCharAt(_robot.InFront()) == '.';
-                    LogAdd(result.ToString());
+                    LogAdd(result.ToString().ToLower());
                     return result;
                 case 1:
                     if (!_map.IsInBounds(_robot.InFront()))
@@ -245,7 +247,7 @@ namespace Minescript
                     }
 
                     result = _map.GetCharAt(_robot.InFront()) == '#';
-                    LogAdd(result.ToString());
+                    LogAdd(result.ToString().ToLower());
                     return result;
                 case 2:
                     if (!_map.IsInBounds(_robot.InFront()))
@@ -255,7 +257,7 @@ namespace Minescript
                     }
 
                     result = _map.GetCharAt(_robot.InFront()) == '@';
-                    LogAdd(result.ToString());
+                    LogAdd(result.ToString().ToLower());
                     return result;
                 default:
                     throw new E_BAD_ARG();
@@ -320,9 +322,10 @@ namespace Minescript
 
             while (tokens.IndexOf("isThere") != -1)
             {
-                var index = tokens.IndexOf("isThere"); 
+                var index = tokens.IndexOf("isThere");
+                var value = tokens[index + 1];
                 tokens.RemoveRange(index, 2);
-                tokens.Insert(index, IsThere(int.Parse(tokens[index + 1])).ToString());
+                tokens.Insert(index, IsThere(int.Parse(value)).ToString());
             }
             
             while (tokens.IndexOf("*") != -1)
@@ -359,9 +362,9 @@ namespace Minescript
                 tokens.Insert(index - 1, value);
             }
 
-            while (tokens.IndexOf("=")  == -1  || tokens.IndexOf("<>") == -1 || 
-                   tokens.IndexOf("<")  == -1 || tokens.IndexOf(">")  == -1  ||
-                   tokens.IndexOf("<=") == -1 || tokens.IndexOf(">=") == -1    )
+            while (tokens.IndexOf("=")  != -1  || tokens.IndexOf("<>") != -1 || 
+                   tokens.IndexOf("<")  != -1 || tokens.IndexOf(">")  != -1  ||
+                   tokens.IndexOf("<=") != -1 || tokens.IndexOf(">=") != -1    )
 
             {
                 var equals = tokens.IndexOf("=");
