@@ -45,7 +45,7 @@ public class Map
 
     public bool IsInBounds(Vector2 position)
     {
-        return position.x >= 0 && position.y >= 0 && position.x < _size.x;
+        return position.x >= 0 && position.y >= 0 && position.x < _size.x && position.y < _size.y;
     }
 
     public bool ValidPosition(Vector2 position)
