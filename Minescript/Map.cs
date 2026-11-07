@@ -9,6 +9,7 @@ public class Map
     private List<List<char>> _map = new();
     private Vector2 _size;
     private Vector2 _robotPos;
+    private Rotation _robotRot;
 
     public char GetCharAt(int x, int y)
     {
@@ -59,7 +60,9 @@ public class Map
         _size = new Vector2(width, height);
         
         _robotPos = InitGetRobotPosition();
+        _robotRot = InitGetRobotRotation(_robotPos);
         _map[_robotPos.y][_robotPos.x] = '.';
+        
     }
 
     // public Rotation GetRobotRotation()
@@ -78,7 +81,7 @@ public class Map
         };
     }
     
-    public Rotation GetRobotRotation(Vector2 position)
+    public Rotation InitGetRobotRotation(Vector2 position)
     {
         return _map[position.y][position.x] switch
         {
@@ -88,6 +91,8 @@ public class Map
             '^' => Rotation.UP
         };
     }
+    
+    public Rotation GetRobotRotation() => _robotRot;
 
     private Vector2 InitGetRobotPosition()
     {

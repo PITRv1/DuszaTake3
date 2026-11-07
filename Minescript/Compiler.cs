@@ -45,7 +45,7 @@ namespace Minescript
 
             _map = new Map((string[])_mapLines.Clone(), _width, _height);
             var pos = _map.GetRobotPosition();
-            _robot = new Robot(_map.GetRobotRotation(pos), pos);
+            _robot = new Robot(_map.GetRobotRotation(), pos);
             _map.MarkExplored(pos);
 
             _log = new StreamWriter(_outputPath);
@@ -177,7 +177,7 @@ namespace Minescript
             
             _map = new Map(map.ToArray(), width, height);
             var robotPos = _map.GetRobotPosition();
-            _robot = new Robot(_map.GetRobotRotation(robotPos), robotPos);
+            _robot = new Robot(_map.GetRobotRotation(), robotPos);
             
             var lines = new List<string>();
             while (!sr.EndOfStream) lines.Add(sr.ReadLine().Replace("\t", " "));
