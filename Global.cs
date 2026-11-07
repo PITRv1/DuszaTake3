@@ -12,7 +12,7 @@ static class Global
     public static Window? Window;
     public static string[] CodeData {private set; get;} = {};
     public static List<List<char>> MapData {private set; get;} = new();
-    public static Compiler compilerInstance {private set; get;}
+    public static Compiler? compilerInstance {private set; get;}
 
 
     public static void LoadStartData(string inputPath, string outputPath)
@@ -33,6 +33,8 @@ static class Global
         List<string> codeData = new();
 
         compilerInstance = new(inputPath, outputPath);
+        compilerInstance.Load();
+        compilerInstance.StartRun();
 
         for (int i = 0; i < inputData.Length; i++)
         {

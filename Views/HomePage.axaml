@@ -12,7 +12,14 @@
     <vm:HomePageViewModel/>
   </UserControl.DataContext>
   
-  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-    <Button Content="Select file" Command="{Binding SelectFileCommand}"></Button>
-  </StackPanel>
+
+
+  <Grid>
+    <Image Source="avares://DuszaTake3/Assets/Images/BG/lopottHatterkep.jpeg"
+               Stretch="UniformToFill"/>  
+
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+      <Button Content="Select file" Command="{Binding SelectFileCommand}"></Button>
+    </StackPanel>
+  </Grid>
 </UserControl>
