@@ -51,7 +51,13 @@ public partial class EditorPageViewModel : ViewModelBase
     public EditorPageViewModel()
     {
         foreach (string line in Global.CodeData) CodeViewCode += "\n"+line;
-        foreach (var item in UIHelper.CodeToBlock(Global.CodeData)) CodeBlocks.Add(item.BlockData);
+        foreach (var item in UIHelper.CodeToSimpleBlockChain(Global.CodeData)) CodeBlocks.Add(item.BlockData);
+    }
+
+    [RelayCommand]
+    private void RunBlockCode()
+    {
+        Console.WriteLine(UIHelper.BlockToCode(CodeBlocks.ToList()));
     }
 
     [RelayCommand]
@@ -70,7 +76,7 @@ public partial class EditorPageViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void MoveSelectedBlock()
+    private void MoveUpSelectedBlock()
     {
         StackPanel? selectedBlock = UIHelper.SelectedCodeBlock;
 
@@ -82,10 +88,21 @@ public partial class EditorPageViewModel : ViewModelBase
             if (currentIndex == 0 || (currentIndex == 1 && parent.Classes.Contains("FixFirstChild")))
             {
                 var grandParent = parent.Parent;
-
                 if (grandParent is StackPanel)
                 {
                     var grandParentAsPanel = (StackPanel)grandParent;
+                    var parentIndex = grandParentAsPanel.Children.IndexOf(parent);
+
+                    if (parentIndex != 0)
+                    {
+                        var elementAboveParentAsPanel = (StackPanel)grandParentAsPanel.Children.ElementAt(parentIndex-1);
+                        if (elementAboveParentAsPanel.Classes.Contains("IfBlock"))
+                        {
+                            parent.Children.Remove(selectedBlock);
+                            elementAboveParentAsPanel.Children.Add(selectedBlock);
+                            return;
+                        }
+                    }
 
                     parent.Children.Remove(selectedBlock);
                     grandParentAsPanel.Children.Insert(grandParentAsPanel.Children.IndexOf(parent), selectedBlock);
@@ -97,35 +114,26 @@ public partial class EditorPageViewModel : ViewModelBase
                 return;
             }
 
-            if (currentIndex == parent.Children.Count-1)
+            
+            var elementAbove = parent.Children.ElementAt(currentIndex-1);
+            if (elementAbove is StackPanel)
             {
-                var elementAbove = parent.Children.ElementAt(currentIndex-1);
-
-                if (elementAbove is StackPanel)
+                var elementAboveAsPanel = (StackPanel)elementAbove;
+                if (!elementAboveAsPanel.Classes.Contains("FixNoChild"))
                 {
-                    var elementAboveAsPanel = (StackPanel)elementAbove;
-
-                    if (!elementAboveAsPanel.Classes.Contains("FixNoChild"))
-                    {
-                        
-                    }
+                    parent.Children.Remove(selectedBlock);
+                    elementAboveAsPanel.Children.Add(selectedBlock);
                     return;
                 }
             }
-
-
-            // do same shit like when 0 or 1
 
             parent.Children.Move(currentIndex, currentIndex-1);
         } else if (selectedBlock?.Parent is ItemsControl)
         {
             int currentIndex = CodeBlocks.IndexOf(selectedBlock);
-
             if (currentIndex == 0) return;
 
             var elementAbove = CodeBlocks.ElementAt(currentIndex-1);
-
-
             if (elementAbove is StackPanel)
             {
                 if (!elementAbove.Classes.Contains("FixNoChild"))
@@ -138,6 +146,88 @@ public partial class EditorPageViewModel : ViewModelBase
             }
 
             CodeBlocks.Move(currentIndex, currentIndex-1);
+        }
+    }
+
+    [RelayCommand]
+    private void MoveDownSelectedBlock()
+    {
+        StackPanel? selectedBlock = UIHelper.SelectedCodeBlock;
+
+        if (selectedBlock?.Parent is StackPanel)
+        {
+            var parent = (StackPanel)selectedBlock.Parent;
+            int currentIndex = parent.Children.IndexOf(selectedBlock);
+
+
+            //  || (currentIndex == 1 && parent.Classes.Contains("FixFirstChild"))
+            if (currentIndex == parent.Children.Count-1)
+            {
+                var grandParent = parent.Parent;
+                if (grandParent is StackPanel)
+                {
+                    var grandParentAsPanel = (StackPanel)grandParent;
+                    var parentIndex = grandParentAsPanel.Children.IndexOf(parent);
+
+                    if (parentIndex != grandParentAsPanel.Children.Count-1)
+                    {
+                        var elementBelowParentAsPanel = (StackPanel)grandParentAsPanel.Children.ElementAt(parentIndex+1);
+                        if (elementBelowParentAsPanel.Classes.Contains("ElseBlock"))
+                        {
+                            parent.Children.Remove(selectedBlock);
+                            elementBelowParentAsPanel.Children.Insert(1, selectedBlock);
+                            return;
+                        }
+                    }
+
+                    parent.Children.Remove(selectedBlock);
+                    grandParentAsPanel.Children.Insert(grandParentAsPanel.Children.IndexOf(parent)+1, selectedBlock);
+                } else
+                {
+                    parent.Children.Remove(selectedBlock);
+                    CodeBlocks.Insert(CodeBlocks.IndexOf(parent)+1, selectedBlock);
+                }
+                return;
+            }
+
+            var elementBelow = parent.Children.ElementAt(currentIndex+1);
+            if (elementBelow is StackPanel)
+            {
+                var elementAboveAsPanel = (StackPanel)elementBelow;
+                if (!elementAboveAsPanel.Classes.Contains("FixNoChild"))
+                {
+                    parent.Children.Remove(selectedBlock);
+                    elementAboveAsPanel.Children.Insert(1, selectedBlock);
+                    return;
+                }
+            }
+
+            parent.Children.Move(currentIndex, currentIndex+1);
+        } else if (selectedBlock?.Parent is ItemsControl)
+        {
+            int currentIndex = CodeBlocks.IndexOf(selectedBlock);
+            if (currentIndex == CodeBlocks.Count-1) return;
+
+            var elementBelow = CodeBlocks.ElementAt(currentIndex+1);
+            if (elementBelow is StackPanel)
+            {
+                if (!elementBelow.Classes.Contains("FixNoChild"))
+                {
+                    if (elementBelow.Classes.Contains("FixFirstChild"))
+                    {
+                        CodeBlocks.Remove(selectedBlock);
+                        elementBelow.Children.Insert(1, selectedBlock);
+                        return;
+                    }
+
+                    CodeBlocks.Remove(selectedBlock);
+                    elementBelow.Children.Insert(0, selectedBlock);
+
+                    return;
+                }
+            }
+
+            CodeBlocks.Move(currentIndex, currentIndex+1);
         }
     }
 
