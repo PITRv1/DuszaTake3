@@ -15,4 +15,9 @@ public struct Vector2
     {
         return new Vector2(left.x + right.x, left.y + right.y);
     }
+
+    public override string ToString()
+    {
+        return "(" + x + ", " + y + ")";
+    }
 }

@@ -12,6 +12,7 @@ public class Robot
     }
     
     public Vector2 GetPosition() => _position;
+    public Rotation GetRotation() => _rotation;
 
     public Vector2 InFront()
     {

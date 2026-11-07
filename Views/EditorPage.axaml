@@ -68,12 +68,12 @@
       </Grid>
 
       <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-        <ScrollViewer  Background="Gray">
+        <ScrollViewer IsVisible="{Binding BlockViewVisibility}">
           <ItemsControl ItemsSource="{Binding CodeBlocks}">
           </ItemsControl>
         </ScrollViewer>
 
-        <ScrollViewer IsVisible="{Binding CodeViewVisibility}" Background="Gray">
+        <ScrollViewer IsVisible="{Binding CodeViewVisibility}">
           <TextBlock Text="{Binding CodeViewCode}">
           </TextBlock>
         </ScrollViewer>
