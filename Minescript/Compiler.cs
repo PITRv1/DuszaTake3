@@ -111,12 +111,12 @@ namespace Minescript
             ManualMode = true;
         }
 
-        public void ManualTurn(int n) { AbortRun(); for (int i = 0; i < n; n++) _robot.Rotate(); NotifyMapChange(); }
+        public void ManualTurn(int n) { AbortRun(); for (int i = 0; i < n; i++) _robot.Rotate(); NotifyMapChange(); }
 
         public void ManualStep(int n)
         {
             AbortRun();
-            for (int i = 0; i < n; n++)
+            for (int i = 0; i < n; i++)
             {
                 var next = _robot.InFront();
                 if (_map.IsInBounds(next) && _map.GetCharAt(next) != '#')
@@ -346,7 +346,7 @@ namespace Minescript
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
             switch ((int)obj.GetValue())
             {
-                case 0:
+                case 0: // empty
                     if (!_map.IsInBounds(_robot.InFront()))
                     {
                         LogAdd("false");
@@ -356,7 +356,7 @@ namespace Minescript
                     result = _map.GetCharAt(_robot.InFront()) == '.';
                     LogAdd(result.ToString().ToLower());
                     return result;
-                case 1:
+                case 1:  // wall
                     if (!_map.IsInBounds(_robot.InFront()))
                     {
                         LogAdd("true");
@@ -366,7 +366,7 @@ namespace Minescript
                     result = _map.GetCharAt(_robot.InFront()) == '#';
                     LogAdd(result.ToString().ToLower());
                     return result;
-                case 2:
+                case 2: // gold
                     if (!_map.IsInBounds(_robot.InFront()))
                     {
                         LogAdd("false");
