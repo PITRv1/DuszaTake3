@@ -57,7 +57,9 @@ public class Map
     {
         _map = map.Select(x => x.ToList()).ToList();
         _size = new Vector2(width, height);
-        _robotPos = GetRobotPosition();
+        
+        _robotPos = InitGetRobotPosition();
+        _map[_robotPos.y][_robotPos.x] = '.';
     }
 
     // public Rotation GetRobotRotation()
@@ -87,7 +89,7 @@ public class Map
         };
     }
 
-    public Vector2 GetRobotPosition()
+    private Vector2 InitGetRobotPosition()
     {
         for (int i = 0; i < _size.y; i++)
         {
@@ -101,4 +103,6 @@ public class Map
         }
         throw new Exception("Invalid robot position");
     }
+    
+    public Vector2 GetRobotPosition() => _robotPos;
 }
