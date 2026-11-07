@@ -19,7 +19,7 @@ sealed class Program
                 BasicProgramVersion.Run(args);
             } else
             {
-                if (args.Length >= 1) Global.LoadInputData(args[0]);
+                if (args.Length >= 1) Global.LoadStartData(args[0], args[1]);
                 BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
             }
         }

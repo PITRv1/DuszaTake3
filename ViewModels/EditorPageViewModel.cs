@@ -53,7 +53,7 @@ public partial class EditorPageViewModel : ViewModelBase
 
         foreach (var item in UIInterpreter.CodeToBlock(Global.CodeData))
         {
-            CodeBlocks.Add(item);
+            CodeBlocks.Add(item.BlockData);
         }
 
         PushLogMessage(Global.CodeData.Length.ToString());
