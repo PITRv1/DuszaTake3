@@ -20,6 +20,17 @@ public static class RotationExtensions
             Rotation.RIGHT => new Vector2(1, 0),
         };
     }
+    
+    public static char RotationToChar(Rotation rotation)
+    {
+        return rotation switch
+        {
+            Rotation.DOWN => 'v',
+            Rotation.UP => '^',
+            Rotation.LEFT => '<',
+            Rotation.RIGHT => '>',
+        };
+    }
 
     public static int Rotations = 3;
 }
