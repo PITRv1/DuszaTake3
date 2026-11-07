@@ -4,6 +4,7 @@ using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.VisualTree;
+using Minescript;
 
 namespace DuszaTake3.Views;
 
@@ -17,7 +18,6 @@ public partial class EditorPage : UserControl
     public static List<List<char>> currentMap = [];
     public static int goldAmount = 0;
     private readonly HashSet<(int, int)> _visited = new();
-
 
     private readonly Dictionary<(int, int), Label> _labels = new();
 
@@ -36,7 +36,7 @@ public partial class EditorPage : UserControl
     }
 
     // Call this whenever the map changes
-    private void OnMapChanged(List<List<char>> newMap, HashSet<(int, int)> visitedCoords, int collectedGoldAmount)
+    private void OnMapChanged(List<List<char>> newMap, HashSet<(int, int)> visitedCoords, int collectedGoldAmount, Minescript.Robot robot)
     {
         if (!isInitMapLoaded) return;
 
@@ -127,6 +127,12 @@ public partial class EditorPage : UserControl
                     continue;
 
                 _shown[r, c] = want;
+
+                if (new Vector2(r,c) == Global.compilerInstance?.GetRobot().GetPosition())
+                {
+                    want = RotationExtensions.RotationToChar(Global.compilerInstance.GetRobot().GetRotation());
+                }
+
                 SetLabel(_labels[(r + 1 + _rowOffset, c + 1 + _colOffset)], want);
             }
         }
