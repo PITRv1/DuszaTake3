@@ -17,7 +17,7 @@ public partial class EditorPage : UserControl
     public static List<List<char>> currentMap = [];
     public static int goldAmount = 0;
     private readonly HashSet<(int, int)> _visited = new();
-    
+
 
     private readonly Dictionary<(int, int), Label> _labels = new();
 
@@ -33,14 +33,15 @@ public partial class EditorPage : UserControl
     }
 
     // Call this whenever the map changes
-    private void OnMapChanged(List<List<char>> newMap, HashSet<(int,int)> visitedCoords, int collectedGoldAmount)
+    private void OnMapChanged(List<List<char>> newMap, HashSet<(int, int)> visitedCoords, int collectedGoldAmount)
     {
         if (!isInitMapLoaded) return;
 
         currentMap = newMap;
-        
+
         _visited.Clear();
-        foreach((int,int) item in visitedCoords){
+        foreach ((int, int) item in visitedCoords)
+        {
             _visited.Add(item);
         }
         goldAmount = collectedGoldAmount;
@@ -194,5 +195,29 @@ public partial class EditorPage : UserControl
 
         robotControlPanel.IsVisible = true;
 
+    }
+
+    private void Check_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        string line = "isThere " + checkType.Value.ToString();
+        Minescript.Compiler.CompileLine(Minescript.Tokenizer.Tokenize(line));
+    }
+
+    private void Turn_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        string line = "turn by " + turnAmount.Value.ToString();
+        Minescript.Compiler.CompileLine(Minescript.Tokenizer.Tokenize(line));
+    }
+
+    private void Move_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        string line = "step forward " + moveAmount.Value.ToString();
+        Minescript.Compiler.CompileLine(Minescript.Tokenizer.Tokenize(line));
+    }
+
+    private void Mine_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        string line = "mine here";
+        Minescript.Compiler.CompileLine(Minescript.Tokenizer.Tokenize(line));
     }
 }
