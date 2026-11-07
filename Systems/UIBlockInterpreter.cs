@@ -18,7 +18,8 @@ public enum VALUEBLOCKTYPE
 
 public static class UIHelper
 {
-    public static List<SimpleBlockChain> CodeToBlock(string[] code)
+    private static string[] operatorValues = {"+", "-", "*", "=", "<>", "<", ">", "<=", ">=", "and", "or"};
+    public static List<SimpleBlockChain> CodeToSimpleBlockChain(string[] code)
     {
         List<SimpleBlockChain> blockChainList = new();
         List<SimpleBlockChain> CodeBlockHierarchyList = new();
@@ -73,15 +74,31 @@ public static class UIHelper
         switch (codeLineArgs[0])
         {
             case "step":
+                codeBlock.Classes.Add("StepBlock");
+                break;
             case "turn":
+                codeBlock.Classes.Add("TurnBlock");
+                break;
             case "mine":
+                codeBlock.Classes.Add("MineBlock");
+                break;
             case "print":
+                codeBlock.Classes.Add("PrintBlock");
+                break;
             case "set":
+                codeBlock.Classes.Add("SetBlock");
                 codeBlock.Classes.Add("FixNoChild");
                 break;
             case "if":
+                codeBlock.Classes.Add("IfBlock");
+                codeBlock.Classes.Add("FixFirstChild");
+                break;
             case "else":
+                codeBlock.Classes.Add("ElseBlock");
+                codeBlock.Classes.Add("FixFirstChild");
+                break;
             case "while":
+                codeBlock.Classes.Add("WhileBlock");
                 codeBlock.Classes.Add("FixFirstChild");
                 break;
         }
@@ -145,11 +162,27 @@ public static class UIHelper
                 return codeBlock;
 
             case "else":
+                codeBlock.Background = CreateColorBrush("#750099");
+                codeBlock.Orientation = Avalonia.Layout.Orientation.Vertical;
+
+                codeBlock.Children.Add(CreateTextBlock("else"));
+
+                return codeBlock;
             case "while":
                 codeBlock.Background = CreateColorBrush("#750099");
                 codeBlock.Orientation = Avalonia.Layout.Orientation.Vertical;
 
-                codeBlock.Children.Add(CreateTextBlock(codeLineArgs[0]));
+                var whileStackPanel = new StackPanel
+                {
+                    Orientation = Avalonia.Layout.Orientation.Horizontal,
+                    Spacing = 10
+                };
+
+
+                whileStackPanel.Children.Add(CreateTextBlock("while"));
+                whileStackPanel.Children.Add(CreateSimpleValInput(codeLineArgs[1]));
+
+                codeBlock.Children.Add(whileStackPanel);
 
                 return codeBlock;
             default:
@@ -178,7 +211,7 @@ public static class UIHelper
     }
 
 
-    public static StackPanel CreateValueBlock(VALUEBLOCKTYPE type, string[] args)
+    private static StackPanel CreateValueBlock(VALUEBLOCKTYPE type, string[] args)
     {
         var panel = new StackPanel
         {
@@ -188,7 +221,6 @@ public static class UIHelper
             MinWidth = 100,
             Margin = new Thickness(10)
         };
-        panel.Classes.Add("ValueBlocks");
 
         var simpleVal1 = CreateSimpleValInput(args.Length > 0 ? args[0] : "");
 
@@ -196,12 +228,18 @@ public static class UIHelper
         switch(type)
         {
             case VALUEBLOCKTYPE.VALUEONLY:
+                panel.Classes.Add("ValueOnlyBlock");
+                panel.Classes.Add("ValueBlocks");
+
                 panel.Children.Add(simpleVal1);
+
 
                 return panel;
             case VALUEBLOCKTYPE.OPERATION:
+                panel.Classes.Add("OperationBlock");
+                panel.Classes.Add("ValueBlocks");
+
                 var operationComboBox = new ComboBox();
-                string[] operatorValues = {"+", "-", "*", "=", "<>", "<", ">", "<=", ">=", "and", "or"};
                 operatorValues.ToList().ForEach(x => operationComboBox.Items.Add(x));
 
                 operationComboBox.SelectedIndex = args.Length > 1 ? operatorValues.IndexOf(args[1]) : 0;
@@ -214,6 +252,9 @@ public static class UIHelper
                 return panel;
             case VALUEBLOCKTYPE.ISTHERE:
             case VALUEBLOCKTYPE.NOT:
+                panel.Classes.Add(type == VALUEBLOCKTYPE.NOT ? "NotBlock" : "IsThereBlock");
+                panel.Classes.Add("ValueBlocks");
+
                 panel.Children.Add(CreateTextBlock(type == VALUEBLOCKTYPE.NOT ? "Not" : "IsThere"));
                 panel.Children.Add(simpleVal1);
 
@@ -256,5 +297,109 @@ public static class UIHelper
     private static SolidColorBrush CreateColorBrush(string hex)
     {
         return new SolidColorBrush(Color.Parse(hex));
+    }
+
+    public static string BlockToCode(List<StackPanel> CodeBlocks)
+    {
+        string data = "";
+
+        foreach (var item in CodeBlocks)
+        {
+            data += TurnBlockToCodeRecursive(item);
+        }
+
+        return data;
+    }
+
+    private static string TurnBlockToCodeRecursive(StackPanel stackPanel)
+    {
+        var stackPanels = GetBlocksOfBlock(stackPanel);
+
+        if (stackPanels.Count == 0)
+        {
+            Console.WriteLine("Fuck me   "+MatchBlockToCode(stackPanel));
+            return MatchBlockToCode(stackPanel);
+        }
+
+        string data = "";
+
+        foreach (var item in stackPanels)
+        {
+            data += TurnBlockToCodeRecursive(item);
+        }
+
+        return data;
+    }
+
+    private static List<StackPanel> GetBlocksOfBlock(StackPanel stackPanel)
+    {
+        return stackPanel.Children.OfType<StackPanel>().Where(x => x.Classes.Count > 0).ToList();
+    }
+
+    private static string MatchBlockToCode(StackPanel stackPanel)
+    {
+        List<string> classes = stackPanel.Classes.ToList();
+
+        classes.Remove("FixFirstChild");
+        classes.Remove("FixNoChild");
+
+        switch (classes[0])
+        {
+            case "StepBlock":
+                TextBox stepAmount = (TextBox)stackPanel.Children.First(x => x is TextBox);
+
+                return "step forward "+stepAmount.Text;
+            case "TurnBlock":
+                TextBox turnAmount = (TextBox)stackPanel.Children.First(x => x is TextBox);
+
+                return "turn by "+turnAmount.Text;
+            case "MineBlock":
+                return "mine here";
+            case "PrintBlock":
+                TextBox printArg = (TextBox)stackPanel.Children.First(x => x is TextBox);
+
+                return "print "+printArg.Text;
+            case "SetBlock":
+                TextBox setArg = (TextBox)stackPanel.Children.First(x => x is TextBox);
+                StackPanel valueBlock = (StackPanel)stackPanel.Children.First(x => x.Classes.Contains("ValueBlocks"));
+
+                return $"set {setArg.Text} to {MatchValueBlockToCode(valueBlock)}";
+            case "IfBlock":
+                StackPanel innerStackPanel = (StackPanel)stackPanel.Children[0];
+                TextBox ifArg = (TextBox)innerStackPanel.Children.First(x => x is TextBox);
+
+                return "if "+ifArg.Text;
+            case "ElseBlock":
+                return "else";
+            case "WhileBlock":
+                StackPanel innerWhileStackPanel = (StackPanel)stackPanel.Children[0];
+                TextBox whileArg = (TextBox)innerWhileStackPanel.Children.First(x => x is TextBox);
+
+                return "while "+whileArg.Text;
+            default:
+                return "";
+        }
+    }
+
+    private static string MatchValueBlockToCode(StackPanel stackPanel)
+    {
+        switch(stackPanel.Classes[0])
+        {
+            case "ValueOnlyBlock":
+                TextBox onlyValue = (TextBox)stackPanel.Children.First(x => x is TextBox);
+                return string.IsNullOrEmpty(onlyValue.Text) ? "" : onlyValue.Text;
+            case "NotBlock":
+            case "IsThereBlock":
+                TextBox valueBoxValue = (TextBox)stackPanel.Children.First(x => x is TextBox);
+
+                return $"{(stackPanel.Classes[0] == "NotBlock" ? "not" : "isThere")} "+valueBoxValue.Text;
+            case "OperationBlock":
+                ComboBox operatorComboBox = (ComboBox)stackPanel.Children.First(x => x is ComboBox);
+                List<TextBox> operationInputs = stackPanel.Children.OfType<TextBox>().ToList();
+
+                return $"{operationInputs[0].Text} {operatorValues[operatorComboBox.SelectedIndex]} {operationInputs[1].Text}";
+            default:
+                return "";
+        }
     }
 }

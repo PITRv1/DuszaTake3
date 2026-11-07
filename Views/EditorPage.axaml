@@ -17,8 +17,12 @@
     <KeyBinding Gesture="Delete" Command="{Binding DeleteSelectedBlockCommand}" />
   </UserControl.KeyBindings>
 
-    <UserControl.KeyBindings>
-    <KeyBinding Gesture="Up" Command="{Binding MoveSelectedBlockCommand}" />
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Up" Command="{Binding MoveUpSelectedBlockCommand}" />
+  </UserControl.KeyBindings>
+
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Down" Command="{Binding MoveDownSelectedBlockCommand}" />
   </UserControl.KeyBindings>
   
   <Border Margin="30,30,30,30">
@@ -70,7 +74,7 @@
 
           <Button Content="Text view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="yes"></Button>
           <Button Grid.Column="1" Content="Block view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah"></Button>
-          <Button Grid.Column="2" Click="Run_Button_Click"  Content="Run"></Button>
+          <Button Grid.Column="2" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}"  Content="Run"></Button>
           <CheckBox Grid.Column="3" Content="Slow run, no tracing"></CheckBox>
           <Button Grid.Column="4" Content="Show output file"></Button>
           <Label Grid.Column="5" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
