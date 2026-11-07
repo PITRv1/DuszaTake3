@@ -30,60 +30,45 @@
 
         <Grid MinWidth="{Binding BlockMenuWidth}" ColumnDefinitions="*, Auto">
           <Border MinWidth="{Binding BlockMenuWidth}"
-                        BorderBrush="#9D9D9D"
-                        BorderThickness="1"
-                        CornerRadius="7">
-            
-            <Border BorderBrush="#4B4B4B" 
-                            Background="Transparent"
-                            BorderThickness="1"
-                            CornerRadius="5"
-                            Padding="3">
-
-              <Grid RowDefinitions="Auto, *">
-                <Border Background="Transparent">
-                  <Border.Effect>
-                    <BlurEffect Radius="8" />
-                  </Border.Effect>    
-                </Border>
-
-                <Label Content="Blocks"></Label>
-                
-                <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
-                              HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
-                  >
-
-                  <Grid RowDefinitions="Auto, Auto, Auto">
-
-                    <Grid RowDefinitions="Auto, Auto">
-                      <Button Content="Command Blocks"></Button>
-                      <StackPanel Grid.Row="1">
-                      </StackPanel>
-                    </Grid>
-
-                    <Grid Grid.Row="1" RowDefinitions="Auto, Auto">
-                      <Button Content="Control Blocks"></Button>
-                      <StackPanel Grid.Row="1">
-                      </StackPanel>
-                    </Grid>
-
-                    <Grid Grid.Row="2" RowDefinitions="Auto, Auto">
-                      <Button Content="Value Blocks"></Button>
-                      <StackPanel Grid.Row="1">
-                      </StackPanel>
-                    </Grid>
-
-                  </Grid>
-                </ScrollViewer>
-
+                  BorderBrush="#9D9D9D"
+                  BorderThickness="1" CornerRadius="7"
+            >
+            <Grid RowDefinitions="Auto, *" HorizontalAlignment="Stretch">
+              <Grid ColumnDefinitions="*, Auto" HorizontalAlignment="Stretch">
+                <Label Content="Blocks" IsVisible="{Binding BlockMenuVisibility}"></Label>
+                <Button Grid.Column="1" Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"></Button>
               </Grid>
+              
+              <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
+                            HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
+                >
 
-            </Border>
+                <Grid RowDefinitions="Auto, Auto, Auto">
+
+                  <Grid RowDefinitions="Auto, Auto">
+                    <Button Content="Command Blocks"></Button>
+                    <StackPanel Grid.Row="1">
+                    </StackPanel>
+                  </Grid>
+
+                  <Grid Grid.Row="1" RowDefinitions="Auto, Auto">
+                    <Button Content="Control Blocks"></Button>
+                    <StackPanel Grid.Row="1">
+                    </StackPanel>
+                  </Grid>
+
+                  <Grid Grid.Row="2" RowDefinitions="Auto, Auto">
+                    <Button Content="Value Blocks"></Button>
+                    <StackPanel Grid.Row="1">
+                    </StackPanel>
+                  </Grid>
+
+                </Grid>
+              </ScrollViewer>
+
+            </Grid>
+
           </Border>
-          <StackPanel Grid.Column="1">
-              <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"></Button>
-          </StackPanel>
-
         </Grid>
         
         <!-- 
