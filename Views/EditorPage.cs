@@ -1,135 +1,148 @@
 using System;
-using System.Buffers;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 using System.Collections.Generic;
+using System.Linq;
+using Avalonia.Controls;
 using Avalonia.Media;
-
+using Avalonia.VisualTree;
 
 namespace DuszaTake3.Views;
 
-
-
 public partial class EditorPage : UserControl
 {
+    private const int MapMax = 15;
+    private const int GridSize = MapMax + 2;
 
-    private const int GridSize = 15;
     private bool isInitMapLoaded = false;
 
     public static List<List<string>> currentMap = [];
     private readonly Dictionary<(int, int), Label> _labels = new();
 
+    // Map coordinates (not display coordinates) of every square the arrow has stood on
+    private readonly HashSet<(int, int)> _visited = new();
+    private string[,] _shown = new string[0, 0];
+
+    private int _mapRows, _mapCols, _rowOffset, _colOffset;
+
     public EditorPage()
     {
         InitializeComponent();
-
         PopulateGridMap(Global.MapData);
     }
 
+    // Call this whenever the map changes
     private void OnMapChanged(List<List<string>> newMap)
     {
-        Dictionary<(int,int), (string, string)> changes = CompareNewToInitMap(newMap);
-        if(changes.Count == 0) return;
-
-        foreach(((int,int) key, (string,string) value) in changes)
-        {
-            if (_labels.TryGetValue(key, out var label))
-            
-            switch (value.Item1, value.Item2)
-            {
-                //stepped onto gold (gold square)
-                case ("<" or ">" or "^" or "v", "@"):
-                    label.Foreground = Brushes.Yellow;
-                    break;
-
-                //stepped onto empty (empty square)
-                case ("<" or ">" or "^" or "v", "."):
-                    label.Foreground = Brushes.Aqua;
-                    break;
-
-                //stepped off of gold or empty (robot square)
-                case ("@" or ".", "<" or ">" or "^" or "v"):
-                    label.Foreground = Brushes.Red;
-                    break;
-            }
-            
-            label.Content = value;
-
-        }
+        if (!isInitMapLoaded) return;
+        Render(newMap);
     }
-
 
     private void PopulateGridMap(List<List<string>> inputMap)
     {
         GameDisplayMap.Children.Clear();
+        GameDisplayMap.RowDefinitions.Clear();
+        GameDisplayMap.ColumnDefinitions.Clear();
         _labels.Clear();
+        _visited.Clear();
 
-        var map = inputMap;
-
-        if (map.Count == 0) return;
-
-        int mapRows = Math.Min(map.Count, GridSize);
-        int mapCols = Math.Min(map[0].Count, GridSize);
-
-        int rowOffset = (GridSize - mapRows) / 2;
-        int colOffset = (GridSize - mapCols) / 2;
-
-        for (int r = 0; r < mapRows; r++)
+        for (int i = 0; i < GridSize; i++)
         {
-            for (int c = 0; c < map[r].Count && c < GridSize; c++)
+            GameDisplayMap.RowDefinitions.Add(new RowDefinition(1, GridUnitType.Star));
+            GameDisplayMap.ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
+        }
+
+        if (inputMap.Count == 0) return;
+
+        _mapRows = Math.Min(inputMap.Count, MapMax);
+        _mapCols = Math.Min(inputMap.Max(r => r.Count), MapMax);
+
+        int displayRows = _mapRows + 2;
+        int displayCols = _mapCols + 2;
+
+        _rowOffset = (GridSize - displayRows) / 2;
+        _colOffset = (GridSize - displayCols) / 2;
+
+        for (int r = 0; r < displayRows; r++)
+        {
+            for (int c = 0; c < displayCols; c++)
             {
+                bool isBorder = r == 0 || c == 0 || r == displayRows - 1 || c == displayCols - 1;
+
                 var label = new Label
                 {
-                    // Content = map[r][c],
-                    Content = map[r][c] switch
-                    {
-                        "<" or ">" or "^" or "v" => map[r][c],
-                        _ => "■"
-                    },
-                    Foreground = map[r][c] switch
-                    {
-                        "<" or ">" or "^" or "v" => Brushes.Red,
-                        _ => Brushes.White
-                    },
                     HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center,
                     VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center
                 };
-
                 label.Classes.Add("mapCell");
-                Grid.SetRow(label, r + rowOffset);
-                Grid.SetColumn(label, c + colOffset);
+
+                SetLabel(label, isBorder ? "#" : "■");
+
+                Grid.SetRow(label, r + _rowOffset);
+                Grid.SetColumn(label, c + _colOffset);
                 GameDisplayMap.Children.Add(label);
-                _labels[(r + rowOffset, c + colOffset)] = label;
+                _labels[(r + _rowOffset, c + _colOffset)] = label;
             }
         }
+
+        _shown = new string[_mapRows, _mapCols];
+        for (int r = 0; r < _mapRows; r++)
+            for (int c = 0; c < _mapCols; c++)
+                _shown[r, c] = "■";
+
         isInitMapLoaded = true;
+        Render(inputMap);
     }
 
-    private Dictionary<(int,int), (string, string)> CompareNewToInitMap(List<List<string>> newMap)
+    private void Render(List<List<string>> map)
     {
-        Dictionary<(int,int), (string, string)> changes = new Dictionary<(int, int), (string, string)>{};
+        currentMap = map;
 
-        var map = Global.MapData;
+        if (FindArrow(map) is { } a)
+            _visited.Add(a);
 
-        int mapRows = Math.Min(map.Count, GridSize);
-        int mapCols = Math.Min(map[0].Count, GridSize);
+        var facingPos = GetFacingCell(map)?.Pos;
 
-        for (int r = 0; r < mapRows; r++)
+        for (int r = 0; r < _mapRows && r < map.Count; r++)
         {
-            for (int c = 0; c < map[r].Count && c < GridSize; c++)
+            for (int c = 0; c < _mapCols && c < map[r].Count; c++)
             {
-                if (map[r][c] == newMap[r][c])
-                {
-                    continue;
-                }
+                string symbol = map[r][c];
 
-                // (coordX,coordY) (oldString,NewString)
-                changes[(r,c)] = (map[r][c], newMap[r][c]);
+                string want =
+                    IsArrow(symbol) || _visited.Contains((r, c)) || facingPos == (r, c)
+                        ? symbol
+                        : "■";
+
+                if (_shown[r, c] == want)
+                    continue;
+
+                _shown[r, c] = want;
+                SetLabel(_labels[(r + 1 + _rowOffset, c + 1 + _colOffset)], want);
             }
         }
+    }
 
-        return changes;
+    private static void SetLabel(Label label, string symbol)
+    {
+        label.Content = symbol;
+        label.Foreground = symbol switch
+        {
+            "<" or ">" or "^" or "v" => Brushes.Red,
+            "@" => Brushes.Yellow,
+            "." => Brushes.Aqua,
+            _ => Brushes.White
+        };
+    }
+
+    private static bool IsArrow(string s) => s is "<" or ">" or "^" or "v";
+
+    private static (int Row, int Col)? FindArrow(List<List<string>> map)
+    {
+        for (int r = 0; r < map.Count; r++)
+            for (int c = 0; c < map[r].Count; c++)
+                if (IsArrow(map[r][c]))
+                    return (r, c);
+
+        return null;
     }
 
     private ((int Row, int Col) Pos, string Symbol)? GetFacingCell(List<List<string>> onMap)
@@ -146,7 +159,7 @@ public partial class EditorPage : UserControl
                     "v" => (1, 0),
                     "<" => (0, -1),
                     ">" => (0, 1),
-                    _   => (0, 0)
+                    _ => (0, 0)
                 };
 
                 if (dr == 0 && dc == 0)
@@ -163,5 +176,14 @@ public partial class EditorPage : UserControl
         }
 
         return null;
+    }
+
+    private void CheckBox_IsCheckedChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        CheckBox chkBox = sender as CheckBox;
+        chkBox.GetVisualParent().IsVisible = false;
+
+        robotControlPanel.IsVisible = true;
+
     }
 }

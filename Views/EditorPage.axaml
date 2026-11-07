@@ -104,15 +104,22 @@
 
       <ScrollViewer Grid.Row="1" IsVisible="{Binding RobotMenuVisibility}">
         <Grid RowDefinitions="Auto, Auto, Auto, Auto">
-          <Grid Classes="map" x:Name="GameDisplayMap" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*">
-        </Grid>
+          
+          <Viewbox Stretch="Uniform">
+            <Grid Classes="map" x:Name="GameDisplayMap" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"/>
+          </Viewbox>
 
-          <CheckBox Grid.Row="1" Content="Manual override"></CheckBox>
+          <StackPanel Grid.Row="1">
+            <CheckBox IsCheckedChanged="CheckBox_IsCheckedChanged" Content="Manual override"></CheckBox>
+            <TextBlock TextWrapping="Wrap">When pressing le checkbox you agree to not have a valid output file</TextBlock>
+          </StackPanel>
 
-          <Label Grid.Row="2" Content="Bla bla bla labla bla"></Label>
+        
+          <StackPanel IsVisible="False" x:Name="robotControlPanel" Grid.Row="1">
+            <Label>Robot panel</Label>
+          </StackPanel>
 
-          <Grid Grid.Row="3">
-          </Grid>
+          <Grid Grid.Row="3"/>
         </Grid>
       </ScrollViewer>
     </Grid>
