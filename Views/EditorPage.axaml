@@ -21,131 +21,133 @@
     <KeyBinding Gesture="Up" Command="{Binding MoveSelectedBlockCommand}" />
   </UserControl.KeyBindings>
   
-  <Grid ColumnDefinitions="Auto, *, Auto">
+  <Border Margin="30,30,30,30">
+    <Grid ColumnDefinitions="Auto, *, Auto">
 
-    <!-- Blocks Panel -->
-    <Grid RowDefinitions="Auto, *" MinWidth="{Binding BlockMenuWidth}">
-      <StackPanel>
-        <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"></Button>
-        <Label Content="Blocks"></Label>
-      </StackPanel>
+      <!-- Blocks Panel -->
+      <Grid RowDefinitions="Auto, *" MinWidth="{Binding BlockMenuWidth}">
+        <StackPanel>
+          <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"></Button>
+          <Label Content="Blocks"></Label>
+        </StackPanel>
 
-      <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
-                    HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
-        >
+        <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
+                      HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
+          >
 
-        <Grid RowDefinitions="Auto, Auto, Auto">
+          <Grid RowDefinitions="Auto, Auto, Auto">
 
-          <Grid RowDefinitions="Auto, Auto">
-            <Button Content="Command Blocks"></Button>
-            <StackPanel Grid.Row="1">
-            </StackPanel>
+            <Grid RowDefinitions="Auto, Auto">
+              <Button Content="Command Blocks"></Button>
+              <StackPanel Grid.Row="1">
+              </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1" RowDefinitions="Auto, Auto">
+              <Button Content="Control Blocks"></Button>
+              <StackPanel Grid.Row="1">
+              </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="2" RowDefinitions="Auto, Auto">
+              <Button Content="Value Blocks"></Button>
+              <StackPanel Grid.Row="1">
+              </StackPanel>
+            </Grid>
+
           </Grid>
+        </ScrollViewer>
+      </Grid>
 
-          <Grid Grid.Row="1" RowDefinitions="Auto, Auto">
-            <Button Content="Control Blocks"></Button>
-            <StackPanel Grid.Row="1">
-            </StackPanel>
-          </Grid>
-
-          <Grid Grid.Row="2" RowDefinitions="Auto, Auto">
-            <Button Content="Value Blocks"></Button>
-            <StackPanel Grid.Row="1">
-            </StackPanel>
-          </Grid>
-
-        </Grid>
-      </ScrollViewer>
-    </Grid>
-
-    <!-- Main -->
-    <Grid Grid.Column="1" RowDefinitions="50, *, Auto"
-          HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-      >
-
-      <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, *" ColumnSpacing="10"
+      <!-- Main -->
+      <Grid Grid.Column="1" RowDefinitions="50, *, Auto"
             HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
         >
 
-        <Button Content="Text view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="yes"></Button>
-        <Button Grid.Column="1" Content="Block view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah"></Button>
-        <Button Grid.Column="2" Click="Run_Button_Click"  Content="Run"></Button>
-        <CheckBox Grid.Column="3" Content="Slow run, no tracing"></CheckBox>
-        <Button Grid.Column="4" Content="Show output file"></Button>
-        <Label Grid.Column="5" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
+        <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, *" ColumnSpacing="10"
+              HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+          >
 
-      </Grid>
+          <Button Content="Text view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="yes"></Button>
+          <Button Grid.Column="1" Content="Block view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah"></Button>
+          <Button Grid.Column="2" Click="Run_Button_Click"  Content="Run"></Button>
+          <CheckBox Grid.Column="3" Content="Slow run, no tracing"></CheckBox>
+          <Button Grid.Column="4" Content="Show output file"></Button>
+          <Label Grid.Column="5" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
 
-      <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-        <ScrollViewer IsVisible="{Binding BlockViewVisibility}">
-          <ItemsControl ItemsSource="{Binding CodeBlocks}">
-          </ItemsControl>
-        </ScrollViewer>
+        </Grid>
 
-        <ScrollViewer IsVisible="{Binding CodeViewVisibility}">
-          <TextBlock Text="{Binding CodeViewCode}">
-          </TextBlock>
-        </ScrollViewer>
-      </Grid>
+        <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+          <ScrollViewer IsVisible="{Binding BlockViewVisibility}">
+            <ItemsControl ItemsSource="{Binding CodeBlocks}">
+            </ItemsControl>
+          </ScrollViewer>
 
-      <Grid Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" RowDefinitions="Auto, *">
-        <StackPanel Orientation="Horizontal">
-          <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="output"></Button>
-          <Label Content="Output"></Label>
-        </StackPanel>
+          <ScrollViewer IsVisible="{Binding CodeViewVisibility}">
+            <TextBlock Text="{Binding CodeViewCode}">
+            </TextBlock>
+          </ScrollViewer>
+        </Grid>
 
-        <ScrollViewer Grid.Row="1" IsVisible="{Binding OutputMenuVisibility}" Height="{Binding OutputMenuHeight}"
-                      HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-        >
-          <ItemsControl ItemsSource="{Binding OutputLogs}">
-          </ItemsControl>
-        </ScrollViewer>
-      </Grid>
-
-    </Grid>
-
-    <!-- Robot Stuff -->
-    <Grid Grid.Column="2" RowDefinitions="Auto, *" MinWidth="{Binding RobotMenuWidth}">
-      <StackPanel>
-        <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="robot"></Button>
-        <Label Content="Robot"></Label>
-      </StackPanel>
-
-      <ScrollViewer Grid.Row="1" IsVisible="{Binding RobotMenuVisibility}">
-        <Grid RowDefinitions="Auto, Auto, Auto, Auto">
-          
-          <Viewbox Stretch="Uniform">
-            <Grid Classes="map" x:Name="GameDisplayMap" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"/>
-          </Viewbox>
-
-          <StackPanel IsVisible="True"  x:Name="manualProtection" Grid.Row="1">
-            <CheckBox x:Name="manualProtectionCheckBox" IsCheckedChanged="CheckBox_IsCheckedChanged" Content="Manual override"></CheckBox>
-            <TextBlock TextWrapping="Wrap">When pressing le checkbox you agree to not have a valid output file</TextBlock>
+        <Grid Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" RowDefinitions="Auto, *">
+          <StackPanel Orientation="Horizontal">
+            <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="output"></Button>
+            <Label Content="Output"></Label>
           </StackPanel>
 
-          <Grid RowDefinitions="1*,1*,1*,1*" Height="300" IsVisible="False" x:Name="robotControlPanel" Grid.Row="1">
-            <Grid ColumnDefinitions="*,*">
-              <Button Classes="aero" x:Name="checkBtn" Click="Check_Button_Click" Content="Check in front" HorizontalAlignment="Center"/>
-              <NumericUpDown x:Name="checkType" Classes="numInput" Minimum="0" Maximum="2" Grid.Column="1" Margin="0,0,10,0" HorizontalAlignment="Center"/>
-            </Grid>
-
-            <Grid Grid.Row="1" ColumnDefinitions="*,*">
-                <Button Classes="aero" Grid.Column="0" x:Name="turnBtn" Click="Turn_Button_Click" Content="Turn" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
-                <Button Classes="aero" Grid.Column="1" x:Name="moveBtn" Click="Move_Button_Click" Content="Move" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>                  
-            </Grid>
-            
-            <Grid Grid.Row="2" ColumnDefinitions="*,*" Margin="20,0,20,0">
-                <NumericUpDown x:Name="turnAmount" Classes="numInput" Minimum="1" Maximum="3" Grid.Column="0" Margin="0,0,10,0" HorizontalAlignment="Center"/>
-                <NumericUpDown x:Name="moveAmount" Classes="numInput" Grid.Column="1" Margin="10,0,0,0" HorizontalAlignment="Center"/>                  
-            </Grid>
-            
-            <Button Classes="aero" Grid.Row="3" x:Name="mineBtn" Click="Mine_Button_Click" Content="Mine" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
-          </Grid>
-
-          <Label x:Name="goldDisplay" Grid.Row="2" Content="Gold: 0"/>
+          <ScrollViewer Grid.Row="1" IsVisible="{Binding OutputMenuVisibility}" Height="{Binding OutputMenuHeight}"
+                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+          >
+            <ItemsControl ItemsSource="{Binding OutputLogs}">
+            </ItemsControl>
+          </ScrollViewer>
         </Grid>
-      </ScrollViewer>
-    </Grid>
 
-  </Grid>
+      </Grid>
+
+      <!-- Robot Stuff -->
+      <Grid Grid.Column="2" RowDefinitions="Auto, *" MinWidth="{Binding RobotMenuWidth}">
+        <StackPanel>
+          <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="robot"></Button>
+          <Label Content="Robot"></Label>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" IsVisible="{Binding RobotMenuVisibility}">
+          <Grid RowDefinitions="Auto, Auto, Auto, Auto">
+            
+            <Viewbox Stretch="Uniform">
+              <Grid Classes="map" x:Name="GameDisplayMap" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"/>
+            </Viewbox>
+
+            <StackPanel IsVisible="True"  x:Name="manualProtection" Grid.Row="1">
+              <CheckBox x:Name="manualProtectionCheckBox" IsCheckedChanged="CheckBox_IsCheckedChanged" Content="Manual override"></CheckBox>
+              <TextBlock TextWrapping="Wrap">When pressing le checkbox you agree to not have a valid output file</TextBlock>
+            </StackPanel>
+
+            <Grid RowDefinitions="1*,1*,1*,1*" Height="300" IsVisible="False" x:Name="robotControlPanel" Grid.Row="1">
+              <Grid ColumnDefinitions="*,*">
+                <Button Classes="aero" x:Name="checkBtn" Click="Check_Button_Click" Content="Check in front" HorizontalAlignment="Center"/>
+                <NumericUpDown x:Name="checkType" Classes="numInput" Minimum="0" Maximum="2" Grid.Column="1" Margin="0,0,10,0" HorizontalAlignment="Center"/>
+              </Grid>
+
+              <Grid Grid.Row="1" ColumnDefinitions="*,*">
+                  <Button Classes="aero" Grid.Column="0" x:Name="turnBtn" Click="Turn_Button_Click" Content="Turn" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                  <Button Classes="aero" Grid.Column="1" x:Name="moveBtn" Click="Move_Button_Click" Content="Move" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>                  
+              </Grid>
+              
+              <Grid Grid.Row="2" ColumnDefinitions="*,*" Margin="20,0,20,0">
+                  <NumericUpDown x:Name="turnAmount" Classes="numInput" Minimum="1" Maximum="3" Grid.Column="0" Margin="0,0,10,0" HorizontalAlignment="Center"/>
+                  <NumericUpDown x:Name="moveAmount" Classes="numInput" Grid.Column="1" Margin="10,0,0,0" HorizontalAlignment="Center"/>                  
+              </Grid>
+              
+              <Button Classes="aero" Grid.Row="3" x:Name="mineBtn" Click="Mine_Button_Click" Content="Mine" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+            </Grid>
+
+            <Label x:Name="goldDisplay" Grid.Row="2" Content="Gold: 0"/>
+          </Grid>
+        </ScrollViewer>
+      </Grid>
+
+    </Grid>
+  </Border>
 </UserControl>

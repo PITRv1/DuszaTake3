@@ -10,6 +10,20 @@
     </Application.DataTemplates>
 
     <Application.Resources>
+        <FontFamily x:Key="Segoe UI">
+            avares://DuszaTake3/Assets/Fonts#Segoe UI
+        </FontFamily>
+        <FontFamily x:Key="Segoe UI Bold">
+            avares://DuszaTake3/Assets/Fonts#Segoe UI Bold
+        </FontFamily>
+        <FontFamily x:Key="Segoe UI Italic">
+            avares://DuszaTake3/Assets/Fonts#Segoe UI Italic
+        </FontFamily>
+        <FontFamily x:Key="Segoe UI Bold Italic">
+            avares://DuszaTake3/Assets/Fonts#Segoe UI Bold Italic
+        </FontFamily>
+
+
         <LinearGradientBrush x:Key="FrutigerGradient" StartPoint="50%, 0%" EndPoint="50%, 100%">
             <GradientStop Color="#80eeeeee" Offset="0"></GradientStop>
             <GradientStop Color="#80666666" Offset="0.5"></GradientStop>
@@ -30,6 +44,14 @@
             <GradientStop Color="#80666666" Offset="0.5"></GradientStop>
             <GradientStop Color="#80aaaaaa" Offset="1"></GradientStop>
         </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="TopDownWhiteFrutyButton" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.0"  Color="#34FFFFFF"/>
+            <GradientStop Offset="0.45"  Color="#25FFFFFF"/>
+
+            <GradientStop Offset="0.52"  Color="#25000000"/>
+            <GradientStop Offset="1.0"  Color="#4EFFFFFF"/>
+        </LinearGradientBrush>
     </Application.Resources>
 
 
@@ -37,4 +59,5 @@
         <FluentTheme />
          <StyleInclude Source="avares://DuszaTake3/Styles/Style.axaml"/>
     </Application.Styles>
+    
 </Application>

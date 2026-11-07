@@ -2,7 +2,18 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
 
+    <Style Selector="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource Segoe UI}" />
+    </Style>
 
+    <Style Selector="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource Segoe UI}" />
+        <Setter Property="Background" Value="{DynamicResource TopDownWhiteFrutyButton}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        
+    </Style>
+    
 
     <Style Selector="Grid.map">
         <Setter Property="Background" Value="#1E1E1E"/>
@@ -38,7 +49,7 @@
         <Setter Property="FontSize" Value="18"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Padding" Value="16,10"/>
-        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="CornerRadius" Value="2"/>
         <Setter Property="BorderThickness" Value="2"/>
         <Setter Property="BorderBrush" Value="#36FFFFFF"/>
         <Setter Property="Background">
