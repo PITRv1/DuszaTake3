@@ -32,5 +32,26 @@
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="MaxHeight" Value="30"/>
     </Style>
+
+    <Style Selector="Button.aero">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="BorderBrush" Value="#36FFFFFF"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Color="#4066DEFF" Offset="0"/>
+                <GradientStop Color="#4D009DE0" Offset="0.45"/>
+                <GradientStop Color="#360064B5" Offset="1"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+
+    <Style Selector="Button.aero:pointerover">
+        <Setter Property="Background" Value="#9C33BEFF"/>
+    </Style>
 </Styles>
 

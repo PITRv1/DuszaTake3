@@ -49,7 +49,14 @@ public partial class EditorPage : UserControl
         }
         goldAmount = collectedGoldAmount;
 
+        goldDisplay.Content = "Gold: " + goldAmount.ToString();
+
         RenderMap(newMap);
+    }
+
+    private void ReloadMapTab()
+    {
+        return;
     }
 
     private void PopulateGridMap(List<List<char>> inputMap)
@@ -123,7 +130,7 @@ public partial class EditorPage : UserControl
             'v' => (1, 0),
             '<' => (0, -1),
             '>' => (0, 1),
-            _   => (0, 0)
+            _ => (0, 0)
         };
 
         var facing = (robotRow + dr, robotCol + dc);
@@ -140,13 +147,13 @@ public partial class EditorPage : UserControl
                 else if (_visited.Contains((r, c)) || facing == (r, c))
                     want = map[r][c];
                 else
-                    want = '■'; 
+                    want = '■';
 
                 if (_shown[r, c] == want) continue;
                 _shown[r, c] = want;
 
                 SetLabel(_labels[(r + 1 + _rowOffset, c + 1 + _colOffset)], want);
-                }
+            }
         }
     }
 
@@ -162,9 +169,9 @@ public partial class EditorPage : UserControl
         };
     }
 
-    private static bool IsArrow((int,int) at)
+    private static bool IsArrow((int, int) at)
     {
-        return new Vector2(at.Item1,at.Item2) == Global.compilerInstance?.GetRobot().GetPosition();
+        return new Vector2(at.Item1, at.Item2) == Global.compilerInstance?.GetRobot().GetPosition();
     }
 
     // private static (int Row, int Col)? FindArrow(List<List<char>> map)
@@ -211,14 +218,20 @@ public partial class EditorPage : UserControl
     }
 
 
+    private void resetManualProtection()
+    {
+        manualProtection.IsVisible = true;
+        manualProtectionCheckBox.IsChecked = false;
+
+        robotControlPanel.IsVisible = !manualProtection.IsVisible;
+    }
 
     private void CheckBox_IsCheckedChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        CheckBox? chkBox = sender as CheckBox;
-        chkBox?.GetVisualParent()?.IsVisible = false;
+        if (manualProtectionCheckBox.IsChecked != true) return;
 
-        robotControlPanel.IsVisible = true;
-
+        manualProtection.IsVisible = false;
+        robotControlPanel.IsVisible = !manualProtection.IsVisible;
     }
 
     private void Check_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -239,5 +252,10 @@ public partial class EditorPage : UserControl
     private void Mine_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         Global.compilerInstance?.ManualMine();
+    }
+
+    private void Run_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        resetManualProtection();
     }
 }

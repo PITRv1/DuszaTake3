@@ -9,6 +9,30 @@
         <local:ViewLocator />
     </Application.DataTemplates>
 
+    <Application.Resources>
+        <LinearGradientBrush x:Key="FrutigerGradient" StartPoint="50%, 0%" EndPoint="50%, 100%">
+            <GradientStop Color="#80eeeeee" Offset="0"></GradientStop>
+            <GradientStop Color="#80666666" Offset="0.5"></GradientStop>
+            <GradientStop Color="#80aaaaaa" Offset="1"></GradientStop>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="DarkerFrutigerGradient" StartPoint="50%, 0%" EndPoint="50%, 100%">
+            <GradientStop Color="#80666666" Offset="0"></GradientStop>
+            <GradientStop Color="#80222222" Offset="0.5"></GradientStop>
+            <GradientStop Color="#80555555" Offset="1"></GradientStop>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="OrangeFrutigerGradient" StartPoint="50%, 0%" EndPoint="50%, 100%">
+            <GradientStop Color="#80ff9a3c" Offset="0"></GradientStop>
+            <GradientStop Color="#80ff8800" Offset="0.5"></GradientStop>
+            <GradientStop Color="#80a35700" Offset="1"></GradientStop>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="DiagonalFrutigerGradient" StartPoint="0%, 0%" EndPoint="100%, 100%">
+            <GradientStop Color="#80eeeeee" Offset="0"></GradientStop>
+            <GradientStop Color="#80666666" Offset="0.5"></GradientStop>
+            <GradientStop Color="#80aaaaaa" Offset="1"></GradientStop>
+        </LinearGradientBrush>
+    </Application.Resources>
+
+
     <Application.Styles>
         <FluentTheme />
          <StyleInclude Source="avares://DuszaTake3/Styles/Style.axaml"/>
