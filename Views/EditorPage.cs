@@ -14,12 +14,15 @@ public partial class EditorPage : UserControl
 
     private bool isInitMapLoaded = false;
 
-    public static List<List<string>> currentMap = [];
+    public static List<List<char>> currentMap = [];
+    public static int goldAmount = 0;
+    private readonly HashSet<(int, int)> _visited = new();
+    
+
     private readonly Dictionary<(int, int), Label> _labels = new();
 
     // Map coordinates (not display coordinates) of every square the arrow has stood on
-    private readonly HashSet<(int, int)> _visited = new();
-    private string[,] _shown = new string[0, 0];
+    private char[,] _shown = new char[0, 0];
 
     private int _mapRows, _mapCols, _rowOffset, _colOffset;
 
@@ -30,13 +33,22 @@ public partial class EditorPage : UserControl
     }
 
     // Call this whenever the map changes
-    private void OnMapChanged(List<List<string>> newMap)
+    private void OnMapChanged(List<List<char>> newMap, HashSet<(int,int)> visitedCoords, int collectedGoldAmount)
     {
         if (!isInitMapLoaded) return;
-        Render(newMap);
+
+        currentMap = newMap;
+        
+        _visited.Clear();
+        foreach((int,int) item in visitedCoords){
+            _visited.Add(item);
+        }
+        goldAmount = collectedGoldAmount;
+
+        RenderMap(newMap);
     }
 
-    private void PopulateGridMap(List<List<string>> inputMap)
+    private void PopulateGridMap(List<List<char>> inputMap)
     {
         GameDisplayMap.Children.Clear();
         GameDisplayMap.RowDefinitions.Clear();
@@ -74,7 +86,7 @@ public partial class EditorPage : UserControl
                 };
                 label.Classes.Add("mapCell");
 
-                SetLabel(label, isBorder ? "#" : "■");
+                SetLabel(label, isBorder ? '#' : '■');
 
                 Grid.SetRow(label, r + _rowOffset);
                 Grid.SetColumn(label, c + _colOffset);
@@ -83,34 +95,29 @@ public partial class EditorPage : UserControl
             }
         }
 
-        _shown = new string[_mapRows, _mapCols];
+        _shown = new char[_mapRows, _mapCols];
         for (int r = 0; r < _mapRows; r++)
             for (int c = 0; c < _mapCols; c++)
-                _shown[r, c] = "■";
+                _shown[r, c] = '■';
 
         isInitMapLoaded = true;
-        Render(inputMap);
+        RenderMap(inputMap);
     }
 
-    private void Render(List<List<string>> map)
+    private void RenderMap(List<List<char>> map)
     {
-        currentMap = map;
-
-        if (FindArrow(map) is { } a)
-            _visited.Add(a);
-
         var facingPos = GetFacingCell(map)?.Pos;
 
         for (int r = 0; r < _mapRows && r < map.Count; r++)
         {
             for (int c = 0; c < _mapCols && c < map[r].Count; c++)
             {
-                string symbol = map[r][c];
+                char symbol = map[r][c];
 
-                string want =
+                char want =
                     IsArrow(symbol) || _visited.Contains((r, c)) || facingPos == (r, c)
                         ? symbol
-                        : "■";
+                        : '■';
 
                 if (_shown[r, c] == want)
                     continue;
@@ -121,21 +128,21 @@ public partial class EditorPage : UserControl
         }
     }
 
-    private static void SetLabel(Label label, string symbol)
+    private static void SetLabel(Label label, char symbol)
     {
         label.Content = symbol;
         label.Foreground = symbol switch
         {
-            "<" or ">" or "^" or "v" => Brushes.Red,
-            "@" => Brushes.Yellow,
-            "." => Brushes.Aqua,
+            '<' or '>' or '^' or 'v' => Brushes.Red,
+            '@' => Brushes.Yellow,
+            '.' => Brushes.Aqua,
             _ => Brushes.White
         };
     }
 
-    private static bool IsArrow(string s) => s is "<" or ">" or "^" or "v";
+    private static bool IsArrow(char s) => s is '<' or '>' or '^' or 'v';
 
-    private static (int Row, int Col)? FindArrow(List<List<string>> map)
+    private static (int Row, int Col)? FindArrow(List<List<char>> map)
     {
         for (int r = 0; r < map.Count; r++)
             for (int c = 0; c < map[r].Count; c++)
@@ -145,7 +152,7 @@ public partial class EditorPage : UserControl
         return null;
     }
 
-    private ((int Row, int Col) Pos, string Symbol)? GetFacingCell(List<List<string>> onMap)
+    private ((int Row, int Col) Pos, char Symbol)? GetFacingCell(List<List<char>> onMap)
     {
         var map = onMap;
 
@@ -155,10 +162,10 @@ public partial class EditorPage : UserControl
             {
                 (int dr, int dc) = map[r][c] switch
                 {
-                    "^" => (-1, 0),
-                    "v" => (1, 0),
-                    "<" => (0, -1),
-                    ">" => (0, 1),
+                    '^' => (-1, 0),
+                    'v' => (1, 0),
+                    '<' => (0, -1),
+                    '>' => (0, 1),
                     _ => (0, 0)
                 };
 
@@ -169,7 +176,7 @@ public partial class EditorPage : UserControl
                 int nc = c + dc;
 
                 if (nr < 0 || nr >= map.Count || nc < 0 || nc >= map[nr].Count)
-                    return ((nr, nc), "#");
+                    return ((nr, nc), '#');
 
                 return ((nr, nc), map[nr][nc]);
             }
@@ -177,6 +184,8 @@ public partial class EditorPage : UserControl
 
         return null;
     }
+
+
 
     private void CheckBox_IsCheckedChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {

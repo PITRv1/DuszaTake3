@@ -10,7 +10,7 @@ static class Global
 {
     public static Window? Window;
     public static string[] CodeData {private set; get;} = {};
-    public static List<List<string>> MapData {private set; get;} = new();
+    public static List<List<char>> MapData {private set; get;} = new();
     
 
     public static void LoadInputData(string filePath)
@@ -51,11 +51,11 @@ static class Global
 
         for(int i = 1; i < mapY + 1; i++)
         {
-            List<string> line = [];
+            List<char> line = [];
 
             for(int j = 0; j < mapX; j++)
             {
-                line.Add(inputData[i][j].ToString());
+                line.Add(inputData[i][j]);
             }   
             MapData.Add(line);
         }
