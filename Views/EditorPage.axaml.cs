@@ -110,31 +110,43 @@ public partial class EditorPage : UserControl
 
     private void RenderMap(List<List<char>> map)
     {
-        var facingPos = GetFacingCell(map)?.Pos;
+        var robot = Global.compilerInstance?.GetRobot();
+        if (robot == null) return;
+
+        var pos = robot.GetPosition();
+        int robotRow = (int)pos.y, robotCol = (int)pos.x;
+        char arrow = RotationExtensions.RotationToChar(robot.GetRotation());
+
+        (int dr, int dc) = arrow switch
+        {
+            '^' => (-1, 0),
+            'v' => (1, 0),
+            '<' => (0, -1),
+            '>' => (0, 1),
+            _   => (0, 0)
+        };
+
+        var facing = (robotRow + dr, robotCol + dc);
 
         for (int r = 0; r < _mapRows && r < map.Count; r++)
         {
             for (int c = 0; c < _mapCols && c < map[r].Count; c++)
             {
-                char symbol = map[r][c];
+                bool isRobot = r == robotRow && c == robotCol;
 
-                char want =
-                    IsArrow(symbol) || _visited.Contains((r, c)) || facingPos == (r, c)
-                        ? symbol
-                        : '■';
+                char want;
+                if (isRobot)
+                    want = arrow;
+                else if (_visited.Contains((r, c)) || facing == (r, c))
+                    want = map[r][c];
+                else
+                    want = '■'; 
 
-                if (_shown[r, c] == want)
-                    continue;
-
+                if (_shown[r, c] == want) continue;
                 _shown[r, c] = want;
 
-                if (new Vector2(r,c) == Global.compilerInstance?.GetRobot().GetPosition())
-                {
-                    want = RotationExtensions.RotationToChar(Global.compilerInstance.GetRobot().GetRotation());
-                }
-
                 SetLabel(_labels[(r + 1 + _rowOffset, c + 1 + _colOffset)], want);
-            }
+                }
         }
     }
 
@@ -150,17 +162,20 @@ public partial class EditorPage : UserControl
         };
     }
 
-    private static bool IsArrow(char s) => s is '<' or '>' or '^' or 'v';
-
-    private static (int Row, int Col)? FindArrow(List<List<char>> map)
+    private static bool IsArrow((int,int) at)
     {
-        for (int r = 0; r < map.Count; r++)
-            for (int c = 0; c < map[r].Count; c++)
-                if (IsArrow(map[r][c]))
-                    return (r, c);
-
-        return null;
+        return new Vector2(at.Item1,at.Item2) == Global.compilerInstance?.GetRobot().GetPosition();
     }
+
+    // private static (int Row, int Col)? FindArrow(List<List<char>> map)
+    // {
+    //     for (int r = 0; r < map.Count; r++)
+    //         for (int c = 0; c < map[r].Count; c++)
+    //             if (IsArrow(map[r][c]))
+    //                 return (r, c);
+
+    //     return null;
+    // }
 
     private ((int Row, int Col) Pos, char Symbol)? GetFacingCell(List<List<char>> onMap)
     {
