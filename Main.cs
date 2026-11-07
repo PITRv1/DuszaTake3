@@ -7,7 +7,7 @@ class BasicProgramVersion
 
     public static void Run(string[] args)
     {
-        Global.LoadInputData(args[1]);        
+        Global.LoadStartData(args[1], args[2]);        
     }
 
 

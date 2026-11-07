@@ -19,7 +19,7 @@ public partial class HomePageViewModel : ViewModelBase
 
         if (files.Count == 0) return;
         
-        Global.LoadInputData(files[0].Path.LocalPath);
+        Global.LoadStartData(files[0].Path.LocalPath, "output_001.txt"); // TODO: Not my proudest moment
         await Dispatcher.UIThread.InvokeAsync(() => MainViewModel.ChangeToEditor());
     }
 }
