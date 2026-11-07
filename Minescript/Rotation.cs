@@ -14,8 +14,8 @@ public static class RotationExtensions
     {
         return rotation switch
         {
-            Rotation.DOWN => new Vector2(0, -1),
-            Rotation.UP => new Vector2(0, 1),
+            Rotation.DOWN => new Vector2(0, 1),
+            Rotation.UP => new Vector2(0, -1),
             Rotation.LEFT => new Vector2(-1, 0),
             Rotation.RIGHT => new Vector2(1, 0),
         };
