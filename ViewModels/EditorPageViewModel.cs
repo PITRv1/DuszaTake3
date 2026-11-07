@@ -37,34 +37,34 @@ public partial class EditorPageViewModel : ViewModelBase
     public partial bool CodeViewVisibility {set; get;} = false;
 
     [ObservableProperty]
+    public partial bool BlockViewVisibility {set; get;} = true;
+
+    [ObservableProperty]
     public partial string CodeViewCode {set; get;} = "";
 
 
     public ObservableCollection<string> OutputLogs {get; set;} = new();
-    public ObservableCollection<ItemsControl> CodeBlocks {get; set;} = new();
+    public ObservableCollection<StackPanel> CodeBlocks {get; set;} = new();
 
 
     public EditorPageViewModel()
     {
-        foreach (string line in Global.CodeData)
-        {
-            CodeViewCode += "\n"+line;
-        }
-
-        foreach (var item in UIInterpreter.CodeToBlock(Global.CodeData))
-        {
-            CodeBlocks.Add(item.BlockData);
-        }
-
-        PushLogMessage(Global.CodeData.Length.ToString());
+        foreach (string line in Global.CodeData) CodeViewCode += "\n"+line;
+        foreach (var item in UIInterpreter.CodeToBlock(Global.CodeData)) CodeBlocks.Add(item.BlockData);
     }
 
 
     [RelayCommand]
     private void ShowOrHideCodeView(string yesOrNo)
     {
-        if (yesOrNo == "yes") CodeViewVisibility = true;
-        else CodeViewVisibility = false;
+        if (yesOrNo == "yes") {
+            CodeViewVisibility = true;
+            BlockViewVisibility = false;
+        }
+        else {
+            CodeViewVisibility = false;
+            BlockViewVisibility = true;
+        }
     }
 
     [RelayCommand]

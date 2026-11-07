@@ -1,9 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography.X509Certificates;
 using Avalonia.Controls;
-using Avalonia.Metal;
 
 namespace DuszaTake3;
 
@@ -11,7 +8,7 @@ public class SimpleBlockChain
 {
     public List<SimpleBlockChain> Children = new();
 
-    public ItemsControl BlockData;
+    public StackPanel BlockData;
 
     public int HierarchyNumber = 0;
 
@@ -44,7 +41,7 @@ public class SimpleBlockChain
                 (parent as ItemsControl)?.Items.Remove(item.BlockData);
             }
 
-            BlockData.Items.Add(item.BlockData);
+            BlockData.Children.Add(item.BlockData);
         }
     }
 
