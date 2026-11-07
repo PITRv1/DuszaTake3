@@ -41,13 +41,15 @@ namespace Minescript
         public IReadOnlyDictionary<string, M_Object> Variables => _variables;
         public void StartRun()
         {
+            _run?.Dispose();
+            _log?.Close();
             _variables.Clear(); _currLines = 0; _goldMined = 0; Finished = false; ManualMode = false;
 
             _map = new Map((string[])_mapLines.Clone(), _width, _height);
             var pos = _map.GetRobotPosition();
             _robot = new Robot(_map.GetRobotRotation(), pos);
             _map.MarkExplored(pos);
-
+            
             _log = new StreamWriter(_outputPath);
             _run = ExecuteBlock(0, _lines.Length).GetEnumerator();
             NotifyMapChange();
@@ -119,10 +121,13 @@ namespace Minescript
             for (int i = 0; i < n; i++)
             {
                 var next = _robot.InFront();
-                if (_map.IsInBounds(next) && _map.GetCharAt(next) != '#')
+                if (_map.IsInBounds(next) )
                 {
-                    _robot.StepForward();
-                    _map.MarkExplored(_robot.GetPosition());
+                    if (_map.GetCharAt(next) != '#')
+                    {
+                        _robot.StepForward();
+                        _map.MarkExplored(_robot.GetPosition());
+                    }
                 }
             }
             NotifyMapChange();
