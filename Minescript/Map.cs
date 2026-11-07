@@ -8,6 +8,7 @@ public class Map
 {
     private List<List<char>> _map = new();
     private Vector2 _size;
+    private Vector2 _robotPos;
 
     public char GetCharAt(int x, int y)
     {
@@ -18,7 +19,7 @@ public class Map
 
     public void MarkExplored(Vector2 pos)
     {
-        if (IsInBounds(pos)) _explored.Add((pos.x, pos.y));
+        if (IsInBounds(pos)) _explored.Add((pos.y, pos.x));
     }
 
     public List<List<char>> GetMap() => _map.ToList();
@@ -56,6 +57,7 @@ public class Map
     {
         _map = map.Select(x => x.ToList()).ToList();
         _size = new Vector2(width, height);
+        _robotPos = GetRobotPosition();
     }
 
     // public Rotation GetRobotRotation()
