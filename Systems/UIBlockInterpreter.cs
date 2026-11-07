@@ -299,36 +299,36 @@ public static class UIHelper
         return new SolidColorBrush(Color.Parse(hex));
     }
 
-    public static string BlockToCode(List<StackPanel> CodeBlocks)
+    public static SimpleStringChain BlockToCode(List<StackPanel> CodeBlocks)
     {
-        string data = "";
+
+        SimpleStringChain parent = new("", -1);
 
         foreach (var item in CodeBlocks)
         {
-            data += TurnBlockToCodeRecursive(item);
+            parent.AddChild(TurnBlockToCodeRecursive(item));
         }
 
-        return data;
+        return parent;
     }
 
-    private static string TurnBlockToCodeRecursive(StackPanel stackPanel)
+    private static SimpleStringChain TurnBlockToCodeRecursive(StackPanel stackPanel)
     {
         var stackPanels = GetBlocksOfBlock(stackPanel);
 
         if (stackPanels.Count == 0)
         {
-            Console.WriteLine("Fuck me   "+MatchBlockToCode(stackPanel));
-            return MatchBlockToCode(stackPanel);
+            return new SimpleStringChain(MatchBlockToCode(stackPanel));
         }
 
-        string data = "";
+        var parent = new SimpleStringChain(MatchBlockToCode(stackPanel));
 
         foreach (var item in stackPanels)
         {
-            data += TurnBlockToCodeRecursive(item);
+            parent.AddChild(TurnBlockToCodeRecursive(item));
         }
 
-        return data;
+        return parent;
     }
 
     private static List<StackPanel> GetBlocksOfBlock(StackPanel stackPanel)

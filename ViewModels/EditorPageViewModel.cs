@@ -57,7 +57,7 @@ public partial class EditorPageViewModel : ViewModelBase
     [RelayCommand]
     private void RunBlockCode()
     {
-        Console.WriteLine(UIHelper.BlockToCode(CodeBlocks.ToList()));
+        PushLogMessage(SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList())));
     }
 
     [RelayCommand]
