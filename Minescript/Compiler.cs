@@ -18,7 +18,7 @@ namespace Minescript
         private Map _map;
         private int _goldMined = 0;
         private Dictionary<string, M_Object> _variables = new Dictionary<string, M_Object>();
-        
+        public Robot GetRobot() => _robot;
         private string[] _keywords = new []
         {
             "+", "-", "*",                   // arithmetics
