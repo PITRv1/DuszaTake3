@@ -87,6 +87,11 @@ public partial class EditorPage : UserControl
                         "<" or ">" or "^" or "v" => map[r][c],
                         _ => "■"
                     },
+                    Foreground = map[r][c] switch
+                    {
+                        "<" or ">" or "^" or "v" => Brushes.Red,
+                        _ => Brushes.White
+                    },
                     HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center,
                     VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center
                 };
@@ -125,5 +130,38 @@ public partial class EditorPage : UserControl
         }
 
         return changes;
+    }
+
+    private ((int Row, int Col) Pos, string Symbol)? GetFacingCell(List<List<string>> onMap)
+    {
+        var map = onMap;
+
+        for (int r = 0; r < map.Count; r++)
+        {
+            for (int c = 0; c < map[r].Count; c++)
+            {
+                (int dr, int dc) = map[r][c] switch
+                {
+                    "^" => (-1, 0),
+                    "v" => (1, 0),
+                    "<" => (0, -1),
+                    ">" => (0, 1),
+                    _   => (0, 0)
+                };
+
+                if (dr == 0 && dc == 0)
+                    continue;
+
+                int nr = r + dr;
+                int nc = c + dc;
+
+                if (nr < 0 || nr >= map.Count || nc < 0 || nc >= map[nr].Count)
+                    return ((nr, nc), "#");
+
+                return ((nr, nc), map[nr][nc]);
+            }
+        }
+
+        return null;
     }
 }
