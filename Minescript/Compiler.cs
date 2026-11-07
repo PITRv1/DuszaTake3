@@ -34,6 +34,119 @@ namespace Minescript
         private StreamWriter _log;
         private string _cur;
 
+        private IEnumerator<int> _run;
+        private HashSet<int> _breakpoints = new();
+        public int CurrentLine { get; private set; } = -1;
+        public bool Finished { get; private set; }
+        public IReadOnlyDictionary<string, M_Object> Variables => _variables;
+        public void StartRun()
+        {
+            _variables.Clear(); _currLines = 0; _goldMined = 0; Finished = false; ManualMode = false;
+
+            _map = new Map((string[])_mapLines.Clone(), _width, _height);
+            var pos = _map.GetRobotPosition();
+            _robot = new Robot(_map.GetRobotRotation(pos), pos);
+            _map.MarkExplored(pos);
+
+            _log = new StreamWriter(_outputPath);
+            _run = ExecuteBlock(0, _lines.Length).GetEnumerator();
+            NotifyMapChange();
+        }
+        
+        private string[] _mapLines;
+        private int _height, _width;
+
+        public void Load()
+        {
+            using var sr = new StreamReader(_inputPath);
+
+            var first = sr.ReadLine().Split(' ');
+            _height = int.Parse(first[0]);
+            _width  = int.Parse(first[1]);
+
+            _mapLines = new string[_height];
+            for (int i = 0; i < _height; i++) _mapLines[i] = sr.ReadLine();
+
+            var lines = new List<string>();
+            while (!sr.EndOfStream) lines.Add(sr.ReadLine().Replace("\t", " "));
+            _lines = lines.ToArray();
+        }
+        
+        public int RunQuiet()
+        {
+            Load();
+            StartRun();
+            while (!Finished) Step();
+            return 0;
+        }
+
+        public void Step()
+        {
+            if (Finished) return;
+            try
+            {
+                if (_run.MoveNext()) { CurrentLine = _run.Current; NotifyMapChange(); return; }
+                _log.WriteLine("EOR");
+            }
+            catch (LimitExceeded) { _log.WriteLine("INSTRUCTION_COUNT_LIMIT_EXCEEDED"); }
+            catch (MineScriptError e)
+            {
+                _cur += " " + e.ErrorCode; EndLine(); _log.WriteLine("EOR");
+            }
+            Finished = true;
+            _log.Close();
+            NotifyMapChange();
+        }
+        
+        public bool ManualMode { get; private set; }
+        private void AbortRun()
+        {
+            if (!Finished)
+            {
+                _run?.Dispose();
+                Finished = true;
+                _log?.Close();
+            }
+            ManualMode = true;
+        }
+
+        public void ManualTurn(int n) { AbortRun(); for (int i = 0; i < n; n++) _robot.Rotate(); NotifyMapChange(); }
+
+        public void ManualStep(int n)
+        {
+            AbortRun();
+            for (int i = 0; i < n; n++)
+            {
+                var next = _robot.InFront();
+                if (_map.IsInBounds(next) && _map.GetCharAt(next) != '#')
+                {
+                    _robot.StepForward();
+                    _map.MarkExplored(_robot.GetPosition());
+                }
+            }
+            NotifyMapChange();
+        }
+        
+        public void ManualMine()
+        {
+            AbortRun();
+            if (_map.MineAt(_robot.GetPosition())) _goldMined++;
+            NotifyMapChange();
+        }
+        public event Action OnMapChange;
+
+        private void NotifyMapChange() => OnMapChange?.Invoke();
+
+        public void RunToBreakpoint()
+        {
+            do Step(); while (!Finished && !_breakpoints.Contains(CurrentLine));
+        }
+
+        public void ToggleBreakpoint(int line)
+        {
+            if (!_breakpoints.Remove(line)) _breakpoints.Add(line);
+        }
+
         private class LimitExceeded : Exception { }
 
         private void BeginLine(int pc)
@@ -94,9 +207,9 @@ namespace Minescript
             return 0;
         }
         
-        private void ExecuteBlock(int start, int end)
-        {
-            int pc = start;
+        private IEnumerable<int> ExecuteBlock(int start, int end)
+		{
+  		    int pc = start;
             while (pc < end)
             {
                 var line = _lines[pc];
@@ -107,10 +220,12 @@ namespace Minescript
                 {
                     case "if":
                     {
+                        yield return pc;
                         BeginLine(pc);
                         bool cond = EvalCondition(tokens[1]);
                         EndLine();
-                        if (cond) ExecuteBlock(pc + 1, bodyEnd);
+                        if (cond)
+                            foreach (var x in ExecuteBlock(pc + 1, bodyEnd)) yield return x;
 
                         bool hasElse = bodyEnd < end
                             && GetIndentLevel(_lines[bodyEnd]) == GetIndentLevel(line)
@@ -120,9 +235,10 @@ namespace Minescript
                             int elseEnd = FindBlockEnd(bodyEnd);
                             if (!cond)
                             {
+                                yield return bodyEnd;
                                 BeginLine(bodyEnd);
                                 EndLine();
-                                ExecuteBlock(bodyEnd + 1, elseEnd);
+                                foreach (var x in ExecuteBlock(bodyEnd + 1, elseEnd)) yield return x;
                             }
                             pc = elseEnd;
                         }
@@ -132,15 +248,17 @@ namespace Minescript
                     case "while":
                         while (true)
                         {
+                            yield return pc;
                             BeginLine(pc);
                             bool c = EvalCondition(tokens[1]);
                             EndLine();
                             if (!c) break;
-                            ExecuteBlock(pc + 1, bodyEnd);
+                            foreach (var x in ExecuteBlock(pc + 1, bodyEnd)) yield return x;
                         }
                         pc = bodyEnd;
                         break;
                     default:
+                        yield return pc;
                         BeginLine(pc);
                         CompileLine(tokens);
                         EndLine();
@@ -148,7 +266,7 @@ namespace Minescript
                         break;
                 }
             }
-        }
+        }	
 
         private bool EvalCondition(string token)
         {

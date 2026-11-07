@@ -14,7 +14,7 @@ public class Map
         return _map[y][x];
     }
     
-    private HashSet<(int, int)> _explored;
+    private HashSet<(int, int)> _explored = new HashSet<(int, int)>();
 
     public void MarkExplored(Vector2 pos)
     {
