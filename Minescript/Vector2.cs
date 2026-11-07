@@ -16,6 +16,16 @@ public struct Vector2
         return new Vector2(left.x + right.x, left.y + right.y);
     }
 
+    public static bool operator ==(Vector2 left, Vector2 right)
+    {
+        return left.x == right.x && left.y == right.y;
+    }
+
+    public static bool operator !=(Vector2 left, Vector2 right)
+    {
+        return left.x != right.x || left.y != right.y;
+    }
+
     public override string ToString()
     {
         return "(" + x + ", " + y + ")";
