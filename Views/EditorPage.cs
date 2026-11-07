@@ -200,24 +200,24 @@ public partial class EditorPage : UserControl
     private void Check_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         string line = "isThere " + checkType.Value.ToString();
-        Minescript.Compiler.CompileLine(Minescript.Tokenizer.Tokenize(line));
+        Global.compilerInstance.CompileLine(Minescript.Tokenizer.Tokenize(line));
     }
 
     private void Turn_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         string line = "turn by " + turnAmount.Value.ToString();
-        Minescript.Compiler.CompileLine(Minescript.Tokenizer.Tokenize(line));
+        Global.compilerInstance.CompileLine(Minescript.Tokenizer.Tokenize(line));
     }
 
     private void Move_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         string line = "step forward " + moveAmount.Value.ToString();
-        Minescript.Compiler.CompileLine(Minescript.Tokenizer.Tokenize(line));
+        Global.compilerInstance.CompileLine(Minescript.Tokenizer.Tokenize(line));
     }
 
     private void Mine_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         string line = "mine here";
-        Minescript.Compiler.CompileLine(Minescript.Tokenizer.Tokenize(line));
+        Global.compilerInstance.CompileLine(Minescript.Tokenizer.Tokenize(line));
     }
 }
