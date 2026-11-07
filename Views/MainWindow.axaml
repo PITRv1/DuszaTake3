@@ -15,5 +15,9 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <ContentControl Content="{Binding CurrentPage}"></ContentControl>
+    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <Image Source="avares://DuszaTake3/Assets/Images/BG/lopottHatterkep.jpeg"
+               Stretch="UniformToFill"/>
+        <ContentControl Content="{Binding CurrentPage}"></ContentControl>
+    </Grid>
 </Window>

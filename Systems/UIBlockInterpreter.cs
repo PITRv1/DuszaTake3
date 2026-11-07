@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 
 namespace DuszaTake3;
@@ -15,7 +16,7 @@ public enum VALUEBLOCKTYPE
     ISTHERE
 }
 
-public static class UIInterpreter
+public static class UIHelper
 {
     public static List<SimpleBlockChain> CodeToBlock(string[] code)
     {
@@ -67,6 +68,24 @@ public static class UIInterpreter
             Spacing = 5
         };
 
+        codeBlock.DoubleTapped += BlockClicked;
+
+        switch (codeLineArgs[0])
+        {
+            case "step":
+            case "turn":
+            case "mine":
+            case "print":
+            case "set":
+                codeBlock.Classes.Add("FixNoChild");
+                break;
+            case "if":
+            case "else":
+            case "while":
+                codeBlock.Classes.Add("FixFirstChild");
+                break;
+        }
+
         switch (codeLineArgs[0])
         {
             case "step":
@@ -117,6 +136,7 @@ public static class UIInterpreter
                     Spacing = 10
                 };
 
+
                 stackPanel.Children.Add(CreateTextBlock("if"));
                 stackPanel.Children.Add(CreateSimpleValInput(codeLineArgs[1]));
 
@@ -135,7 +155,28 @@ public static class UIInterpreter
             default:
                 return codeBlock;
         }
+
     }
+
+    public static StackPanel? SelectedCodeBlock;
+    public static IBrush? UnselectedBlockCodeBackground;
+
+    private static void BlockClicked(object? sender, TappedEventArgs e)
+    {
+        try
+        {
+            if (SelectedCodeBlock != null)
+            {
+                SelectedCodeBlock.Background = UnselectedBlockCodeBackground;
+            }
+
+            SelectedCodeBlock = (StackPanel?)e.Source;
+            UnselectedBlockCodeBackground = SelectedCodeBlock?.Background;
+
+            SelectedCodeBlock?.Background = CreateColorBrush(Colors.Pink);
+        } catch(Exception) {}
+    }
+
 
     public static StackPanel CreateValueBlock(VALUEBLOCKTYPE type, string[] args)
     {

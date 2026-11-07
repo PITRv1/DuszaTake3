@@ -6,11 +6,20 @@
              x:Class="DuszaTake3.Views.EditorPage"
              x:DataType="vm:EditorPageViewModel"
              x:CompileBindings="False"
-             mc:Ignorable="d">
+             mc:Ignorable="d"
+             Focusable="True">
 
   <UserControl.DataContext>
     <vm:EditorPageViewModel/>
   </UserControl.DataContext>
+
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Delete" Command="{Binding DeleteSelectedBlockCommand}" />
+  </UserControl.KeyBindings>
+
+    <UserControl.KeyBindings>
+    <KeyBinding Gesture="Up" Command="{Binding MoveSelectedBlockCommand}" />
+  </UserControl.KeyBindings>
   
   <Grid ColumnDefinitions="Auto, *, Auto">
 
