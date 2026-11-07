@@ -11,5 +11,6 @@
 
     <Application.Styles>
         <FluentTheme />
+         <StyleInclude Source="avares://DuszaTake3/Styles/Style.axaml"/>
     </Application.Styles>
 </Application>

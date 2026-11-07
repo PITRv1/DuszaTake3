@@ -104,8 +104,8 @@
 
       <ScrollViewer Grid.Row="1" IsVisible="{Binding RobotMenuVisibility}">
         <Grid RowDefinitions="Auto, Auto, Auto, Auto">
-          <Grid RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*">
-          </Grid>
+          <Grid Classes="map" x:Name="GameDisplayMap" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*">
+        </Grid>
 
           <CheckBox Grid.Row="1" Content="Manual override"></CheckBox>
 
