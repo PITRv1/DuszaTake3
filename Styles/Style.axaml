@@ -1,17 +1,21 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-
     <Style Selector="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource Segoe UI}" />
     </Style>
 
     <Style Selector="Button">
         <Setter Property="FontFamily" Value="{DynamicResource Segoe UI}" />
-        <Setter Property="Background" Value="{DynamicResource TopDownWhiteFrutyButton}" />
+        <Setter Property="Background" Value="{DynamicResource GlassEffectGradient}" />
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
-        
+        <Setter Property="CornerRadius" Value="3"/>
+    </Style>
+
+    <Style Selector="Border.carved">
+    
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderGradient}" />
     </Style>
     
 

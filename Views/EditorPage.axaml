@@ -21,51 +21,82 @@
     <KeyBinding Gesture="Up" Command="{Binding MoveSelectedBlockCommand}" />
   </UserControl.KeyBindings>
   
-  <Border Margin="30,30,30,30">
+  <Border Margin="5,0,5,5">
     <Grid ColumnDefinitions="Auto, *, Auto">
 
-      <!-- Blocks Panel -->
-      <Grid RowDefinitions="Auto, *" MinWidth="{Binding BlockMenuWidth}">
-        <StackPanel>
-          <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"></Button>
-          <Label Content="Blocks"></Label>
-        </StackPanel>
+        <Grid MinWidth="{Binding BlockMenuWidth}" ColumnDefinitions="*, Auto">
+          <Border MinWidth="{Binding BlockMenuWidth}"
+                        BorderBrush="#9D9D9D"
+                        BorderThickness="1"
+                        CornerRadius="7">
+            
+            <Border BorderBrush="#4B4B4B" 
+                            Background="Transparent"
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Padding="3">
 
-        <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
-                      HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
-          >
+              <Grid RowDefinitions="Auto, *">
+                <Border Background="Transparent">
+                  <Border.Effect>
+                    <BlurEffect Radius="8" />
+                  </Border.Effect>    
+                </Border>
 
-          <Grid RowDefinitions="Auto, Auto, Auto">
+                <Label Content="Blocks"></Label>
+                
+                <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
+                              HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
+                  >
 
-            <Grid RowDefinitions="Auto, Auto">
-              <Button Content="Command Blocks"></Button>
-              <StackPanel Grid.Row="1">
-              </StackPanel>
-            </Grid>
+                  <Grid RowDefinitions="Auto, Auto, Auto">
 
-            <Grid Grid.Row="1" RowDefinitions="Auto, Auto">
-              <Button Content="Control Blocks"></Button>
-              <StackPanel Grid.Row="1">
-              </StackPanel>
-            </Grid>
+                    <Grid RowDefinitions="Auto, Auto">
+                      <Button Content="Command Blocks"></Button>
+                      <StackPanel Grid.Row="1">
+                      </StackPanel>
+                    </Grid>
 
-            <Grid Grid.Row="2" RowDefinitions="Auto, Auto">
-              <Button Content="Value Blocks"></Button>
-              <StackPanel Grid.Row="1">
-              </StackPanel>
-            </Grid>
+                    <Grid Grid.Row="1" RowDefinitions="Auto, Auto">
+                      <Button Content="Control Blocks"></Button>
+                      <StackPanel Grid.Row="1">
+                      </StackPanel>
+                    </Grid>
 
-          </Grid>
-        </ScrollViewer>
-      </Grid>
+                    <Grid Grid.Row="2" RowDefinitions="Auto, Auto">
+                      <Button Content="Value Blocks"></Button>
+                      <StackPanel Grid.Row="1">
+                      </StackPanel>
+                    </Grid>
+
+                  </Grid>
+                </ScrollViewer>
+
+              </Grid>
+
+            </Border>
+          </Border>
+          <StackPanel Grid.Column="1">
+              <Button Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"></Button>
+          </StackPanel>
+
+        </Grid>
+        
+        <!-- 
+      </Border> -->
 
       <!-- Main -->
+      
       <Grid Grid.Column="1" RowDefinitions="50, *, Auto"
             HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
         >
 
+        <Border Background="{DynamicResource LeftRightDarkToLight}" />
+        <Border IsHitTestVisible="False" Background="{DynamicResource GlassEffectGradient}" />
+        <Border Height="1" VerticalAlignment="Top" Background="#80FFFFFF" IsHitTestVisible="False"/>
+        
         <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, *" ColumnSpacing="10"
-              HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+              HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource LeftRightDarkToLight}"
           >
 
           <Button Content="Text view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="yes"></Button>

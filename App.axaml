@@ -45,19 +45,35 @@
             <GradientStop Color="#80aaaaaa" Offset="1"></GradientStop>
         </LinearGradientBrush>
 
-        <LinearGradientBrush x:Key="TopDownWhiteFrutyButton" StartPoint="0%,0%" EndPoint="0%,100%">
+        <LinearGradientBrush x:Key="GlassEffectGradient" StartPoint="0%,0%" EndPoint="0%,100%">
             <GradientStop Offset="0.0"  Color="#34FFFFFF"/>
             <GradientStop Offset="0.45"  Color="#25FFFFFF"/>
 
             <GradientStop Offset="0.52"  Color="#25000000"/>
             <GradientStop Offset="1.0"  Color="#4EFFFFFF"/>
         </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="LeftRightDarkToLight" StartPoint="0%,50%" EndPoint="100%,50%">
+                <GradientStop Offset="0.0"  Color="#550F32BD"/>
+                <GradientStop Offset="1.0"  Color="#1A4DD7E9"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BorderGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Offset="0" Color="Red"/>
+            <GradientStop Offset="0.5" Color="Red"/>
+            <GradientStop Offset="0.5" Color="Blue"/>
+            <GradientStop Offset="1" Color="Blue"/>
+        </LinearGradientBrush>
+
     </Application.Resources>
 
 
     <Application.Styles>
         <FluentTheme />
          <StyleInclude Source="avares://DuszaTake3/Styles/Style.axaml"/>
+        <FluentTheme />
+         <!-- <StyleInclude Source="avares://DuszaTake3/Styles/Aero.axaml"/> -->
     </Application.Styles>
+
     
 </Application>

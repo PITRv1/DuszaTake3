@@ -53,18 +53,15 @@
     <DockPanel>
         <Panel DockPanel.Dock="Top" Height="32">
 
-            <!-- Layer 1 (bottom): invisible drag area, fills the whole bar -->
             <Border x:Name="DragLayer"
                     Background="Transparent"
                     PointerPressed="TitleBar_PointerPressed"/>
 
-            <!-- Layer 2: title text, ignores the mouse so drags pass through to the layer below -->
             <TextBlock Text="Programiner"
                        VerticalAlignment="Center"
                        Margin="12,0"
                        IsHitTestVisible="False"/>
 
-            <!-- Layer 3 (top): caption buttons -->
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Classes="caption" Content="&#xE921;" Click="Minimize_Click"/>
                 <Button Classes="caption" x:Name="MaxButton" Content="&#xE922;" Click="Maximize_Click"/>
