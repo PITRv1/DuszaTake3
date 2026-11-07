@@ -21,6 +21,9 @@ public class Map
         if (IsInBounds(pos)) _explored.Add((pos.x, pos.y));
     }
 
+    public List<List<char>> GetMap() => _map.ToList();
+    public HashSet<(int, int)> GetExplored() => _explored.ToHashSet();
+
     public bool IsExplored(Vector2 pos) => _explored.Contains((pos.x, pos.y));
     
     public char GetCharAt(Vector2 position)

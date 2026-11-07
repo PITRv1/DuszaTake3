@@ -18,10 +18,6 @@ namespace Minescript
         private Map _map;
         private int _goldMined = 0;
         private Dictionary<string, M_Object> _variables = new Dictionary<string, M_Object>();
-        private bool _skipIndent = true;
-        private int _indentLevel = 0;
-        private bool _lastIf = false;
-        private bool _inIf = false;
         
         private string[] _keywords = new []
         {
@@ -31,11 +27,15 @@ namespace Minescript
             "if", "then", "else",            // if
             "while"                          // loop
         };
+        public event Action<List<List<char>>, HashSet<(int, int)>, int> OnMapChange;
+        private void NotifyMapChange() => OnMapChange?.Invoke(_map.GetMap(), _map.GetExplored(), _goldMined);
+        
+        
         private StreamWriter _log;
         private string _cur;
 
         private IEnumerator<int> _run;
-        private HashSet<int> _breakpoints = new();
+        private readonly HashSet<int> _breakpoints = new();
         public int CurrentLine { get; private set; } = -1;
         public bool Finished { get; private set; }
         public IReadOnlyDictionary<string, M_Object> Variables => _variables;
@@ -59,7 +59,8 @@ namespace Minescript
         public void Load()
         {
             using var sr = new StreamReader(_inputPath);
-
+            string currLine;
+            
             var first = sr.ReadLine().Split(' ');
             _height = int.Parse(first[0]);
             _width  = int.Parse(first[1]);
@@ -133,9 +134,7 @@ namespace Minescript
             if (_map.MineAt(_robot.GetPosition())) _goldMined++;
             NotifyMapChange();
         }
-        public event Action OnMapChange;
 
-        private void NotifyMapChange() => OnMapChange?.Invoke();
 
         public void RunToBreakpoint()
         {
