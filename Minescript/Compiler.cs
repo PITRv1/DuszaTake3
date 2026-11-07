@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using Microsoft.VisualBasic;
 
 namespace Minescript
 {
@@ -51,6 +49,8 @@ namespace Minescript
             _map.MarkExplored(pos);
             
             _log = new StreamWriter(_outputPath);
+            _log.AutoFlush = true;
+            _log.NewLine = "\n";
             _run = ExecuteBlock(0, _lines.Length).GetEnumerator();
             NotifyMapChange();
         }
@@ -61,7 +61,6 @@ namespace Minescript
         public void Load()
         {
             using var sr = new StreamReader(_inputPath);
-            string currLine;
             
             var first = sr.ReadLine().Split(' ');
             _height = int.Parse(first[0]);
@@ -72,14 +71,19 @@ namespace Minescript
 
             var lines = new List<string>();
             while (!sr.EndOfStream) lines.Add(sr.ReadLine().Replace("\t", " "));
+            while (lines.Count > 0 && string.IsNullOrWhiteSpace(lines[^1])) lines.RemoveAt(lines.Count - 1);
             _lines = lines.ToArray();
         }
         
         public int RunQuiet()
         {
-            Load();
-            StartRun();
-            while (!Finished) Step();
+            try
+            {
+                Load();
+                StartRun();
+                while (!Finished) Step();
+            }
+            finally { _log?.Close(); }
             return 0;
         }
 
@@ -97,6 +101,7 @@ namespace Minescript
                 _cur += " " + e.ErrorCode; EndLine(); _log.WriteLine("EOR");
             }
             Finished = true;
+            CurrentLine = -1;
             _log.Close();
             NotifyMapChange();
         }
@@ -108,6 +113,7 @@ namespace Minescript
             {
                 _run?.Dispose();
                 Finished = true;
+                CurrentLine = -1;
                 _log?.Close();
             }
             ManualMode = true;
@@ -165,51 +171,8 @@ namespace Minescript
             _inputPath = inputPath;
             _outputPath = outputPath;
         }
+
         private string[] _lines;
-        public int Compile()
-        {
-            var sr = new StreamReader(_inputPath);
-            _log = new StreamWriter(_outputPath);
-
-            var firstLine = sr.ReadLine().Split(' ');
-            var height = int.Parse(firstLine[0]);
-            var width = int.Parse(firstLine[1]);
-            List<string> map = new List<string>();
-            for (int i = 0; i < height; i++)
-            {
-                map.Add(sr.ReadLine());
-            }
-            
-            _map = new Map(map.ToArray(), width, height);
-            var robotPos = _map.GetRobotPosition();
-            _robot = new Robot(_map.GetRobotRotation(), robotPos);
-            
-            var lines = new List<string>();
-            while (!sr.EndOfStream) lines.Add(sr.ReadLine().Replace("\t", " "));
-            _lines = lines.ToArray();
-            try
-            {
-                try
-                {
-                    ExecuteBlock(0, _lines.Length);
-                    _log.WriteLine("EOR");
-                }
-                catch (LimitExceeded) { _log.WriteLine("INSTRUCTION_COUNT_LIMIT_EXCEEDED"); }
-                catch (MineScriptError e)
-                {
-                    _cur += " " + e.ErrorCode;
-                    EndLine();
-                    _log.WriteLine("EOR");
-                }
-            }
-            finally
-            {
-                sr.Close();
-                _log.Close();
-            }
-
-            return 0;
-        }
         
         private IEnumerable<int> ExecuteBlock(int start, int end)
 		{
@@ -332,11 +295,14 @@ namespace Minescript
             _variables[tokens[0]] = value;
         }
 
+        public event Action<string> OnPrint;
         public void Print(string token)
         {
             LogAdd("print");
             var v = StringToObject(token);
             string s = v.ToString().ToLower();
+            Console.WriteLine(s);
+            OnPrint?.Invoke(s);
             LogAdd(s);
         }
         
@@ -348,36 +314,37 @@ namespace Minescript
             bool result;
             var obj = StringToObject(token);
             LogAdd(obj.ToString());
+            var pos = _robot.InFront();
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
             switch ((int)obj.GetValue())
             {
                 case 0: // empty
-                    if (!_map.IsInBounds(_robot.InFront()))
+                    if (!_map.IsInBounds(pos))
                     {
                         LogAdd("false");
                         return false;
                     }
-
+                    _map.MarkExplored(pos);
                     result = _map.GetCharAt(_robot.InFront()) == '.';
                     LogAdd(result.ToString().ToLower());
                     return result;
                 case 1:  // wall
-                    if (!_map.IsInBounds(_robot.InFront()))
+                    if (!_map.IsInBounds(pos))
                     {
                         LogAdd("true");
                         return true;
                     }
-
+                    _map.MarkExplored(pos);
                     result = _map.GetCharAt(_robot.InFront()) == '#';
                     LogAdd(result.ToString().ToLower());
                     return result;
                 case 2: // gold
-                    if (!_map.IsInBounds(_robot.InFront()))
+                    if (!_map.IsInBounds(pos))
                     {
                         LogAdd("false");
                         return false;
                     }
-
+                    _map.MarkExplored(pos);
                     result = _map.GetCharAt(_robot.InFront()) == '@';
                     LogAdd(result.ToString().ToLower());
                     return result;
@@ -392,7 +359,7 @@ namespace Minescript
             var n = StringToObject(token);
             LogAdd(n.ToString());
             if (n.GetObjectType() == M_TYPES.M_BOOLEAN_LIT) throw new E_BAD_ARG();
-
+            if ((int)n.GetValue() < 0) throw new E_BAD_ARG();
             for (int i = 0; i < (int)n.GetValue(); i++)
             {
                 var next = _robot.InFront();
@@ -430,6 +397,7 @@ namespace Minescript
             var obj = StringToObject(token);
             LogAdd(obj.ToString());
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            if ((int)obj.GetValue() < 0) throw new E_BAD_ARG();
             for (int i = 0; i < (int)obj.GetValue(); i++)
             {
                 _robot.Rotate();

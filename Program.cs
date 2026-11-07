@@ -24,7 +24,7 @@ sealed class Program
                 BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
             }
         }
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
+        // BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.

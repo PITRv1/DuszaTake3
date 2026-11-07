@@ -235,7 +235,7 @@ namespace Minescript
 
         public override string ToString()
         {
-            return $"{_value}";
+            return _value.ToString().ToLower();
         }
     }
 }

@@ -51,18 +51,17 @@ static class Global
     private static void ReadInitialMap(List<string> inputData)
     {
         string[] mapDimensions = inputData[0].Split(" ");
-        int mapX = Convert.ToInt32(mapDimensions[0]);
-        int mapY = Convert.ToInt32(mapDimensions[1]);
-
+        int mapX = Convert.ToInt32(mapDimensions[1]);
+        int mapY = Convert.ToInt32(mapDimensions[0]);
 
         for(int i = 1; i < mapY + 1; i++)
         {
             List<char> line = [];
-
             for(int j = 0; j < mapX; j++)
             {
                 line.Add(inputData[i][j]);
             }   
+
             MapData.Add(line);
         }
     }
