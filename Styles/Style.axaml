@@ -307,5 +307,37 @@
         <Setter Property="Foreground" Value="Black"/>
     </Style>
 
+    <Style Selector="TableView.vista">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="TableView.vista TableViewRow">
+        <Setter Property="MinHeight" Value="22"/>
+        <Setter Property="BorderBrush" Value="#F0F0F0"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </Style>
+    <Style Selector="TableView.vista TableViewRow:pointerover">
+        <Setter Property="Background" Value="#E8F5FD"/>
+    </Style>
+    <Style Selector="TableView.vista TableViewRow:selected">
+        <Setter Property="Background" Value="#C1DBFC"/>
+    </Style>
+    <Style Selector="TableView.vista TableViewColumnHeader">
+        <Setter Property="Foreground" Value="#1E395B"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"    Color="#FFFFFF"/>
+                <GradientStop Offset="0.45" Color="#F2F5F9"/>
+                <GradientStop Offset="0.5"  Color="#E4EAF1"/>
+                <GradientStop Offset="1"    Color="#EEF2F7"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+    <Style Selector="TableView.vista TableViewCell">
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+
 </Styles>
 

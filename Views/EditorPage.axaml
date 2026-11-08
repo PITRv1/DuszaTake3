@@ -330,23 +330,17 @@
                   </Grid>
                 </Border>
                 
+                
                 <Border Grid.Row="2" Margin="0,10,0,0" Background="White"
-                      BorderBrush="#828790" BorderThickness="1" ClipToBounds="True"
-                      MinHeight="120" MaxHeight="250">
-                  <Grid RowDefinitions="Auto,*">
-
-                    <!-- Header -->
-                    <Grid ColumnDefinitions="*,80,*" Margin="0,0,0,0">
-                      <Border Classes="vistaHeader"><TextBlock Text="Variable Name"/></Border>
-                      <Border Classes="vistaHeader" Grid.Column="1"><TextBlock Text="Type"/></Border>
-                      <Border Classes="vistaHeader" Grid.Column="2" BorderThickness="0,0,0,1"><TextBlock Text="Value"/></Border>
-                    </Grid>
-
-                    <!-- Rows -->
-                    <ListBox x:Name="variablesList" Classes="vista" Grid.Row="1"
-                            SelectionMode="Single">
-                    </ListBox>
-                  </Grid>
+                        BorderBrush="#828790" BorderThickness="1" ClipToBounds="True"
+                        MinHeight="120" Width="300">
+                  <TableView x:Name="variablesTable" Classes="vista" SelectionMode="Single">
+                    <TableView.Columns>
+                      <TableViewColumn Header="Variable Name" Binding="{Binding Name}"  Width="*"/>
+                      <TableViewColumn Header="Type"          Binding="{Binding Type}"  Width="*"/>
+                      <TableViewColumn Header="Value"         Binding="{Binding Value}" Width="*"/>
+                    </TableView.Columns>
+                  </TableView>
                 </Border>
               </Grid>
             </ScrollViewer>

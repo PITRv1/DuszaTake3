@@ -74,29 +74,33 @@ public partial class EditorPage : UserControl
 
     private void LoadVariables(Dictionary<string, M_Object> variables)
     {
-        variablesList.Items.Clear();
+        // variablesList.Items.Clear();
 
-        foreach (var pair in variables)
-        {
-            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,80,*") };
+        // foreach (var pair in variables)
+        // {
+        //     var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,80,*") };
 
-            var name = new TextBlock { Text = pair.Key };
-            var value = new TextBlock { Text = pair.Value.ToString() ?? "" };
-            var type = new TextBlock { Text = pair.Value.GetObjectType().ToString() };
+        //     var name = new TextBlock { Text = pair.Key };
+        //     var value = new TextBlock { Text = pair.Value.ToString() ?? "" };
+        //     var type = new TextBlock { Text = pair.Value.GetObjectType().ToString() };
 
-            Grid.SetColumn(type, 1);
-            Grid.SetColumn(value, 2);
+        //     Grid.SetColumn(type, 1);
+        //     Grid.SetColumn(value, 2);
 
-            name.Foreground = UIHelper.CreateColorBrush(Colors.Black);
-            value.Foreground = UIHelper.CreateColorBrush(Colors.Black);
-            type.Foreground = UIHelper.CreateColorBrush(Colors.Black);
+        //     name.Foreground = UIHelper.CreateColorBrush(Colors.Black);
+        //     value.Foreground = UIHelper.CreateColorBrush(Colors.Black);
+        //     type.Foreground = UIHelper.CreateColorBrush(Colors.Black);
 
-            row.Children.Add(name);
-            row.Children.Add(value);
-            row.Children.Add(type);
+        //     row.Children.Add(name);
+        //     row.Children.Add(value);
+        //     row.Children.Add(type);
 
-            variablesList.Items.Add(row);
-        }
+        //     variablesList.Items.Add(row);
+        // }
+
+        variablesTable.ItemsSource = variables
+        .Select(p => new VariableEntry(p.Key, p.Value.GetType().Name, p.Value.ToString() ?? ""))
+        .ToList();
     }
 
     private void PopulateGridMap(List<List<char>> inputMap)
@@ -400,35 +404,7 @@ public partial class EditorPage : UserControl
 
     async private void Show_Output_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        string fullPath = Path.Combine(AppContext.BaseDirectory, Global.globalOutputPath);
-
-        var startInfoForProcess = new ProcessStartInfo
-        {
-            FileName = fullPath,
-            Arguments = $"/select,\"{fullPath}\"",
-            WorkingDirectory = AppContext.BaseDirectory,
-            UseShellExecute = false,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            CreateNoWindow = true
-        };
-
-        Process currentProjectProcess = new Process { StartInfo = startInfoForProcess };
-
-        try {
-            currentProjectProcess.Start(); 
-            if (currentProjectProcess == null) return;
-
-            var stdoutTask = currentProjectProcess.StandardOutput.ReadToEndAsync();
-            var stderrTask = currentProjectProcess.StandardError.ReadToEndAsync();
-            await currentProjectProcess.WaitForExitAsync();
-
-            var stderr = await stderrTask;
-            var stdout = await stdoutTask;
-
-
-        }
-        catch (Exception ex) { }
+        Process.Start("explorer.exe", @$"{AppContext.BaseDirectory}");
     }
     
 }
