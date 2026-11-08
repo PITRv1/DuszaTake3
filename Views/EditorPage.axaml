@@ -198,8 +198,10 @@
           <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch" RowDefinitions="Auto, *">
             <ScrollViewer Grid.Row="1" IsVisible="{Binding OutputMenuVisibility}" Height="{Binding OutputMenuHeight}"
                           HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-            >
-              <ItemsControl ItemsSource="{Binding OutputLogs}">
+              >
+              <ItemsControl ItemsSource="{Binding OutputLogs}" 
+                            HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+              >
               </ItemsControl>
             </ScrollViewer>
           </Grid>
