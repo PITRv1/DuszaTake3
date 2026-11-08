@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using DuszaTake3.ViewModels;
 
 namespace Minescript
 {
@@ -307,6 +308,7 @@ namespace Minescript
             var v = StringToObject(token);
             string s = v.ToString().ToLower();
             Console.WriteLine(s);
+            EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(s);
             OnPrint?.Invoke(s);
             LogAdd(s);
         }
