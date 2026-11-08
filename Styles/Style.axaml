@@ -146,7 +146,21 @@
         <Setter Property="Background" Value="#9C33BEFF"/>
     </Style>
 
+    <Style Selector="Label.textShadowBlack">
+        <Setter Property="Effect">
+            <DropShadowEffect OffsetX="1" OffsetY="1" BlurRadius="2" Color="Black" Opacity="0.6"/>
+        </Setter>
+    </Style>
 
+    <Style Selector="Label.textShadowWhite">
+        <Setter Property="Effect">
+            <DropShadowEffect OffsetX="1" OffsetY="1" BlurRadius="2" Color="White" Opacity="0.6"/>
+        </Setter>
+    </Style>
+
+    <Style Selector="CheckBox">
+        <Setter Property="Theme" Value="{StaticResource VistaCheckBox}"/>
+    </Style>
     
 </Styles>
 

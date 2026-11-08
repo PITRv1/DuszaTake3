@@ -29,74 +29,75 @@
     <KeyBinding Gesture="Enter" Command="{Binding SpawnHighlighterCommand}" />
   </UserControl.KeyBindings>
 
-  <Border Margin="5,0,0,0">
+  <Border Margin="5,5,5,5">
     <Grid ColumnDefinitions="Auto, *, Auto">
 
-        <Grid MinWidth="{Binding BlockMenuWidth}" ColumnDefinitions="*, Auto">
-          <Border MinWidth="{Binding BlockMenuWidth}"
-                  BorderBrush="#9D9D9D"
-                  BorderThickness="1" CornerRadius="7"
-            >
-            <Grid RowDefinitions="Auto, *" HorizontalAlignment="Stretch">
-              <Grid ColumnDefinitions="*, Auto" HorizontalAlignment="Stretch">
-                <Label Content="Blocks" IsVisible="{Binding BlockMenuVisibility}"></Label>
-                <Button Grid.Column="1" Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"></Button>
-              </Grid>
-              
+      <HeaderedContentControl MinWidth="{Binding BlockMenuWidth}" Theme="{StaticResource AeroPanel}">
+          
+        <HeaderedContentControl.Header>
+          <Grid ColumnDefinitions="*, Auto" HorizontalAlignment="Stretch">
+            <Label Classes="textShadowWhite" Content="Blocks" IsVisible="{Binding BlockMenuVisibility}" VerticalContentAlignment="Center" />
+            <Button Grid.Column="1" Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"/>
+          </Grid>
+        </HeaderedContentControl.Header>
+
+        <Grid  ColumnDefinitions="*, Auto">
+          <Grid RowDefinitions="Auto, *" HorizontalAlignment="Stretch">
               <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
-                            HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
-                >
-
-                <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
-                  <StackPanel PointerPressed="AddNewBlock" Classes="CodeBlock MineBlock" >
-                    <TextBlock Text="mine here"></TextBlock>
-                  </StackPanel>
-
-                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="1" Classes="CodeBlock StepBlock">
-                    <TextBlock Text="step forward"></TextBlock>
-                    <TextBox PlaceholderText="simpleval"></TextBox>
-                  </StackPanel>
-
-                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="2" Classes="CodeBlock PrintBlock">
+              HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
+              >
+              
+              <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
+                <StackPanel PointerPressed="AddNewBlock" Classes="CodeBlock MineBlock" >
+                <TextBlock Text="mine here"></TextBlock>
+                </StackPanel>
+                
+                <StackPanel PointerPressed="AddNewBlock" Grid.Row="1" Classes="CodeBlock StepBlock">
+                <TextBlock Text="step forward"></TextBlock>
+                <TextBox PlaceholderText="simpleval"></TextBox>
+                </StackPanel>
+                
+                <StackPanel PointerPressed="AddNewBlock" Grid.Row="2" Classes="CodeBlock PrintBlock">
                     <TextBlock Text="print"></TextBlock>
                     <TextBox PlaceholderText="simpleval"></TextBox>
-                  </StackPanel>
-
-                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="3" Classes="CodeBlock TurnBlock">
+                    </StackPanel>
+                    
+                    <StackPanel PointerPressed="AddNewBlock" Grid.Row="3" Classes="CodeBlock TurnBlock">
                     <TextBlock Text="turn by"></TextBlock>
                     <TextBox PlaceholderText="simpleval"></TextBox>
-                  </StackPanel>
-
-                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="4" Classes="CodeBlock SetBlock">
+                    </StackPanel>
+                    
+                    <StackPanel PointerPressed="AddNewBlock" Grid.Row="4" Classes="CodeBlock SetBlock">
                     <TextBlock Text="set"></TextBlock>
                     <TextBox PlaceholderText="ident"></TextBox>
                     <TextBlock Text="to"></TextBlock>
                     <StackPanel Classes="ValueBlocks">
-                      <TextBlock Text="{}{calculatedval}"></TextBlock>
+                    <TextBlock Text="{}{calculatedval}"></TextBlock>
                     </StackPanel>
                   </StackPanel>
-
+                  
                   <StackPanel PointerPressed="AddNewBlock" Grid.Row="5" Classes="CodeBlock IfBlock" Orientation="Horizontal">
-                    <TextBlock Text="if"></TextBlock>
-                    <TextBox PlaceholderText="simpleval"></TextBox>
+                  <TextBlock Text="if"></TextBlock>
+                  <TextBox PlaceholderText="simpleval"></TextBox>
                   </StackPanel>
-
+                  
                   <StackPanel PointerPressed="AddNewBlock" Grid.Row="6" Classes="CodeBlock ElseBlock" Orientation="Horizontal">
-                    <TextBlock Text="else"></TextBlock>
+                  <TextBlock Text="else"></TextBlock>
                   </StackPanel>
-
+                  
                   <StackPanel PointerPressed="AddNewBlock" Grid.Row="7" Classes="CodeBlock WhileBlock" Orientation="Horizontal">
-                    <TextBlock Text="while"></TextBlock>
+                  <TextBlock Text="while"></TextBlock>
                     <TextBox PlaceholderText="simpleval"></TextBox>
-                  </StackPanel>
-
-                </Grid>
-              </ScrollViewer>
-
-            </Grid>
-
-          </Border>
-        </Grid>
+                    </StackPanel>
+                    
+                  </Grid>
+                </ScrollViewer>
+                
+              </Grid>
+              
+          </Grid>
+  
+      </HeaderedContentControl>
 
       <!-- Main -->
       
@@ -169,7 +170,7 @@
 
           <HeaderedContentControl.Header>
             <Grid ColumnDefinitions="*,Auto">
-            <Label Content="Output"></Label>
+              <Label Classes="textShadowWhite" Content="Output" VerticalContentAlignment="Center"></Label>
               <Button Grid.Column="1" Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="output"></Button>
             </Grid>
           </HeaderedContentControl.Header>
@@ -191,10 +192,15 @@
                                 Theme="{StaticResource AeroPanel}"
                                 MinWidth="{Binding RobotMenuWidth}"
                                 >
+          <HeaderedContentControl.Resources>
+            <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+              <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#D5BBE4FF"/>
+
+          </HeaderedContentControl.Resources>
 
             <HeaderedContentControl.Header>
                 <Grid ColumnDefinitions="*,Auto">
-                    <Label Content="Robot" VerticalContentAlignment="Center"/>
+                    <Label Classes="textShadowWhite" Content="Robot" IsVisible="{Binding RobotMenuVisibility}" VerticalContentAlignment="Center"/>
                     <Button Grid.Column="1" Content="H/S"
                             Command="{Binding HideOrShowMenuCommand}"
                             CommandParameter="robot"/>
@@ -204,35 +210,76 @@
             <ScrollViewer IsVisible="{Binding RobotMenuVisibility}">
               <Grid RowDefinitions="Auto, Auto, Auto, Auto">
                 
-                <Viewbox Stretch="Uniform">
-                  <Grid Classes="map" x:Name="GameDisplayMap" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"/>
-                </Viewbox>
+                <Border Background="#EEEEEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
+                  <Border.Effect>
+                    <DropShadowEffect Color="Black"
+                                      BlurRadius="10"
+                                      OffsetY="6"
+                                      Opacity="0.25"
+                                      />
+                  </Border.Effect>
 
-                <StackPanel IsVisible="True"  x:Name="manualProtection" Grid.Row="1">
-                  <CheckBox x:Name="manualProtectionCheckBox" IsCheckedChanged="CheckBox_IsCheckedChanged" Content="Manual override"></CheckBox>
-                  <TextBlock Foreground="Black" TextWrapping="Wrap">When pressing le checkbox you agree to not have a valid output file</TextBlock>
+
+                  <Grid RowDefinitions="Auto,Auto">
+                    <Grid ColumnDefinitions="*,*">
+                      <Label Grid.Column="0" Content="Gold:" HorizontalAlignment="Left" />
+                      <Label x:Name="goldDisplay" Grid.Column="1" Content="0"  HorizontalAlignment="Right"/>
+                    </Grid>
+                    
+                    <Border Grid.Row="1" BorderThickness="1" BorderBrush="Gray" Background="{DynamicResource mapBackgrGradinet}">
+                      <Viewbox Stretch="Uniform" Margin="10,10,10,10">
+                        <Grid Classes="map" x:Name="GameDisplayMap" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"/>
+                      </Viewbox>
+                    </Border>
+                  </Grid>
+                </Border>
+                
+                <StackPanel Margin="0,20,0,0" IsVisible="True"  x:Name="manualProtection" Grid.Row="1">
+                  <CheckBox Margin="0,0,0,10" FontSize="18" FontFamily="{DynamicResource Segoe UI }" HorizontalAlignment="Center" x:Name="manualProtectionCheckBox" IsCheckedChanged="CheckBox_IsCheckedChanged" Content="Manual Override"/>
+                                    
+                  <TextBlock FontSize="28" FontFamily="{DynamicResource Segoe UI Bold}" Foreground="#9E1919" HorizontalAlignment="Center">Warning:</TextBlock>
+                  <TextBlock FontSize="20" FontFamily="{DynamicResource Segoe UI Italic}" HorizontalAlignment="Center">If manual override is toggled</TextBlock>
+                  <TextBlock FontSize="20" FontFamily="{DynamicResource Segoe UI Italic}" HorizontalAlignment="Center">during "Slow Run" execution mode,</TextBlock>
+                  <TextBlock FontSize="20" FontFamily="{DynamicResource Segoe UI Italic}" HorizontalAlignment="Center">the execution will stop</TextBlock>
+                  <TextBlock FontSize="20" FontFamily="{DynamicResource Segoe UI Italic}" HorizontalAlignment="Center">and no output file will be generated!</TextBlock>
                 </StackPanel>
-
-                <Grid RowDefinitions="1*,1*,1*,1*" Height="300" IsVisible="False" x:Name="robotControlPanel" Grid.Row="1">
-                  <Grid ColumnDefinitions="*,*">
-                    <Button Classes="aero" x:Name="checkBtn" Click="Check_Button_Click" Content="Check in front" HorizontalAlignment="Center"/>
-                    <NumericUpDown x:Name="checkType" Classes="numInput" Minimum="0" Maximum="2" Grid.Column="1" Margin="0,0,10,0" HorizontalAlignment="Center"/>
-                  </Grid>
-
-                  <Grid Grid.Row="1" ColumnDefinitions="*,*">
-                      <Button Classes="aero" Grid.Column="0" x:Name="turnBtn" Click="Turn_Button_Click" Content="Turn" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
-                      <Button Classes="aero" Grid.Column="1" x:Name="moveBtn" Click="Move_Button_Click" Content="Move" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>                  
-                  </Grid>
+                
+                <Border x:Name="robotControlPanel"
+                        IsVisible="False"
+                        Grid.Row="1"
+                        Background="{DynamicResource mapBackgrGradinet}"
+                        BorderBrush="Gray"
+                        BorderThickness="0,0,0,1"
+                        Padding="10,5,10,5">
+                  <Border.Effect>
+                    <DropShadowEffect Color="Black"
+                                      BlurRadius="10"
+                                      OffsetY="6"
+                                      Opacity="0.25"
+                                      />
+                  </Border.Effect>
                   
-                  <Grid Grid.Row="2" ColumnDefinitions="*,*" Margin="20,0,20,0">
-                      <NumericUpDown x:Name="turnAmount" Classes="numInput" Minimum="1" Maximum="3" Grid.Column="0" Margin="0,0,10,0" HorizontalAlignment="Center"/>
-                      <NumericUpDown x:Name="moveAmount" Classes="numInput" Grid.Column="1" Margin="10,0,0,0" HorizontalAlignment="Center"/>                  
-                  </Grid>
-                  
-                  <Button Classes="aero" Grid.Row="3" x:Name="mineBtn" Click="Mine_Button_Click" Content="Mine" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
-                </Grid>
 
-                <Label x:Name="goldDisplay" Grid.Row="2" Content="Gold: 0"/>
+                  <Grid RowDefinitions="1*,1*,1*,1*" Height="300">
+                    <Grid ColumnDefinitions="*,*">
+                      <Button x:Name="checkBtn" Click="Check_Button_Click" Content="Check in front" HorizontalAlignment="Center"/>
+                      <NumericUpDown x:Name="checkType" Classes="numInput" Minimum="0" Maximum="2" Grid.Column="1" Margin="0,0,10,0" HorizontalAlignment="Center"/>
+                    </Grid>
+                    
+                    <Button Grid.Row="1" x:Name="mineBtn" Click="Mine_Button_Click" Content="Mine" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                    
+                    <Grid Grid.Row="2" ColumnDefinitions="*,*">
+                        <Button Grid.Column="0" x:Name="turnBtn" Click="Turn_Button_Click" Content="Turn" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                        <Button Grid.Column="1" x:Name="moveBtn" Click="Move_Button_Click" Content="Move" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>                  
+                    </Grid>
+                    
+                    <Grid Grid.Row="3" ColumnDefinitions="*,*" Margin="20,0,20,0">
+                        <NumericUpDown x:Name="turnAmount" Classes="numInput" Minimum="1" Maximum="3" Grid.Column="0" Margin="0,0,10,0" HorizontalAlignment="Center"/>
+                        <NumericUpDown x:Name="moveAmount" Classes="numInput" Grid.Column="1" Margin="10,0,0,0" HorizontalAlignment="Center"/>                  
+                    </Grid>
+                    
+                  </Grid>
+                </Border>   
               </Grid>
             </ScrollViewer>
           </HeaderedContentControl> 

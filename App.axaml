@@ -72,10 +72,17 @@
             <GradientStop Offset="1" Color="#88000000"/>
         </LinearGradientBrush>
 
+        <LinearGradientBrush x:Key="mapBackgrGradinet" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Offset="0" Color="#E8E8E8"/>
+            <GradientStop Offset="0.5" Color="#B9B9B9"/>
+
+            <GradientStop Offset="1" Color="#882C2C2C"/>
+        </LinearGradientBrush>
+
 
         <ControlTheme x:Key="AeroPanel" TargetType="HeaderedContentControl">
             <Setter Property="Margin" Value="0"/>
-            <Setter Property="Padding" Value="10,5,5,5"/>
+            <Setter Property="Padding" Value="5,5,5,5"/>
             <Setter Property="BorderBrush" Value="#EBEBEB"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="5"/>
@@ -139,6 +146,90 @@
 
         <SolidColorBrush x:Key="SeparatorTopBrush" Color="#21000000 "/>
         <SolidColorBrush x:Key="SeparatorBottomBrush" Color="#20FFFFFF"/>
+
+
+        <ControlTheme x:Key="VistaCheckBox" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid ColumnDefinitions="Auto,*" Background="Transparent">
+                        <Border Name="Box" Width="13" Height="13"
+                                VerticalAlignment="Center" Margin="0,0,6,0">
+                            <Grid>
+                                <!-- inner highlight -->
+                                <Border Name="Inner" Margin="1" CornerRadius="1"/>
+                                <Path Name="CheckMark" IsVisible="False"
+                                    Data="M 3,6.5 L 5.5,9 L 10,3.5"
+                                    Stroke="#2C628B" StrokeThickness="2"
+                                    StrokeLineCap="Round" StrokeJoin="Round"/>
+                                <Border Name="Dash" IsVisible="False" Width="7" Height="7"
+                                        CornerRadius="1" Background="#2C628B"/>
+                            </Grid>
+                        </Border>
+                        <ContentPresenter Grid.Column="1" Name="PART_ContentPresenter"
+                                        Content="{TemplateBinding Content}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        Foreground="{TemplateBinding Foreground}"
+                                        VerticalAlignment="Center"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+
+        <!-- Normal -->
+        <Style Selector="^ /template/ Border#Box">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#8E8F8F"/>
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                    <GradientStop Offset="0" Color="#DCDCDC"/>
+                    <GradientStop Offset="1" Color="#FFFFFF"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+        <Style Selector="^ /template/ Border#Inner">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#80FFFFFF"/>
+        </Style>
+
+        <!-- Hover -->
+        <Style Selector="^:pointerover /template/ Border#Box">
+            <Setter Property="BorderBrush" Value="#3C7FB1"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                    <GradientStop Offset="0" Color="#BEE6FD"/>
+                    <GradientStop Offset="1" Color="#EAF6FD"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+        <!-- Pressed -->
+        <Style Selector="^:pressed /template/ Border#Box">
+            <Setter Property="BorderBrush" Value="#2C628B"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                    <GradientStop Offset="0" Color="#98D1EF"/>
+                    <GradientStop Offset="1" Color="#C4E5F6"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+
+        <!-- Disabled -->
+        <Style Selector="^:disabled /template/ Border#Box">
+            <Setter Property="BorderBrush" Value="#ADB2B5"/>
+            <Setter Property="Opacity" Value="0.6"/>
+        </Style>
+
+        <!-- States -->
+        <Style Selector="^:checked /template/ Path#CheckMark">
+            <Setter Property="IsVisible" Value="True"/>
+        </Style>
+        <Style Selector="^:indeterminate /template/ Border#Dash">
+            <Setter Property="IsVisible" Value="True"/>
+        </Style>
+    </ControlTheme>
+
 
     </Application.Resources>
 
