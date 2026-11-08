@@ -38,7 +38,7 @@ public partial class EditorPage : UserControl
     }
 
     // Call this whenever the map changes
-    private void OnMapChanged(List<List<char>> newMap, HashSet<(int, int)> visitedCoords, int collectedGoldAmount, Minescript.Robot robot)
+    private void OnMapChanged(List<List<char>> newMap, HashSet<(int, int)> visitedCoords, int collectedGoldAmount, Minescript.Robot robot, Dictionary<string, M_Object> variables)
     {
         if (!isInitMapLoaded) return;
 
