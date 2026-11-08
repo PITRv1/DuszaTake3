@@ -39,67 +39,67 @@
       <HeaderedContentControl MinWidth="{Binding BlockMenuWidth}" Theme="{StaticResource AeroPanel}">
           
         <HeaderedContentControl.Header>
-          <Grid ColumnDefinitions="*, Auto" HorizontalAlignment="Stretch">
-            <Label Classes="textShadowWhite" Content="Blocks" IsVisible="{Binding BlockMenuVisibility}" VerticalContentAlignment="Center" />
-            <Button Grid.Column="1" Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"/>
+          <Grid ColumnDefinitions="Auto, *, Auto" HorizontalAlignment="Stretch">
+            <Image Source="avares://DuszaTake3/Assets/Images/BlockTab.png" Height="30"></Image>
+            <Label Grid.Column="1" Classes="textShadowWhite" Content="Blocks" IsVisible="{Binding BlockMenuVisibility}" VerticalContentAlignment="Center" />
+            <Button Grid.Column="2" Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"/>
           </Grid>
         </HeaderedContentControl.Header>
 
         <Grid  ColumnDefinitions="*, Auto">
           <Grid RowDefinitions="Auto, *" HorizontalAlignment="Stretch">
-              <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
-              HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
-              >
-              
+            <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
+            HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
+            >
               <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
                 <StackPanel PointerPressed="AddNewBlock" Classes="CodeBlock MineBlock" >
-                <TextBlock Text="mine here"></TextBlock>
+                  <TextBlock Text="mine here"></TextBlock>
                 </StackPanel>
                 
                 <StackPanel PointerPressed="AddNewBlock" Grid.Row="1" Classes="CodeBlock StepBlock">
-                <TextBlock Text="step forward"></TextBlock>
-                <TextBox PlaceholderText="simpleval"></TextBox>
+                  <TextBlock Text="step forward"></TextBlock>
+                  <TextBox PlaceholderText="simpleval"></TextBox>
                 </StackPanel>
                 
                 <StackPanel PointerPressed="AddNewBlock" Grid.Row="2" Classes="CodeBlock PrintBlock">
-                    <TextBlock Text="print"></TextBlock>
-                    <TextBox PlaceholderText="simpleval"></TextBox>
-                    </StackPanel>
-                    
-                    <StackPanel PointerPressed="AddNewBlock" Grid.Row="3" Classes="CodeBlock TurnBlock">
-                    <TextBlock Text="turn by"></TextBlock>
-                    <TextBox PlaceholderText="simpleval"></TextBox>
-                    </StackPanel>
-                    
-                    <StackPanel PointerPressed="AddNewBlock" Grid.Row="4" Classes="CodeBlock SetBlock">
-                    <TextBlock Text="set"></TextBlock>
-                    <TextBox PlaceholderText="ident"></TextBox>
-                    <TextBlock Text="to"></TextBlock>
-                    <StackPanel Classes="ValueBlocks">
-                    <TextBlock Text="{}{calculatedval}"></TextBlock>
-                    </StackPanel>
-                  </StackPanel>
-                  
-                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="5" Classes="CodeBlock IfBlock" Orientation="Horizontal">
-                  <TextBlock Text="if"></TextBlock>
+                  <TextBlock Text="print"></TextBlock>
                   <TextBox PlaceholderText="simpleval"></TextBox>
                   </StackPanel>
                   
-                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="6" Classes="CodeBlock ElseBlock" Orientation="Horizontal">
-                  <TextBlock Text="else"></TextBlock>
+                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="3" Classes="CodeBlock TurnBlock">
+                  <TextBlock Text="turn by"></TextBlock>
+                  <TextBox PlaceholderText="simpleval"></TextBox>
                   </StackPanel>
                   
-                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="7" Classes="CodeBlock WhileBlock" Orientation="Horizontal">
-                  <TextBlock Text="while"></TextBlock>
-                    <TextBox PlaceholderText="simpleval"></TextBox>
-                    </StackPanel>
-                    
-                  </Grid>
-                </ScrollViewer>
+                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="4" Classes="CodeBlock SetBlock">
+                  <TextBlock Text="set"></TextBlock>
+                  <TextBox PlaceholderText="ident"></TextBox>
+                  <TextBlock Text="to"></TextBlock>
+                  <StackPanel Classes="ValueBlocks">
+                  <TextBlock Text="{}{calculatedval}"></TextBlock>
+                  </StackPanel>
+                </StackPanel>
                 
+                <StackPanel PointerPressed="AddNewBlock" Grid.Row="5" Classes="CodeBlock IfBlock" Orientation="Horizontal">
+                  <TextBlock Text="if"></TextBlock>
+                  <TextBox PlaceholderText="simpleval"></TextBox>
+                </StackPanel>
+                
+                <StackPanel PointerPressed="AddNewBlock" Grid.Row="6" Classes="CodeBlock ElseBlock" Orientation="Horizontal">
+                  <TextBlock Text="else"></TextBlock>
+                </StackPanel>
+                
+                <StackPanel PointerPressed="AddNewBlock" Grid.Row="7" Classes="CodeBlock WhileBlock" Orientation="Horizontal">
+                  <TextBlock Text="while"></TextBlock>
+                  <TextBox PlaceholderText="simpleval"></TextBox>
+                </StackPanel>
+                  
               </Grid>
-              
+            </ScrollViewer>
+            
           </Grid>
+            
+        </Grid>
   
       </HeaderedContentControl>
 
@@ -125,7 +125,7 @@
                 <Label Content="Text View" VerticalAlignment="Center"></Label>
               </StackPanel>
             </Button>
-            <Button Grid.Column="1" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah" Background="Transparent">
+            <Button Grid.Column="1" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah">
               <StackPanel Orientation="Horizontal">
                 <Image Source="avares://DuszaTake3/Assets/Images/BlockView.png" Height="30"></Image>
                 <Label Content="Block View" VerticalAlignment="Center"></Label>
@@ -171,9 +171,10 @@
           </HeaderedContentControl.Resources>
 
           <HeaderedContentControl.Header>
-            <Grid ColumnDefinitions="*,Auto">
-              <Label Classes="textShadowWhite" Content="Output" VerticalContentAlignment="Center"></Label>
-              <Button Grid.Column="1" Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="output"></Button>
+            <Grid ColumnDefinitions="Auto, *,Auto">
+              <Image Source="avares://DuszaTake3/Assets/Images/OutputTab.png" Height="30" HorizontalAlignment="Left"></Image>
+              <Label Grid.Column="1" Classes="textShadowWhite" Content="Output" VerticalContentAlignment="Center"></Label>
+              <Button Grid.Column="2" Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="output"></Button>
             </Grid>
           </HeaderedContentControl.Header>
 
@@ -201,9 +202,10 @@
           </HeaderedContentControl.Resources>
 
             <HeaderedContentControl.Header>
-                <Grid ColumnDefinitions="*,Auto">
-                    <Label Classes="textShadowWhite" Content="Robot" IsVisible="{Binding RobotMenuVisibility}" VerticalContentAlignment="Center"/>
-                    <Button Grid.Column="1" Content="H/S"
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"></Image>
+                    <Label Grid.Column="1" Classes="textShadowWhite" Content="Robot" IsVisible="{Binding RobotMenuVisibility}" VerticalContentAlignment="Center"/>
+                    <Button Grid.Column="2" Content="H/S"
                             Command="{Binding HideOrShowMenuCommand}"
                             CommandParameter="robot"/>
                 </Grid>
