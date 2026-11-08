@@ -323,6 +323,8 @@ public partial class EditorPage : UserControl
 
         manualProtection.IsVisible = false;
         robotControlPanel.IsVisible = !manualProtection.IsVisible;
+
+        stepBtn.IsEnabled = false;
     }
 
     private void Check_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -347,7 +349,10 @@ public partial class EditorPage : UserControl
 
     private void Run_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        if (slowRunChkb.IsChecked == true) stepBtn.IsEnabled = true;
         resetManualProtection();
+
+        
     }
 
     private void Num_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
