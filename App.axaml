@@ -129,6 +129,29 @@
             <GradientStop Offset="1.000" Color="#F2F2F2"/>
         </ConicGradientBrush>
 
+        <LinearGradientBrush x:Key="GlassOrange" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FFD98A1E"/>
+            <GradientStop Offset="0.48" Color="#FFC46F0E"/>
+            <GradientStop Offset="0.52" Color="#FFA85408"/>
+            <GradientStop Offset="1.00" Color="#FFC8700F"/>
+        </LinearGradientBrush>
+
+        <!-- Purple -->
+        <LinearGradientBrush x:Key="GlassPurple" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FFB57CF0"/>
+            <GradientStop Offset="0.48" Color="#FF8A4DD6"/>
+            <GradientStop Offset="0.52" Color="#FF6A2BB8"/>
+            <GradientStop Offset="1.00" Color="#FF8F55DC"/>
+        </LinearGradientBrush>
+
+        <!-- Dark blue -->
+        <LinearGradientBrush x:Key="GlassDarkBlue" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FF4A78C8"/>
+            <GradientStop Offset="0.48" Color="#FF2A52A0"/>
+            <GradientStop Offset="0.52" Color="#FF14307A"/>
+            <GradientStop Offset="1.00" Color="#FF2B5BB0"/>
+        </LinearGradientBrush>
+
 
         <ControlTheme x:Key="AeroPanel" TargetType="HeaderedContentControl">
             <Setter Property="Margin" Value="0"/>

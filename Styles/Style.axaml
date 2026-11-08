@@ -8,6 +8,9 @@
             <Setter Property="HorizontalAlignment" Value="Left"></Setter>
             <Setter Property="Orientation" Value="Horizontal"></Setter> 
             <Setter Property="Spacing" Value="5"></Setter>
+            <Setter Property="Effect">
+                <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="2.5" Color="#CCFFFFFF" Opacity="1"/>
+            </Setter>   
 
         <Style Selector="^ > TextBox">
             <Setter Property="Background" Value="Black"></Setter>
@@ -21,39 +24,39 @@
         </Style>
 
         <Style Selector="^.MineBlock">
-            <Setter Property="Background" Value="#7c8323"></Setter> 
+            <Setter Property="Background" Value="{DynamicResource GlassOrange}"></Setter> 
         </Style>
 
         <Style Selector="^.TurnBlock">
-            <Setter Property="Background" Value="#7c8323"></Setter> 
+            <Setter Property="Background" Value="{DynamicResource GlassOrange}"></Setter> 
         </Style>
 
         <Style Selector="^.PrintBlock">
-            <Setter Property="Background" Value="#7c8323"></Setter> 
+            <Setter Property="Background" Value="{DynamicResource GlassOrange}"></Setter> 
         </Style>
 
         <Style Selector="^.StepBlock">
-            <Setter Property="Background" Value="#7c8323"></Setter> 
+            <Setter Property="Background" Value="{DynamicResource GlassOrange}"></Setter> 
         </Style>
 
         <Style Selector="^.SetBlock">
-            <Setter Property="Background" Value="#236d83"></Setter> 
+            <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"></Setter> 
         </Style>
 
         <Style Selector="^.IfBlock">
-            <Setter Property="Background" Value="#750099"></Setter> 
+            <Setter Property="Background" Value="{DynamicResource GlassPurple}"></Setter> 
             <Setter Property="Orientation" Value="Vertical"></Setter> 
             <Setter Property="Spacing" Value="10"></Setter>
         </Style>
 
         <Style Selector="^.ElseBlock">
-            <Setter Property="Background" Value="#750099"></Setter> 
+            <Setter Property="Background" Value="{DynamicResource GlassPurple}"></Setter> 
             <Setter Property="Orientation" Value="Vertical"></Setter> 
             <Setter Property="Spacing" Value="10"></Setter> 
         </Style>
 
         <Style Selector="^.WhileBlock">
-            <Setter Property="Background" Value="#750099"></Setter> 
+            <Setter Property="Background" Value="{DynamicResource GlassPurple}"></Setter> 
             <Setter Property="Orientation" Value="Vertical"></Setter> 
             <Setter Property="Spacing" Value="10"></Setter>
         </Style>
