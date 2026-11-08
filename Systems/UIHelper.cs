@@ -462,15 +462,16 @@ public static class UIHelper
                 TextBox setArg = (TextBox)stackPanel.Children.First(x => x is TextBox);
                 StackPanel valueBlock = (StackPanel)stackPanel.Children.First(x => x.Classes.Contains("ValueBlocks"));
 
-                string text = "";
+                string text = setArg.Text ?? "";
 
-                if (string.IsNullOrEmpty(setArg.Text))
+                if (string.IsNullOrEmpty(text))
                 {
                     text = "null";
-                } else
+                }
+                else
                 {
-                    string[] nums = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"};
-                    if (Global.compilerInstance.Keywords.Contains(setArg.Text) || nums.ToList().Contains(setArg.Text[0].ToString()))
+                    string[] nums = {"0","1","2","3","4","5","6","7","8","9"};
+                    if (Global.compilerInstance.Keywords.Contains(text) || nums.Contains(text[0].ToString()))
                     {
                         text = "ident";
                     }
@@ -500,7 +501,7 @@ public static class UIHelper
         {
             case "ValueOnlyBlock":
                 TextBox onlyValue = (TextBox)stackPanel.Children.First(x => x is TextBox);
-                return string.IsNullOrEmpty(onlyValue.Text) ? onlyValue.Text : "null";
+                return string.IsNullOrEmpty(onlyValue.Text) ? "null" : onlyValue.Text;
             case "NotBlock":
             case "IsThereBlock":
                 TextBox valueBoxValue = (TextBox)stackPanel.Children.First(x => x is TextBox);
