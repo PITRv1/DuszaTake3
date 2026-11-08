@@ -1,4 +1,14 @@
 1 1
->
-set r to 0 * 0
-print r
+^
+set i to 0
+set go to i < 4
+while go
+  set a to isThere 0
+  set b to isThere 1
+  set c to isThere 2
+  print a
+  print b
+  print c
+  turn by 1
+  set i to i + 1
+  set go to i < 4

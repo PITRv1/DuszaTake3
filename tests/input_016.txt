@@ -1,5 +1,11 @@
 1 1
 >
-turn by 100
-set x to isThere 1
-print x
+set a to 1
+set a to 2
+set a to a + 1
+set a to a * a
+print a
+set b to true
+set b to not b
+set b to b and b
+print b

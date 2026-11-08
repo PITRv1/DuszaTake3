@@ -1,4 +1,15 @@
-1 1
->
-set r to 0 - 1
-print r
+1 7
+>@.@@.@
+set n to 0
+set go to true
+while go
+  set g to isThere 2
+  if g
+    step forward 1
+    mine here
+    set n to n + 1
+  else
+    step forward 1
+  set w to isThere 1
+  set go to not w
+print n

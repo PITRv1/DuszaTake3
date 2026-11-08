@@ -1,4 +1,8 @@
-1 1
->
-set r to 3 - 7
-print r
+1 2
+>#
+set a to isThere 0
+set b to isThere 1
+set c to isThere 2
+print a
+print b
+print c

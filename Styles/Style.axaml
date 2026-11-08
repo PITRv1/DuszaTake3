@@ -323,6 +323,7 @@
         <Setter Property="Background" Value="#C1DBFC"/>
     </Style>
     <Style Selector="TableView.vista TableViewColumnHeader">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
         <Setter Property="Foreground" Value="#1E395B"/>
         <Setter Property="Background">
             <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
@@ -333,6 +334,7 @@
             </LinearGradientBrush>
         </Setter>
     </Style>
+
     <Style Selector="TableView.vista TableViewCell">
         <Setter Property="Padding" Value="10,0"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>

@@ -1,4 +1,7 @@
-1 1
->
-set r to 0 < 0
-print r
+3 4
+....
+.@v.
+....
+turn by 3
+step forward 1
+mine here

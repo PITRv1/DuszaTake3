@@ -1,4 +1,33 @@
-1 1
->
-set r to true > 1
-print r
+5 10
+@.##@....@
+.@@##.#..#
+.#@..^.#..
+.#........
+#..#.....@
+set flag to false
+set flag to false
+set ok to flag = true
+set c1 to 0
+set go1 to c1 < 2
+while go1
+  if ok
+    turn by 1
+    set ok to 2 < c1
+    if go1
+      print 7
+    else
+      set x1 to c1
+      set q to not 3
+  else
+     if flag
+       step forward 2
+       set ok to c1 <= c1
+  set w to isThere 1
+  if w
+    turn by 1
+  else
+      step forward 1
+  set x1 to 50 - 2
+  set flag to x1 <= c1
+  set c1 to c1 + 1
+  set go1 to c1 < 2

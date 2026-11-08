@@ -1,4 +1,25 @@
-1 1
->
-set r to true < 1
-print r
+5 12
+....@..#..@.
+##.....#....
+.#..##...##.
+....^...#.#.
+#.#@..@.....
+set cnt to 0
+set flag to false
+set cnt to 50 - cnt
+set cnt to 1
+set g to isThere 2
+if g
+  step forward 1
+  mine here
+  set cnt to cnt + 1
+mine here
+if g
+   step forward 2
+set flag to 0 >= 50
+set g to isThere 2
+if g
+  step forward 1
+  mine here
+  set cnt to cnt + 1
+step forward 0

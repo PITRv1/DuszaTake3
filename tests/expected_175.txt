@@ -1,3 +1,15 @@
 1
-2 print false
+2
+4
+5 isThere 1 true
+6
+7 turn by 3
+10 turn by 2
+11 isThere 2 true
+12
+13 step forward 1
+14 mine here
+15 print 7
+16
+17 step forward 0
 EOR

@@ -1,0 +1,4 @@
+1 1
+>
+step forward false
+print 9

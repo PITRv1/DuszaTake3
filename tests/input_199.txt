@@ -1,3 +1,66 @@
-1 1
->
-set x to true or missing
+3 11
+...........
+.>@..@@.@.#
+..@..#.@...
+set cnt to 0
+set flag to false
+set c1 to 0
+set go1 to c1 < 3
+while go1
+   set x1 to c1
+   set flag to x1 < 9
+   set c2 to 0
+   set go2 to c2 < 100
+   while go2
+     set cnt to c2 - cnt
+     set c3 to 0
+     set go3 to c3 < 1
+     while go3
+      turn by 1
+      set c3 to c3 + 1
+      set go3 to c3 < 1
+     print c1
+     set c2 to c2 + 1
+     set go2 to c2 < 100
+   set f to go2
+   set c1 to c1 + 1
+   set go1 to c1 < 3
+if flag
+   set c4 to 0
+   set go4 to c4 < 2
+   while go4
+     print flag
+     set k to 3 + 50
+     turn by 1
+     set c4 to c4 + 1
+     set go4 to c4 < 2
+   set w to isThere 1
+   if w
+      turn by 3
+   else
+       step forward 1
+   set cnt to 0 * c1
+else
+    set cnt to cnt - cnt
+    set flag to isThere 2
+set w to isThere 1
+if w
+  turn by 2
+else
+   step forward 1
+set flag to go1 and w
+print c1
+if flag
+  set q to isThere 9
+  mine here
+  print w
+else
+  set c5 to 0
+  set go5 to c5 < 20
+  while go5
+      set flag to flag
+      print go1
+      set c5 to c5 + 1
+      set go5 to c5 < 20
+  set cnt to c1 - cnt
+set Total to 1

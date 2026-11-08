@@ -1,4 +1,5 @@
 1 1
 >
-while missing
-  print 1
+print 1
+set x to true <= false
+print 2

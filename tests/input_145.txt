@@ -1,4 +1,5 @@
 1 1
 >
-set r to false = false
-print r
+turn by 1
+turn by 1
+step forward 0

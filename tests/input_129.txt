@@ -1,4 +1,9 @@
 1 1
 >
-set r to 0 <> 1
-print r
+set a to false
+while true
+  if a
+    print 1
+  else
+    print 2
+  set a to not a

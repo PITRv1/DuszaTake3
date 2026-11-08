@@ -1,4 +1,26 @@
 1 1
->
-set r to true and 1
-print r
+<
+set flag to false
+set a to 10 - 100
+if flag
+  if flag
+     set c1 to 0
+     set go1 to c1 < 5
+     while go1
+       set flag to c1 < c1
+       set flag to a >= 3
+       print 2
+       set c1 to c1 + 1
+       set go1 to c1 < 5
+     step forward 0
+     step forward 3
+set a to 10 - a
+set ok to a <= a
+set Total to a - a
+set c2 to 0
+set go2 to c2 < 5
+while go2
+    set Total to c2
+    set c2 to c2 + 1
+    set go2 to c2 < 5
+set Total to c2 + 100

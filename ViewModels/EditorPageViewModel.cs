@@ -495,4 +495,10 @@ public partial class EditorPageViewModel : ViewModelBase
     {
         OutputLogs.Add(message);
     }
+
+    [RelayCommand]
+    public void RunClearConsole()
+    {
+        OutputLogs.Clear();
+    }
 }

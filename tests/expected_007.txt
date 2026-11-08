@@ -1,4 +1,5 @@
-1 turn by 1
-2 isThere 1 true
+1 print 0
+2 print 100
 3 print true
+4 print false
 EOR

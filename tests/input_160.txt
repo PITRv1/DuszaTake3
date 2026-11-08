@@ -1,4 +1,33 @@
-1 1
->
-set r to true * 1
-print r
+3 7
+..#....
+##.#@#@
+@@..v.#
+set cnt to 0
+set a to 5 * cnt
+set b to 3 * cnt
+if true
+    mine here
+    turn by 3
+turn by 2
+set Done to not true
+set cnt to 50 * 3
+if Done
+if Done
+else
+    set Done to b = b
+    set c1 to 0
+    set go1 to c1 < 4
+    while go1
+     set c2 to 0
+     set go2 to c2 < 20
+     while go2
+        mine here
+        print 2
+        set Done to 50 >= cnt
+        set c2 to c2 + 1
+        set go2 to c2 < 20
+     set Done to go2 <> true
+     if go1
+         print a
+     set c1 to c1 + 1
+     set go1 to c1 < 4

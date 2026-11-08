@@ -1,3 +1,4 @@
-1
-2 E_TYPE_MISMATCH
+1 step forward 0
+2 turn by 0
+3 print 5
 EOR

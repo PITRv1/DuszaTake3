@@ -1,3 +1,2 @@
-1
-2 print 0
+1 isThere 100 E_BAD_ARG
 EOR

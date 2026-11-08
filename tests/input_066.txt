@@ -1,5 +1,4 @@
-1 1
->
-step forward 0
-turn by 0
-step forward 0
+1 4
+>...
+set w to 0 - 1
+set a to isThere w

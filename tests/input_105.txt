@@ -1,4 +1,18 @@
 1 1
 >
-set r to 0 <= 1
-print r
+set i to 0
+set gi to i < 2
+while gi
+  set j to 0
+  set gj to j < 2
+  while gj
+    set k to 0
+    set gk to k < 2
+    while gk
+      print 1
+      set k to k + 1
+      set gk to k < 2
+    set j to j + 1
+    set gj to j < 2
+  set i to i + 1
+  set gi to i < 2

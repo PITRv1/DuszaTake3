@@ -1,6 +1,4 @@
-1 2
->@
-step forward 1
-mine here
-set g to isThere 1
-print g
+1 4
+>...
+set n to 3 - 5
+turn by n

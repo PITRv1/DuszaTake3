@@ -1,4 +1,4 @@
 1 1
 >
-set x to isThere 100
-print 8
+set x to 1
+set y to not x

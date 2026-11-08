@@ -1,2 +1,46 @@
-1 E_BAD_OPERAND
+1
+2
+3
+6
+7
+8
+9
+10
+11 isThere 1 true
+12
+13 turn by 1
+16
+17
+10
+11 isThere 1 true
+12
+13 turn by 1
+16
+17
+10
+18 print 2
+19 print 2
+20
+24
+25 isThere 1 true
+26
+27 turn by 1
+30
+31
+32
+33
+34
+35
+36 step forward 2
+37 isThere 0 false
+38
+41
+42 turn by 0
+43 isThere 1 true
+44
+45 turn by 3
+48
+49
+35
+36 step forward 2 E_BEDROCK_HIT
 EOR

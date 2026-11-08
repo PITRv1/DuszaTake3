@@ -1,0 +1,2 @@
+1 isThere 9 E_BAD_ARG
+EOR

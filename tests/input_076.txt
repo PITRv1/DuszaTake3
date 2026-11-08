@@ -1,5 +1,4 @@
-1 1
->
-set value to true
-set value to false
-print value
+1 5
+>.#..
+step forward 3
+print 1

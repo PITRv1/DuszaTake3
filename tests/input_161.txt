@@ -1,4 +1,45 @@
-1 1
->
-set r to 1 * false
-print r
+4 4
+....
+@...
+.#.^
+..#.
+set cnt to 0
+set flag to false
+set c1 to 0
+set go1 to c1 < 8
+while go1
+  set c2 to 0
+  set go2 to c2 < 4
+  while go2
+     set flag to go1 <> true
+     set c3 to 0
+     set go3 to c3 < 5
+     while go3
+         print 3
+         set cnt to 0 * c2
+         turn by 3
+         set k to 5 + c1
+         set c3 to c3 + 1
+         set go3 to c3 < 5
+     step forward 1
+     set c2 to c2 + 1
+     set go2 to c2 < 4
+  set cnt to c2 * c1
+  print go1
+  set g to isThere 2
+  if g
+     step forward 1
+     mine here
+     set cnt to cnt + 1
+  set c1 to c1 + 1
+  set go1 to c1 < 8
+step forward 1
+step forward 2
+set g to isThere 2
+if g
+    step forward 1
+    mine here
+    set cnt to cnt + 1
+set flag to true and true
+step forward 0
+set f to c1 < cnt

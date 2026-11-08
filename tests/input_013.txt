@@ -1,5 +1,6 @@
 1 1
 >
-turn by 13
-set x to isThere 1
-print x
+set a to 1
+print a
+set a to true
+print 2

@@ -1,2 +1,2 @@
-1 step forward 1 E_BEDROCK_HIT
+1 E_NON_BOOL_CONDITION
 EOR

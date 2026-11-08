@@ -1,3 +1,5 @@
 1
-2 print true
+2
+3 print 1
+4 E_TYPE_MISMATCH
 EOR

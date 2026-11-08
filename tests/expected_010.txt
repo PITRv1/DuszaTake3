@@ -1,4 +1,33 @@
-1 turn by 4
-2 isThere 1 true
-3 print true
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18 print true
+19 print false
+20 print false
+21 print false
+22 print true
+23 print true
+24 print true
+25 print false
+26 print true
+27 print false
+28 print true
+29 print false
+30 print false
+31 print true
+32 print true
 EOR

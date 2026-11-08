@@ -1,4 +1,12 @@
 1 1
 >
-set r to 0 >= 1
-print r
+set a to true
+while a
+ set b to true
+ while b
+    set c to true
+    while c
+          print 1
+          set a to false
+          set b to false
+          set c to false

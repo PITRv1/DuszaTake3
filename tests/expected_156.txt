@@ -1,2 +1,21 @@
-1 E_BAD_OPERAND
+1
+2 print false
+3 step forward 0
+4 isThere 1 true
+5
+6 turn by 2
+9
+10 print false
+11 turn by 1
+12
+13 isThere 2 false
+14
+18 step forward 1
+19 isThere 2 false
+20
+24 print 10
+25 isThere 1 false
+26
+28
+29 step forward 1
 EOR

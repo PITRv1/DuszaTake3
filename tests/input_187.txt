@@ -1,4 +1,81 @@
-1 1
->
-set r to 1 <> 2
-print r
+5 8
+.......#
+#.......
+...@...v
+....#...
+.#..@...
+if false
+else
+  if false
+    set f to isThere 2
+  else
+   set Total to 0 - 10
+  print 0
+  set c1 to 0
+  set go1 to c1 < 20
+  while go1
+   print c1
+   set flag to false and go1
+   turn by 3
+   set c2 to 0
+   set go2 to c2 < 5
+   while go2
+      print 2
+      set c2 to c2 + 1
+      set go2 to c2 < 5
+   set c1 to c1 + 1
+   set go1 to c1 < 20
+set a to 1 + 0
+set c3 to 0
+set go3 to c3 < 5
+while go3
+ if true
+   set c4 to 0
+   set go4 to c4 < 100
+   while go4
+     print c4
+     print 1
+     set n to c4 + 50
+     print 2
+     set c4 to c4 + 1
+     set go4 to c4 < 100
+ else
+   step forward 0
+   set c5 to 0
+   set go5 to c5 < 100
+   while go5
+     print 1
+     turn by 1
+     print 100
+     print 2
+     set c5 to c5 + 1
+     set go5 to c5 < 100
+ set c6 to 0
+ set go6 to c6 < 100
+ while go6
+    step forward 2
+    set a to c6 * c6
+    set c6 to c6 + 1
+    set go6 to c6 < 100
+ set q to isThere 9
+ print a
+ set c3 to c3 + 1
+ set go3 to c3 < 5
+set Done to true = go3
+step forward 1
+print Done
+set a to 100 * a
+step forward 1
+set q to isThere 9
+if Done
+  turn by 1
+  set Done to Done = go3
+  if go3
+     set f to go3 <> Done
+  else
+    print go3
+    set Done to isThere 0
+    print Done
+else
+  set Done to false
+print 7

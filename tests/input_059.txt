@@ -1,5 +1,6 @@
-1 5
->....
-step forward 2
-set x to isThere 1
-print x
+1 1
+>
+set a to 1
+if true
+  while a
+    print 1

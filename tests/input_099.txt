@@ -1,4 +1,15 @@
 1 1
 >
-set r to 0 < 1
-print r
+if true
+  print 1
+if false
+  print 2
+if true
+  print 3
+else
+  print 4
+if false
+  print 5
+else
+  print 6
+print 7

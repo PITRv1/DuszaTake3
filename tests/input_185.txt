@@ -1,4 +1,8 @@
-1 1
->
-set r to 1 <> false
-print r
+1 6
+...>.#
+set cnt to 0
+set flag to false
+print flag
+turn by 3
+set cnt to 2 * cnt
+set flag to flag <> false

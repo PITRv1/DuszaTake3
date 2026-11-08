@@ -1,4 +1,4 @@
-1 turn by 20
-2 isThere 1 true
-3 print true
+1
+2
+3 E_TYPE_MISMATCH
 EOR

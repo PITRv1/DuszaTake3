@@ -1,3 +1,6 @@
-1
-2 print 200
+1 step forward 2
+2 turn by 2
+3 step forward 1
+4 mine here
+5 print 1
 EOR

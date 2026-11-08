@@ -1,2 +1,16 @@
-1 E_BAD_OPERAND
+1
+2
+3
+4
+5
+8
+9
+10 print 99
+11 turn by 2
+12 isThere 1 false
+13
+15
+16 step forward 1
+17
+20
 EOR

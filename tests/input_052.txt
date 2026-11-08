@@ -1,5 +1,4 @@
-1 2
->@
-step forward 1
-mine here
-mine here
+1 1
+>
+set a to 2
+set x to a or true

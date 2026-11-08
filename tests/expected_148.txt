@@ -1,3 +1,11 @@
 1
-2 print true
+2
+3 turn by 0
+4 isThere 0 false
+5 isThere 2 false
+6
+10
+14
+15 turn by 5
+16 turn by true E_BAD_ARG
 EOR

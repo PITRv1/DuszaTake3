@@ -1,4 +1,11 @@
-1 1
->
-set r to false - true
-print r
+5 8
+@....#.@
+...@.>#.
+@#.@@.@@
+...@.@#.
+........
+set cnt to 0
+set flag to false
+step forward 1
+step forward 2
+print cnt

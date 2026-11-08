@@ -1,4 +1,9 @@
 1 1
 >
-set r to 7 = 3
-print r
+set i to 0
+set lim to 83 * 4
+set g to i < lim
+while g
+  set i to i + 1
+  set g to i < lim
+print i

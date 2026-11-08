@@ -1,3 +1,53 @@
 1
-2 print false
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27 print 0
+28 print 4
+29 print 8
+30 print 12
+31 print 16
+32 print 20
+33 print 24
+34 print 28
+35 print 32
+36 print 36
+37 print 40
+38 print 44
+39 print 48
+40 print 52
+41 print 56
+42 print 60
+43 print 64
+44 print 68
+45 print 72
+46 print 76
+47 print 80
+48 print 84
+49 print 88
+50 print 92
+51 print 96
+52 print 100
 EOR

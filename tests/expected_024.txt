@@ -1,3 +1,2 @@
-1 isThere 0 false
-2 print false
+1 turn by E_UNINITIALIZED
 EOR

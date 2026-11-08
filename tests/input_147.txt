@@ -1,4 +1,15 @@
-1 1
->
-set r to true <> false
-print r
+4 4
+....
+.#..
+..@.
+^...
+set a to isThere 0
+step forward 3
+turn by 3
+set b to isThere 0
+step forward 2
+turn by 3
+step forward 1
+mine here
+print a
+print b

@@ -1,2 +1,8 @@
-1 E_BAD_OPERAND
+1
+2
+3
+4
+5 isThere 2 false
+6
+10 mine here E_NO_GOLD
 EOR

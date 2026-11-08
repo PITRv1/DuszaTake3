@@ -1,4 +1,5 @@
 1 1
 >
-set x to isThere false
-print 8
+print 1
+set x to true + 1
+print 2

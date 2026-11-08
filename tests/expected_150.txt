@@ -1,3 +1,8 @@
 1
-2 print false
+2
+3
+4
+5
+6
+8 print 7
 EOR

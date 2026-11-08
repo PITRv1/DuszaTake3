@@ -1,4 +1,18 @@
-1 1
->
-set r to true or true
-print r
+4 3
+v#.
+.@.
+.@.
+@@@
+set count to 0
+set megy to true
+while megy
+  set arany to isThere 2
+  if arany
+    step forward 1
+    mine here
+    set count to count + 1
+  else
+    step forward 1
+  set fal to isThere 1
+  set megy to not fal
+print count

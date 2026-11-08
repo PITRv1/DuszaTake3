@@ -1,5 +1,4 @@
 1 1
 >
-turn by 8
-set x to isThere 1
-print x
+set x to 5
+set x to x = 5

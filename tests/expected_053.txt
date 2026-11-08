@@ -1,2 +1,5 @@
-1 step forward 1 E_BEDROCK_HIT
+1
+2
+3
+4 E_BAD_OPERAND
 EOR

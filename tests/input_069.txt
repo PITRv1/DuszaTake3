@@ -1,4 +1,4 @@
-1 1
->
-set x to 9
-print x
+1 4
+>...
+set w to false
+set a to isThere w

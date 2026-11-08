@@ -1,4 +1,16 @@
-1 1
->
-set r to 1 >= false
-print r
+5 7
+.#...#.
+#..###.
+#....#.
+.#.v...
+@...@.#
+step forward 1
+set a to 10 + 10
+set g to isThere 2
+if g
+    step forward 1
+    mine here
+    print 7
+set Total to 2
+print g
+print g

@@ -1,5 +1,4 @@
 1 1
->
-turn by 0
-set x to isThere 1
-print x
+v
+print 1
+print true

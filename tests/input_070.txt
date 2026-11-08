@@ -1,4 +1,6 @@
-1 1
->
-set x to 100
-print x
+1 4
+>...
+set a to true
+while a
+  set b to isThere 7
+  set a to false

@@ -1,4 +1,21 @@
-1 1
->
-set r to true <= 1
-print r
+2 3
+^..
+#@@
+set cnt to 0
+set flag to false
+set c1 to 0
+set go1 to c1 < 20
+while go1
+  turn by true
+  print cnt
+  set c1 to c1 + 1
+  set go1 to c1 < 20
+set cnt to c1 * 5
+set flag to true and flag
+set c2 to 0
+set go2 to c2 < 5
+while go2
+  print go1
+  set c2 to c2 + 1
+  set go2 to c2 < 5
+set b to 5

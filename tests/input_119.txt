@@ -1,4 +1,12 @@
 1 1
 >
-set r to 7 >= 3
-print r
+set a to true
+if a
+  print 1
+else
+  print 2
+set a to false
+if a
+  print 1
+else
+  print 2

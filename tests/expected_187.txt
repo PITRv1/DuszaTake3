@@ -1,3 +1,1001 @@
 1
-2 print true
-EOR
+2
+3
+5
+6
+7 print 0
+8
+9
+10
+11 print 0
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 1
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 2
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 3
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 4
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 5
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 6
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 7
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 8
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 9
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 10
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 11
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 12
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 13
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 14
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 15
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 16
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 17
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 18
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+11 print 19
+12
+13 turn by 3
+14
+15
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+17 print 2
+18
+19
+16
+20
+21
+10
+22
+23
+24
+25
+26
+27
+28
+29
+30 print 0
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 1
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 2
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 3
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 4
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 5
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 6
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 7
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 8
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 9
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 10
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 11
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 12
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 13
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 14
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 15
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 16
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 17
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 18
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 19
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 20
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 21
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 22
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 23
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 24
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 25
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 26
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 27
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 28
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 29
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 30
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 31
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 32
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 33
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 34
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 35
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 36
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 37
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 38
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 39
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 40
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 41
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 42
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 43
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 44
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 45
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 46
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 47
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 48
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 49
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 50
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 51
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 52
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 53
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 54
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 55
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 56
+31 print 1
+32
+33 print 2
+34
+35
+29
+30 print 57
+31 print 1
+32
+33 print 2
+INSTRUCTION_COUNT_LIMIT_EXCEEDED

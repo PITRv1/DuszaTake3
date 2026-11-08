@@ -1,3 +1,7 @@
 1
-2 print false
+2
+3 print 1
+6
+7 print 3
+8 print E_UNINITIALIZED
 EOR

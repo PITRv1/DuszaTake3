@@ -1,3 +1,5 @@
 1
-2 print 21
+2 turn by 4
+3 isThere 1 true
+4 print true
 EOR

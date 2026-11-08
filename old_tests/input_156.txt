@@ -1,0 +1,4 @@
+1 1
+>
+set r to true - 1
+print r

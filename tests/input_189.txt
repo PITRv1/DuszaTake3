@@ -1,4 +1,17 @@
-1 1
->
-set r to 1 and false
-print r
+4 9
+......@#.
+.##@.@@..
+.##..#...
+@##>.#.#.
+set cnt to 0
+set ok to isThere 0
+set g to isThere 2
+if g
+ step forward 1
+ mine here
+ set cnt to cnt + 1
+set g to isThere 2
+if g
+  step forward 1
+  mine here
+  set cnt to cnt + 1

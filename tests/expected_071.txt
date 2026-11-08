@@ -1,3 +1,2 @@
-1
-2 print true
+1 step forward 1 E_BEDROCK_HIT
 EOR

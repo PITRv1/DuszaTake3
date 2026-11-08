@@ -1,5 +1,34 @@
 1 1
 >
-turn by 4
-set x to isThere 1
-print x
+set t to true
+set f to false
+set r1 to t and t
+set r2 to t and f
+set r3 to f and t
+set r4 to f and f
+set r5 to t or t
+set r6 to t or f
+set r7 to f or t
+set r8 to f or f
+set r9 to t = t
+set r10 to t = f
+set r11 to t <> f
+set r12 to f <> f
+set r13 to not t
+set r14 to not f
+set r15 to not r13
+print r1
+print r2
+print r3
+print r4
+print r5
+print r6
+print r7
+print r8
+print r9
+print r10
+print r11
+print r12
+print r13
+print r14
+print r15

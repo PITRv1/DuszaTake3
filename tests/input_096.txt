@@ -1,4 +1,6 @@
 1 1
 >
-set r to 3 * 7
-print r
+set a to 3 + 1
+turn by a
+set b to isThere 1
+print b

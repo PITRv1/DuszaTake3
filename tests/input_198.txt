@@ -1,3 +1,43 @@
-1 1
->
-set x to true and missing
+9 7
+#@..@@.
+.....#.
+......#
+##.###.
+@@.#.#.
+.......
+..##...
+#@@^..#
+#.@@.@#
+set cnt to 0
+set flag to false
+set cnt to 10 * cnt
+set flag to isThere 2
+set c1 to 0
+set go1 to c1 < 8
+while go1
+  set c2 to 0
+  set go2 to c2 < 20
+  while go2
+      print c1
+      print c2
+      print flag
+      set g to isThere 2
+      if g
+        step forward 1
+        mine here
+        set cnt to cnt + 1
+      set c2 to c2 + 1
+      set go2 to c2 < 20
+  set cnt to 2 * 10
+  set flag to go1 or true
+  if go2
+   if flag
+      print 2
+      set cnt to 2 + cnt
+   else
+    set Done to isThere 1
+    print 3
+  set c1 to c1 + 1
+  set go1 to c1 < 8
+set b to cnt * 70
+set flag to not flag

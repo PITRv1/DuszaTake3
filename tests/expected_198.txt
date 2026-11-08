@@ -1,2 +1,1001 @@
-1 E_UNINITIALIZED
-EOR
+1
+2
+3
+4 isThere 2 false
+5
+6
+7
+8
+9
+10
+11 print 0
+12 print 0
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 1
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 2
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 3
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 4
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 5
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 6
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 7
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 8
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 9
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 10
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 11
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 12
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 13
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 14
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 15
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 16
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 17
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 18
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+11 print 0
+12 print 19
+13 print false
+14 isThere 2 false
+15
+19
+20
+10
+21
+22
+23
+30
+31
+7
+8
+9
+10
+11 print 1
+12 print 0
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 1
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 2
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 3
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 4
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 5
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 6
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 7
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 8
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 9
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 10
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 11
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 12
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 13
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 14
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 15
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 16
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 17
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 18
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 1
+12 print 19
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+21
+22
+23
+30
+31
+7
+8
+9
+10
+11 print 2
+12 print 0
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 1
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 2
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 3
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 4
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 5
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 6
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 7
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 8
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 9
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 10
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 11
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 12
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 13
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 14
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 15
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 16
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 17
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 18
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 2
+12 print 19
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+21
+22
+23
+30
+31
+7
+8
+9
+10
+11 print 3
+12 print 0
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 1
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 2
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 3
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 4
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 5
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 6
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 7
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 8
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 9
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 10
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 11
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 12
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 13
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 14
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 15
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 16
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 17
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 18
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 3
+12 print 19
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+21
+22
+23
+30
+31
+7
+8
+9
+10
+11 print 4
+12 print 0
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 1
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 2
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 3
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 4
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 5
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 6
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 7
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 8
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 9
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 10
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 11
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 12
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 13
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 14
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 15
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 16
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 17
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 18
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 4
+12 print 19
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+21
+22
+23
+30
+31
+7
+8
+9
+10
+11 print 5
+12 print 0
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 1
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 2
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 3
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 4
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 5
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 6
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 7
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 8
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 9
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 10
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 11
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 12
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 13
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 14
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 15
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 16
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+12 print 17
+13 print true
+14 isThere 2 false
+15
+19
+20
+10
+11 print 5
+INSTRUCTION_COUNT_LIMIT_EXCEEDED

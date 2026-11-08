@@ -1,4 +1,4 @@
-1 2
->.
-set x to isThere 1
-print x
+1 1
+>
+while x
+  print 1

@@ -1,2 +1,1001 @@
-1 E_BAD_OPERAND
-EOR
+1
+2 isThere 1 true
+3
+4 turn by 1
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+22
+23 print true
+24
+25 turn by 1
+26 print 3
+29
+30
+13
+14
+15
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+17 turn by 3
+18 turn by 3
+19
+20
+21
+16
+INSTRUCTION_COUNT_LIMIT_EXCEEDED

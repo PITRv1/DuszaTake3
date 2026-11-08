@@ -1,4 +1,5 @@
-1 1
->
-set a to true
-set a to 1
+1 2
+>#
+step forward 0
+turn by 0
+print 5

@@ -1,2 +1,7 @@
-1 E_BAD_OPERAND
+1
+2 isThere 0 true
+3 isThere 2 false
+4
+8 isThere 2 false
+9
 EOR

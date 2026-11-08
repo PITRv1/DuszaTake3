@@ -194,14 +194,23 @@
             <Grid ColumnDefinitions="Auto, *,Auto">
               <Image Source="avares://DuszaTake3/Assets/Images/OutputTab.png" Height="30" HorizontalAlignment="Left"></Image>
               <Label Grid.Column="1" Classes="textShadowWhite" Content="Output" VerticalContentAlignment="Center"></Label>
-              <Button Grid.Column="2" Command="{Binding HideOrShowMenuCommand}" CommandParameter="output">
-                <Panel>
-                  <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"
-                        IsVisible="{Binding OutputMenuVisibility}"/>
-                  <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"
-                        IsVisible="{Binding !OutputMenuVisibility}"/>
-                </Panel>
-              </Button>
+
+              <Grid Grid.Column="2" ColumnDefinitions="Auto, Auto">
+                <Button Margin="0,0,10,0" FontSize="12" Height="30" Content="Clear Output" Command="{Binding RunClearConsole}">
+                </Button>
+                
+
+                <Button Grid.Column="1" Command="{Binding HideOrShowMenuCommand}" CommandParameter="output">
+                  <Panel>
+                    <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"
+                          IsVisible="{Binding OutputMenuVisibility}"/>
+                    <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"
+                          IsVisible="{Binding !OutputMenuVisibility}"/>
+                  </Panel>
+                </Button>
+              </Grid>
+
+
             </Grid>
           </HeaderedContentControl.Header>
 

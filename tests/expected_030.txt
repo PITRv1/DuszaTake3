@@ -1,4 +1,2 @@
-1
-2 isThere 0 false
-3 print false
+1 E_UNINITIALIZED
 EOR

@@ -1,4 +1,6 @@
 1 1
 >
-set r to 7 > 3
-print r
+set a to true
+while a
+  print 1
+  set a to 5

@@ -1,3 +1,4 @@
-1
-2 print 0
+1 isThere 1 true
+2 print true
+3 step forward 1 E_BEDROCK_HIT
 EOR

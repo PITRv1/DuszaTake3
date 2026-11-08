@@ -1,4 +1,15 @@
-1 turn by 2
-2 isThere 1 true
-3 print true
+1
+2 print 7
+3
+4 print -3
+5
+6 print -21
+7
+8 print 10000
+9
+10 print -100
+11
+12 print 10000
+13
+14 print 0
 EOR

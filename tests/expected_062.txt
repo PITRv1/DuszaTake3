@@ -1,5 +1,2 @@
-1 step forward 1
-2 turn by 2
-3 isThere 2 false
-4 print false
+1 turn by true E_BAD_ARG
 EOR

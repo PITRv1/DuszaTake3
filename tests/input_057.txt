@@ -1,5 +1,5 @@
-1 5
->....
-step forward 0
-set x to isThere 1
-print x
+1 1
+>
+set n to 1
+while n
+  set n to n - 1

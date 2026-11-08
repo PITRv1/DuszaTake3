@@ -1,4 +1,33 @@
-1 1
->
-set r to false <= true
-print r
+8 12
+#.###.#..@.#
+@##.....#.#.
+..#.#.#....#
+..@....#....
+.#.#@.@.@@@.
+#.#.^.@@#...
+.@...##@@@.#
+.#.##..@@.##
+set cnt to 0
+print cnt
+turn by 3
+print cnt
+set k to cnt - 1
+set c1 to 0
+set go1 to c1 < 100
+while go1
+  step forward 1
+  print go1
+  set c1 to c1 + 1
+  set go1 to c1 < 100
+print undefinedVar
+set c2 to 0
+set go2 to c2 < 5
+while go2
+  set w to isThere 1
+  if w
+    turn by 3
+  else
+      step forward 1
+  step forward 3
+  set c2 to c2 + 1
+  set go2 to c2 < 5

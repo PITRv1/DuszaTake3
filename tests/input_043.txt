@@ -1,4 +1,5 @@
 1 1
 >
-turn by false
-print 9
+print 1
+set x to 1 >= true
+print 2

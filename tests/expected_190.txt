@@ -1,3 +1,31 @@
 1
-2 print false
+2 print 0
+3 isThere 2 false
+4
+8 turn by 3
+9 isThere 1 false
+10
+12
+13 step forward 1
+14
+19 isThere 1 true
+20
+21 turn by 1
+24
+52
+53
+54 isThere 2 true
+55
+56 step forward 1
+57 mine here
+58
+59
+60 print true
+61 isThere 2 false
+62
+66
+67 isThere 1 true
+68
+69 turn by 2
+72
 EOR

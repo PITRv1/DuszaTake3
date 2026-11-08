@@ -1,4 +1,2 @@
-1
-2 isThere 2 true
-3 print true
+1 E_UNINITIALIZED
 EOR

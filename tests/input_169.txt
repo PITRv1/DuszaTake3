@@ -1,4 +1,56 @@
-1 1
->
-set r to 1 <= false
-print r
+6 1
+.
+@
+#
+.
+.
+^
+set cnt to 0
+set flag to false
+turn by 4
+print flag
+set cnt to cnt * cnt
+set cnt to cnt
+set c1 to 0
+set go1 to c1 < 5
+while go1
+  set g to isThere 2
+  if g
+    step forward 1
+    mine here
+    set cnt to cnt + 1
+  turn by 1
+  print 7
+  set g to isThere 2
+  if g
+     step forward 1
+     mine here
+     set cnt to cnt + 1
+  set c1 to c1 + 1
+  set go1 to c1 < 5
+if true
+    print 100
+else
+   step forward 100
+   set flag to go1
+set cnt to cnt
+set f to true or go1
+if f
+   set c2 to 0
+   set go2 to c2 < 5
+   while go2
+     set w to isThere 1
+     if w
+         turn by 3
+     else
+        step forward 1
+     set c2 to c2 + 1
+     set go2 to c2 < 5
+   set g to isThere 2
+   if g
+    step forward 1
+    mine here
+    set cnt to cnt + 1
+else
+  step forward 1
+mine here
