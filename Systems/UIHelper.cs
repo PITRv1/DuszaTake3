@@ -7,6 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using DuszaTake3.ViewModels;
+using Microsoft.VisualBasic;
 
 namespace DuszaTake3;
 
@@ -468,7 +469,8 @@ public static class UIHelper
                     text = "null";
                 } else
                 {
-                    if (Global.compilerInstance.Keywords.Contains(setArg.Text))
+                    string[] nums = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"};
+                    if (Global.compilerInstance.Keywords.Contains(setArg.Text) || nums.ToList().Contains(setArg.Text[0].ToString()))
                     {
                         text = "ident";
                     }
