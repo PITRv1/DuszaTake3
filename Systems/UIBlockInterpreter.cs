@@ -58,16 +58,8 @@ public static class UIHelper
     {
         string[] codeLineArgs = codeLine.Trim().Split();
 
-        var codeBlock = new StackPanel
-        {
-            Background = CreateColorBrush("#7c8323"),
-            MinWidth = 250,
-            MinHeight = 50,
-            Margin = new Thickness(20, 10, 10, 10),
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left,
-            Orientation = Avalonia.Layout.Orientation.Horizontal,
-            Spacing = 5
-        };
+        var codeBlock = new StackPanel();
+        codeBlock.Classes.Add("CodeBlock");
 
         codeBlock.DoubleTapped += BlockClicked;
 
@@ -268,11 +260,7 @@ public static class UIHelper
     {
         var textBox = new TextBox
         {
-            PlaceholderText = "simpleval",
-            Text = text,
-            Background = CreateColorBrush(Colors.Black),
-            Foreground = CreateColorBrush(Colors.White),
-            Height = 30
+            Text = text
         };
 
         return textBox;
@@ -282,8 +270,7 @@ public static class UIHelper
     {
         var textBlock = new TextBlock
         {
-            Text = text,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+            Text = text
         };
 
         return textBlock;

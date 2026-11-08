@@ -43,25 +43,25 @@
                             HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
                 >
 
-                <Grid RowDefinitions="Auto, Auto, Auto">
+                <Grid RowDefinitions="Auto, Auto, Auto,Auto, Auto, Auto,Auto">
+                  <StackPanel Classes="CodeBlock MineBlock">
+                    <TextBlock Text="mine here"></TextBlock>
+                  </StackPanel>
 
-                  <Grid RowDefinitions="Auto, Auto">
-                    <Button Content="Command Blocks"></Button>
-                    <StackPanel Grid.Row="1">
-                    </StackPanel>
-                  </Grid>
+                  <StackPanel Grid.Row="1" Classes="CodeBlock StepBlock">
+                    <TextBlock Text="step forward"></TextBlock>
+                    <TextBox PlaceholderText="simpleval"></TextBox>
+                  </StackPanel>
 
-                  <Grid Grid.Row="1" RowDefinitions="Auto, Auto">
-                    <Button Content="Control Blocks"></Button>
-                    <StackPanel Grid.Row="1">
-                    </StackPanel>
-                  </Grid>
+                  <StackPanel Grid.Row="2" Classes="CodeBlock PrintBlock">
+                    <TextBlock Text="print"></TextBlock>
+                    <TextBox PlaceholderText="simpleval"></TextBox>
+                  </StackPanel>
 
-                  <Grid Grid.Row="2" RowDefinitions="Auto, Auto">
-                    <Button Content="Value Blocks"></Button>
-                    <StackPanel Grid.Row="1">
-                    </StackPanel>
-                  </Grid>
+                  <StackPanel Grid.Row="3" Classes="CodeBlock TurnBlock">
+                    <TextBlock Text="print"></TextBlock>
+                    <TextBox PlaceholderText="simpleval"></TextBox>
+                  </StackPanel>
 
                 </Grid>
               </ScrollViewer>
