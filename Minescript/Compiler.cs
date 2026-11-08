@@ -8,7 +8,6 @@ namespace Minescript
 {
     public class Compiler // even tho it's an interpreter but bruh
     {
-        public event Action<string> OnPrint;
         public event Action<List<List<char>>, HashSet<(int, int)>, int, Robot, Dictionary<string, M_Object>> OnMapChange;
         private void NotifyMapChange() => OnMapChange?.Invoke(_map.GetMap(), _map.GetExplored(), _goldMined, _robot, _variables);
         
@@ -47,10 +46,13 @@ namespace Minescript
         public bool ManualMode { get; private set; }
         public int CurrentLine { get; private set; } = -1;
         public bool Finished { get; private set; }
+        public string LastError { get; private set; }
         public IReadOnlyDictionary<string, M_Object> Variables => _variables;
 
         public void StartRun()
         {
+            LastError = null;
+            _logLines?.Clear();
             _run?.Dispose();
             _log?.Close();
             _variables.Clear(); _currLines = 0; _goldMined = 0; Finished = false; ManualMode = false;
@@ -108,23 +110,24 @@ namespace Minescript
             if (Finished) return;
             try
             {
-                if (_run.MoveNext()) { CurrentLine = _run.Current; NotifyMapChange(); return; }
-                _log.WriteLine("EOR");
+                if (_run.MoveNext()) CurrentLine = _run.Current;
+                else { WriteLog("EOR"); Finish(); }
             }
-            catch (LimitExceeded) { _log.WriteLine("INSTRUCTION_COUNT_LIMIT_EXCEEDED"); }
+            catch (LimitExceeded)
+            {
+                LastError = "INSTRUCTION_COUNT_LIMIT_EXCEEDED";
+                WriteLog(LastError); Finish();
+            }
             catch (MineScriptError e)
             {
-                _cur += " " + e.ErrorCode; EndLine(); _log.WriteLine("EOR");
+                LastError = e.ErrorCode.ToString();
+                _cur += " " + LastError; EndLine(); WriteLog("EOR"); Finish();
             }
-            catch (Exception)
+            catch (Exception ex)                     // a bug: don't invent log lines
             {
-                _cur += "Something went wrong"; EndLine();
-                _log.WriteLine("Something went wrong");
+                LastError = "INTERNAL: " + ex.Message; Finish();
             }
-            Finished = true;
-            CurrentLine = -1;
-            _log.Close();
-            NotifyMapChange();
+            NotifyMapChange();                       // outside the try
         }
         
         private void AbortRun()
@@ -159,6 +162,13 @@ namespace Minescript
             NotifyMapChange();
         }
         
+        public void ManualIsThere(string token)
+        {
+            AbortRun();
+            EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(IsThere(token).ToString());
+            NotifyMapChange();
+        }
+        
         public void ManualMine()
         {
             AbortRun();
@@ -185,7 +195,13 @@ namespace Minescript
             _currLines++;
             _cur = (pc + 1).ToString();
         }
-        private void EndLine() { _logLines.Add(_cur); _log.WriteLine(_cur); }
+        private void Finish() { 
+            Finished = true;
+            CurrentLine = -1; 
+            _log?.Close();
+        }
+        private void WriteLog(string s) { _logLines.Add(s); _log.WriteLine(s); }
+        private void EndLine() => WriteLog(_cur);
         public Compiler(string inputPath, string outputPath)
         {
             _inputPath = inputPath;
@@ -321,7 +337,6 @@ namespace Minescript
             string s = v.ToString().ToLower();
             Console.WriteLine(s);
             EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(s);
-            OnPrint?.Invoke(s);
             LogAdd(s);
         }
         
