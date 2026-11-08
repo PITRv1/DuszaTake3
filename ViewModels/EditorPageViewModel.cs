@@ -223,7 +223,7 @@ public partial class EditorPageViewModel : ViewModelBase
         PushLogMessage("Loaded program into compiler");
 
         while (!compiler.Finished) {
-            PushLogMessage("Running next step");
+            if (!compiler.Finished) PushLogMessage("Running next step"); // race condition sussy baaka
             compiler.Step();
             TraceOutput();
             await Task.Delay(SlowRunEnabled ? StepSpeed : 50, default);

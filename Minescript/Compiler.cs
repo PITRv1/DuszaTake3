@@ -33,7 +33,7 @@ namespace Minescript
         
         public IReadOnlyList<string> LogLines => _logLines;
         public Robot GetRobot() => _robot;
-        private string[] _keywords = new [] // for the next stage of the comp if we actually go through
+        private readonly HashSet<string> _keywords = new () // for the next stage of the comp if we actually go through
         {
             "+", "-", "*",                   // arithmetics
             "<", "<=", ">", ">=", "=", "!=", // comparison
@@ -41,6 +41,8 @@ namespace Minescript
             "if", "then", "else",            // if
             "while"                          // loop
         };
+        
+        public HashSet<string> Keywords => _keywords;
         
         
         public bool ManualMode { get; private set; }
