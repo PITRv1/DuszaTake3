@@ -42,7 +42,14 @@
           <Grid ColumnDefinitions="Auto, *, Auto" HorizontalAlignment="Stretch">
             <Image Source="avares://DuszaTake3/Assets/Images/BlockTab.png" Height="30"></Image>
             <Label Grid.Column="1" Classes="textShadowWhite" Content="Blocks" IsVisible="{Binding BlockMenuVisibility}" VerticalContentAlignment="Center" />
-            <Button Grid.Column="2" Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"/>
+            <Button Grid.Column="2" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right">
+              <Panel>
+                <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"
+                      IsVisible="{Binding BlockMenuVisibility}"/>
+                <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"
+                      IsVisible="{Binding !BlockMenuVisibility}"/>
+              </Panel>
+            </Button>
           </Grid>
         </HeaderedContentControl.Header>
 
@@ -115,7 +122,7 @@
         <Border Height="1" VerticalAlignment="Top" Background="#80FFFFFF" IsHitTestVisible="False" CornerRadius="5" Margin="0 1 0 0" />
         
         <Border BorderBrush="Gray" BorderThickness="1" Padding="5,5,5,5" ClipToBounds="True">
-          <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, *" ColumnSpacing="10"
+          <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, *" ColumnSpacing="10"
                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch" 
             >
 
@@ -132,23 +139,26 @@
               </StackPanel>
             </Button>
 
+            <ContentControl Grid.Column="2" Theme="{StaticResource SplitSeparator}"/>
 
-            <Button Grid.Column="2" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}">
+            <Button Grid.Column="3" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}">
               <StackPanel Orientation="Horizontal">
                 <Image Source="avares://DuszaTake3/Assets/Images/Run.png" Height="30"/>
                 <Label Content="Run Program" VerticalAlignment="Center"></Label>
               </StackPanel>  
             </Button>
-            <CheckBox Grid.Column="3" Content="Slow run, no tracing"></CheckBox>
+            <CheckBox Grid.Column="4" Content="Slow run, no tracing"></CheckBox>
             
+            <ContentControl Grid.Column="5" Theme="{StaticResource SplitSeparator}"/>
+
             
-            <Button Grid.Column="4">
+            <Button Grid.Column="6">
               <StackPanel Orientation="Horizontal">
                 <Image Source="avares://DuszaTake3/Assets/Images/FullFolder.png" Height="30"></Image>
                 <Label Content="Show Output" VerticalAlignment="Center"></Label>
               </StackPanel>
             </Button>
-            <Label Grid.Column="5" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
+            <Label Grid.Column="7" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
 
           </Grid>
         </Border>
@@ -174,7 +184,14 @@
             <Grid ColumnDefinitions="Auto, *,Auto">
               <Image Source="avares://DuszaTake3/Assets/Images/OutputTab.png" Height="30" HorizontalAlignment="Left"></Image>
               <Label Grid.Column="1" Classes="textShadowWhite" Content="Output" VerticalContentAlignment="Center"></Label>
-              <Button Grid.Column="2" Content="H/S" Command="{Binding HideOrShowMenuCommand}" CommandParameter="output"></Button>
+              <Button Grid.Column="2" Command="{Binding HideOrShowMenuCommand}" CommandParameter="output">
+                <Panel>
+                  <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"
+                        IsVisible="{Binding OutputMenuVisibility}"/>
+                  <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"
+                        IsVisible="{Binding !OutputMenuVisibility}"/>
+                </Panel>
+              </Button>
             </Grid>
           </HeaderedContentControl.Header>
 
@@ -205,9 +222,17 @@
                 <Grid ColumnDefinitions="Auto,*,Auto">
                     <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"></Image>
                     <Label Grid.Column="1" Classes="textShadowWhite" Content="Robot" IsVisible="{Binding RobotMenuVisibility}" VerticalContentAlignment="Center"/>
-                    <Button Grid.Column="2" Content="H/S"
+                    <Button Grid.Column="2"
                             Command="{Binding HideOrShowMenuCommand}"
-                            CommandParameter="robot"/>
+                            CommandParameter="robot">
+                          
+                            <Panel>
+                              <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"
+                                    IsVisible="{Binding RobotMenuVisibility}"/>
+                              <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"
+                                    IsVisible="{Binding !RobotMenuVisibility}"/>
+                            </Panel>
+                          </Button>
                 </Grid>
             </HeaderedContentControl.Header>
 
@@ -251,7 +276,7 @@
                 <Border x:Name="robotControlPanel"
                         IsVisible="False"
                         Grid.Row="1"
-                        Background="{DynamicResource mapBackgrGradinet}"
+                        Background="{DynamicResource controlBackgrGradient}"
                         BorderBrush="Gray"
                         BorderThickness="0,0,0,1"
                         Padding="10,5,10,5">
@@ -264,24 +289,26 @@
                   </Border.Effect>
                   
 
-                  <Grid RowDefinitions="1*,1*,1*,1*" Height="300">
+                  <Grid RowDefinitions="*,*,*" Height="200">
                     <Grid ColumnDefinitions="*,*">
-                      <Button x:Name="checkBtn" Click="Check_Button_Click" Content="Check in front" HorizontalAlignment="Center"/>
-                      <NumericUpDown x:Name="checkType" Classes="numInput" Minimum="0" Maximum="2" Grid.Column="1" Margin="0,0,10,0" HorizontalAlignment="Center"/>
+                      <Button Classes="cntBtns" x:Name="checkBtn" Click="Check_Button_Click" Content="Check in front"/>
+                      <NumericUpDown x:Name="checkType" Classes="numInput" Minimum="0" Maximum="2" Value="0" ValueChanged="Num_ValueChanged"
+                                    Grid.Column="1" Margin="0,0,10,0" HorizontalAlignment="Center"/>
                     </Grid>
-                    
-                    <Button Grid.Row="1" x:Name="mineBtn" Click="Mine_Button_Click" Content="Mine" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
-                    
-                    <Grid Grid.Row="2" ColumnDefinitions="*,*">
-                        <Button Grid.Column="0" x:Name="turnBtn" Click="Turn_Button_Click" Content="Turn" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
-                        <Button Grid.Column="1" x:Name="moveBtn" Click="Move_Button_Click" Content="Move" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>                  
+
+                    <Button Classes="cntBtns" Grid.Row="1" x:Name="mineBtn" Click="Mine_Button_Click" Content="Mine"/>
+
+                    <Grid Grid.Row="2" RowDefinitions="*,Auto" ColumnDefinitions="*,*">
+                      <Button Classes="cntBtns" Grid.Column="0" Margin="0,0,5,0"
+                              x:Name="turnBtn" Click="Turn_Button_Click" Content="Turn"/>
+                      <Button Classes="cntBtns" Grid.Column="1" Margin="5,0,0,0"
+                              x:Name="moveBtn" Click="Move_Button_Click" Content="Move"/>
+
+                      <NumericUpDown Grid.Row="1" Grid.Column="0" x:Name="turnAmount" Classes="numInput" ValueChanged="Num_ValueChanged"
+                                    Minimum="1" Maximum="3" Value="1" Margin="0,0,10,0" HorizontalAlignment="Center"/>
+                      <NumericUpDown Grid.Row="1" Grid.Column="1" x:Name="moveAmount" Classes="numInput" ValueChanged="Num_ValueChanged"
+                                    Minimum="1" Maximum="14" Value="1" Margin="10,0,0,0" HorizontalAlignment="Center"/>
                     </Grid>
-                    
-                    <Grid Grid.Row="3" ColumnDefinitions="*,*" Margin="20,0,20,0">
-                        <NumericUpDown x:Name="turnAmount" Classes="numInput" Minimum="1" Maximum="3" Grid.Column="0" Margin="0,0,10,0" HorizontalAlignment="Center"/>
-                        <NumericUpDown x:Name="moveAmount" Classes="numInput" Grid.Column="1" Margin="10,0,0,0" HorizontalAlignment="Center"/>                  
-                    </Grid>
-                    
                   </Grid>
                 </Border>   
               </Grid>

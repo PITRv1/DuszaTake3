@@ -53,6 +53,24 @@
             <GradientStop Offset="1.0"  Color="#4EFFFFFF"/>
         </LinearGradientBrush>
 
+        <LinearGradientBrush x:Key="GlassEffectBlueGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.0"  Color="#c5f1f7"/>
+            <GradientStop Offset="0.45"  Color="#6992b6"/>
+
+            <GradientStop Offset="0.52"  Color="#19436f"/>
+            <GradientStop Offset="0.75"  Color="#32c6d7"/>
+
+            <GradientStop Offset="1.0"  Color="#accbd0"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="GlassEffectGradientDark" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.0"  Color="#1AFFFFFF"/>
+            <GradientStop Offset="0.45" Color="#0DFFFFFF"/>
+
+            <GradientStop Offset="0.52" Color="#59000000"/>
+            <GradientStop Offset="1.0"  Color="#26FFFFFF"/>
+        </LinearGradientBrush>
+
         <LinearGradientBrush x:Key="LeftRightDarkToLight" StartPoint="0%,50%" EndPoint="100%,50%">
                 <GradientStop Offset="0.0"  Color="#550F32BD"/>
                 <GradientStop Offset="1.0"  Color="#1A4DD7E9"/>
@@ -78,6 +96,38 @@
 
             <GradientStop Offset="1" Color="#882C2C2C"/>
         </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="controlBackgrGradient" StartPoint="50%,0%" EndPoint="50%,100%">
+            <GradientStop Offset="0" Color="#6293ca"/>
+            <GradientStop Offset="0.1" Color="#78a1d0"/>
+            <GradientStop Offset="0.5" Color="#5076A1"/>
+            <GradientStop Offset="0.9" Color="#78a1d0"/>
+            <GradientStop Offset="1" Color="#6293ca"/>
+
+
+        </LinearGradientBrush>
+
+        <ConicGradientBrush x:Key="BrushedMetal" Center="50%,50%" Angle="20">
+            <GradientStop Offset="0.000" Color="#F2F2F2"/>
+            <GradientStop Offset="0.045" Color="#B8B8B8"/>
+            <GradientStop Offset="0.100" Color="#8F8F8F"/>
+            <GradientStop Offset="0.150" Color="#D6D6D6"/>
+            <GradientStop Offset="0.205" Color="#E9E9E9"/>
+            <GradientStop Offset="0.250" Color="#A4A4A4"/>
+            <GradientStop Offset="0.310" Color="#7E7E7E"/>
+            <GradientStop Offset="0.375" Color="#C8C8C8"/>
+            <GradientStop Offset="0.440" Color="#DEDEDE"/>
+            <GradientStop Offset="0.500" Color="#F2F2F2"/>
+            <GradientStop Offset="0.545" Color="#B8B8B8"/>
+            <GradientStop Offset="0.600" Color="#8F8F8F"/>
+            <GradientStop Offset="0.650" Color="#D6D6D6"/>
+            <GradientStop Offset="0.705" Color="#E9E9E9"/>
+            <GradientStop Offset="0.750" Color="#A4A4A4"/>
+            <GradientStop Offset="0.810" Color="#7E7E7E"/>
+            <GradientStop Offset="0.875" Color="#C8C8C8"/>
+            <GradientStop Offset="0.940" Color="#DEDEDE"/>
+            <GradientStop Offset="1.000" Color="#F2F2F2"/>
+        </ConicGradientBrush>
 
 
         <ControlTheme x:Key="AeroPanel" TargetType="HeaderedContentControl">
@@ -230,6 +280,74 @@
         </Style>
     </ControlTheme>
 
+
+    <ControlTheme x:Key="VistaButtonSpinner" TargetType="ButtonSpinner">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="*,Auto">
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                    <Grid Grid.Column="1" Width="16" RowDefinitions="*,*">
+                        <RepeatButton Name="PART_IncreaseButton" Classes="vistaSpin"
+                                    Focusable="False">
+                            <Path Data="M 0,3 L 3,0 L 6,3 Z" Fill="#404040"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </RepeatButton>
+                        <RepeatButton Name="PART_DecreaseButton" Grid.Row="1" Classes="vistaSpin"
+                                    Focusable="False">
+                            <Path Data="M 0,0 L 3,3 L 6,0 Z" Fill="#404040"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </RepeatButton>
+                    </Grid>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="VistaNumeric" TargetType="NumericUpDown">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderBrush" Value="#ABADB3"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Frame"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    ClipToBounds="True">
+                    <ButtonSpinner Name="PART_Spinner"
+                                Theme="{StaticResource VistaButtonSpinner}"
+                                AllowSpin="{TemplateBinding AllowSpin}"
+                                ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}"
+                                ButtonSpinnerLocation="Right">
+                        <TextBox Name="PART_TextBox"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                Foreground="{TemplateBinding Foreground}"
+                                Padding="4,0"
+                                VerticalContentAlignment="Center"
+                                Text="{TemplateBinding Text}"
+                                AcceptsReturn="False"
+                                IsReadOnly="{TemplateBinding IsReadOnly}"/>
+                    </ButtonSpinner>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover /template/ Border#Frame">
+            <Setter Property="BorderBrush" Value="#5794BF"/>
+        </Style>
+        <Style Selector="^:focus-within /template/ Border#Frame">
+            <Setter Property="BorderBrush" Value="#3C7FB1"/>
+        </Style>
+        <Style Selector="^:disabled /template/ Border#Frame">
+            <Setter Property="Opacity" Value="0.6"/>
+        </Style>
+    </ControlTheme>
 
     </Application.Resources>
 

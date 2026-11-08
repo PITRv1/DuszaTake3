@@ -114,14 +114,11 @@
     </Style>
 
     <Style Selector="NumericUpDown.numInput">
+        <Setter Property="Theme" Value="{StaticResource VistaNumeric}"/>
         <Setter Property="ClipValueToMinMax" Value="True"/>
-        <Setter Property="Minimum" Value="1"/>
-        <Setter Property="Maximum" Value="15"/>
         <Setter Property="Increment" Value="1"/>
         <Setter Property="FormatString" Value="0"/>
-        <Setter Property="Value" Value="1"/>
         <Setter Property="Width" Value="150"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="MaxHeight" Value="30"/>
     </Style>
 
@@ -161,6 +158,59 @@
     <Style Selector="CheckBox">
         <Setter Property="Theme" Value="{StaticResource VistaCheckBox}"/>
     </Style>
+
+    <Style Selector="RepeatButton.vistaSpin">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="BorderThickness" Value="1,0,0,0"/>
+        <Setter Property="BorderBrush" Value="#ABADB3"/>
+        <Setter Property="CornerRadius" Value="0"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"   Color="#F2F2F2"/>
+                <GradientStop Offset="0.5" Color="#EBEBEB"/>
+                <GradientStop Offset="0.5" Color="#DDDDDD"/>
+                <GradientStop Offset="1"   Color="#CFCFCF"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+    <Style Selector="RepeatButton.vistaSpin:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"   Color="#EAF6FD"/>
+                <GradientStop Offset="0.5" Color="#D9F0FC"/>
+                <GradientStop Offset="0.5" Color="#BEE6FD"/>
+                <GradientStop Offset="1"   Color="#A7D9F5"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+    <Style Selector="RepeatButton.vistaSpin:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#98D1EF"/>
+    </Style>
+
+    <Style Selector="NumericUpDown TextBox:focus /template/ Border"><Setter Property="BorderThickness" Value="0"/></Style>
     
+
+    <Style Selector="Button.cntBtns">
+        <Setter Property="BorderBrush" Value="#EBEBEB"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="7"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Height" Value="32"/>
+    </Style>
+
+    <Style Selector="Button.cntBtns:pointerover">
+        <Setter Property="Background" Value="#4F98D0EF"/>
+        <Setter Property="BorderBrush" Value="#EBEBEB"/>
+        <Setter Property="BorderThickness" Value="1"/>
+
+    </Style>
+
+
 </Styles>
 

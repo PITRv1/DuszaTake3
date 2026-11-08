@@ -349,4 +349,10 @@ public partial class EditorPage : UserControl
     {
         resetManualProtection();
     }
+
+    private void Num_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
+{
+    if (sender is NumericUpDown n && n.Value is null)
+        n.Value = n.Minimum;
+}
 }
