@@ -153,7 +153,14 @@ public static class UIHelper
                 return codeBlock;
 
             case "else":
-                codeBlock.Children.Add(CreateTextBlock("else"));
+                var elseStackPanel = new StackPanel
+                {
+                    Orientation = Avalonia.Layout.Orientation.Horizontal,
+                    Spacing = 10
+                };
+
+                elseStackPanel.Children.Add(CreateTextBlock("else"));
+                codeBlock.Children.Add(elseStackPanel);
 
                 return codeBlock;
             case "while":
