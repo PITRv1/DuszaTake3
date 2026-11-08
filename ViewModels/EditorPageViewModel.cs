@@ -62,8 +62,9 @@ public partial class EditorPageViewModel : ViewModelBase
     public ObservableCollection<StackPanel> CodeLines {get; set;} = new();
 
     private List<string>? blockCodeAsList = null;
-    private List<string> loadedOutput = new();
-
+    // private List<string> loadedOutput = new();
+    private int loadedOutputCount = 0;
+    private void SyncLogPosition() => loadedOutputCount = Global.compilerInstance?.LogLines.ToList().Count ?? 0;
     private int interpreterCurrentLine = -1;
 
     public static EditorPageViewModel? editorPageViewModelInstance;
@@ -126,8 +127,9 @@ public partial class EditorPageViewModel : ViewModelBase
 
         var data = Global.compilerInstance.LogLines.ToList();
 
-        for (int i = loadedOutput.Count; i < data.Count; i++)
+        for (int i = loadedOutputCount; i < data.Count; i++)
         {
+            loadedOutputCount = i + 1;
             if (data[i] == "EOR" || string.IsNullOrEmpty(data[i]))
             {
                 continue;
@@ -151,8 +153,6 @@ public partial class EditorPageViewModel : ViewModelBase
             {
                 ShowError(lineNumber, lastElement);
             }
-
-            loadedOutput.Add(data[i]);
         }
     }
 
@@ -196,7 +196,9 @@ public partial class EditorPageViewModel : ViewModelBase
             CodeLines.Last().Children.Add(errorBlock);
         } else
         {
-            CodeLines[index].Children.Add(errorBlock);
+            if (Global.compilerInstance == null) return;
+
+            CodeLines[index-1].Children.Add(errorBlock);
         }
     }
 
@@ -219,6 +221,7 @@ public partial class EditorPageViewModel : ViewModelBase
 
         compiler.LoadLines(blockCodeAsList);
         compiler.StartRun();
+        SyncLogPosition();
 
         PushLogMessage("Loaded program into compiler");
 
@@ -232,7 +235,7 @@ public partial class EditorPageViewModel : ViewModelBase
         blockCodeAsList = null;
         interpreterCurrentLine = -1;
 
-        loadedOutput.Clear();
+        loadedOutputCount = 0;
         PushLogMessage("Automatic run finished");
     }
 
@@ -247,7 +250,7 @@ public partial class EditorPageViewModel : ViewModelBase
 
         if (blockCodeAsList == null)
         {
-            loadedOutput.Clear();
+            loadedOutputCount = 0;
             blockCodeAsList = null;
             interpreterCurrentLine = -1;
             ResetCurrentLineColor();
@@ -260,6 +263,7 @@ public partial class EditorPageViewModel : ViewModelBase
             LoadCodeToTextView();
             compiler.LoadLines(blockCodeAsList);
             compiler.StartRun();
+            SyncLogPosition();
         }
 
         if (!compiler.Finished)
@@ -270,7 +274,7 @@ public partial class EditorPageViewModel : ViewModelBase
         }
 
         PushLogMessage("Program finished");
-        loadedOutput.Clear();
+        loadedOutputCount = 0;
         blockCodeAsList = null;
         interpreterCurrentLine = -1;
     }
@@ -328,10 +332,9 @@ public partial class EditorPageViewModel : ViewModelBase
     private const int MaxNesting = 3;
     private static readonly string[] ControlClasses = { "IfBlock", "ElseBlock", "WhileBlock" };
 
-    private static bool IsControlBlock(StackPanel panel) =>
-        ControlClasses.Any(c => panel.Classes.Contains(c));
+    private static bool IsControlBlock(StackPanel panel) => ControlClasses.Any(c => panel.Classes.Contains(c));
 
-    // Control blocks from this element up through all its ancestors (including itself)
+
     private static int DepthAbove(StyledElement? element)
     {
         int depth = 0;
@@ -343,7 +346,7 @@ public partial class EditorPageViewModel : ViewModelBase
         return depth;
     }
 
-    // Deepest chain of control blocks inside this block (including itself)
+
     private static int DepthBelow(StackPanel block)
     {
         int deepestChild = block.Children
@@ -547,6 +550,15 @@ public partial class EditorPageViewModel : ViewModelBase
         if (yesOrNo == "yes") {
             CodeViewVisibility = true;
             BlockViewVisibility = false;
+
+            blockCodeAsList?.Clear();
+
+            var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList())).Trim();
+            blockCodeAsList = blockCodeAsString.Split("\n").ToList();
+
+            LoadCodeToTextView();
+            SyncLogPosition();
+            interpreterCurrentLine = -1;
         }
         else {
             CodeViewVisibility = false;
