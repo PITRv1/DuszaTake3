@@ -5,6 +5,7 @@ using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
@@ -63,7 +64,7 @@ public partial class EditorPageViewModel : ViewModelBase
     private List<string>? blockCodeAsList = null;
     private List<string> loadedOutput = new();
 
-    private int interpreterCurrentLine = 0;
+    private int interpreterCurrentLine = -1;
 
     public static EditorPageViewModel? editorPageViewModelInstance;
     public EditorPageViewModel()
@@ -118,28 +119,64 @@ public partial class EditorPageViewModel : ViewModelBase
 
     private void TraceOutput()
     {
-        var outputFilePath = Path.Join(Global.globalOutputPath);
+        if (Global.compilerInstance == null) return;
 
-        if (!File.Exists(outputFilePath)) return;
+        CodeViewVisibility = true;
+        BlockViewVisibility = false;
 
-        var data = File.ReadAllLines(outputFilePath);
+        var data = Global.compilerInstance.LogLines.ToList();
 
-        for (int i = loadedOutput.Count; i < data.Length; i++)
+        for (int i = loadedOutput.Count; i < data.Count; i++)
         {
-            Console.WriteLine(i);
+            if (data[i] == "EOR" || string.IsNullOrEmpty(data[i]))
+            {
+                continue;
+            }
 
             string[] lineArgs = data[i].Split();
 
             string lastElement = lineArgs[lineArgs.Length-1];
 
-            if (lastElement.StartsWith("E"))
+            if (data[i].StartsWith("L"))
             {
-                ShowError(i, lastElement);
-                Console.WriteLine("Show error");
+                ShowError(CodeLines.Count-1, lastElement);
+                continue;
+            }
+
+            int lineNumber = int.Parse(lineArgs[0]);
+
+            ShowCurrentLine(lineNumber);
+
+            if (lastElement.StartsWith("E_"))
+            {
+                ShowError(lineNumber, lastElement);
             }
 
             loadedOutput.Add(data[i]);
         }
+    }
+
+    private void ShowCurrentLine(int index)
+    {
+        try
+        {
+            if (blockCodeAsList == null)return;
+
+            if (interpreterCurrentLine > -1 || index >= CodeLines.Count)
+            {
+                CodeLines[interpreterCurrentLine].Background = UIHelper.CreateColorBrush(Colors.Transparent);
+            }
+
+            CodeLines[index-1].Background = UIHelper.CreateColorBrush("#99ffcc");
+            interpreterCurrentLine = index-1;
+        } catch(Exception) {};
+    }
+
+    private void ResetCurrentLineColor()
+    {
+        if (interpreterCurrentLine == -1) return;
+        CodeLines[interpreterCurrentLine].Background = UIHelper.CreateColorBrush(Colors.Transparent);
+        
     }
 
     private void ShowError(int index, string message)
@@ -154,7 +191,13 @@ public partial class EditorPageViewModel : ViewModelBase
             Background = UIHelper.CreateColorBrush(Colors.Red)
         };
 
-        CodeLines[index].Children.Add(errorBlock);
+        if (index >= CodeLines.Count)
+        {
+            CodeLines.Last().Children.Add(errorBlock);
+        } else
+        {
+            CodeLines[index].Children.Add(errorBlock);
+        }
     }
 
     [RelayCommand]
@@ -165,7 +208,7 @@ public partial class EditorPageViewModel : ViewModelBase
         PushLogMessage("Automatic run started");
         if (SlowRunEnabled) PushLogMessage("Set running speed to "+StepSpeed.ToString()+"ms");
 
-        var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList()));
+        var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList())).Trim();
         blockCodeAsList = blockCodeAsString.Split("\n").ToList();
 
         LoadCodeToTextView();
@@ -187,6 +230,9 @@ public partial class EditorPageViewModel : ViewModelBase
         }
 
         blockCodeAsList = null;
+        interpreterCurrentLine = -1;
+
+        loadedOutput.Clear();
         PushLogMessage("Automatic run finished");
     }
 
@@ -201,13 +247,17 @@ public partial class EditorPageViewModel : ViewModelBase
 
         if (blockCodeAsList == null)
         {
+            loadedOutput.Clear();
+            blockCodeAsList = null;
+            interpreterCurrentLine = -1;
+            ResetCurrentLineColor();
+
             PushLogMessage("Loading code into compiler");
 
-            var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList()));
+            var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList())).Trim();
             blockCodeAsList = blockCodeAsString.Split("\n").ToList();
 
             LoadCodeToTextView();
-
             compiler.LoadLines(blockCodeAsList);
             compiler.StartRun();
         }
@@ -220,8 +270,9 @@ public partial class EditorPageViewModel : ViewModelBase
         }
 
         PushLogMessage("Program finished");
-
+        loadedOutput.Clear();
         blockCodeAsList = null;
+        interpreterCurrentLine = -1;
     }
 
 
@@ -274,6 +325,38 @@ public partial class EditorPageViewModel : ViewModelBase
         
     }
 
+    private const int MaxNesting = 3;
+    private static readonly string[] ControlClasses = { "IfBlock", "ElseBlock", "WhileBlock" };
+
+    private static bool IsControlBlock(StackPanel panel) =>
+        ControlClasses.Any(c => panel.Classes.Contains(c));
+
+    // Control blocks from this element up through all its ancestors (including itself)
+    private static int DepthAbove(StyledElement? element)
+    {
+        int depth = 0;
+        while (element != null)
+        {
+            if (element is StackPanel sp && IsControlBlock(sp)) depth++;
+            element = element.Parent;
+        }
+        return depth;
+    }
+
+    // Deepest chain of control blocks inside this block (including itself)
+    private static int DepthBelow(StackPanel block)
+    {
+        int deepestChild = block.Children
+            .OfType<StackPanel>()
+            .Select(DepthBelow)
+            .DefaultIfEmpty(0)
+            .Max();
+
+        return deepestChild + (IsControlBlock(block) ? 1 : 0);
+    }
+
+    private static bool CanNestInto(StackPanel target, StackPanel block) => DepthAbove(target) + DepthBelow(block) <= MaxNesting;
+
     [RelayCommand]
     private void MoveUpSelectedBlock()
     {
@@ -298,12 +381,12 @@ public partial class EditorPageViewModel : ViewModelBase
                     if (parentIndex != 0)
                     {
                         var elementAboveParentAsPanel = (StackPanel)grandParentAsPanel.Children.ElementAt(parentIndex-1);
-                        if (elementAboveParentAsPanel.Classes.Contains("IfBlock"))
+                        if (elementAboveParentAsPanel.Classes.Contains("IfBlock")
+                            && CanNestInto(elementAboveParentAsPanel, selectedBlock))
                         {
                             parent.Children.Remove(selectedBlock);
                             elementAboveParentAsPanel.Children.Add(selectedBlock);
 
-                            
                             return;
                         }
                     }
@@ -325,7 +408,8 @@ public partial class EditorPageViewModel : ViewModelBase
             if (elementAbove is StackPanel)
             {
                 var elementAboveAsPanel = (StackPanel)elementAbove;
-                if (!elementAboveAsPanel.Classes.Contains("FixNoChild"))
+                if (!elementAboveAsPanel.Classes.Contains("FixNoChild")
+                    && CanNestInto(elementAboveAsPanel, selectedBlock))
                 {
                     parent.Children.Remove(selectedBlock);
                     elementAboveAsPanel.Children.Add(selectedBlock);
@@ -344,7 +428,8 @@ public partial class EditorPageViewModel : ViewModelBase
             var elementAbove = CodeBlocks.ElementAt(currentIndex-1);
             if (elementAbove is StackPanel)
             {
-                if (!elementAbove.Classes.Contains("FixNoChild"))
+                if (!elementAbove.Classes.Contains("FixNoChild")
+                    && CanNestInto(elementAbove, selectedBlock))
                 {
                     CodeBlocks.Remove(selectedBlock);
                     elementAbove.Children.Add(selectedBlock);
@@ -372,8 +457,6 @@ public partial class EditorPageViewModel : ViewModelBase
             var parent = (StackPanel)selectedBlock.Parent;
             int currentIndex = parent.Children.IndexOf(selectedBlock);
 
-
-            //  || (currentIndex == 1 && parent.Classes.Contains("FixFirstChild"))
             if (currentIndex == parent.Children.Count-1)
             {
                 var grandParent = parent.Parent;
@@ -385,7 +468,8 @@ public partial class EditorPageViewModel : ViewModelBase
                     if (parentIndex != grandParentAsPanel.Children.Count-1)
                     {
                         var elementBelowParentAsPanel = (StackPanel)grandParentAsPanel.Children.ElementAt(parentIndex+1);
-                        if (elementBelowParentAsPanel.Classes.Contains("ElseBlock"))
+                        if (elementBelowParentAsPanel.Classes.Contains("ElseBlock")
+                            && CanNestInto(elementBelowParentAsPanel, selectedBlock))
                         {
                             parent.Children.Remove(selectedBlock);
                             elementBelowParentAsPanel.Children.Insert(1, selectedBlock);
@@ -411,7 +495,8 @@ public partial class EditorPageViewModel : ViewModelBase
             if (elementBelow is StackPanel)
             {
                 var elementAboveAsPanel = (StackPanel)elementBelow;
-                if (!elementAboveAsPanel.Classes.Contains("FixNoChild"))
+                if (!elementAboveAsPanel.Classes.Contains("FixNoChild")
+                    && CanNestInto(elementAboveAsPanel, selectedBlock))
                 {
                     parent.Children.Remove(selectedBlock);
                     elementAboveAsPanel.Children.Insert(1, selectedBlock);
@@ -431,7 +516,8 @@ public partial class EditorPageViewModel : ViewModelBase
             var elementBelow = CodeBlocks.ElementAt(currentIndex+1);
             if (elementBelow is StackPanel)
             {
-                if (!elementBelow.Classes.Contains("FixNoChild"))
+                if (!elementBelow.Classes.Contains("FixNoChild")
+                    && CanNestInto(elementBelow, selectedBlock))
                 {
                     if (elementBelow.Classes.Contains("FixFirstChild"))
                     {
@@ -445,8 +531,6 @@ public partial class EditorPageViewModel : ViewModelBase
                     CodeBlocks.Remove(selectedBlock);
                     elementBelow.Children.Insert(0, selectedBlock);
 
-                    
-                    
                     return;
                 }
             }
@@ -473,7 +557,6 @@ public partial class EditorPageViewModel : ViewModelBase
     [RelayCommand]
     private void HideOrShowMenu(string menuName)
     {
-        PushLogMessage("lol");
         switch (menuName)
         {
             case "block":
