@@ -65,6 +65,13 @@
             <GradientStop Offset="1" Color="#88000000"/>
         </LinearGradientBrush>
 
+        <LinearGradientBrush x:Key="BlueBackGrGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Offset="0" Color="#7EE8F0"/>
+            <GradientStop Offset="0.5" Color="#4A769B"/>
+
+            <GradientStop Offset="1" Color="#88000000"/>
+        </LinearGradientBrush>
+
     </Application.Resources>
 
 
