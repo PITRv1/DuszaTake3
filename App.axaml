@@ -153,6 +153,13 @@
         </LinearGradientBrush>
 
 
+        <LinearGradientBrush x:Key="GlassAqua" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#807FE8E8"/>
+            <GradientStop Offset="0.48" Color="#793CCBD0"/>
+            <GradientStop Offset="0.52" Color="#7416A6B0"/>
+            <GradientStop Offset="1.00" Color="#713FC7CC"/>
+        </LinearGradientBrush>
+
         <ControlTheme x:Key="AeroPanel" TargetType="HeaderedContentControl">
             <Setter Property="Margin" Value="0"/>
             <Setter Property="Padding" Value="5,5,5,5"/>

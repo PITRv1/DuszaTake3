@@ -250,21 +250,41 @@ public static class UIHelper
         }
     }
 
+    private static IBrush? GetBrush(string key)
+    {
+        if (Application.Current?.TryFindResource(key, Application.Current.ActualThemeVariant, out var res) == true)
+            return res as IBrush;
+        return null;
+    }
+
     public static void SpawnHighlighter()
     {
         var editorInstance = EditorPageViewModel.editorPageViewModelInstance;
         var stackPanel = new StackPanel
         {
             Height = 30,
-            Background = CreateColorBrush(Colors.Transparent)
+            Effect = new DropShadowEffect
+            {
+                OffsetX = 0,
+                OffsetY = 2,
+                BlurRadius = 6,
+                Color = Colors.Black,
+                Opacity = 0.5
+            }
         };
 
-        var border = new Border
+       var border = new Border
         {
-            
+            Height = 26,
+            Margin = new Thickness(2),
+            CornerRadius = new CornerRadius(5),
+            BorderBrush = CreateColorBrush(Colors.White),
+            BorderThickness = new Thickness(1),
+
+            Background = GetBrush("GlassAqua") ?? CreateColorBrush(Colors.Aqua)
         };
 
-
+        stackPanel.Children.Add(border);
         stackPanel.Classes.Add("Highlighter");
 
         if (SelectedCodeBlock == null)

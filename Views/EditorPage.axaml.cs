@@ -77,6 +77,10 @@ public partial class EditorPage : UserControl
             Grid.SetColumn(type, 1);
             Grid.SetColumn(value, 2);
 
+            name.Foreground = UIHelper.CreateColorBrush(Colors.Black);
+            value.Foreground = UIHelper.CreateColorBrush(Colors.Black);
+            type.Foreground = UIHelper.CreateColorBrush(Colors.Black);
+
             row.Children.Add(name);
             row.Children.Add(value);
             row.Children.Add(type);
