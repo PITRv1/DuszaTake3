@@ -88,11 +88,26 @@
               HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource LeftRightDarkToLight}"
           >
 
-          <Button Content="Text view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="yes"></Button>
-          <Button Grid.Column="1" Content="Block view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah"></Button>
+          <Button Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="yes">
+            <StackPanel Orientation="Horizontal">
+              <Image Source="avares://DuszaTake3/Assets/Images/TextView.png" Height="30"></Image>
+              <Label Content="Text View" VerticalAlignment="Center"></Label>
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="1" Content="Block view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah">
+            <StackPanel Orientation="Horizontal">
+              <Image Source="avares://DuszaTake3/Assets/Images/BlockView.png" Height="30"></Image>
+              <Label Content="Block View" VerticalAlignment="Center"></Label>
+            </StackPanel>
+          </Button>
           <Button Grid.Column="2" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}"  Content="Run"></Button>
           <CheckBox Grid.Column="3" Content="Slow run, no tracing"></CheckBox>
-          <Button Grid.Column="4" Content="Show output file"></Button>
+          <Button Grid.Column="4" Content="Show output file">
+            <StackPanel Orientation="Horizontal">
+              <Image Source="avares://DuszaTake3/Assets/Images/FullFolder.png" Height="30"></Image>
+              <Label Content="Show Output" VerticalAlignment="Center"></Label>
+            </StackPanel>
+          </Button>
           <Label Grid.Column="5" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
 
         </Grid>
@@ -126,9 +141,7 @@
       </Grid>
 
       <!-- Robot Stuff -->
-      <Grid Grid.Column="2" RowDefinitions="Auto, *" MinWidth="{Binding RobotMenuWidth}"
-            Background="#2F000000"
-      >
+      <Grid Grid.Column="2" RowDefinitions="Auto, *" MinWidth="{Binding RobotMenuWidth}">
         <Grid.Effect>
           <DropShadowEffect BlurRadius="8"
                           OffsetX="-5"
