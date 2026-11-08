@@ -1,4 +1,0 @@
-1 1
->
-set x to isThere true
-print 8

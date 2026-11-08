@@ -1,4 +1,0 @@
-1 step forward 0
-2 turn by 0
-3 step forward 0
-EOR

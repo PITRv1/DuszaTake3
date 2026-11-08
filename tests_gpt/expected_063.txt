@@ -1,5 +1,0 @@
-1 step forward 1
-2 mine here
-3 isThere 1 true
-4 print true
-EOR

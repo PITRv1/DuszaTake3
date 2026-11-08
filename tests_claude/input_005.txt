@@ -1,8 +1,0 @@
-3 3
-.#.
-.>@
-...
-turn by 1
-set w to isThere 1
-turn by 3
-set g to isThere 2

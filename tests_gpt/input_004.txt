@@ -1,6 +1,0 @@
-1 1
-<
-print true
-print false
-print 0
-turn by 0

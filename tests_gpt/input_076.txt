@@ -1,5 +1,0 @@
-1 1
->
-set value to true
-set value to false
-print value

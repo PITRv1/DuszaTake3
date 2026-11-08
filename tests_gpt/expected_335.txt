@@ -1,5 +1,0 @@
-1
-2 step forward 1
-3 isThere 2 true
-4 print true
-EOR

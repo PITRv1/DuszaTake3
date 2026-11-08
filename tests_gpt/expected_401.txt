@@ -1,7 +1,0 @@
-1 isThere 0 true
-2 isThere 1 false
-3 isThere 2 false
-4 print true
-5 print false
-6 print false
-EOR

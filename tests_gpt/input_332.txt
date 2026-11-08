@@ -1,9 +1,0 @@
-1 4
-@#<.
-set v to 33
-set p to v >= 50
-if p
-  print v
-else
-  print 0
-print p

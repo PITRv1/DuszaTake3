@@ -1,7 +1,0 @@
-1 1
->
-set yes to true
-if yes
-  print 1
-else
-  print 2

@@ -1,6 +1,0 @@
-1 2
->@
-step forward 1
-mine here
-set g to isThere 1
-print g

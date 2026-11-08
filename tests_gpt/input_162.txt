@@ -1,4 +1,0 @@
-1 1
->
-set r to false * true
-print r

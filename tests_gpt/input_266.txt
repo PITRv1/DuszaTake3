@@ -1,5 +1,0 @@
-1 3
->..
-set n to 1 - 2
-turn by n
-print 1

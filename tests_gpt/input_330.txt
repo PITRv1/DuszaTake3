@@ -1,8 +1,0 @@
-3 9
-......@..
-@....#.v.
-.#..#.@..
-set n to 18
-set t to n * 2
-set t to t - 1
-print t

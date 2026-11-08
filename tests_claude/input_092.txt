@@ -1,7 +1,0 @@
-1 1
->
-set c to c <> c
-mine here
-set c to not g
-print a
-set n to n - 1

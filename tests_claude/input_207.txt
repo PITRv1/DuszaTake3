@@ -1,5 +1,0 @@
-1 3
-@.^
-print g
-mine here
-set b to 1 - b

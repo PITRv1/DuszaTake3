@@ -1,6 +1,0 @@
-1 1
-^
-set arany to 5
-set Arany to 10
-print arany
-print Arany

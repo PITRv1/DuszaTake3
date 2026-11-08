@@ -1,7 +1,0 @@
-1 turn by 0
-2 isThere 1 false
-3
-5
-6 step forward 1
-7 print false
-EOR

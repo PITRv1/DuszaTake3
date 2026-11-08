@@ -1,4 +1,0 @@
-1 1
->
-while true
-  turn by 0

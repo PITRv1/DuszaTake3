@@ -1,6 +1,0 @@
-1 1
-^
-set b1 to true = true
-set b2 to true <> false
-print b1
-print b2

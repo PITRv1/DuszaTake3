@@ -1,3 +1,0 @@
-1 step forward 0
-2 print 42
-EOR

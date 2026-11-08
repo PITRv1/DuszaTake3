@@ -1,6 +1,0 @@
-1 7
-.^.#@@.
-set stepcount to 8
-step forward stepcount
-set x to isThere 2
-print x

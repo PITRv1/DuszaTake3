@@ -1,9 +1,0 @@
-4 1
-<
->
-^
-v
-turn by 1
-turn by 1
-turn by 1
-turn by 1

@@ -1,4 +1,0 @@
-1 1
->
-set r to 1 + 0
-print r

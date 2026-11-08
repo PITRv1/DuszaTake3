@@ -1,5 +1,0 @@
-1 2
->@
-set w to 3
-set x to isThere w
-print x

@@ -1,8 +1,0 @@
-1 6
-##@^@.
-set x to 0
-set active to true
-while active
-  set x to x + 1
-  set active to x < 2
-print x

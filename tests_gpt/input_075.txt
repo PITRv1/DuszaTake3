@@ -1,5 +1,0 @@
-1 1
->
-set value to 3
-set value to 4
-print value

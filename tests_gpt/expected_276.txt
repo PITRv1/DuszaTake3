@@ -1,3 +1,0 @@
-1
-2 isThere E_UNINITIALIZED
-EOR

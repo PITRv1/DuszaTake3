@@ -1,4 +1,0 @@
-1 2
->#
-set x to isThere 2
-print x

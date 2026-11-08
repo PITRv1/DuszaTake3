@@ -1,6 +1,0 @@
-1 1
-^
-set min to 0
-set max to 100
-set diff to max - min
-print diff

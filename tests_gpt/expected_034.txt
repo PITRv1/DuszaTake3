@@ -1,3 +1,0 @@
-1
-2 isThere 100 E_BAD_ARG
-EOR

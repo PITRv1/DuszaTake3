@@ -1,9 +1,0 @@
-1
-2
-3
-4
-5
-6 print true
-7 isThere 0 false
-8 step forward 1 E_BEDROCK_HIT
-EOR

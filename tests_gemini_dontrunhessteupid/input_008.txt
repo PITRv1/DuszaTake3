@@ -1,4 +1,0 @@
-1 2
->.
-set x to 10
-set x to true

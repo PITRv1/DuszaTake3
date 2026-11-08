@@ -1,5 +1,0 @@
-1 2
->@
-set selector to 3 - 1
-set seen to isThere selector
-print seen

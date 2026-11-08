@@ -1,4 +1,0 @@
-1 1
->
-set a to true
-set a to 1

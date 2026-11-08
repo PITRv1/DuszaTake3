@@ -1,9 +1,0 @@
-1 12
-@.<.#...#@@#
-turn by 42
-set a to isThere 1
-if a
-  print true
-else
-  step forward 1
-  print false
