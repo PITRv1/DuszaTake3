@@ -104,11 +104,14 @@ public static class UIHelper
         switch (codeLineArgs[0])
         {
             case "step":
-            case "turn":
                 codeBlock.Children.Add(CreateTextBlock("step"));
                 codeBlock.Children.Add(CreateTextBlock("forward"));
                 codeBlock.Children.Add(CreateSimpleValInput(codeLineArgs[2]));
-
+                return codeBlock;
+            case "turn":
+                codeBlock.Children.Add(CreateTextBlock("turn"));
+                codeBlock.Children.Add(CreateTextBlock("by"));
+                codeBlock.Children.Add(CreateSimpleValInput(codeLineArgs[2]));
                 return codeBlock;
             case "mine":
                 codeBlock.Children.Add(CreateTextBlock("mine here"));
@@ -458,7 +461,20 @@ public static class UIHelper
                 TextBox setArg = (TextBox)stackPanel.Children.First(x => x is TextBox);
                 StackPanel valueBlock = (StackPanel)stackPanel.Children.First(x => x.Classes.Contains("ValueBlocks"));
 
-                return $"set {(string.IsNullOrEmpty(setArg.Text) ? "null" : setArg.Text)} to {MatchValueBlockToCode(valueBlock)}";
+                string text = "";
+
+                if (string.IsNullOrEmpty(setArg.Text))
+                {
+                    text = "null";
+                } else
+                {
+                    if (Global.compilerInstance.Keywords.Contains(setArg.Text))
+                    {
+                        text = "ident";
+                    }
+                }
+
+                return $"set {(text)} to {MatchValueBlockToCode(valueBlock)}";
             case "IfBlock":
                 StackPanel innerStackPanel = (StackPanel)stackPanel.Children[0];
                 TextBox ifArg = (TextBox)innerStackPanel.Children.First(x => x is TextBox);

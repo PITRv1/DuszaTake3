@@ -1,2 +1,2 @@
 @echo off
-dotnet build && dotnet run test_code.txt output.txt
+dotnet build && dotnet run ures.txt output.txt

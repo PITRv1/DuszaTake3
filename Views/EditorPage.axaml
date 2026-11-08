@@ -70,15 +70,15 @@
                 
                 <StackPanel PointerPressed="AddNewBlock" Grid.Row="2" Classes="CodeBlock PrintBlock">
                   <TextBlock Text="print"></TextBlock>
-                  <TextBox PlaceholderText="simpleval"></TextBox>
-                  </StackPanel>
+                <TextBox PlaceholderText="simpleval"></TextBox>
+                </StackPanel>
                   
-                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="3" Classes="CodeBlock TurnBlock">
+                <StackPanel PointerPressed="AddNewBlock" Grid.Row="3" Classes="CodeBlock TurnBlock">
                   <TextBlock Text="turn by"></TextBlock>
                   <TextBox PlaceholderText="simpleval"></TextBox>
-                  </StackPanel>
+                </StackPanel>
                   
-                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="4" Classes="CodeBlock SetBlock">
+                <StackPanel PointerPressed="AddNewBlock" Grid.Row="4" Classes="CodeBlock SetBlock">
                   <TextBlock Text="set"></TextBlock>
                   <TextBox PlaceholderText="ident"></TextBox>
                   <TextBlock Text="to"></TextBlock>
