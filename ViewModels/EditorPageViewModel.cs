@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
@@ -51,19 +52,110 @@ public partial class EditorPageViewModel : ViewModelBase
     [ObservableProperty]
     public partial int StepSpeed {set; get;} = 100;
 
+    [ObservableProperty]
+    public partial bool SlowRunEnabled {set; get;} = false;
+    
+
     public ObservableCollection<string> OutputLogs {get; set;} = new();
     public ObservableCollection<StackPanel> CodeBlocks {get; set;} = new();
+    public ObservableCollection<StackPanel> CodeLines {get; set;} = new();
 
     private List<string>? blockCodeAsList = null;
+    private List<string> loadedOutput = new();
+
+    private int interpreterCurrentLine = 0;
 
     public static EditorPageViewModel? editorPageViewModelInstance;
     public EditorPageViewModel()
     {
         editorPageViewModelInstance = this;
-        foreach (string line in Global.CodeData) CodeViewCode += "\n"+line;
         foreach (var item in UIHelper.CodeToSimpleBlockChain(Global.CodeData)) CodeBlocks.Add(item.BlockData);
+        LoadCodeToTextView();
     }
 
+    private void LoadCodeToTextView()
+    {
+        CodeLines.Clear();
+
+        if (blockCodeAsList == null) return;
+
+        foreach (string line in blockCodeAsList)
+        {
+            var stackPanel = new StackPanel
+            {
+                Orientation = Avalonia.Layout.Orientation.Horizontal
+            };
+
+            var codeBlock = new TextBlock
+            {
+                Text = line,
+                FontSize = 15,
+                Classes = {"textShadowWhite"},
+                FontWeight = FontWeight.Bold
+            };
+
+            stackPanel.Children.Add(codeBlock);
+
+            switch (line.Trim().Split(" ")[0])
+            {
+                case "set": 
+                    codeBlock.Foreground = UIHelper.CreateColorBrush("#00304d");
+                    break;
+                case "if":
+                case "else":
+                case "while":
+                    codeBlock.Foreground = UIHelper.CreateColorBrush("#6810c7");
+                    break;
+                default:
+                    codeBlock.Foreground = UIHelper.CreateColorBrush("#aa5709");
+                    break;
+            }
+
+            CodeLines.Add(stackPanel);
+        }
+    }
+
+
+    private void TraceOutput()
+    {
+        var outputFilePath = Path.Join(Global.globalOutputPath);
+
+        if (!File.Exists(outputFilePath)) return;
+
+        var data = File.ReadAllLines(outputFilePath);
+
+        for (int i = loadedOutput.Count; i < data.Length; i++)
+        {
+            Console.WriteLine(i);
+
+            string[] lineArgs = data[i].Split();
+
+            string lastElement = lineArgs[lineArgs.Length-1];
+
+            if (lastElement.StartsWith("E"))
+            {
+                ShowError(i, lastElement);
+                Console.WriteLine("Show error");
+            }
+
+            loadedOutput.Add(data[i]);
+        }
+    }
+
+    private void ShowError(int index, string message)
+    {
+        var errorBlock = new TextBlock
+        {
+            Text = message,
+            FontSize = 15,
+            Classes = {"ErrorText"},
+            FontWeight = FontWeight.Bold,
+            Foreground = UIHelper.CreateColorBrush(Colors.White),
+            Background = UIHelper.CreateColorBrush(Colors.Red)
+        };
+
+        CodeLines[index].Children.Add(errorBlock);
+    }
 
     [RelayCommand]
     private async Task RunBlockCode()
@@ -71,10 +163,12 @@ public partial class EditorPageViewModel : ViewModelBase
         blockCodeAsList = null;
 
         PushLogMessage("Automatic run started");
-        PushLogMessage("Set running speed to "+StepSpeed.ToString()+"ms");
+        if (SlowRunEnabled) PushLogMessage("Set running speed to "+StepSpeed.ToString()+"ms");
 
         var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList()));
         blockCodeAsList = blockCodeAsString.Split("\n").ToList();
+
+        LoadCodeToTextView();
 
         Compiler? compiler = Global.compilerInstance;
 
@@ -88,7 +182,8 @@ public partial class EditorPageViewModel : ViewModelBase
         while (!compiler.Finished) {
             PushLogMessage("Running next step");
             compiler.Step();
-            await Task.Delay(StepSpeed, default);
+            TraceOutput();
+            await Task.Delay(SlowRunEnabled ? StepSpeed : 50, default);
         }
 
         blockCodeAsList = null;
@@ -111,6 +206,8 @@ public partial class EditorPageViewModel : ViewModelBase
             var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList()));
             blockCodeAsList = blockCodeAsString.Split("\n").ToList();
 
+            LoadCodeToTextView();
+
             compiler.LoadLines(blockCodeAsList);
             compiler.StartRun();
         }
@@ -118,6 +215,7 @@ public partial class EditorPageViewModel : ViewModelBase
         if (!compiler.Finished)
         {
             compiler.Step();
+            TraceOutput();
             return;
         }
 

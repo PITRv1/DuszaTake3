@@ -142,24 +142,24 @@
 
             <ContentControl Grid.Column="2" Theme="{StaticResource SplitSeparator}"/>
 
-            <Label Grid.Column="3" Content="Speed (ms)" VerticalAlignment="Center" Foreground="Black" ></Label>
+            <Button Grid.Column="3" x:Name="stepBtn" Command="{Binding StepRunBlockCodeCommand}">
+              <StackPanel Orientation="Horizontal">
+                <Label Content="Step Program" VerticalAlignment="Center"></Label>
+              </StackPanel>  
+            </Button>
 
-            <NumericUpDown Grid.Column="4" Minimum="100" Maximum="1000" Value="{Binding StepSpeed}" Classes="numInput"></NumericUpDown>
-
-            <Button Grid.Column="5" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}">
+            <Button Grid.Column="4" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}">
               <StackPanel Orientation="Horizontal">
                 <Image Source="avares://DuszaTake3/Assets/Images/Run.png" Height="30"/>
                 <Label Content="Run Program" VerticalAlignment="Center"></Label>
               </StackPanel>  
             </Button>
 
-            <CheckBox Grid.Column="6" x:Name="slowRunChkb" Content="Slow run, no tracing"></CheckBox>
-            
-            <Button Grid.Column="7" x:Name="stepBtn" Command="{Binding StepRunBlockCodeCommand}">
-              <StackPanel Orientation="Horizontal">
-                <Label Content="Step Program" VerticalAlignment="Center"></Label>
-              </StackPanel>  
-            </Button>
+            <CheckBox Grid.Column="5" x:Name="slowRunChkb" Content="Slow run, no tracing" IsChecked="{Binding SlowRunEnabled}"></CheckBox>
+
+            <Label Grid.Column="6" Content="Speed (ms)" VerticalAlignment="Center" Foreground="Black" ></Label>
+
+            <NumericUpDown Grid.Column="7" Minimum="100" Maximum="1000" Value="{Binding StepSpeed}" Classes="numInput"></NumericUpDown>
 
             <ContentControl Grid.Column="8" Theme="{StaticResource SplitSeparator}"/>
 
@@ -180,8 +180,8 @@
           </ScrollViewer>
 
           <ScrollViewer IsVisible="{Binding CodeViewVisibility}">
-            <TextBlock Text="{Binding CodeViewCode}" Classes="textShadowWhite" Foreground="Black">
-            </TextBlock>
+            <ItemsControl ItemsSource="{Binding CodeLines}">
+            </ItemsControl>
           </ScrollViewer>
         </Grid>
         
