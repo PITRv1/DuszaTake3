@@ -197,7 +197,8 @@ namespace Minescript
             _currLines++;
             _cur = (pc + 1).ToString();
         }
-        private void Finish() { 
+        private void Finish() 
+        { 
             Finished = true;
             CurrentLine = -1; 
             _log?.Close();
