@@ -1,11 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Minescript;
 
 namespace DuszaTake3.ViewModels;
 
@@ -44,9 +47,14 @@ public partial class EditorPageViewModel : ViewModelBase
     [ObservableProperty]
     public partial string CodeViewCode {set; get;} = "";
 
+    [ObservableProperty]
+    public partial string RowCountText {set; get;} = "";
+
 
     public ObservableCollection<string> OutputLogs {get; set;} = new();
     public ObservableCollection<StackPanel> CodeBlocks {get; set;} = new();
+
+    private List<string> blockCodeAsList = new();
 
     public static EditorPageViewModel? editorPageViewModelInstance;
     public EditorPageViewModel()
@@ -54,15 +62,36 @@ public partial class EditorPageViewModel : ViewModelBase
         editorPageViewModelInstance = this;
         foreach (string line in Global.CodeData) CodeViewCode += "\n"+line;
         foreach (var item in UIHelper.CodeToSimpleBlockChain(Global.CodeData)) CodeBlocks.Add(item.BlockData);
+
+        CodeBlocks.CollectionChanged += codeBlocksChanged;
+        RecountLines();   
+    }
+
+    private void codeBlocksChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        RecountLines();
+    }
+
+    private void RecountLines()
+    {
+        var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList()));
+        blockCodeAsList = blockCodeAsString.Split("\n").ToList();
+
+        RowCountText = $"Lines: {blockCodeAsList.Count}/1000";
     }
 
     [RelayCommand]
     private void RunBlockCode()
     {
-        var bhu = UIHelper.BlockToCode(CodeBlocks.ToList());
-        Console.WriteLine(SimpleStringChain.TurnChainToString(bhu));
+        var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList()));
+        blockCodeAsList = blockCodeAsString.Split("\n").ToList();
 
-        Console.WriteLine(bhu.Children[0]);
+        Compiler? compiler = Global.compilerInstance;
+
+        if (compiler == null) return;
+
+        Global.compilerInstance?.LoadLines(blockCodeAsList);
+        Global.compilerInstance?.StartRun();
     }
 
     [RelayCommand]
@@ -80,6 +109,7 @@ public partial class EditorPageViewModel : ViewModelBase
         }
 
         DeselectCodeBlock();
+        RecountLines();
     }
 
     [RelayCommand]
@@ -110,12 +140,16 @@ public partial class EditorPageViewModel : ViewModelBase
 
         UIHelper.CodeBlockToBePasted = null;
         UIHelper.DeselectCodeBlock();
+        RecountLines();
     }
 
     [RelayCommand]
     private void MoveUpSelectedBlock()
     {
         StackPanel? selectedBlock = UIHelper.SelectedCodeBlock;
+
+        if (selectedBlock == null) return;
+        if (selectedBlock.Classes.Contains("ValueBlocks")) return;
 
         if (selectedBlock?.Parent is StackPanel)
         {
@@ -137,6 +171,8 @@ public partial class EditorPageViewModel : ViewModelBase
                         {
                             parent.Children.Remove(selectedBlock);
                             elementAboveParentAsPanel.Children.Add(selectedBlock);
+
+                            RecountLines();
                             return;
                         }
                     }
@@ -148,6 +184,8 @@ public partial class EditorPageViewModel : ViewModelBase
                     parent.Children.Remove(selectedBlock);
                     CodeBlocks.Insert(CodeBlocks.IndexOf(parent), selectedBlock);
                 }
+
+                RecountLines();
                 return;
             }
 
@@ -160,6 +198,8 @@ public partial class EditorPageViewModel : ViewModelBase
                 {
                     parent.Children.Remove(selectedBlock);
                     elementAboveAsPanel.Children.Add(selectedBlock);
+
+                    RecountLines();
                     return;
                 }
             }
@@ -178,18 +218,23 @@ public partial class EditorPageViewModel : ViewModelBase
                     CodeBlocks.Remove(selectedBlock);
                     elementAbove.Children.Add(selectedBlock);
 
+                    RecountLines();
                     return;
                 }
             }
 
             CodeBlocks.Move(currentIndex, currentIndex-1);
         }
+        RecountLines();
     }
 
     [RelayCommand]
     private void MoveDownSelectedBlock()
     {
         StackPanel? selectedBlock = UIHelper.SelectedCodeBlock;
+
+        if (selectedBlock == null) return;
+        if (selectedBlock.Classes.Contains("ValueBlocks")) return;
 
         if (selectedBlock?.Parent is StackPanel)
         {
@@ -213,8 +258,11 @@ public partial class EditorPageViewModel : ViewModelBase
                         {
                             parent.Children.Remove(selectedBlock);
                             elementBelowParentAsPanel.Children.Insert(1, selectedBlock);
+
+                            RecountLines();
                             return;
                         }
+                        
                     }
 
                     parent.Children.Remove(selectedBlock);
@@ -224,6 +272,7 @@ public partial class EditorPageViewModel : ViewModelBase
                     parent.Children.Remove(selectedBlock);
                     CodeBlocks.Insert(CodeBlocks.IndexOf(parent)+1, selectedBlock);
                 }
+                RecountLines();
                 return;
             }
 
@@ -235,8 +284,11 @@ public partial class EditorPageViewModel : ViewModelBase
                 {
                     parent.Children.Remove(selectedBlock);
                     elementAboveAsPanel.Children.Insert(1, selectedBlock);
+                    
+                    RecountLines();
                     return;
                 }
+
             }
 
             parent.Children.Move(currentIndex, currentIndex+1);
@@ -254,18 +306,23 @@ public partial class EditorPageViewModel : ViewModelBase
                     {
                         CodeBlocks.Remove(selectedBlock);
                         elementBelow.Children.Insert(1, selectedBlock);
+
+                        RecountLines();
                         return;
                     }
 
                     CodeBlocks.Remove(selectedBlock);
                     elementBelow.Children.Insert(0, selectedBlock);
 
+                    
+                    RecountLines();
                     return;
                 }
             }
 
             CodeBlocks.Move(currentIndex, currentIndex+1);
         }
+        RecountLines();
     }
 
 

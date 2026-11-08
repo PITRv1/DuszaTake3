@@ -164,11 +164,7 @@
                 <Label Content="Show Output" VerticalAlignment="Center"></Label>
               </StackPanel>
             </Button>
-
-            
-
-
-            <Label Grid.Column="8" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
+            <Label Grid.Column="5" Content="{Binding RowCountText}" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
 
           </Grid>
         </Border>
