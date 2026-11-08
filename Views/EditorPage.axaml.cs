@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -22,6 +23,9 @@ public partial class EditorPage : UserControl
     private readonly HashSet<(int, int)> _visited = new();
 
     private readonly Dictionary<(int, int), Label> _labels = new();
+
+    public record VariableEntry(string Name, string Type, string Value);
+    public ObservableCollection<VariableEntry> Variables { get; } = new();
 
     // Map coordinates (not display coordinates) of every square the arrow has stood on
     private char[,] _shown = new char[0, 0];
@@ -54,11 +58,31 @@ public partial class EditorPage : UserControl
         goldDisplay.Content = goldAmount.ToString() + "@";
 
         RenderMap(newMap);
+
+        LoadVariables(variables);
     }
 
-    private void ReloadMapTab()
+    private void LoadVariables(Dictionary<string, M_Object> variables)
     {
-        return;
+        variablesList.Items.Clear();
+
+        foreach (var pair in variables)
+        {
+            var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,80,*") };
+
+            var name = new TextBlock { Text = pair.Key };
+            var value = new TextBlock { Text = pair.Value.ToString() ?? "" };
+            var type = new TextBlock { Text = pair.Value.GetObjectType().ToString() };
+
+            Grid.SetColumn(type, 1);
+            Grid.SetColumn(value, 2);
+
+            row.Children.Add(name);
+            row.Children.Add(value);
+            row.Children.Add(type);
+
+            variablesList.Items.Add(row);
+        }
     }
 
     private void PopulateGridMap(List<List<char>> inputMap)
