@@ -396,7 +396,7 @@ public static class UIHelper
     public static SimpleStringChain BlockToCode(List<StackPanel> CodeBlocks)
     {
 
-        SimpleStringChain parent = new("", 0);
+        SimpleStringChain parent = new("", -1);
 
         foreach (var item in CodeBlocks)
         {
@@ -443,34 +443,34 @@ public static class UIHelper
             case "StepBlock":
                 TextBox stepAmount = (TextBox)stackPanel.Children.First(x => x is TextBox);
 
-                return "step forward "+stepAmount.Text;
+                return $"step forward {(string.IsNullOrEmpty(stepAmount.Text) ? "null" : stepAmount.Text)}";
             case "TurnBlock":
                 TextBox turnAmount = (TextBox)stackPanel.Children.First(x => x is TextBox);
 
-                return "turn by "+turnAmount.Text;
+                return $"turn by {(string.IsNullOrEmpty(turnAmount.Text) ? "null" : turnAmount.Text)}";
             case "MineBlock":
                 return "mine here";
             case "PrintBlock":
                 TextBox printArg = (TextBox)stackPanel.Children.First(x => x is TextBox);
 
-                return "print "+printArg.Text;
+                return $"print {(string.IsNullOrEmpty(printArg.Text) ? "null" : printArg.Text)}";
             case "SetBlock":
                 TextBox setArg = (TextBox)stackPanel.Children.First(x => x is TextBox);
                 StackPanel valueBlock = (StackPanel)stackPanel.Children.First(x => x.Classes.Contains("ValueBlocks"));
 
-                return $"set {setArg.Text} to {MatchValueBlockToCode(valueBlock)}";
+                return $"set {(string.IsNullOrEmpty(setArg.Text) ? "null" : setArg.Text)} to {MatchValueBlockToCode(valueBlock)}";
             case "IfBlock":
                 StackPanel innerStackPanel = (StackPanel)stackPanel.Children[0];
                 TextBox ifArg = (TextBox)innerStackPanel.Children.First(x => x is TextBox);
 
-                return "if "+ifArg.Text;
+                return $"if {(string.IsNullOrEmpty(ifArg.Text) ? "null" : ifArg.Text)}";
             case "ElseBlock":
                 return "else";
             case "WhileBlock":
                 StackPanel innerWhileStackPanel = (StackPanel)stackPanel.Children[0];
                 TextBox whileArg = (TextBox)innerWhileStackPanel.Children.First(x => x is TextBox);
 
-                return "while "+whileArg.Text;
+                return $"while {(string.IsNullOrEmpty(whileArg.Text) ? "null" : whileArg.Text)}";
             default:
                 return "";
         }
@@ -482,7 +482,7 @@ public static class UIHelper
         {
             case "ValueOnlyBlock":
                 TextBox onlyValue = (TextBox)stackPanel.Children.First(x => x is TextBox);
-                return string.IsNullOrEmpty(onlyValue.Text) ? "" : onlyValue.Text;
+                return string.IsNullOrEmpty(onlyValue.Text) ? "null" : onlyValue.Text;
             case "NotBlock":
             case "IsThereBlock":
                 TextBox valueBoxValue = (TextBox)stackPanel.Children.First(x => x is TextBox);
@@ -492,9 +492,9 @@ public static class UIHelper
                 ComboBox operatorComboBox = (ComboBox)stackPanel.Children.First(x => x is ComboBox);
                 List<TextBox> operationInputs = stackPanel.Children.OfType<TextBox>().ToList();
 
-                return $"{operationInputs[0].Text} {operatorValues[operatorComboBox.SelectedIndex]} {operationInputs[1].Text}";
+                return $"{(string.IsNullOrEmpty(operationInputs[0].Text) ? "null" : operationInputs[0].Text)} {operatorValues[operatorComboBox.SelectedIndex]} {(string.IsNullOrEmpty(operationInputs[1].Text) ? "null" : operationInputs[1].Text)}";
             default:
-                return "";
+                return "null";
         }
     }
 }
