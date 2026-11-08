@@ -75,12 +75,38 @@ public partial class EditorPageViewModel : ViewModelBase
         {
             CodeBlocks.Remove(selectedBlock);
         }
+
+        DeselectCodeBlock();
+    }
+
+    [RelayCommand]
+    private void DeselectCodeBlock()
+    {
+        UIHelper.DeselectCodeBlock();
     }
 
     [RelayCommand]
     private void PasteSelectedBlockCode()
     {
-        
+        if ( UIHelper.CodeBlockToBePasted == null) return;
+
+        var parent = UIHelper.SelectedCodeBlock?.Parent;
+
+        if (parent is StackPanel)
+        {
+            if (UIHelper.CodeBlockToBePasted == null) return;
+            
+            var parentAsPanel = (StackPanel)parent;
+            parentAsPanel.Children.Insert(parentAsPanel.Children.IndexOf(UIHelper.SelectedCodeBlock), UIHelper.CodeBlockToBePasted);
+        } else
+        {
+            if (UIHelper.CodeBlockToBePasted == null) return;
+
+            CodeBlocks.Insert(CodeBlocks.IndexOf(UIHelper.SelectedCodeBlock), UIHelper.CodeBlockToBePasted);
+        }
+
+        UIHelper.CodeBlockToBePasted = null;
+        UIHelper.DeselectCodeBlock();
     }
 
     [RelayCommand]
@@ -156,19 +182,6 @@ public partial class EditorPageViewModel : ViewModelBase
             CodeBlocks.Move(currentIndex, currentIndex-1);
         }
     }
-
-    [RelayCommand]
-    private void SpawnHighlighter()
-    {
-        var stackPanel = new StackPanel
-        {
-            Height = 30,
-            Background = UIHelper.CreateColorBrush(Colors.Cyan)
-        };
-
-        UIHelper.SelectedCodeBlock = stackPanel;
-    }
-
 
     [RelayCommand]
     private void MoveDownSelectedBlock()

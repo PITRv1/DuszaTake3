@@ -26,7 +26,11 @@
   </UserControl.KeyBindings>
   
   <UserControl.KeyBindings>
-    <KeyBinding Gesture="Enter" Command="{Binding SpawnHighlighterCommand}" />
+    <KeyBinding Gesture="Enter" Command="{Binding PasteSelectedBlockCodeCommand}" />
+  </UserControl.KeyBindings>
+
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Escape" Command="{Binding DeselectCodeBlockCommand}" />
   </UserControl.KeyBindings>
 
   <Border Margin="5,5,5,5">
@@ -111,7 +115,7 @@
         <Border Height="1" VerticalAlignment="Top" Background="#80FFFFFF" IsHitTestVisible="False" CornerRadius="5" Margin="0 1 0 0" />
         
         <Border BorderBrush="Gray" BorderThickness="1" Padding="5,5,5,5" ClipToBounds="True">
-          <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" ColumnSpacing="10"
+          <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, *" ColumnSpacing="10"
                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch" 
             >
 
@@ -121,32 +125,30 @@
                 <Label Content="Text View" VerticalAlignment="Center"></Label>
               </StackPanel>
             </Button>
-            <Button Grid.Column="1" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah">
+            <Button Grid.Column="1" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah" Background="Transparent">
               <StackPanel Orientation="Horizontal">
                 <Image Source="avares://DuszaTake3/Assets/Images/BlockView.png" Height="30"></Image>
                 <Label Content="Block View" VerticalAlignment="Center"></Label>
               </StackPanel>
             </Button>
 
-            <ContentControl Grid.Column="2" Theme="{StaticResource SplitSeparator}"/>
 
-            <Button Grid.Column="3" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}">
+            <Button Grid.Column="2" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}">
               <StackPanel Orientation="Horizontal">
                 <Image Source="avares://DuszaTake3/Assets/Images/Run.png" Height="30"/>
                 <Label Content="Run Program" VerticalAlignment="Center"></Label>
               </StackPanel>  
             </Button>
-            <CheckBox Grid.Column="4" Content="Slow run, no tracing"></CheckBox>
+            <CheckBox Grid.Column="3" Content="Slow run, no tracing"></CheckBox>
             
-            <ContentControl Grid.Column="5" Theme="{StaticResource SplitSeparator}"/>
             
-            <Button Grid.Column="6">
+            <Button Grid.Column="4">
               <StackPanel Orientation="Horizontal">
                 <Image Source="avares://DuszaTake3/Assets/Images/FullFolder.png" Height="30"></Image>
                 <Label Content="Show Output" VerticalAlignment="Center"></Label>
               </StackPanel>
             </Button>
-            <Label Grid.Column="7" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
+            <Label Grid.Column="5" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
 
           </Grid>
         </Border>

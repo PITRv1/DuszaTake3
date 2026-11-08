@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using DuszaTake3.ViewModels;
 
 namespace DuszaTake3;
 
@@ -67,15 +69,19 @@ public static class UIHelper
         {
             case "step":
                 codeBlock.Classes.Add("StepBlock");
+                codeBlock.Classes.Add("FixNoChild");
                 break;
             case "turn":
                 codeBlock.Classes.Add("TurnBlock");
+                codeBlock.Classes.Add("FixNoChild");
                 break;
             case "mine":
                 codeBlock.Classes.Add("MineBlock");
+                codeBlock.Classes.Add("FixNoChild");
                 break;
             case "print":
                 codeBlock.Classes.Add("PrintBlock");
+                codeBlock.Classes.Add("FixNoChild");
                 break;
             case "set":
                 codeBlock.Classes.Add("SetBlock");
@@ -125,7 +131,6 @@ public static class UIHelper
                     codeBlock.Children.Add(CreateValueBlock(VALUEBLOCKTYPE.NOT, [codeLineArgs[4]]));
                 } else if (codeLineArgs.Length == 6)
                 {
-                    Console.WriteLine("buhuhu");
                     codeBlock.Children.Add(CreateValueBlock(VALUEBLOCKTYPE.OPERATION, [codeLineArgs[3], codeLineArgs[4], codeLineArgs[5]]));
                 } else
                 {
@@ -172,16 +177,14 @@ public static class UIHelper
     }
 
     public static StackPanel? SelectedCodeBlock;
+    public static StackPanel? CodeBlockToBePasted;
     public static IBrush? UnselectedBlockCodeBackground;
 
     private static void BlockClicked(object? sender, TappedEventArgs e)
     {
         try
         {
-            if (SelectedCodeBlock != null)
-            {
-                SelectedCodeBlock.Background = UnselectedBlockCodeBackground;
-            }
+            DeselectCodeBlock();
 
             SelectedCodeBlock = (StackPanel?)e.Source;
             UnselectedBlockCodeBackground = SelectedCodeBlock?.Background;
@@ -190,6 +193,64 @@ public static class UIHelper
         } catch(Exception) {}
     }
 
+    public static void DeselectCodeBlock()
+    {
+        if (SelectedCodeBlock != null)
+        {
+            if (SelectedCodeBlock.Classes.Contains("Highlighter"))
+            {
+                Console.WriteLine("kurwa");
+                var parent = SelectedCodeBlock.Parent;
+
+                if (parent is StackPanel)
+                {
+                    var parentAsPanel = (StackPanel)parent;
+                    parentAsPanel.Children.Remove(SelectedCodeBlock);
+                } else
+                {
+                    var editorInstance = EditorPageViewModel.editorPageViewModelInstance;
+                    editorInstance?.CodeBlocks.Remove(SelectedCodeBlock);
+                }
+            } else
+            {
+                SelectedCodeBlock.Background = UnselectedBlockCodeBackground;
+            }
+            SelectedCodeBlock = null;
+        }
+    }
+
+    public static void SpawnHighlighter()
+    {
+        var editorInstance = EditorPageViewModel.editorPageViewModelInstance;
+        var stackPanel = new StackPanel
+        {
+            Height = 30,
+            Background = CreateColorBrush(Colors.Cyan)
+        };
+        stackPanel.Classes.Add("Highlighter");
+
+        if (SelectedCodeBlock == null)
+        {
+            editorInstance?.CodeBlocks.Insert(0, stackPanel);
+            SelectedCodeBlock = stackPanel;
+            return;
+        }
+
+        var parent = SelectedCodeBlock.Parent;
+
+        if (parent is StackPanel)
+        {
+            var parentAsPanel = (StackPanel)parent;
+            parentAsPanel.Children.Insert(parentAsPanel.Children.IndexOf(SelectedCodeBlock), stackPanel);
+        } else
+        {
+            editorInstance?.CodeBlocks.Insert(editorInstance.CodeBlocks.IndexOf(SelectedCodeBlock), stackPanel);
+        }
+
+        DeselectCodeBlock();
+
+        SelectedCodeBlock = stackPanel;
+    }
 
     public static StackPanel CreateValueBlock(VALUEBLOCKTYPE type, string[] args)
     {

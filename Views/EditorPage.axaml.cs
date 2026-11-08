@@ -233,44 +233,55 @@ public partial class EditorPage : UserControl
         var classes = (sender as StackPanel)?.Classes;
 
         if (classes == null) return;
+        if (classes.Count == 0) return;
 
-        switch (classes[0])
+        switch (classes[1])
         {
             case "StepBlock":
-                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("step forward simpleval"));
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("step forward simpleval"));
                 break;
             case "TurnBlock":
-                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("turn by simpleval"));
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("turn by simpleval"));
                 break;
             case "MineBlock":
-                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("mine here"));
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("mine here"));
                 break;
             case "PrintBlock":
-                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("print simpleval"));
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("print simpleval"));
                 break;
             case "SetBlock":
-                StackPanel stackpanel = UIHelper.MatchCodeToBlock("set ident to");
+                StackPanel stackpanel = UIHelper.MatchCodeToBlock("set ident to simpleval");
                 var comboBox = new ComboBox
                 {
                     Items = {"value", "not", "isThere"}
                 };
 
                 UIHelper.operatorValues.ToList().ForEach(x => comboBox.Items.Add(x));
-
                 comboBox.SelectionChanged += CreatedValueBlockValueChanged;
+
+                stackpanel.Children.Remove(stackpanel.Children[3]);
+                stackpanel.Children.Add(comboBox);
+
+                PasteNewCodeBlock(stackpanel);
                 break;
             case "IfBlock":
-                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("if simpleval"));
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("if simpleval"));
                 break;
             case "ElseBlock":
-                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("else"));
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("else"));
                 break;
             case "WhileBlock":
-                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("while simpleval"));
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("while simpleval"));
                 break;
             default:
                 break;
         }
+    }
+
+    private void PasteNewCodeBlock(StackPanel stackPanel)
+    {
+        UIHelper.CodeBlockToBePasted = stackPanel;
+        UIHelper.SpawnHighlighter();
     }
 
     private void CreatedValueBlockValueChanged(object? sender, SelectionChangedEventArgs e)
