@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.VisualTree;
+using DuszaTake3.ViewModels;
 using Minescript;
 
 namespace DuszaTake3.Views;
@@ -224,6 +226,84 @@ public partial class EditorPage : UserControl
         manualProtectionCheckBox.IsChecked = false;
 
         robotControlPanel.IsVisible = !manualProtection.IsVisible;
+    }
+
+    private void AddNewBlock(object? sender, PointerPressedEventArgs e)
+    {
+        var classes = (sender as StackPanel)?.Classes;
+
+        if (classes == null) return;
+
+        switch (classes[0])
+        {
+            case "StepBlock":
+                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("step forward simpleval"));
+                break;
+            case "TurnBlock":
+                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("turn by simpleval"));
+                break;
+            case "MineBlock":
+                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("mine here"));
+                break;
+            case "PrintBlock":
+                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("print simpleval"));
+                break;
+            case "SetBlock":
+                StackPanel stackpanel = UIHelper.MatchCodeToBlock("set ident to");
+                var comboBox = new ComboBox
+                {
+                    Items = {"value", "not", "isThere"}
+                };
+
+                UIHelper.operatorValues.ToList().ForEach(x => comboBox.Items.Add(x));
+
+                comboBox.SelectionChanged += CreatedValueBlockValueChanged;
+                break;
+            case "IfBlock":
+                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("if simpleval"));
+                break;
+            case "ElseBlock":
+                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("else"));
+                break;
+            case "WhileBlock":
+                EditorPageViewModel.editorPageViewModelInstance?.CodeBlocks.Add(UIHelper.MatchCodeToBlock("while simpleval"));
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void CreatedValueBlockValueChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        ComboBox? comboBox = (ComboBox?)sender;
+
+        if (comboBox == null) return;
+
+        StackPanel? parent = (StackPanel?)comboBox.Parent;
+
+        if (parent == null) return;
+
+        string selectedValue = comboBox.SelectedItem == null ? "simpleval" : (string)comboBox.SelectedItem;
+
+        switch (selectedValue)
+        {
+            case "not":
+                parent.Children.Remove(comboBox);
+                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.NOT, ["simpleval"]));
+                break;
+            case "isThere":
+                parent.Children.Remove(comboBox);
+                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.ISTHERE, ["simpleval"]));
+                break;
+            case "value":
+                parent.Children.Remove(comboBox);
+                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.VALUEONLY, ["simpleval"]));
+                break;
+            default:
+                parent.Children.Remove(comboBox);
+                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.OPERATION, ["simpleval", selectedValue, "simpleval"]));
+                break;
+        }
     }
 
     private void CheckBox_IsCheckedChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)

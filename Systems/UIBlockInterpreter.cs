@@ -18,7 +18,7 @@ public enum VALUEBLOCKTYPE
 
 public static class UIHelper
 {
-    private static string[] operatorValues = {"+", "-", "*", "=", "<>", "<", ">", "<=", ">=", "and", "or"};
+    public static string[] operatorValues {get; private set;} = {"+", "-", "*", "=", "<>", "<", ">", "<=", ">=", "and", "or"};
     public static List<SimpleBlockChain> CodeToSimpleBlockChain(string[] code)
     {
         List<SimpleBlockChain> blockChainList = new();
@@ -191,7 +191,7 @@ public static class UIHelper
     }
 
 
-    private static StackPanel CreateValueBlock(VALUEBLOCKTYPE type, string[] args)
+    public static StackPanel CreateValueBlock(VALUEBLOCKTYPE type, string[] args)
     {
         var panel = new StackPanel();
 
@@ -256,12 +256,12 @@ public static class UIHelper
         return textBlock;
     }
 
-    private static SolidColorBrush CreateColorBrush(Color color)
+    public static SolidColorBrush CreateColorBrush(Color color)
     {
         return new SolidColorBrush(color);
     }
 
-    private static SolidColorBrush CreateColorBrush(string hex)
+    public static SolidColorBrush CreateColorBrush(string hex)
     {
         return new SolidColorBrush(Color.Parse(hex));
     }

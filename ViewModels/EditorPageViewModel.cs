@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.LogicalTree;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -47,9 +48,10 @@ public partial class EditorPageViewModel : ViewModelBase
     public ObservableCollection<string> OutputLogs {get; set;} = new();
     public ObservableCollection<StackPanel> CodeBlocks {get; set;} = new();
 
-
+    public static EditorPageViewModel? editorPageViewModelInstance;
     public EditorPageViewModel()
     {
+        editorPageViewModelInstance = this;
         foreach (string line in Global.CodeData) CodeViewCode += "\n"+line;
         foreach (var item in UIHelper.CodeToSimpleBlockChain(Global.CodeData)) CodeBlocks.Add(item.BlockData);
     }
@@ -73,6 +75,12 @@ public partial class EditorPageViewModel : ViewModelBase
         {
             CodeBlocks.Remove(selectedBlock);
         }
+    }
+
+    [RelayCommand]
+    private void PasteSelectedBlockCode()
+    {
+        
     }
 
     [RelayCommand]
@@ -148,6 +156,19 @@ public partial class EditorPageViewModel : ViewModelBase
             CodeBlocks.Move(currentIndex, currentIndex-1);
         }
     }
+
+    [RelayCommand]
+    private void SpawnHighlighter()
+    {
+        var stackPanel = new StackPanel
+        {
+            Height = 30,
+            Background = UIHelper.CreateColorBrush(Colors.Cyan)
+        };
+
+        UIHelper.SelectedCodeBlock = stackPanel;
+    }
+
 
     [RelayCommand]
     private void MoveDownSelectedBlock()

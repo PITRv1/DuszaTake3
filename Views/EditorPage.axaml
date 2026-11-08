@@ -25,7 +25,11 @@
     <KeyBinding Gesture="Down" Command="{Binding MoveDownSelectedBlockCommand}" />
   </UserControl.KeyBindings>
   
-  <Border Margin="5,5,5,5">
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Enter" Command="{Binding SpawnHighlighterCommand}" />
+  </UserControl.KeyBindings>
+
+  <Border Margin="5,0,0,0">
     <Grid ColumnDefinitions="Auto, *, Auto">
 
         <Grid MinWidth="{Binding BlockMenuWidth}" ColumnDefinitions="*, Auto">
@@ -43,48 +47,48 @@
                             HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
                 >
 
-                <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto,">
-                  <!-- <StackPanel PointerPressed="AddNewBlock" CommandParameter="mine" Classes="CodeBlock MineBlock" >
+                <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
+                  <StackPanel PointerPressed="AddNewBlock" Classes="CodeBlock MineBlock" >
                     <TextBlock Text="mine here"></TextBlock>
                   </StackPanel>
 
-                  <StackPanel Grid.Row="1" Classes="CodeBlock StepBlock">
+                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="1" Classes="CodeBlock StepBlock">
                     <TextBlock Text="step forward"></TextBlock>
                     <TextBox PlaceholderText="simpleval"></TextBox>
                   </StackPanel>
 
-                  <StackPanel Grid.Row="2" Classes="CodeBlock PrintBlock">
+                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="2" Classes="CodeBlock PrintBlock">
                     <TextBlock Text="print"></TextBlock>
                     <TextBox PlaceholderText="simpleval"></TextBox>
                   </StackPanel>
 
-                  <StackPanel Grid.Row="3" Classes="CodeBlock TurnBlock">
-                    <TextBlock Text="print"></TextBlock>
+                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="3" Classes="CodeBlock TurnBlock">
+                    <TextBlock Text="turn by"></TextBlock>
                     <TextBox PlaceholderText="simpleval"></TextBox>
                   </StackPanel>
 
-                  <StackPanel Grid.Row="4" Classes="CodeBlock SetBlock">
+                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="4" Classes="CodeBlock SetBlock">
                     <TextBlock Text="set"></TextBlock>
                     <TextBox PlaceholderText="ident"></TextBox>
                     <TextBlock Text="to"></TextBlock>
                     <StackPanel Classes="ValueBlocks">
-                      <TextBlock Text="\{calculatedval\}"></TextBlock>
+                      <TextBlock Text="{}{calculatedval}"></TextBlock>
                     </StackPanel>
                   </StackPanel>
 
-                  <StackPanel Grid.Row="5" Classes="CodeBlock IfBlock" Orientation="Horizontal">
+                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="5" Classes="CodeBlock IfBlock" Orientation="Horizontal">
                     <TextBlock Text="if"></TextBlock>
                     <TextBox PlaceholderText="simpleval"></TextBox>
                   </StackPanel>
 
-                  <StackPanel Grid.Row="6" Classes="CodeBlock ElseBlock" Orientation="Horizontal">
+                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="6" Classes="CodeBlock ElseBlock" Orientation="Horizontal">
                     <TextBlock Text="else"></TextBlock>
                   </StackPanel>
 
-                  <StackPanel Grid.Row="7" Classes="CodeBlock WhileBlock" Orientation="Horizontal">
+                  <StackPanel PointerPressed="AddNewBlock" Grid.Row="7" Classes="CodeBlock WhileBlock" Orientation="Horizontal">
                     <TextBlock Text="while"></TextBlock>
                     <TextBox PlaceholderText="simpleval"></TextBox>
-                  </StackPanel> -->
+                  </StackPanel>
 
                 </Grid>
               </ScrollViewer>
