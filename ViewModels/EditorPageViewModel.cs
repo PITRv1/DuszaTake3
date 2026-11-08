@@ -90,8 +90,10 @@ public partial class EditorPageViewModel : ViewModelBase
 
         if (compiler == null) return;
 
-        Global.compilerInstance?.LoadLines(blockCodeAsList);
-        Global.compilerInstance?.StartRun();
+        compiler.LoadLines(blockCodeAsList);
+        compiler.StartRun();
+
+        while (!compiler.Finished) compiler.Step();
     }
 
     [RelayCommand]
@@ -360,7 +362,7 @@ public partial class EditorPageViewModel : ViewModelBase
         }
     }
 
-    private void PushLogMessage(string message)
+    public void PushLogMessage(string message)
     {
         OutputLogs.Add(message);
     }

@@ -164,7 +164,7 @@
                 <Label Content="Show Output" VerticalAlignment="Center"></Label>
               </StackPanel>
             </Button>
-            <Label Grid.Column="5" Content="{Binding RowCountText}" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
+            <Label Grid.Column="8" Content="{Binding RowCountText}" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
 
           </Grid>
         </Border>
@@ -176,7 +176,7 @@
           </ScrollViewer>
 
           <ScrollViewer IsVisible="{Binding CodeViewVisibility}">
-            <TextBlock Text="{Binding CodeViewCode}">
+            <TextBlock Text="{Binding CodeViewCode}" Classes="textShadowWhite" Foreground="Black">
             </TextBlock>
           </ScrollViewer>
         </Grid>
