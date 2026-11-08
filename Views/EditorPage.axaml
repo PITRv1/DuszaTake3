@@ -164,7 +164,7 @@
             <ContentControl Grid.Column="8" Theme="{StaticResource SplitSeparator}"/>
 
             
-            <Button Grid.Column="9">
+            <Button Grid.Column="9" Click="Show_Output_Button_Click">
               <StackPanel Orientation="Horizontal">
                 <Image Source="avares://DuszaTake3/Assets/Images/FullFolder.png" Height="30"></Image>
                 <Label Content="Show Output" VerticalAlignment="Center"></Label>
@@ -275,7 +275,7 @@
                   </Grid>
                 </Border>
                 
-                <StackPanel Margin="0,20,0,0" IsVisible="True"  x:Name="manualProtection" Grid.Row="1">
+                <StackPanel Margin="0,20,0,0" IsVisible="False"  x:Name="manualProtection" Grid.Row="1">
                   <CheckBox Margin="0,0,0,10" FontSize="18" FontFamily="{DynamicResource Segoe UI }" HorizontalAlignment="Center" x:Name="manualProtectionCheckBox" IsCheckedChanged="CheckBox_IsCheckedChanged" Content="Manual Override"/>
                                     
                   <TextBlock FontSize="28" FontFamily="{DynamicResource Segoe UI Bold}" Foreground="#9E1919" HorizontalAlignment="Center">Warning:</TextBlock>
@@ -286,7 +286,7 @@
                 </StackPanel>
                 
                 <Border x:Name="robotControlPanel"
-                        IsVisible="False"
+                        IsVisible="True"
                         Grid.Row="1"
                         Background="{DynamicResource controlBackgrGradient}"
                         BorderBrush="Gray"
@@ -303,9 +303,15 @@
 
                   <Grid RowDefinitions="*,*,*" Height="200">
                     <Grid ColumnDefinitions="*,*">
-                      <Button Classes="cntBtns" x:Name="checkBtn" Click="Check_Button_Click" Content="Check in front"/>
-                      <NumericUpDown x:Name="checkType" Classes="numInput" Minimum="0" Maximum="2" Value="0" ValueChanged="Num_ValueChanged"
-                                    Grid.Column="1" Margin="0,0,10,0" HorizontalAlignment="Center"/>
+                      <Button Classes="cntBtns" x:Name="checkBtn" Click="Check_Button_Click" Content="Is There"/>
+                      <ComboBox x:Name="checkType" Classes="vista"
+                                Theme="{StaticResource VistaComboBox}"
+                                SelectedIndex="0" Width="150" Grid.Column="1"
+                                Margin="0,0,10,0" HorizontalAlignment="Center">
+                          <ComboBoxItem>Empty Cell</ComboBoxItem>
+                          <ComboBoxItem>Wall</ComboBoxItem>
+                          <ComboBoxItem>Gold</ComboBoxItem>
+                      </ComboBox>
                     </Grid>
 
                     <Button Classes="cntBtns" Grid.Row="1" x:Name="mineBtn" Click="Mine_Button_Click" Content="Mine"/>
@@ -332,8 +338,8 @@
                     <!-- Header -->
                     <Grid ColumnDefinitions="*,80,*" Margin="0,0,0,0">
                       <Border Classes="vistaHeader"><TextBlock Text="Variable Name"/></Border>
-                      <Border Classes="vistaHeader" Grid.Column="1" BorderThickness="0,0,0,1"><TextBlock Text="Value"/></Border>
-                      <Border Classes="vistaHeader" Grid.Column="2"><TextBlock Text="Type"/></Border>
+                      <Border Classes="vistaHeader" Grid.Column="1"><TextBlock Text="Type"/></Border>
+                      <Border Classes="vistaHeader" Grid.Column="2" BorderThickness="0,0,0,1"><TextBlock Text="Value"/></Border>
                     </Grid>
 
                     <!-- Rows -->

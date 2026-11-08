@@ -379,6 +379,92 @@
         </Style>
     </ControlTheme>
 
+    <ControlTheme x:Key="VistaComboBox" TargetType="ComboBox">
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="MinHeight" Value="24"/>
+        <Setter Property="Padding" Value="8,2,0,2"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border Name="Frame" BorderThickness="1" CornerRadius="3">
+                        <Grid ColumnDefinitions="*,22">
+                            <ContentPresenter Name="ContentPresenter"
+                                            Content="{TemplateBinding SelectionBoxItem}"
+                                            ContentTemplate="{TemplateBinding ItemTemplate}"
+                                            Padding="{TemplateBinding Padding}"
+                                            VerticalAlignment="Center"/>
+                            <Path Grid.Column="1" Data="M 0,0 L 4,4 L 8,0 Z" Fill="#404040"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- invisible button that opens/closes the popup -->
+                    <ToggleButton Name="toggle" Background="Transparent" ClickMode="Press"
+                                IsChecked="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <ToggleButton.Template>
+                            <ControlTemplate><Border Background="Transparent"/></ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+
+                    <Popup Name="PART_Popup"
+                        IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                        PlacementTarget="{TemplateBinding}"
+                        Placement="BottomEdgeAlignedLeft"
+                        MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                        IsLightDismissEnabled="True">
+                        <Border Background="White" BorderBrush="#828790" BorderThickness="1"
+                                Padding="2" BoxShadow="0 3 6 0 #60000000">
+                            <ScrollViewer>
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}"/>
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- Normal -->
+        <Style Selector="^ /template/ Border#Frame">
+            <Setter Property="BorderBrush" Value="#707070"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0"   Color="#F2F2F2"/>
+                    <GradientStop Offset="0.5" Color="#EBEBEB"/>
+                    <GradientStop Offset="0.5" Color="#DDDDDD"/>
+                    <GradientStop Offset="1"   Color="#CFCFCF"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+        <!-- Hover -->
+        <Style Selector="^:pointerover /template/ Border#Frame">
+            <Setter Property="BorderBrush" Value="#3C7FB1"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0"   Color="#EAF6FD"/>
+                    <GradientStop Offset="0.5" Color="#D9F0FC"/>
+                    <GradientStop Offset="0.5" Color="#BEE6FD"/>
+                    <GradientStop Offset="1"   Color="#A7D9F5"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+        <!-- Open -->
+        <Style Selector="^:dropdownopen /template/ Border#Frame">
+            <Setter Property="BorderBrush" Value="#2C628B"/>
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0"   Color="#C4E5F6"/>
+                    <GradientStop Offset="0.5" Color="#98D1EF"/>
+                    <GradientStop Offset="0.5" Color="#68B3DB"/>
+                    <GradientStop Offset="1"   Color="#7BC1E5"/>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+        <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.6"/></Style>
+    </ControlTheme>
+
     </Application.Resources>
 
 
