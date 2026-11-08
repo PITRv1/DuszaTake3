@@ -1,0 +1,31 @@
+6 3
+@@.
+.@.
+..<
+@@@
+@..
+...
+set n to 1
+set a to 100
+set b to 0
+set i to 10
+set f to true
+set c to false
+while c
+   print a
+   set f to true
+if g
+    set f to isThere 2
+    step forward n
+    mine here
+else
+  mine here
+if true
+    if f
+     set g to c and false
+    else
+     set c to not c
+    set f to i > b
+set c to true or c
+set c to isThere 3
+set n to 100 * 1

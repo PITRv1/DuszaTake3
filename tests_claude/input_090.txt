@@ -1,0 +1,37 @@
+3 7
+#@.#..@
+.#...#.
+>@.....
+print b
+mine here
+step forward 0
+print g
+step forward 1
+print i
+print a
+mine here
+if c
+    set i to 2 true 3
+set i to 5 - b
+set f to 10 < 1
+set n to b + i
+if g
+  if f
+      set f to false
+      if f
+         mine here
+         step forward 1
+      else
+       set g to f or f
+       set c to c
+      set g to i <> a
+  else
+     set g to isThere 2
+     set a to i * 5
+     if true
+        step forward 1
+        set g to b < a
+     else
+        mine here
+        set f to isThere 2
+step forward 1

@@ -1,0 +1,5 @@
+1
+2 step forward 1
+3 isThere 2 false
+4 print false
+EOR

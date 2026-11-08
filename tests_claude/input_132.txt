@@ -1,0 +1,6 @@
+1 5
+.<#.#
+set a to b + a
+set b to b
+mine here
+step forward 0

@@ -1,0 +1,27 @@
+6 5
+@>@.@
+..#..
+.#.#@
+#...@
+...@@
+...@.
+set a to 100
+set n to 2
+set i to 1
+set b to 100
+set c to false
+set f to true
+set g to true
+step forward i
+turn by 2
+step forward 1
+if c
+  turn by 0
+  turn by 1
+  set g to f 3
+turn by 1
+step forward 1
+set n to 0
+turn by 1
+set g to true
+turn by 2

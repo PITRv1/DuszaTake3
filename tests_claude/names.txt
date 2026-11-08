@@ -1,0 +1,226 @@
+001 empty program
+002 pdf example
+003 walk into wall
+004 map edge is wall
+005 turning
+006 mined gold disappears
+007 arith and compare
+008 if branch taken, else not logged
+009 while false
+010 else binds to inner if
+011 3 levels, odd indents
+012 nested if/else after inner block
+013 err/0: print y
+014 err/1: set a to isThere w
+015 err/2: turn by x
+016 err/3: step forward x
+017 err/4: turn by true
+018 err/5: step forward true
+019 err/6: set a to isThere true
+020 err/7: set a to isThere 3
+021 err/8: step forward 0
+022 err/9: turn by 4
+023 err/10: mine here
+024 err/11: set a to true + y
+025 err/12: set a to y + 1
+026 err/13: set a to 1 + y
+027 err/14: set a to true or d
+028 err/15: set a to false and d
+029 err/16: set a to 1 = true
+030 err/17: set a to true <> 1
+031 err/18: set a to y = 1
+032 err/19: set a to 1 and 2
+033 err/20: set a to true < false
+034 err/21: set a to not 5
+035 err/22: set a to not y
+036 err/23: while x
+037 err/24: if 5
+038 err/25: set x to 1
+039 err/26: set x to true
+040 err/27: set x to 1
+041 err/28: set x to 1
+042 err/29: set n to 0 - 1
+043 err/30: set n to 0 - 1
+044 err/31: set n to 0 - 1
+045 err/32: set a to isThere 1
+046 err/33: set a to 7
+047 err/34: set a to 100 * 100
+048 err/35: set a to 2 <> 3
+049 err/36: set a to 5
+050 error inside nested loop
+051 print bool/int mix
+052 single cell map
+053 limit: infinite while
+054 limit: 1000 prints
+055 limit: 1001 prints
+056 limit: 999 prints
+057 count program
+058 count program
+059 count program
+060 count program
+061 count program
+062 count program
+063 count program
+064 count program
+065 video program on video map
+066 explore all directions
+067 random
+068 random
+069 random
+070 random
+071 random
+072 random
+073 random
+074 random
+075 random
+076 random
+077 random
+078 random
+079 random
+080 random
+081 random
+082 random
+083 random
+084 random
+085 random
+086 random
+087 random
+088 random
+089 random
+090 random
+091 random
+092 random
+093 random
+094 random
+095 random
+096 random
+097 random
+098 random
+099 random
+100 random
+101 random
+102 random
+103 random
+104 random
+105 random
+106 random
+107 random
+108 random
+109 random
+110 random
+111 random
+112 random
+113 random
+114 random
+115 random
+116 random
+117 random
+118 random
+119 random
+120 random
+121 random
+122 random
+123 random
+124 random
+125 random
+126 random
+127 random
+128 random
+129 random
+130 random
+131 random
+132 random
+133 random
+134 random
+135 random
+136 random
+137 random
+138 random
+139 random
+140 random
+141 random
+142 random
+143 random
+144 random
+145 random
+146 random
+147 random
+148 random
+149 random
+150 random
+151 random
+152 random
+153 random
+154 random
+155 random
+156 random
+157 random
+158 random
+159 random
+160 random
+161 random
+162 random
+163 random
+164 random
+165 random
+166 random
+167 random
+168 random
+169 random
+170 random
+171 random
+172 random
+173 random
+174 random
+175 random
+176 random
+177 random
+178 random
+179 random
+180 random
+181 random
+182 random
+183 random
+184 random
+185 random
+186 random
+187 random
+188 random
+189 random
+190 random
+191 random
+192 random
+193 random
+194 random
+195 random
+196 random
+197 random
+198 random
+199 random
+200 random
+201 random
+202 random
+203 random
+204 random
+205 random
+206 random
+207 random
+208 random
+209 random
+210 random
+211 random
+212 random
+213 random
+214 random
+215 random
+216 random
+217 random
+218 random
+219 random
+220 random
+221 random
+222 random
+223 random
+224 random
+225 random
+226 random

@@ -1,0 +1,21 @@
+6 2
+..
+..
+.^
+..
+..
+.@
+set a to 2
+set b to 2
+set n to 1
+set i to 1
+set f to true
+set g to false
+set c to true
+set n to n - 5
+step forward 1
+mine here
+print n
+set c to isThere 1
+set g to false
+set a to 100 * 0

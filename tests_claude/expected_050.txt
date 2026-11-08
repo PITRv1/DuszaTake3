@@ -1,0 +1,5 @@
+1
+2
+3
+4 mine here E_NO_GOLD
+EOR

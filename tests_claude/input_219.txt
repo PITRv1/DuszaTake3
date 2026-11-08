@@ -1,0 +1,21 @@
+4 5
+.@@#.
+@..#.
+....@
+..#.^
+set n to 10
+set b to 10
+set a to 5
+set f to false
+set c to false
+set g to false
+while g
+  set n to i * a
+  set f to f
+  set c to c <> f
+set g to not g
+turn by 1
+set i to a * 1
+step forward 0
+mine here
+mine here

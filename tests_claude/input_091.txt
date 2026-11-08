@@ -1,0 +1,47 @@
+3 8
+@#v@.#@.
+.#.....@
+#..#.#@@
+set f to not c
+mine here
+turn by n
+if c
+ if f
+  mine here
+  if f
+   mine here
+  else
+      mine here
+      set c to isThere 1
+  set c to a >= 1
+ else
+   set i to 7 * 1
+   turn by 0
+   turn by 1
+else
+    step forward i
+set g to f
+set f to not n
+set g to f = true
+mine here
+while true
+ set g to not f
+if c
+ set b to 1 * i
+if c
+  if f
+      step forward 1
+  else
+   step forward 1
+   while f
+      step forward 1
+   if g
+      step forward 1
+      set i to 3
+   else
+     set b to b - 10
+     set c to isThere 0
+     set g to 3 > i
+set a to i * a
+turn by 1
+step forward 1

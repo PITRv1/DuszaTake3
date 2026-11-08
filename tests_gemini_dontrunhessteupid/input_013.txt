@@ -1,0 +1,4 @@
+1 1
+^
+set isWall to isThere 1
+print isWall

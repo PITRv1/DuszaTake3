@@ -1,0 +1,25 @@
+1 3
+.#v
+set b to 3
+set a to 10
+set i to 1
+set n to 3
+set g to true
+set c to false
+step forward 1
+set g to isThere 1
+print n
+while c
+  step forward 2
+  print n
+if g
+    set a to a
+    set n to a
+    while g
+     mine here
+     turn by i
+     set c to g or f
+else
+ set g to not false
+set b to n
+turn by 0

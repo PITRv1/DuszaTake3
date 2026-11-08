@@ -1,0 +1,35 @@
+2 2
+^#
+..
+set b to 3
+set n to 1
+set i to 0
+set c to false
+set f to false
+set i to n zz b
+set i to 5 * 5
+mine here
+if f
+ if g
+  turn by i
+  set g to isThere 1
+ else
+     while c
+       set a to 1
+     mine here
+     if true
+      set b to a - 0
+ set a to 0 + 1
+ while false
+     step forward 1
+     if n
+      turn by 1
+      set g to isThere 2
+      set n to 0 * 2
+set b to a
+set c to true or g
+print c
+set i to a * n
+turn by 0
+set c to isThere 1
+mine here

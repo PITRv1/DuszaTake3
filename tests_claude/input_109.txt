@@ -1,0 +1,55 @@
+3 3
+.@.
+...
+<.#
+set i to 2
+set b to 3
+set n to 0
+set a to 2
+set f to true
+set g to false
+set c to false
+mine here
+step forward b
+step forward 1
+mine here
+if c
+   set c to c <> g
+if false
+   set a to i
+   if c
+      if f
+          set a to 2 + i
+      else
+        step forward 2
+        set a to n * a
+        mine here
+      set b to n
+   else
+    step forward 2
+    turn by 1
+else
+   mine here
+   if f
+      print g
+      if f
+       step forward 1
+       set a to b + 1
+       print a
+      else
+        step forward 0
+   while g
+     step forward 2
+while f
+   while c
+     turn by 2
+     print i
+   while c
+       step forward i
+       print c
+       print a
+print n
+set b to i
+set a to n - 2
+set b to b - 1
+mine here

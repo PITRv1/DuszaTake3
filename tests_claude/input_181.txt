@@ -1,0 +1,20 @@
+1 5
+..@>.
+set i to 1
+set b to 1
+set n to 1
+set c to true
+set g to true
+step forward 1
+set n to 1 - 5
+step forward 0
+print f
+step forward 0
+mine here
+mine here
+print f
+while g
+  set g to n > i
+step forward 1
+set f to isThere 1
+set a to n

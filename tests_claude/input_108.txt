@@ -1,0 +1,17 @@
+2 7
+.@@..#@
+..@#.#^
+set a to 100
+set i to 5
+set b to 3
+set n to 1
+set c to false
+set g to false
+mine here
+mine here
+set c to f
+set c to true
+set g to 1 = a
+turn by 1
+step forward 1
+set a to 1 * i

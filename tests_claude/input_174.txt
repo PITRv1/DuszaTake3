@@ -1,0 +1,23 @@
+5 1
+#
+v
+.
+.
+@
+set b to 5
+set a to 10
+set n to 1
+set i to 100
+set c to false
+set f to false
+print a
+set b to n
+step forward 0
+turn by 1
+mine here
+print c
+step forward i
+print f
+if c
+  set n to b * n
+set b to 3 * true

@@ -1,0 +1,5 @@
+1 5
+>.@#.
+set x to 1
+set y to true
+set x to y

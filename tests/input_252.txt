@@ -1,0 +1,13 @@
+1 1
+>
+set i to 0
+set active to true
+while active
+  set j to 0
+  set go to true
+  while go
+    print i
+    set j to j + 1
+    set go to j < 2
+  set i to i + 1
+  set active to i < 2

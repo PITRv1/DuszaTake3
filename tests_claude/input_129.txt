@@ -1,0 +1,16 @@
+6 2
+#.
+..
+##
+..
+.>
+..
+set n to 1
+set b to 1
+set a to 5
+set i to 1
+set f to false
+set c to true
+mine here
+turn by 2
+turn by 1

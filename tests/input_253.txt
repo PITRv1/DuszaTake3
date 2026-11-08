@@ -1,0 +1,5 @@
+1 1
+>
+set flag to true
+while flag
+  set flag to 0

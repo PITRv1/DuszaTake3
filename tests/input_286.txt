@@ -1,0 +1,17 @@
+9 2
+#.
+##
+##
+..
+^.
+.@
+..
+..
+..
+turn by 79
+set a to isThere 1
+if a
+  print true
+else
+  step forward 1
+  print false

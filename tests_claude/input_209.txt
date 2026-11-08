@@ -1,0 +1,61 @@
+1 4
+v#..
+set b to 2
+set i to 100
+set a to 100
+set g to false
+set c to false
+set f to true
+set f to f = true
+if f
+    step forward 1
+    if i
+        if g
+         step forward 1
+         step forward 2
+         set n to n * 0
+        mine here
+        set c to g
+    if g
+      print n
+    else
+        while f
+         turn by 0
+         set b to a
+         set c to b = 5
+if f
+   if c
+      if g
+        mine here
+        mine here
+      else
+       set g to a < i
+       set n to i + a
+       step forward 1
+   else
+       step forward 1
+       if f
+          print g
+          set g to isThere 0
+          turn by b
+       else
+        set n to b - a
+        print b
+        mine here
+       set g to isThere 2
+else
+ turn by 1
+ mine here
+if g
+   while g
+     mine here
+     set c to not true
+     step forward 1
+else
+    set f to false
+    turn by 1
+    set b to b + b
+turn by b
+set c to c
+mine here
+set n to a

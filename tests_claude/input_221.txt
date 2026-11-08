@@ -1,0 +1,22 @@
+1 5
+v.@@@
+set i to 100
+set n to 0
+set a to 0
+set g to true
+set c to false
+set g to false <> c
+if c
+ print i
+ set n to 100 + 1
+else
+    step forward 1
+    turn by 2
+step forward 1
+set a to n
+mine here
+mine here
+while g
+  set c to f
+step forward 1
+set c to g

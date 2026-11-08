@@ -1,0 +1,17 @@
+3 6
+.....>
+#..#..
+@..#.@
+set b to 5
+set i to 2
+set a to 0
+set n to 1
+set c to false
+set f to false
+set g to false
+set g to isThere 3
+set n to i
+set c to c
+print a
+turn by n
+set a to n + n

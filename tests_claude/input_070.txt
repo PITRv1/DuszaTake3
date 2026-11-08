@@ -1,0 +1,32 @@
+1 2
+.<
+set i to 100
+set b to 100
+set a to 1
+set n to 3
+set c to true
+set g to false
+set f to false
+set a to a * n
+if g
+    if c
+        mine here
+    else
+      set b to n * 2
+      set i to b * 100
+      mine here
+    set a f 2 - b
+    if c
+        mine here
+        set g to c or f
+        set a to b + 5
+    else
+       step forward 1
+       if c
+        set b to b + i
+        set f to i >= 100
+       else
+           print c
+           mine here
+           set c g not c
+set n to a * a

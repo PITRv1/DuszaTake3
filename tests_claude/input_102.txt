@@ -1,0 +1,18 @@
+4 2
+..
+.@
+@#
+#>
+set b to 1
+set a to 100
+set n to 100
+set i to 2
+set f to false
+set g to false
+turn by 3
+mine here
+set b to a * 1
+step forward 1
+f f to isThere 2
+set i to i * b
+print a

@@ -1,0 +1,9 @@
+1
+2
+3
+4
+5
+6
+7 print false
+8 mine here E_NO_GOLD
+EOR

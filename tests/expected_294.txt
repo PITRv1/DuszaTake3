@@ -1,0 +1,5 @@
+1 turn by 25
+2 isThere 1 true
+3
+4 print true
+EOR

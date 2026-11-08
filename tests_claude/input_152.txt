@@ -1,0 +1,21 @@
+4 2
+##
+#.
+.#
+^@
+set a to 10
+set b to 0
+set n to 100
+set i to 0
+set g to false
+set c to true
+turn by 2
+while f
+   set a to n * b
+set a to i
+turn by 1
+set b to b * a
+turn by 3
+if c
+  set g to c
+  set g to c

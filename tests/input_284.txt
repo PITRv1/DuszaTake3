@@ -1,0 +1,15 @@
+7 6
+@#@..@
+...v#.
+.#....
+.#....
+..@@.@
+.....@
+.#.#.#
+set v to 50
+set p to v >= 50
+if p
+  print v
+else
+  print 0
+print p

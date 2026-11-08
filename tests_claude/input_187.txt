@@ -1,0 +1,47 @@
+4 3
+<@#
+#@#
+@.@
+..@
+set n to 1
+set b to 1
+set i to 3
+set a to 1
+set f to false
+set c to true
+set g to true
+if false
+  set c to not false
+  mine here
+  set n to 2
+else
+ mine here
+ turn by 1
+ set f to false
+print n
+turn by 2
+set b to n * a
+if false
+    turn by 3
+    turn by 0
+    turn by 3
+else
+ set c to g
+turn by 1
+set g f f
+if g
+  if f
+   print a
+   set a to n * n
+  else
+   mine here
+   if g
+    print a
+    step forward 1
+   else
+       set i to 1
+       turn by 1
+       set c to false
+else
+    set c to isThere 2
+    step forward 1

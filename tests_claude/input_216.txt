@@ -1,0 +1,22 @@
+6 4
+....
+@...
+@@^#
+.@..
+.#..
+..@.
+set i to 0
+set b to 2
+set n to 2
+set g to true
+set f to false
+set c to false
+step forward 1
+mine here
+set n to 10
+print a
+set c to n > 3
+turn by 1
+print b
+set a to i + n
+turn by 1

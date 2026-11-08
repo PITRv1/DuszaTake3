@@ -1,0 +1,7 @@
+3 3
+...
+.>.
+...
+turn by 4
+set f to isThere 2
+print f

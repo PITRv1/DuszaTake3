@@ -1,0 +1,16 @@
+1 6
+@.v...
+set i to 10
+set a to 10
+set n to 3
+set g to false
+set c to true
+set f to true
+turn by 1
+set g to isThere 0
+set b to b - 5
+set c to 5 = b
+set g to true
+print n
+step forward 0
+set a to i

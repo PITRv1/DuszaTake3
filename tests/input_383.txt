@@ -1,0 +1,6 @@
+1 7
+..@#.v.
+set stepcount to 10
+step forward stepcount
+set x to isThere 2
+print x

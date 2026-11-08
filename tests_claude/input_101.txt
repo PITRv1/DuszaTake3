@@ -1,0 +1,15 @@
+3 5
+..#..
+@@#..
+.>...
+set i to 3
+set a to 2
+set b to 0
+set g to false
+set c to true
+set f to true
+set c to isThere 1
+if f
+ step forward 1
+set n to 2 * b
+set n to 100 - i

@@ -1,0 +1,15 @@
+1 3
+@#>
+set n to 2
+set a to 1
+set b to 3
+set i to 0
+set c to true
+set g to false
+mine here
+print b
+set f to f
+step forward 0
+step forward 1
+set a to 1
+set n to i - i

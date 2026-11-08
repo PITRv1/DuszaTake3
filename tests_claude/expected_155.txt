@@ -1,0 +1,18 @@
+1
+2
+3
+4
+5
+6
+7
+8
+14
+15 turn by 1
+16 step forward 1
+17 turn by 1
+18
+19
+23
+24
+25 mine here E_NO_GOLD
+EOR

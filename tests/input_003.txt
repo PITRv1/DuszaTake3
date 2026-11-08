@@ -1,0 +1,6 @@
+1 1
+v
+print true
+print false
+print 0
+turn by 0

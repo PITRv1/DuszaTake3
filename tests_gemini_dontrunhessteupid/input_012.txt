@@ -1,0 +1,7 @@
+1 2
+>.
+set cond to false
+if cond
+  print 1
+else
+  print 2

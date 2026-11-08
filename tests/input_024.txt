@@ -1,0 +1,4 @@
+1 2
+>#
+set x to isThere 0
+print x

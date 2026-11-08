@@ -1,0 +1,17 @@
+3 7
+.......
+.#..@..
+..@>@..
+set n to 100
+set b to 100
+set i to 1
+set a to 0
+set f to true
+set g to true
+turn by 3
+if g
+   set b to i - b
+step forward 1
+mine here
+set f to n = 3
+turn by 0

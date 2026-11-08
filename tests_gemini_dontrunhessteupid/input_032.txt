@@ -1,0 +1,6 @@
+1 1
+^
+set run to false
+while run
+  print 99
+print 100

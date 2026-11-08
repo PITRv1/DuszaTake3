@@ -1,0 +1,28 @@
+3 1
+#
+@
+^
+set b to 0
+set i to 5
+set n to 3
+set c to false
+set g to true
+set f to false
+while f
+ turn by n
+ mine here
+ if c
+    step forward 1
+    set f to isThere 2
+mine here
+if f
+  step forward 2
+  mine here
+  step forward 1
+else
+   set b to 5 * 3
+   mine here
+   step forward 2
+mine here
+turn by 1
+turn by n

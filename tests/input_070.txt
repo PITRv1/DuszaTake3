@@ -1,0 +1,4 @@
+1 1
+>
+set x to 100
+print x

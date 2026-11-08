@@ -1,0 +1,29 @@
+4 3
+##.
+#@.
+<@.
+.##
+step forward 2
+set n to 3 + a
+mine here
+while c
+ step forward 1
+ step forward 1
+ while c
+    if g
+        step forward 0
+        set a to 3 - a
+        turn by 0
+    else
+     set c to c
+     set a to n + 3
+turn by 2
+turn by 1
+turn by n
+turn by a
+set a to 1 * 1
+turn by 2
+step forward 0
+set b to 0 * b
+set c to g
+mine here

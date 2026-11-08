@@ -1,0 +1,5 @@
+1 5
+>.@#.
+set a to 2 <> 3
+set b to true <> false
+print b

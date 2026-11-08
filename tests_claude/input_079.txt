@@ -1,0 +1,15 @@
+2 4
+>@..
+.@..
+set a to 1
+set n to 3
+set i to 1
+set b to 10
+set f to false
+set c to true
+set g to false
+turn by i
+set f to not f
+turn by 1
+set b to 5 * a
+mine here

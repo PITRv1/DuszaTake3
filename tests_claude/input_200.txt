@@ -1,0 +1,16 @@
+5 6
+#.#@..
+#...v@
+.@.@..
+.###..
+@..@.@
+set n to 10
+set b to 10
+set a to 5
+set c to true
+set g to true
+set f to true
+set f to isThere 2
+while a
+   step forward b
+set b to 100

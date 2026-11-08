@@ -1,0 +1,52 @@
+1 5
+@^.#.
+set n to 100
+set a to 5
+set b to 5
+set g to true
+set f to true
+set c to true
+set g to 1 < 2
+if c
+  set a to i + b
+  mine here
+  set a to 2 - i
+set g to f and false
+while c
+    if true
+     set i to 100 - n
+     set a to 2 + b
+     mine here
+    else
+        mine here
+        turn by i
+    while f
+     if c
+      mine here
+     set i to a
+     if g
+       step forward 1
+       print c
+       set a to i
+     else
+      set g to true <> false
+    if c
+     print n
+     set f to false
+     while f
+      print b
+mine here
+set g to isThere 2
+print g
+set n to a
+step forward 0
+set c to isThere 1
+if c
+    mine here
+    print b
+else
+    turn by 1
+if f
+    set a to a * 3
+    step forward 1
+turn by 2

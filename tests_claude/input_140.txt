@@ -1,0 +1,18 @@
+2 2
+v.
+.@
+set n to 0
+set a to 100
+set b to 5
+set f to true
+set c to true
+set g to true
+mine here
+mine here
+while c
+  set n to i - 2
+set a to b
+mine here
+if c
+  set b to i + n
+  mine here

@@ -1,0 +1,19 @@
+4 1
+@
+.
+@
+v
+set i to 2
+set b to 5
+set a to 10
+set f to true
+set g to true
+set b to a + 1
+while g
+   mine here
+   if g
+    mine here
+   else
+      step forward 1
+      turn by 2
+set c to g

@@ -1,0 +1,9 @@
+1 5
+>.@#.
+set go to true
+while go
+   if go
+        if go
+             print 1
+             set go to false
+print 2

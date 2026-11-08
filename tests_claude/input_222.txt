@@ -1,0 +1,20 @@
+3 8
+@...##.@
+#.@....@
+#....<.@
+set a to 100
+set i to 10
+set n to 100
+set f to true
+set c to true
+print f
+step forward n
+set b to b + 1
+mine here
+mine here
+step forward a
+step forward 0
+set n to 3 - 1
+set i to 100
+set f to 5 >= i
+set f to b

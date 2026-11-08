@@ -1,0 +1,27 @@
+3 4
+@#@.
+.#.#
+..>.
+set i to 0
+set a to 1
+set b to 1
+set n to 3
+set g to false
+set c to true
+set c to c
+if f
+    turn by 1
+    set g to isThere 3
+    step forward n
+print g
+step forward 1
+set n to b * a
+mine here
+turn by 1
+set a to b * n
+if a
+ step forward 1
+ mine here
+if f
+ mine here
+ mine here

@@ -1,0 +1,23 @@
+3 2
+^.
+..
+@.
+set n to 0
+set b to 3
+set a to 3
+set i to 1
+set g to true
+set c to true
+print i
+set a to i - a
+step forward a
+if f
+    step forward 2
+else
+    if g
+       if g
+        turn by 0
+        step forward 0
+        turn by b
+       turn by 0
+print b

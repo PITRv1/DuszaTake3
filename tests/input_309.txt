@@ -1,0 +1,17 @@
+10 2
+#.
+.#
+.#
+@.
+v.
+.@
+.#
+.#
+#.
+..
+set x to 0
+set active to true
+while active
+  set x to x + 1
+  set active to x < 3
+print x

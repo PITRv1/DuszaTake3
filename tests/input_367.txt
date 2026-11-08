@@ -1,0 +1,20 @@
+15 5
+<..##
+....#
+.#.@#
+....#
+@#@.#
+..@.#
+.....
+.#.@.
+..@.#
+.@##.
+....#
+@....
+....@
+..@#.
+...@.
+set stepcount to 3
+step forward stepcount
+set x to isThere 2
+print x

@@ -1,0 +1,33 @@
+5 6
+....@.
+@#@#.@
+.#....
+.@.#@>
+#@#...
+set i to 1
+set b to 100
+set n to 10
+set a to 10
+set c to true
+set g to true
+print a
+set c to not f
+if g
+  turn by 3
+set g to 0 <> b
+if g
+   if f
+      step forward 0
+      set g to true
+      set c to not true
+else
+ if f
+    step forward 1
+ else
+     print c
+ if a
+     set n to 100 - b
+     step forward 1
+ else
+  mine here
+ turn by 3

@@ -1,0 +1,18 @@
+5 1
+<
+#
+.
+.
+@
+set a to 1
+set b to 0
+set n to 2
+set f to true
+set g to true
+set c to true
+set i to i - 1
+set g to g
+set n to 1 - a
+set f to not c
+print i
+print n

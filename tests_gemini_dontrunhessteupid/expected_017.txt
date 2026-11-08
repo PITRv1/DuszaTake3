@@ -1,0 +1,4 @@
+1 step forward 3
+2 isThere 0 true
+3 print true
+EOR

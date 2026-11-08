@@ -1,0 +1,27 @@
+2 8
+#.....@.
+.<...#@.
+set i to 2
+set n to 3
+set b to 2
+set c to false
+set f to false
+set g to false
+while f
+   if c
+      set c to g = f
+   set n to 100 - 10
+   set c to not true
+set f to not g
+turn by a
+set n to 1
+step forward 1
+mine here
+turn by 1
+while c
+  if f
+    print b
+  turn by b
+mine here
+mine here
+set n to n

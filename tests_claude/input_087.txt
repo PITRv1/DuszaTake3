@@ -1,0 +1,16 @@
+3 7
+.##...^
+@....@.
+@@.##.#
+set b to 10
+set n to 10
+set a to 3
+set i to 100
+set g to true
+set f to true
+step forward 1
+if f
+   turn by 1
+   step forward n
+set g to true or c
+set i to n

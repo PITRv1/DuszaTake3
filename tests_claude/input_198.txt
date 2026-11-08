@@ -1,0 +1,19 @@
+3 6
+.#.@..
+@.#..#
+#.v.@.
+set a to 100
+set n to 1
+set b to 3
+set i to 3
+set g to true
+set f to true
+set a to b
+print c
+if g
+    set a to n - 1
+print g
+while g
+ set a to i + n
+ set g to not c
+ set n to 0

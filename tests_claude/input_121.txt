@@ -1,0 +1,15 @@
+1 6
+#....^
+set n to 100
+set b to 5
+set a to 0
+set i to 3
+set c to false
+set g to false
+print g
+set c to isThere 1
+while c
+  set g to b <> 0
+set c to not c
+step forward 2
+step forward 1

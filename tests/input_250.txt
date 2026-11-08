@@ -1,0 +1,5 @@
+1 1
+>
+while false
+  print bad
+print 4

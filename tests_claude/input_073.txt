@@ -1,0 +1,19 @@
+6 5
+..@..
+@@.##
+..##.
+@..#.
+..#.^
+.@#.@
+set a to 5
+set n to 10
+set i to 1
+set b to 1
+set g to false
+set f to true
+set c to true
+mine here
+set n to n + 3
+print i
+set f to true
+set g to i < i

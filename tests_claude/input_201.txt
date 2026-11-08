@@ -1,0 +1,27 @@
+5 8
+.##@#...
+...@.@..
+.@.#.@@.
+.@.#.@.@
+#...v...
+set i to 100
+set a to 100
+set b to 0
+set n to 100
+set f to false
+set c to true
+if f
+ if g
+    mine here
+step forward 2
+set g to not f
+mine here
+set a to 2
+set f to c
+if c
+   print a
+   set n to 2
+   turn by 1
+mine here
+set c to f and g
+set g to f or c

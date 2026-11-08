@@ -1,0 +1,39 @@
+6 8
+@.....@#
+@...##.@
+#@#..#..
+.#...#..
+@@<.@...
+.....@#.
+set b to 2
+set a to 1
+set n to 1
+set i to 2
+set f to false
+set g to true
+set i to 5 + 0
+if c
+  set b to b
+  turn by 2
+  set n to 10
+else
+   step forward 2
+   if true
+     while c
+         set i to a * 100
+         set a to 100
+         set i to 100 + a
+     if g
+      mine here
+      step forward 2
+      set b to 100 - 1
+   turn by 2
+print b
+turn by 0
+if g
+    set a to i + 10
+else
+   set g to c and true
+turn by 3
+set a to b + b
+print a

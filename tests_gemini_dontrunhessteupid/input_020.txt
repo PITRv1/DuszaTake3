@@ -1,0 +1,4 @@
+1 3
+>..
+step forward 0
+print 42

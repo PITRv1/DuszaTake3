@@ -1,0 +1,7 @@
+1 turn by 1
+2 isThere 1 false
+3 print false
+4 turn by 2
+5 isThere 1 false
+6 print false
+EOR

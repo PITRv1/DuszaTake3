@@ -1,0 +1,7 @@
+3 3
+...
+.>.
+...
+turn by 0
+set f to isThere 0
+print f

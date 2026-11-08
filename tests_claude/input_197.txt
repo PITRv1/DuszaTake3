@@ -1,0 +1,14 @@
+2 3
+.>.
+..@
+set a to 1
+set n to 1
+set b to 0
+set g to true
+set f to true
+mine here
+set b to a * n
+while f
+   step forward 1
+   set c to n >= 2
+   print a

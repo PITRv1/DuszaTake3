@@ -1,0 +1,6 @@
+1 1
+^
+while false
+  if true
+    if true
+      print 1

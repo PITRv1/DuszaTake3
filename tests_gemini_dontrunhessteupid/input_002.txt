@@ -1,0 +1,10 @@
+3 3
+...
+.>.
+...
+turn by 1
+set f to isThere 1
+print f
+turn by 2
+set f2 to isThere 1
+print f2

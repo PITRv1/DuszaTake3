@@ -1,0 +1,8 @@
+1 1
+>
+set i to 0
+set running to i < 2
+while running
+  set i to i + 1
+  set running to i < 2
+print i

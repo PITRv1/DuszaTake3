@@ -1,0 +1,8 @@
+1 1
+>
+set x to 1
+if true
+  set x to x + 2
+  if true
+    set x to x * 3
+print x
