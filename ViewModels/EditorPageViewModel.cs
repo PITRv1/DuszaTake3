@@ -228,7 +228,7 @@ public partial class EditorPageViewModel : ViewModelBase
         while (!compiler.Finished) {
             if (!compiler.Finished) PushLogMessage("Running next step"); // race condition sussy baaka
             compiler.Step();
-            TraceOutput();
+            if (!SlowRunEnabled) TraceOutput();
             await Task.Delay(SlowRunEnabled ? StepSpeed : 50, default);
         }
 

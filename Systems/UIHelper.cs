@@ -500,7 +500,7 @@ public static class UIHelper
         {
             case "ValueOnlyBlock":
                 TextBox onlyValue = (TextBox)stackPanel.Children.First(x => x is TextBox);
-                return string.IsNullOrEmpty(onlyValue.Text) ? "null" : onlyValue.Text;
+                return string.IsNullOrEmpty(onlyValue.Text) ? onlyValue.Text : "null";
             case "NotBlock":
             case "IsThereBlock":
                 TextBox valueBoxValue = (TextBox)stackPanel.Children.First(x => x is TextBox);
