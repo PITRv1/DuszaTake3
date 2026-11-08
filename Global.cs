@@ -13,7 +13,7 @@ static class Global
     public static string[] CodeData {private set; get;} = {};
     public static List<List<char>> MapData {private set; get;} = new();
     public static Compiler? compilerInstance {private set; get;}
-
+    public static string globalOutputPath = "";
 
     public static void LoadStartData(string inputPath, string outputPath)
     {   
@@ -46,6 +46,8 @@ static class Global
         ReadInitialMap(mapData);
 
         MainViewModel.ChangeToEditor();
+
+        globalOutputPath = outputPath; 
     }
 
     private static void ReadInitialMap(List<string> inputData)

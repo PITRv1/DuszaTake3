@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
+using System.Collections.Specialized;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -39,6 +42,13 @@ public partial class EditorPage : UserControl
         Global.compilerInstance?.OnMapChange += OnMapChanged;
 
         PopulateGridMap(Global.MapData);
+
+        EditorPageViewModel.editorPageViewModelInstance?.OutputLogs.CollectionChanged += OutputScrollDown;
+    }
+
+    private void OutputScrollDown(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        outputScrollViewer.ScrollToEnd();
     }
 
     // Call this whenever the map changes
@@ -76,6 +86,10 @@ public partial class EditorPage : UserControl
 
             Grid.SetColumn(type, 1);
             Grid.SetColumn(value, 2);
+
+            name.Foreground = UIHelper.CreateColorBrush(Colors.Black);
+            value.Foreground = UIHelper.CreateColorBrush(Colors.Black);
+            type.Foreground = UIHelper.CreateColorBrush(Colors.Black);
 
             row.Children.Add(name);
             row.Children.Add(value);
@@ -123,7 +137,7 @@ public partial class EditorPage : UserControl
                 };
                 label.Classes.Add("mapCell");
 
-                SetLabel(label, isBorder ? '#' : '■');
+                SetLabel(label, isBorder ? '□' : '■');
 
                 Grid.SetRow(label, r + _rowOffset);
                 Grid.SetColumn(label, c + _colOffset);
@@ -246,10 +260,10 @@ public partial class EditorPage : UserControl
 
     private void resetManualProtection()
     {
-        manualProtection.IsVisible = true;
-        manualProtectionCheckBox.IsChecked = false;
+        // manualProtection.IsVisible = true;
+        // manualProtectionCheckBox.IsChecked = false;
 
-        robotControlPanel.IsVisible = !manualProtection.IsVisible;
+        // robotControlPanel.IsVisible = !manualProtection.IsVisible;
     }
 
     private void AddNewBlock(object? sender, PointerPressedEventArgs e)
@@ -277,7 +291,7 @@ public partial class EditorPage : UserControl
                 StackPanel stackpanel = UIHelper.MatchCodeToBlock("set ident to simpleval");
                 var comboBox = new ComboBox
                 {
-                    Items = {"value", "not", "isThere"}
+                    Items = { "value", "not", "isThere" }
                 };
 
                 UIHelper.operatorValues.ToList().ForEach(x => comboBox.Items.Add(x));
@@ -347,13 +361,15 @@ public partial class EditorPage : UserControl
 
         manualProtection.IsVisible = false;
         robotControlPanel.IsVisible = !manualProtection.IsVisible;
-
-        stepBtn.IsEnabled = false;
     }
 
     private void Check_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        Global.compilerInstance?.IsThere(checkType.Value.ToString());
+       bool? result = Global.compilerInstance?.IsThere(checkType.SelectedIndex.ToString());
+       
+       if (result==null) return;
+       EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(result.ToString());
+
     }
 
     private void Turn_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -373,15 +389,46 @@ public partial class EditorPage : UserControl
 
     private void Run_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        if (slowRunChkb.IsChecked == true) stepBtn.IsEnabled = true;
         resetManualProtection();
-
-        
     }
 
     private void Num_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
-{
-    if (sender is NumericUpDown n && n.Value is null)
-        n.Value = n.Minimum;
-}
+    {
+        if (sender is NumericUpDown n && n.Value is null)
+            n.Value = n.Minimum;
+    }
+
+    async private void Show_Output_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        string fullPath = Path.Combine(AppContext.BaseDirectory, Global.globalOutputPath);
+
+        var startInfoForProcess = new ProcessStartInfo
+        {
+            FileName = fullPath,
+            Arguments = $"/select,\"{fullPath}\"",
+            WorkingDirectory = AppContext.BaseDirectory,
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            CreateNoWindow = true
+        };
+
+        Process currentProjectProcess = new Process { StartInfo = startInfoForProcess };
+
+        try {
+            currentProjectProcess.Start(); 
+            if (currentProjectProcess == null) return;
+
+            var stdoutTask = currentProjectProcess.StandardOutput.ReadToEndAsync();
+            var stderrTask = currentProjectProcess.StandardError.ReadToEndAsync();
+            await currentProjectProcess.WaitForExitAsync();
+
+            var stderr = await stderrTask;
+            var stdout = await stdoutTask;
+
+
+        }
+        catch (Exception ex) { }
+    }
+    
 }
