@@ -267,16 +267,24 @@ public static class UIHelper
             return;
         }
 
-        var parent = SelectedCodeBlock.Parent;
-
-        if (parent is StackPanel)
+        if (SelectedCodeBlock.Classes.Contains("IfBlock") || SelectedCodeBlock.Classes.Contains("ElseBlock"))
         {
-            var parentAsPanel = (StackPanel)parent;
-            parentAsPanel.Children.Insert(parentAsPanel.Children.IndexOf(SelectedCodeBlock), stackPanel);
+            SelectedCodeBlock.Children.Insert(1, stackPanel);
         } else
         {
-            editorInstance?.CodeBlocks.Insert(editorInstance.CodeBlocks.IndexOf(SelectedCodeBlock), stackPanel);
+            var parent = SelectedCodeBlock.Parent;
+
+            if (parent is StackPanel)
+            {
+                var parentAsPanel = (StackPanel)parent;
+                parentAsPanel.Children.Insert(parentAsPanel.Children.IndexOf(SelectedCodeBlock), stackPanel);
+            } else
+            {
+                editorInstance?.CodeBlocks.Insert(editorInstance.CodeBlocks.IndexOf(SelectedCodeBlock), stackPanel);
+            }
         }
+
+
 
         DeselectCodeBlock();
 
@@ -361,7 +369,7 @@ public static class UIHelper
     public static SimpleStringChain BlockToCode(List<StackPanel> CodeBlocks)
     {
 
-        SimpleStringChain parent = new("", -1);
+        SimpleStringChain parent = new("", 0);
 
         foreach (var item in CodeBlocks)
         {
@@ -401,6 +409,7 @@ public static class UIHelper
 
         classes.Remove("FixFirstChild");
         classes.Remove("FixNoChild");
+        classes.Remove("CodeBlock");
 
         switch (classes[0])
         {

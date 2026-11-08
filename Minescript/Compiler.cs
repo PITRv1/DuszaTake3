@@ -74,6 +74,11 @@ namespace Minescript
             while (lines.Count > 0 && string.IsNullOrWhiteSpace(lines[^1])) lines.RemoveAt(lines.Count - 1);
             _lines = lines.ToArray();
         }
+
+        public void LoadLines(List<string> data)
+        {
+            _lines = data.ToArray();
+        }
         
         public int RunQuiet()
         {
