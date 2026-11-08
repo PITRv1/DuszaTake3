@@ -269,7 +269,7 @@ public partial class EditorPageViewModel : ViewModelBase
         if (!compiler.Finished)
         {
             compiler.Step();
-            TraceOutput();
+            if (!SlowRunEnabled) TraceOutput();
             return;
         }
 
