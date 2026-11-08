@@ -1,0 +1,4 @@
+1 1
+>
+set Gold to 2
+print GOLD

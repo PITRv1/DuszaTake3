@@ -1,0 +1,26 @@
+5 8
+...@...@
+..#..@#.
+...#.@#@
+@.....@.
+.@.v.#.@
+set cnt to 0
+set flag to false
+set flag to true and flag
+if true
+  set x1 to cnt
+else
+ set Done to not flag
+set cnt to 89 + 10
+set b to 10 - cnt
+print cnt
+turn by 2
+set w to isThere 1
+if w
+ turn by 3
+else
+  step forward 1
+if false
+  set flag to cnt < cnt
+  set flag to isThere 2
+set cnt to cnt - 49

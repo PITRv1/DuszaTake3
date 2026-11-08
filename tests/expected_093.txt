@@ -1,0 +1,44 @@
+1
+2
+3
+4 isThere 1 true
+5 print true
+6 isThere 2 false
+7 print false
+8 isThere 0 false
+9 print false
+10 turn by 1
+11
+12
+3
+4 isThere 1 false
+5 print false
+6 isThere 2 false
+7 print false
+8 isThere 0 true
+9 print true
+10 turn by 1
+11
+12
+3
+4 isThere 1 false
+5 print false
+6 isThere 2 true
+7 print true
+8 isThere 0 false
+9 print false
+10 turn by 1
+11
+12
+3
+4 isThere 1 true
+5 print true
+6 isThere 2 false
+7 print false
+8 isThere 0 false
+9 print false
+10 turn by 1
+11
+12
+3
+EOR

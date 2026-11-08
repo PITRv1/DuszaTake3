@@ -1,0 +1,6 @@
+1 1
+>
+set a to 1
+print a
+set a to true
+print 2

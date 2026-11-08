@@ -1,0 +1,8 @@
+1 1
+>
+set a to true
+while a
+  if a
+    print 1
+  else
+    print 2

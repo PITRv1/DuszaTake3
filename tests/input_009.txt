@@ -1,0 +1,28 @@
+1 1
+>
+set a to 5
+set b to 7
+set r1 to a < b
+set r2 to a <= b
+set r3 to a > b
+set r4 to a >= b
+set r5 to a = b
+set r6 to a <> b
+set r7 to a = 5
+set r8 to a >= 5
+set r9 to a <= 4
+set r10 to b > a
+set r11 to a < a
+set r12 to a <= a
+print r1
+print r2
+print r3
+print r4
+print r5
+print r6
+print r7
+print r8
+print r9
+print r10
+print r11
+print r12

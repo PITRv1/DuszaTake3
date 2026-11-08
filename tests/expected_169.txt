@@ -1,0 +1,98 @@
+1
+2
+3 turn by 4
+4 print false
+5
+6
+7
+8
+9
+10 isThere 2 false
+11
+15 turn by 1
+16 print 7
+17 isThere 2 false
+18
+22
+23
+9
+10 isThere 2 false
+11
+15 turn by 1
+16 print 7
+17 isThere 2 false
+18
+22
+23
+9
+10 isThere 2 false
+11
+15 turn by 1
+16 print 7
+17 isThere 2 false
+18
+22
+23
+9
+10 isThere 2 false
+11
+15 turn by 1
+16 print 7
+17 isThere 2 false
+18
+22
+23
+9
+10 isThere 2 false
+11
+15 turn by 1
+16 print 7
+17 isThere 2 false
+18
+22
+23
+9
+24
+25 print 100
+29
+30
+31
+32
+33
+34
+35 isThere 1 true
+36
+37 turn by 3
+40
+41
+34
+35 isThere 1 false
+36
+38
+39 step forward 1
+40
+41
+34
+35 isThere 1 false
+36
+38
+39 step forward 1
+40
+41
+34
+35 isThere 1 true
+36
+37 turn by 3
+40
+41
+34
+35 isThere 1 true
+36
+37 turn by 3
+40
+41
+34
+42 isThere 2 false
+43
+49 mine here E_NO_GOLD
+EOR

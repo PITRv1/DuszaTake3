@@ -1,0 +1,6 @@
+1 1
+>
+set x to 5 = 5
+set y to x = x
+set z to y <> x
+set w to z = 1

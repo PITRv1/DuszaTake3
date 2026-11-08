@@ -1,0 +1,7 @@
+2 2
+.>
+#.
+turn by 3
+step forward 1
+turn by 3
+step forward 1

@@ -1,0 +1,6 @@
+1 3
+<..
+print 0
+print 100
+print true
+print false

@@ -1,0 +1,14 @@
+6 4
+...#
+..#@
+@>..
+.@..
+.@#.
+@..#
+turn by 33
+set a to isThere 1
+if a
+  print true
+else
+  step forward 1
+  print false

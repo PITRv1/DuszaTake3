@@ -1,0 +1,54 @@
+1 1
+>
+set va to 0
+set vb to 4
+set vc to 8
+set vd to 12
+set ve to 16
+set vf to 20
+set vg to 24
+set vh to 28
+set vi to 32
+set vj to 36
+set vk to 40
+set vl to 44
+set vm to 48
+set vn to 52
+set vo to 56
+set vp to 60
+set vq to 64
+set vr to 68
+set vs to 72
+set vt to 76
+set vu to 80
+set vv to 84
+set vw to 88
+set vx to 92
+set vy to 96
+set vz to 100
+print va
+print vb
+print vc
+print vd
+print ve
+print vf
+print vg
+print vh
+print vi
+print vj
+print vk
+print vl
+print vm
+print vn
+print vo
+print vp
+print vq
+print vr
+print vs
+print vt
+print vu
+print vv
+print vw
+print vx
+print vy
+print vz

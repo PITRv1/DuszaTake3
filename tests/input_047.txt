@@ -1,0 +1,5 @@
+1 1
+>
+print 1
+set x to not 7
+print 2

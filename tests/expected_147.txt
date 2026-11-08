@@ -1,0 +1,9 @@
+1 isThere 0 true
+2 step forward 3
+3 turn by 3
+4 isThere 0 true
+5 step forward 2
+6 turn by 3
+7 step forward 1
+8 mine here E_NO_GOLD
+EOR

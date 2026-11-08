@@ -1,0 +1,406 @@
+1
+2
+3 step forward 1
+4
+5
+6
+7 isThere 1 true
+8
+9 turn by 3
+12
+13
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+20
+21
+22
+6
+7 isThere 1 true
+8
+9 turn by 3
+12
+13
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+20
+21
+22
+6
+7 isThere 1 false
+8
+10
+11 step forward 1
+12
+13
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+15
+16 isThere 2 false
+17
+18
+19
+14
+20
+21
+22
+6
+23
+24
+25 print 100
+26 print 3
+27 isThere 1 true
+28
+29 turn by 1
+32 turn by 3
+EOR

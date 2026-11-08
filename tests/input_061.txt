@@ -1,0 +1,4 @@
+1 4
+>...
+set n to 0 - 1
+step forward n

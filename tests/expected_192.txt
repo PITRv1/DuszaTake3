@@ -1,0 +1,13 @@
+1
+2
+3
+4
+7
+8
+9
+10
+11 turn by 3
+12 isThere 1 true
+13
+14 turn by 2
+EOR

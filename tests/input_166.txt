@@ -1,0 +1,23 @@
+5 8
+.......#
+...@.#..
+......##
+....##.<
+.@.#....
+set cnt to 0
+set flag to false
+set c1 to 0
+set go1 to c1 < 8
+while go1
+  turn by 3
+  set k to c1
+  set k to cnt
+  set c1 to c1 + 1
+  set go1 to c1 < 8
+if flag
+  set b to 100
+  turn by 0
+  set flag to not flag
+set cnt to 3 * c1
+set x1 to c1
+set flag to flag <> go1

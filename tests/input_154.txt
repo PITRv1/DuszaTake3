@@ -1,0 +1,24 @@
+2 9
+.v..##.#.
+#.###..#.
+set cnt to 0
+set c1 to 0
+set go1 to c1 < 20
+while go1
+  print c1
+  step forward 0
+  if go1
+    if true
+  else
+     set cnt to 5 + c1
+     step forward 1
+     print cnt
+  set flag to go1
+  set c1 to c1 + 1
+  set go1 to c1 < 20
+if go1
+   print cnt
+else
+    set cnt to 2 * cnt
+set cnt to c1
+set cnt to 1 - cnt

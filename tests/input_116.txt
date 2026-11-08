@@ -1,0 +1,14 @@
+1 1
+>
+set n to 0
+set a to true
+while a
+  set n to n + 1
+  set b to n = 3
+  if b
+    set a to false
+  else
+    set big to n > 10
+    if big
+      print 0
+print n

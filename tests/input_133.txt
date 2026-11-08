@@ -1,0 +1,18 @@
+1 1
+>
+set iff to 1
+set whiles to 2
+set setx to 3
+set stepper to 4
+set trueValue to 5
+set notx to 6
+set andy to 7
+set toTo to 8
+set isThere2 to 9
+set heree to 10
+set Forwarded to 11
+set byby to 12
+print iff
+print toTo
+print isThere2
+print Forwarded

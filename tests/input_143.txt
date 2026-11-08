@@ -1,0 +1,17 @@
+1 15
+>@@@@@@@@@@@@@@
+set cnt to 0
+set go to true
+while go
+  set g to isThere 2
+  if g
+    step forward 1
+    mine here
+    set cnt to cnt + 1
+  else
+    set w to isThere 1
+    if w
+      set go to false
+    else
+      step forward 1
+print cnt

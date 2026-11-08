@@ -1,0 +1,7 @@
+3 4
+....
+.@v.
+....
+turn by 3
+step forward 1
+mine here

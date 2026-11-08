@@ -1,0 +1,11 @@
+3 5
+..^..
+##@..
+.....
+set v to 18
+set p to v >= 50
+if p
+  print v
+else
+  print 0
+print p

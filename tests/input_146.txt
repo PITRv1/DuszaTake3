@@ -1,0 +1,11 @@
+2 2
+>.
+..
+step forward 1
+turn by 3
+step forward 1
+turn by 3
+step forward 1
+turn by 3
+step forward 1
+print 1

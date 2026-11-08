@@ -1,0 +1,7 @@
+1 1
+>
+set a to true
+while a
+  if 100
+    print 1
+  set a to false

@@ -1,0 +1,48 @@
+1 7
+@..@#.>
+set cnt to 0
+set flag to false
+if flag
+  print cnt
+else
+  set cnt to cnt
+set cnt to cnt - 10
+step forward 1
+set c1 to 0
+set go1 to c1 < 4
+while go1
+  set cnt to c1 - cnt
+  set f to isThere 0
+  set Done to f
+  print go1
+  set c1 to c1 + 1
+  set go1 to c1 < 4
+set g to isThere 2
+if g
+    step forward 1
+    mine here
+    set cnt to cnt + 1
+step forward 1
+if go1
+    if g
+       set cnt to c1 - 3
+       step forward 2
+    else
+      if flag
+        print 3
+      else
+       print 3
+    set cnt to c1
+set w to isThere 1
+if w
+ turn by 2
+else
+    step forward 1
+set flag to false = false
+mine here
+set ok to c1 >= c1
+set g to isThere 2
+if g
+   step forward 1
+   mine here
+   set cnt to cnt + 1

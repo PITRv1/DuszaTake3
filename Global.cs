@@ -23,7 +23,7 @@ static class Global
             return;
         }
 
-        Console.WriteLine("Loaded input file: "+inputPath);
+        globalOutputPath = outputPath; 
 
         string[] inputData = File.ReadAllLines(inputPath);
 
@@ -45,9 +45,9 @@ static class Global
         CodeData = codeData.ToArray();
         ReadInitialMap(mapData);
 
-        MainViewModel.ChangeToEditor();
+        Console.WriteLine("Loaded input file: "+inputPath);
 
-        globalOutputPath = outputPath; 
+        MainViewModel.ChangeToEditor();
     }
 
     private static void ReadInitialMap(List<string> inputData)

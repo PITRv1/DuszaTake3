@@ -1,0 +1,42 @@
+2 8
+..#.....
+^...@...
+set cnt to 0
+set g to isThere 2
+if g
+   step forward 1
+   mine here
+   set cnt to cnt + 1
+set cnt to 50 * 100
+step forward 1
+set g to isThere 2
+if g
+    step forward 1
+    mine here
+    set cnt to cnt + 1
+print true
+set c1 to 0
+set go1 to c1 < 100
+while go1
+   set cnt to cnt - c1
+   if true
+   else
+    set Done to cnt <> cnt
+   set w to isThere 1
+   if w
+     turn by 1
+   else
+       step forward 1
+   set w to isThere 1
+   if w
+       turn by 1
+   else
+     step forward 1
+   set c1 to c1 + 1
+   set go1 to c1 < 100
+set g to isThere 2
+if g
+  step forward 1
+  mine here
+  set cnt to cnt + 1
+set cnt to 25 + c1

@@ -1,0 +1,7 @@
+1
+2
+3
+4
+5
+6 turn by true E_BAD_ARG
+EOR

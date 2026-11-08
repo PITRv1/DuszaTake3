@@ -1,0 +1,4 @@
+1 4
+>...
+set w to false
+set a to isThere w

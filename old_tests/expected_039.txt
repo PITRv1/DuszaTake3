@@ -1,0 +1,2 @@
+1 isThere false E_BAD_ARG
+EOR

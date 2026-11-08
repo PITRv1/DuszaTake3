@@ -1,0 +1,23 @@
+5 9
+#########
+#@..#..@#
+#.#.#.#.#
+#>#...#.#
+#########
+set i to 0
+set go to i < 30
+set cnt to 0
+while go
+  set w to isThere 1
+  if w
+    turn by 1
+  else
+    set g to isThere 2
+    step forward 1
+    if g
+      mine here
+      set cnt to cnt + 1
+  set i to i + 1
+  set go to i < 30
+print cnt
+print i

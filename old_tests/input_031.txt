@@ -1,0 +1,5 @@
+1 2
+>@
+set w to 1
+set x to isThere w
+print x

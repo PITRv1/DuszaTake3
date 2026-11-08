@@ -1,0 +1,8 @@
+1 1
+>
+set arany to 1
+set Arany to true
+set ARANY to 5
+print arany
+print Arany
+print ARANY

@@ -1,0 +1,7 @@
+1 turn by 100
+2 isThere 1 true
+3 turn by 99
+4 isThere 0 false
+5 print true
+6 print false
+EOR

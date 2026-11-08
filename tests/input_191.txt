@@ -1,0 +1,12 @@
+6 2
+..
+..
+.@
+.@
+@v
+#.
+set cnt to 0
+set flag to false
+print flag
+set cnt to cnt - 64
+print flag

@@ -1,0 +1,7 @@
+1
+2
+3
+6
+7 print 3
+8 print 4
+EOR

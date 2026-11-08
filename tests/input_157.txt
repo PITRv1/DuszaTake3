@@ -1,0 +1,15 @@
+2 9
+.#.#.<#..
+.#..#..#.
+set cnt to 0
+set flag to false
+set w to isThere 1
+if w
+  turn by 1
+else
+    step forward 1
+step forward 1
+set flag to false and true
+set f to flag = w
+print cnt
+set flag to f

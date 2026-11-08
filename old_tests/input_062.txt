@@ -1,0 +1,6 @@
+1 4
+>@..
+step forward 1
+turn by 2
+set gold to isThere 2
+print gold

@@ -1,0 +1,4 @@
+1 4
+>...
+set n to 3 - 5
+turn by n

@@ -1,0 +1,5 @@
+1 3
+#>#
+set a to isThere 1
+print a
+step forward 1

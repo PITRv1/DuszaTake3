@@ -1,0 +1,21 @@
+2 3
+#v@
+...
+set cnt to 0
+set flag to false
+set cnt to cnt + cnt
+set cnt to 3 - cnt
+if flag
+  set f to false <> true
+  set x1 to cnt - cnt
+print cnt
+if flag
+  set w to isThere 1
+  if w
+    turn by 2
+  else
+    step forward 1
+else
+  if true
+      set cnt to 10 * 5
+set b to cnt * cnt

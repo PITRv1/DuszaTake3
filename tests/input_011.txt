@@ -1,0 +1,16 @@
+1 1
+>
+set a to 4
+set b to a
+set a to 9
+print b
+print a
+set a to a + a
+set c to a
+set a to c * 2
+print a
+set t to true
+set u to t
+set t to false
+print u
+print t

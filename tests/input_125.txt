@@ -1,0 +1,9 @@
+1 1
+>
+set i to 0
+set lim to 83 * 4
+set g to i < lim
+while g
+  set i to i + 1
+  set g to i < lim
+print i

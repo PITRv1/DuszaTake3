@@ -1,0 +1,6 @@
+1 1
+>
+set x to false
+while x
+  print missing
+print 2

@@ -1,0 +1,8 @@
+1 1
+>
+set A to 1
+set z9Z9 to A + 1
+set x1 to z9Z9 * A
+print x1
+set averyveryveryverylongidentifiernamewith123digits999 to 5
+print averyveryveryverylongidentifiernamewith123digits999

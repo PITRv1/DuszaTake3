@@ -1,0 +1,4 @@
+1
+2
+3 isThere 7 E_BAD_ARG
+EOR

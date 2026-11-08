@@ -1,0 +1,5 @@
+1 5
+>....
+step forward 0
+set x to isThere 1
+print x

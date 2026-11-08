@@ -1,0 +1,6 @@
+1 1
+>
+set a to 1
+if true
+  while a
+    print 1

@@ -1,0 +1,9 @@
+1 1
+>
+set i to 0
+set go to i < 5
+while go
+  print i
+  set i to i + 1
+  set go to i < 5
+print 99

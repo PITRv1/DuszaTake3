@@ -1,0 +1,1001 @@
+1
+2 isThere 2 false
+3
+7
+8 step forward 1
+9 isThere 2 false
+10
+14 print true
+15
+16
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 true
+28
+29 turn by 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 false
+23
+25
+26 step forward 1
+27 isThere 1 false
+28
+30
+31 step forward 1
+32
+33
+17
+18
+19
+22 isThere 1 true
+23
+24 turn by 1
+27 isThere 1 false
+28
+INSTRUCTION_COUNT_LIMIT_EXCEEDED

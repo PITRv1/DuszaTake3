@@ -1,0 +1,5 @@
+1 2
+>#
+step forward 0
+turn by 0
+print 5

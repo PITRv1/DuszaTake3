@@ -1,0 +1,4 @@
+1 1
+>
+set b to true
+set x to b + q

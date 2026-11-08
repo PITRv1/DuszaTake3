@@ -1,0 +1,13 @@
+4 2
+..
+>.
+..
+#.
+set cnt to 0
+set flag to false
+set flag to flag
+if flag
+else
+  if flag
+    set ok to not true
+print 7

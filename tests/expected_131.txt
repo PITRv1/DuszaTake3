@@ -1,0 +1,1001 @@
+1
+2
+3
+4
+5 print 1
+3
+4
+5 print 2
+3
+4
+5 print 3
+3
+4
+5 print 4
+3
+4
+5 print 5
+3
+4
+5 print 6
+3
+4
+5 print 7
+3
+4
+5 print 8
+3
+4
+5 print 9
+3
+4
+5 print 10
+3
+4
+5 print 11
+3
+4
+5 print 12
+3
+4
+5 print 13
+3
+4
+5 print 14
+3
+4
+5 print 15
+3
+4
+5 print 16
+3
+4
+5 print 17
+3
+4
+5 print 18
+3
+4
+5 print 19
+3
+4
+5 print 20
+3
+4
+5 print 21
+3
+4
+5 print 22
+3
+4
+5 print 23
+3
+4
+5 print 24
+3
+4
+5 print 25
+3
+4
+5 print 26
+3
+4
+5 print 27
+3
+4
+5 print 28
+3
+4
+5 print 29
+3
+4
+5 print 30
+3
+4
+5 print 31
+3
+4
+5 print 32
+3
+4
+5 print 33
+3
+4
+5 print 34
+3
+4
+5 print 35
+3
+4
+5 print 36
+3
+4
+5 print 37
+3
+4
+5 print 38
+3
+4
+5 print 39
+3
+4
+5 print 40
+3
+4
+5 print 41
+3
+4
+5 print 42
+3
+4
+5 print 43
+3
+4
+5 print 44
+3
+4
+5 print 45
+3
+4
+5 print 46
+3
+4
+5 print 47
+3
+4
+5 print 48
+3
+4
+5 print 49
+3
+4
+5 print 50
+3
+4
+5 print 51
+3
+4
+5 print 52
+3
+4
+5 print 53
+3
+4
+5 print 54
+3
+4
+5 print 55
+3
+4
+5 print 56
+3
+4
+5 print 57
+3
+4
+5 print 58
+3
+4
+5 print 59
+3
+4
+5 print 60
+3
+4
+5 print 61
+3
+4
+5 print 62
+3
+4
+5 print 63
+3
+4
+5 print 64
+3
+4
+5 print 65
+3
+4
+5 print 66
+3
+4
+5 print 67
+3
+4
+5 print 68
+3
+4
+5 print 69
+3
+4
+5 print 70
+3
+4
+5 print 71
+3
+4
+5 print 72
+3
+4
+5 print 73
+3
+4
+5 print 74
+3
+4
+5 print 75
+3
+4
+5 print 76
+3
+4
+5 print 77
+3
+4
+5 print 78
+3
+4
+5 print 79
+3
+4
+5 print 80
+3
+4
+5 print 81
+3
+4
+5 print 82
+3
+4
+5 print 83
+3
+4
+5 print 84
+3
+4
+5 print 85
+3
+4
+5 print 86
+3
+4
+5 print 87
+3
+4
+5 print 88
+3
+4
+5 print 89
+3
+4
+5 print 90
+3
+4
+5 print 91
+3
+4
+5 print 92
+3
+4
+5 print 93
+3
+4
+5 print 94
+3
+4
+5 print 95
+3
+4
+5 print 96
+3
+4
+5 print 97
+3
+4
+5 print 98
+3
+4
+5 print 99
+3
+4
+5 print 100
+3
+4
+5 print 101
+3
+4
+5 print 102
+3
+4
+5 print 103
+3
+4
+5 print 104
+3
+4
+5 print 105
+3
+4
+5 print 106
+3
+4
+5 print 107
+3
+4
+5 print 108
+3
+4
+5 print 109
+3
+4
+5 print 110
+3
+4
+5 print 111
+3
+4
+5 print 112
+3
+4
+5 print 113
+3
+4
+5 print 114
+3
+4
+5 print 115
+3
+4
+5 print 116
+3
+4
+5 print 117
+3
+4
+5 print 118
+3
+4
+5 print 119
+3
+4
+5 print 120
+3
+4
+5 print 121
+3
+4
+5 print 122
+3
+4
+5 print 123
+3
+4
+5 print 124
+3
+4
+5 print 125
+3
+4
+5 print 126
+3
+4
+5 print 127
+3
+4
+5 print 128
+3
+4
+5 print 129
+3
+4
+5 print 130
+3
+4
+5 print 131
+3
+4
+5 print 132
+3
+4
+5 print 133
+3
+4
+5 print 134
+3
+4
+5 print 135
+3
+4
+5 print 136
+3
+4
+5 print 137
+3
+4
+5 print 138
+3
+4
+5 print 139
+3
+4
+5 print 140
+3
+4
+5 print 141
+3
+4
+5 print 142
+3
+4
+5 print 143
+3
+4
+5 print 144
+3
+4
+5 print 145
+3
+4
+5 print 146
+3
+4
+5 print 147
+3
+4
+5 print 148
+3
+4
+5 print 149
+3
+4
+5 print 150
+3
+4
+5 print 151
+3
+4
+5 print 152
+3
+4
+5 print 153
+3
+4
+5 print 154
+3
+4
+5 print 155
+3
+4
+5 print 156
+3
+4
+5 print 157
+3
+4
+5 print 158
+3
+4
+5 print 159
+3
+4
+5 print 160
+3
+4
+5 print 161
+3
+4
+5 print 162
+3
+4
+5 print 163
+3
+4
+5 print 164
+3
+4
+5 print 165
+3
+4
+5 print 166
+3
+4
+5 print 167
+3
+4
+5 print 168
+3
+4
+5 print 169
+3
+4
+5 print 170
+3
+4
+5 print 171
+3
+4
+5 print 172
+3
+4
+5 print 173
+3
+4
+5 print 174
+3
+4
+5 print 175
+3
+4
+5 print 176
+3
+4
+5 print 177
+3
+4
+5 print 178
+3
+4
+5 print 179
+3
+4
+5 print 180
+3
+4
+5 print 181
+3
+4
+5 print 182
+3
+4
+5 print 183
+3
+4
+5 print 184
+3
+4
+5 print 185
+3
+4
+5 print 186
+3
+4
+5 print 187
+3
+4
+5 print 188
+3
+4
+5 print 189
+3
+4
+5 print 190
+3
+4
+5 print 191
+3
+4
+5 print 192
+3
+4
+5 print 193
+3
+4
+5 print 194
+3
+4
+5 print 195
+3
+4
+5 print 196
+3
+4
+5 print 197
+3
+4
+5 print 198
+3
+4
+5 print 199
+3
+4
+5 print 200
+3
+4
+5 print 201
+3
+4
+5 print 202
+3
+4
+5 print 203
+3
+4
+5 print 204
+3
+4
+5 print 205
+3
+4
+5 print 206
+3
+4
+5 print 207
+3
+4
+5 print 208
+3
+4
+5 print 209
+3
+4
+5 print 210
+3
+4
+5 print 211
+3
+4
+5 print 212
+3
+4
+5 print 213
+3
+4
+5 print 214
+3
+4
+5 print 215
+3
+4
+5 print 216
+3
+4
+5 print 217
+3
+4
+5 print 218
+3
+4
+5 print 219
+3
+4
+5 print 220
+3
+4
+5 print 221
+3
+4
+5 print 222
+3
+4
+5 print 223
+3
+4
+5 print 224
+3
+4
+5 print 225
+3
+4
+5 print 226
+3
+4
+5 print 227
+3
+4
+5 print 228
+3
+4
+5 print 229
+3
+4
+5 print 230
+3
+4
+5 print 231
+3
+4
+5 print 232
+3
+4
+5 print 233
+3
+4
+5 print 234
+3
+4
+5 print 235
+3
+4
+5 print 236
+3
+4
+5 print 237
+3
+4
+5 print 238
+3
+4
+5 print 239
+3
+4
+5 print 240
+3
+4
+5 print 241
+3
+4
+5 print 242
+3
+4
+5 print 243
+3
+4
+5 print 244
+3
+4
+5 print 245
+3
+4
+5 print 246
+3
+4
+5 print 247
+3
+4
+5 print 248
+3
+4
+5 print 249
+3
+4
+5 print 250
+3
+4
+5 print 251
+3
+4
+5 print 252
+3
+4
+5 print 253
+3
+4
+5 print 254
+3
+4
+5 print 255
+3
+4
+5 print 256
+3
+4
+5 print 257
+3
+4
+5 print 258
+3
+4
+5 print 259
+3
+4
+5 print 260
+3
+4
+5 print 261
+3
+4
+5 print 262
+3
+4
+5 print 263
+3
+4
+5 print 264
+3
+4
+5 print 265
+3
+4
+5 print 266
+3
+4
+5 print 267
+3
+4
+5 print 268
+3
+4
+5 print 269
+3
+4
+5 print 270
+3
+4
+5 print 271
+3
+4
+5 print 272
+3
+4
+5 print 273
+3
+4
+5 print 274
+3
+4
+5 print 275
+3
+4
+5 print 276
+3
+4
+5 print 277
+3
+4
+5 print 278
+3
+4
+5 print 279
+3
+4
+5 print 280
+3
+4
+5 print 281
+3
+4
+5 print 282
+3
+4
+5 print 283
+3
+4
+5 print 284
+3
+4
+5 print 285
+3
+4
+5 print 286
+3
+4
+5 print 287
+3
+4
+5 print 288
+3
+4
+5 print 289
+3
+4
+5 print 290
+3
+4
+5 print 291
+3
+4
+5 print 292
+3
+4
+5 print 293
+3
+4
+5 print 294
+3
+4
+5 print 295
+3
+4
+5 print 296
+3
+4
+5 print 297
+3
+4
+5 print 298
+3
+4
+5 print 299
+3
+4
+5 print 300
+3
+4
+5 print 301
+3
+4
+5 print 302
+3
+4
+5 print 303
+3
+4
+5 print 304
+3
+4
+5 print 305
+3
+4
+5 print 306
+3
+4
+5 print 307
+3
+4
+5 print 308
+3
+4
+5 print 309
+3
+4
+5 print 310
+3
+4
+5 print 311
+3
+4
+5 print 312
+3
+4
+5 print 313
+3
+4
+5 print 314
+3
+4
+5 print 315
+3
+4
+5 print 316
+3
+4
+5 print 317
+3
+4
+5 print 318
+3
+4
+5 print 319
+3
+4
+5 print 320
+3
+4
+5 print 321
+3
+4
+5 print 322
+3
+4
+5 print 323
+3
+4
+5 print 324
+3
+4
+5 print 325
+3
+4
+5 print 326
+3
+4
+5 print 327
+3
+4
+5 print 328
+3
+4
+5 print 329
+3
+4
+5 print 330
+3
+4
+5 print 331
+3
+4
+5 print 332
+3
+4
+INSTRUCTION_COUNT_LIMIT_EXCEEDED

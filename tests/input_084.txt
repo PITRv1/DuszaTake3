@@ -1,0 +1,4 @@
+1 4
+>@@.
+step forward 3
+mine here

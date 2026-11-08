@@ -1,0 +1,64 @@
+3 3
+..v
+#.#
+.#.
+set cnt to 0
+print cnt
+if true
+  set c1 to 0
+  set go1 to c1 < 5
+  while go1
+    if go1
+     print 1
+    else
+       set Done to not go1
+       set cnt to cnt + 2
+    set c1 to c1 + 1
+    set go1 to c1 < 5
+  set w to isThere 1
+  if w
+     turn by 3
+  else
+     step forward 1
+  if w
+     set g to isThere 2
+     if g
+       step forward 1
+       mine here
+       set cnt to cnt + 1
+     if false
+         set cnt to cnt
+else
+   if true
+    set w to isThere 1
+    if w
+        turn by 2
+    else
+     step forward 1
+    set c2 to 0
+    set go2 to c2 < 3
+    while go2
+       set cnt to 50 - cnt
+       set f to true
+       print 3
+       print 2
+       set c2 to c2 + 1
+       set go2 to c2 < 3
+   else
+     step forward 1
+     set Total to cnt * cnt
+     set cnt to cnt - cnt
+set cnt to cnt * 1
+mine here
+print cnt
+set f to true
+turn by 4
+set cnt to cnt - 0
+set f to 5 <= cnt
+print cnt
+if f
+    turn by 0
+    print cnt
+    mine here
+else
+step forward 1

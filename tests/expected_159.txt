@@ -1,0 +1,25 @@
+1
+2
+3
+4 isThere 1 true
+5
+6 turn by 2
+10 turn by 1
+11
+12
+13
+14 isThere 1 false
+15
+17
+18 step forward 1
+19 turn by 2
+20 step forward 2
+21
+22
+13
+14 isThere 1 true
+15
+16 turn by 1
+19 turn by 2
+20 step forward 2 E_BEDROCK_HIT
+EOR

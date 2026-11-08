@@ -1,0 +1,10 @@
+3 3
+.@.
+#v.
+.#.
+turn by 100
+set a to isThere 1
+turn by 99
+set b to isThere 0
+print a
+print b

@@ -1,0 +1,8 @@
+1
+2
+3 isThere 1 false
+4
+6
+7 step forward 1
+8 step forward 1 E_BEDROCK_HIT
+EOR

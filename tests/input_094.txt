@@ -1,0 +1,16 @@
+3 3
+.@.
+#v.
+.#.
+turn by 3
+set a to isThere 2
+turn by 1
+set b to isThere 2
+turn by 4
+set c to isThere 2
+turn by 5
+set d to isThere 2
+print a
+print b
+print c
+print d

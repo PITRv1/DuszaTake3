@@ -1,0 +1,15 @@
+1
+2
+3
+4 print 4
+5 print 9
+6
+7
+8
+9 print 36
+10
+11
+12
+13 print true
+14 print false
+EOR

@@ -1,0 +1,40 @@
+1
+2
+3
+4
+5
+6
+7 print 100
+8
+9
+10
+11
+6
+7 print 100
+8
+9
+10
+11
+6
+7 print 100
+8
+9
+10
+11
+6
+12
+13
+15
+16
+17
+18
+19 print 3
+20
+26 isThere 1 false
+27
+29
+30 step forward 1
+31 print 3
+32
+33 isThere 0 true
+EOR

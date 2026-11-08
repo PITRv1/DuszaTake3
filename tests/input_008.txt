@@ -1,0 +1,16 @@
+1 1
+>
+set a to 3 + 4
+print a
+set b to a - 10
+print b
+set c to b * a
+print c
+set d to 100 * 100
+print d
+set e to 0 - 100
+print e
+set f to e * e
+print f
+set g to 7 - 7
+print g

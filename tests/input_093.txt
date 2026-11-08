@@ -1,0 +1,16 @@
+3 3
+.@.
+#v.
+.#.
+set k to 0
+set go to k < 4
+while go
+  set w to isThere 1
+  print w
+  set g to isThere 2
+  print g
+  set e to isThere 0
+  print e
+  turn by 1
+  set k to k + 1
+  set go to k < 4

@@ -1,0 +1,4 @@
+1
+2 isThere 0 false
+3 print false
+EOR

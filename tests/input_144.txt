@@ -1,0 +1,33 @@
+15 15
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@
+>@@@@@@@@@@@@@@
+set cnt to 0
+set rows to 0
+set gr to rows < 15
+while gr
+  set go to true
+  while go
+    set g to isThere 2
+    if g
+      step forward 1
+      mine here
+      set cnt to cnt + 1
+    else
+      set go to false
+  set rows to rows + 1
+  set gr to rows < 2
+print cnt
+print rows

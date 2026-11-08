@@ -1,0 +1,19 @@
+1 6
+#.@@^.
+set flag to false
+if flag
+  set a to 1 - 7
+else
+ set w to isThere 1
+ if w
+   turn by 3
+ else
+  step forward 1
+turn by 2
+set g to isThere 2
+if g
+   step forward 1
+   mine here
+   print 7
+set k to 10
+step forward 0

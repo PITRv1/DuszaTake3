@@ -1,0 +1,12 @@
+1 1
+>
+set a to true
+if a
+  print 1
+else
+  print 2
+set a to false
+if a
+  print 1
+else
+  print 2

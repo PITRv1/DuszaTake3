@@ -1,0 +1,4 @@
+1 4
+>...
+set w to 5
+set a to isThere w

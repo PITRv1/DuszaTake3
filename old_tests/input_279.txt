@@ -1,0 +1,5 @@
+1 1
+>
+set x to 0 - 100
+set y to x * 100
+print y

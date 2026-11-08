@@ -1,0 +1,19 @@
+10 7
+.....#.
+.##...#
+......#
+.>#...#
+.@.@...
+.#..@.#
+#.#@#..
+.....##
+.#..#..
+#..#...
+set a to true
+set b to false
+set c to a and b
+set d to a or b
+set e to not c
+print c
+print d
+print e

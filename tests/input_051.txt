@@ -1,0 +1,4 @@
+1 1
+>
+set a to true
+set x to a * 2

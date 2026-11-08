@@ -1,0 +1,5 @@
+1 1
+>
+turn by 7
+set x to isThere 1
+print x

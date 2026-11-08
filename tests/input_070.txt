@@ -1,0 +1,6 @@
+1 4
+>...
+set a to true
+while a
+  set b to isThere 7
+  set a to false

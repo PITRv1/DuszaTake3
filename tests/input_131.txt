@@ -1,0 +1,7 @@
+1 1
+>
+set i to 0
+set g to true
+while g
+  set i to i + 1
+  print i

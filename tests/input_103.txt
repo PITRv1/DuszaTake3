@@ -1,0 +1,5 @@
+1 1
+>
+while false
+  print 1
+print 2

@@ -1,0 +1,5 @@
+1 1
+>
+print 1
+set x to true * true
+print 2

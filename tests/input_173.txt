@@ -1,0 +1,70 @@
+2 2
+..
+.>
+set cnt to 0
+set w to isThere 1
+if w
+  turn by 1
+else
+  step forward 1
+set c1 to 0
+set go1 to c1 < 100
+while go1
+    set cnt to cnt
+    set c2 to 0
+    set go2 to c2 < 20
+    while go2
+       set c3 to 0
+       set go3 to c3 < 8
+       while go3
+           turn by 3
+           turn by 3
+           set cnt to 0
+           set c3 to c3 + 1
+           set go3 to c3 < 8
+       set cnt to 5 + c1
+       print go1
+       if go1
+          turn by 1
+          print 3
+       else
+         set Done to not true
+       set c2 to c2 + 1
+       set go2 to c2 < 20
+    print w
+    set c1 to c1 + 1
+    set go1 to c1 < 100
+print w
+if go1
+    set g to isThere 2
+    if g
+        step forward 1
+        mine here
+        set cnt to cnt + 1
+    set cnt to c1
+    if true
+      set Done to go1
+      set cnt to cnt + cnt
+    else
+else
+  set w to isThere 1
+  if w
+     turn by 3
+  else
+    step forward 1
+set flag to not w
+set b to c1
+set ok to true <> w
+set c4 to 0
+set go4 to c4 < 4
+while go4
+  set n to b * c1
+  set b to 0 - c4
+  set Done to go4 <> w
+  set c4 to c4 + 1
+  set go4 to c4 < 4
+set g to isThere 2
+if g
+  step forward 1
+  mine here
+  set cnt to cnt + 1

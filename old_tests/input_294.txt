@@ -1,0 +1,10 @@
+2 13
+@@..##@@.#>.#
+...@...#.....
+turn by 25
+set a to isThere 1
+if a
+  print true
+else
+  step forward 1
+  print false

@@ -1,0 +1,13 @@
+2 9
+.@#.@v.@@
+.#@##.#..
+set cnt to 0
+set flag to false
+turn by 0
+turn by 1
+step forward 2
+set g to isThere 2
+if g
+   step forward 1
+   mine here
+   set cnt to cnt + 1

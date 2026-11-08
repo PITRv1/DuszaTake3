@@ -1,0 +1,6 @@
+1 1
+>
+if false
+else
+  print 2
+print 3

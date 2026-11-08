@@ -1,0 +1,18 @@
+1
+2 print 0
+3 print 7
+4 isThere 1 false
+5
+7
+8 step forward 1
+9 print false
+10 isThere 1 false
+11
+13
+14 step forward 1
+15 turn by 1
+16 turn by 3
+17
+18 turn by 0
+19 print false
+EOR

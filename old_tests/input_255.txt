@@ -1,0 +1,8 @@
+1 1
+>
+set i to 0
+set again to i < 999
+while again
+  set i to i + 1
+  set again to i < 999
+print i
