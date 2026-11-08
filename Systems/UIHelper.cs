@@ -63,7 +63,7 @@ public static class UIHelper
         var codeBlock = new StackPanel();
         codeBlock.Classes.Add("CodeBlock");
 
-        codeBlock.DoubleTapped += BlockClicked;
+        codeBlock.Tapped += BlockClicked;
 
         switch (codeLineArgs[0])
         {
@@ -179,6 +179,7 @@ public static class UIHelper
     public static StackPanel? SelectedCodeBlock;
     public static StackPanel? CodeBlockToBePasted;
     public static IBrush? UnselectedBlockCodeBackground;
+    private static IEffect? _normalEffect; 
 
     private static void BlockClicked(object? sender, TappedEventArgs e)
     {
@@ -186,35 +187,58 @@ public static class UIHelper
         {
             DeselectCodeBlock();
 
-            SelectedCodeBlock = (StackPanel?)e.Source;
-            UnselectedBlockCodeBackground = SelectedCodeBlock?.Background;
+            StackPanel? block = null;
+            var current = e.Source as StyledElement;
 
-            SelectedCodeBlock?.Background = CreateColorBrush(Colors.Pink);
-        } catch(Exception) {}
+            while (current != null)
+            {
+                if (current is StackPanel sp && sp.Classes.Contains("CodeBlock"))
+                {
+                    block = sp;
+                    break;
+                }
+                current = current.Parent;
+            }
+
+            if (block is null) return;
+
+            SelectedCodeBlock = block;
+
+            _normalEffect = SelectedCodeBlock.Effect;
+            SelectedCodeBlock.Effect = new DropShadowEffect
+            {
+                Color = Colors.White,
+                BlurRadius = 22,
+                OffsetX = 0,
+                OffsetY = 0,
+                Opacity = 11
+            };
+        }
+        catch (Exception) { }
     }
 
     public static void DeselectCodeBlock()
     {
         if (SelectedCodeBlock != null)
         {
+            SelectedCodeBlock.Effect = _normalEffect;
+            _normalEffect = null;
+
             if (SelectedCodeBlock.Classes.Contains("Highlighter"))
             {
-                Console.WriteLine("kurwa");
                 var parent = SelectedCodeBlock.Parent;
 
-                if (parent is StackPanel)
+                if (parent is StackPanel parentAsPanel)
                 {
-                    var parentAsPanel = (StackPanel)parent;
                     parentAsPanel.Children.Remove(SelectedCodeBlock);
-                } else
+                }
+                else
                 {
                     var editorInstance = EditorPageViewModel.editorPageViewModelInstance;
                     editorInstance?.CodeBlocks.Remove(SelectedCodeBlock);
                 }
-            } else
-            {
-                SelectedCodeBlock.Background = UnselectedBlockCodeBackground;
             }
+
             SelectedCodeBlock = null;
         }
     }
@@ -225,8 +249,15 @@ public static class UIHelper
         var stackPanel = new StackPanel
         {
             Height = 30,
-            Background = CreateColorBrush(Colors.Cyan)
+            Background = CreateColorBrush(Colors.Transparent)
         };
+
+        var border = new Border
+        {
+            
+        };
+
+
         stackPanel.Classes.Add("Highlighter");
 
         if (SelectedCodeBlock == null)

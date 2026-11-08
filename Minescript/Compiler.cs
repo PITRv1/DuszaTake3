@@ -25,8 +25,8 @@ namespace Minescript
             "if", "then", "else",            // if
             "while"                          // loop
         };
-        public event Action<List<List<char>>, HashSet<(int, int)>, int, Robot> OnMapChange;
-        private void NotifyMapChange() => OnMapChange?.Invoke(_map.GetMap(), _map.GetExplored(), _goldMined, _robot);
+        public event Action<List<List<char>>, HashSet<(int, int)>, int, Robot, Dictionary<string, M_Object>> OnMapChange;
+        private void NotifyMapChange() => OnMapChange?.Invoke(_map.GetMap(), _map.GetExplored(), _goldMined, _robot, _variables);
         
         
         private StreamWriter _log;

@@ -9,18 +9,21 @@
             <Setter Property="Orientation" Value="Horizontal"></Setter> 
             <Setter Property="Spacing" Value="5"></Setter>
             <Setter Property="Effect">
-                <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="2.5" Color="#CCFFFFFF" Opacity="1"/>
+                <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="2.5" Color="#CC0E0E0E" Opacity="1"/>
             </Setter>   
 
         <Style Selector="^ > TextBox">
             <Setter Property="Background" Value="Black"></Setter>
             <Setter Property="Foreground" Value="White"></Setter>
             <Setter Property="Height" Value="30"></Setter>
+            <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+            
         </Style>
 
         <Style Selector="^ > TextBlock">
             <Setter Property="VerticalAlignment" Value="Center"></Setter>
             <Setter Property="Height" Value="30"></Setter>
+
         </Style>
 
         <Style Selector="^.MineBlock">
@@ -214,6 +217,71 @@
 
     </Style>
 
+    <!-- Header cell -->
+    <Style Selector="Border.vistaHeader">
+        <Setter Property="BorderBrush" Value="#D5D5D5"/>
+        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        <Setter Property="Padding" Value="6,3"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"    Color="#FFFFFF"/>
+                <GradientStop Offset="0.45" Color="#F2F5F9"/>
+                <GradientStop Offset="0.5"  Color="#E4EAF1"/>
+                <GradientStop Offset="1"    Color="#EEF2F7"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+    <Style Selector="Border.vistaHeader:pointerover">
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"    Color="#EAF6FD"/>
+                <GradientStop Offset="0.45" Color="#D9F0FC"/>
+                <GradientStop Offset="0.5"  Color="#BEE6FD"/>
+                <GradientStop Offset="1"    Color="#CFEEFC"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+    <Style Selector="Border.vistaHeader TextBlock">
+        <Setter Property="Foreground" Value="#1E395B"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <!-- Rows -->
+    <Style Selector="ListBox.vista">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+    <Style Selector="ListBox.vista ListBoxItem">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="MinHeight" Value="22"/>
+        <Setter Property="BorderBrush" Value="#F0F0F0"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </Style>
+    <Style Selector="ListBox.vista ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#E8F5FD"/>
+    </Style>
+    <Style Selector="ListBox.vista ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter,
+                    ListBox.vista ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="#7DA2CE"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"   Color="#F1F8FE"/>
+                <GradientStop Offset="0.5" Color="#DCEBFC"/>
+                <GradientStop Offset="1"   Color="#C1DBFC"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+    <Style Selector="ListBox.vista ListBoxItem TextBlock">
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="6,0"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+        
 
 </Styles>
 
