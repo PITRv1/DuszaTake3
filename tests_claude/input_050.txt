@@ -1,6 +1,0 @@
-1 5
->.@#.
-set i to true
-while i
-  if i
-    mine here

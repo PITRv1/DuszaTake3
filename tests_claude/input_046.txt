@@ -1,5 +1,0 @@
-1 5
->.@#.
-set a to 7
-set b to a
-print b

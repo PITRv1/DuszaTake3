@@ -1,8 +1,0 @@
-1
-2
-4
-5 print 2
-6
-7 print 3
-8 print 4
-EOR

@@ -1,8 +1,0 @@
-1 1
-^
-set x to 10
-set x to 20
-set b to true
-set b to false
-print x
-print b

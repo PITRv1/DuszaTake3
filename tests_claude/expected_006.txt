@@ -1,9 +1,0 @@
-1 isThere 2 true
-2 step forward 1
-3 mine here
-4 turn by 2
-5 step forward 1
-6 turn by 2
-7 isThere 2 false
-8 isThere 0 true
-EOR

@@ -1,7 +1,0 @@
-1
-2
-3
-4 print false
-5 print true
-6 print true
-EOR

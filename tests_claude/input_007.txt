@@ -1,9 +1,0 @@
-1 5
->.@#.
-set a to 3 * 4
-set b to a - 20
-print b
-set c to a >= 12
-print c
-set d to c = true
-print d

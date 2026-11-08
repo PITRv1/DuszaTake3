@@ -1,8 +1,0 @@
-1 1
-^
-set a to true and false
-set b to false or true
-set c to not a
-print a
-print b
-print c

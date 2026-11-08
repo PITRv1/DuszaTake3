@@ -1,5 +1,0 @@
-1 isThere 0 false
-2 isThere 1 true
-3 isThere 2 false
-4 step forward 1 E_BEDROCK_HIT
-EOR

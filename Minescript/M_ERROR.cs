@@ -12,8 +12,9 @@ public enum M_ERROR
     E_NO_GOLD,              // mined where there isn't gold
     E_BAD_ARG,              // zum Beispiel isThere 10, that don't exist
     E_NO_ERROR,             // finished well
-    E_TOO_LONG,
+    E_TOO_LONG,             // meguntam a kommentelest
     E_ELSE_WITHOUT_IF,
+    E_BAD_INPUT
 }
 
 public abstract class MineScriptError : Exception
@@ -29,3 +30,4 @@ public class E_BAD_OPERAND       : MineScriptError { public E_BAD_OPERAND()     
 public class E_BEDROCK_HIT       : MineScriptError { public E_BEDROCK_HIT()       : base(M_ERROR.E_BEDROCK_HIT) {} }
 public class E_NO_GOLD           : MineScriptError { public E_NO_GOLD()           : base(M_ERROR.E_NO_GOLD) {} }
 public class E_BAD_ARG           : MineScriptError { public E_BAD_ARG()           : base(M_ERROR.E_BAD_ARG) {} }
+public class E_BAD_INPUT         : MineScriptError { public E_BAD_INPUT()         : base(M_ERROR.E_BAD_INPUT) {} }

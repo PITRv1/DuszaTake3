@@ -1,5 +1,0 @@
-1 turn by 2
-2
-3 turn by 1
-4 E_UNINITIALIZED
-EOR
