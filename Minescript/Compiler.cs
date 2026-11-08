@@ -16,6 +16,9 @@ namespace Minescript
         private Robot _robot;
         private Map _map;
         private int _goldMined = 0;
+        private readonly List<string> _logLines = new();
+        public IReadOnlyList<string> LogLines => _logLines;
+        
         private Dictionary<string, M_Object> _variables = new Dictionary<string, M_Object>();
         public Robot GetRobot() => _robot;
         private string[] _keywords = new []
@@ -171,7 +174,7 @@ namespace Minescript
             _currLines++;
             _cur = (pc + 1).ToString();
         }
-        private void EndLine() { _log.WriteLine(_cur); }
+        private void EndLine() { _logLines.Add(_cur); _log.WriteLine(_cur); }
         public Compiler(string inputPath, string outputPath)
         {
             _inputPath = inputPath;
