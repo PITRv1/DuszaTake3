@@ -6,7 +6,7 @@ using DuszaTake3.ViewModels;
 
 namespace Minescript
 {
-    public class Compiler
+    public class Compiler // even tho it's an interpreter but bruh
     {
         public event Action<string> OnPrint;
         public event Action<List<List<char>>, HashSet<(int, int)>, int, Robot, Dictionary<string, M_Object>> OnMapChange;
