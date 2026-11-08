@@ -25,7 +25,7 @@
     <KeyBinding Gesture="Down" Command="{Binding MoveDownSelectedBlockCommand}" />
   </UserControl.KeyBindings>
   
-  <Border Margin="5,0,0,0">
+  <Border Margin="5,5,5,5">
     <Grid ColumnDefinitions="Auto, *, Auto">
 
         <Grid MinWidth="{Binding BlockMenuWidth}" ColumnDefinitions="*, Auto">
@@ -44,7 +44,7 @@
                 >
 
                 <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto,">
-                  <StackPanel PointerPressed="AddNewBlock" CommandParameter="mine" Classes="CodeBlock MineBlock" >
+                  <!-- <StackPanel PointerPressed="AddNewBlock" CommandParameter="mine" Classes="CodeBlock MineBlock" >
                     <TextBlock Text="mine here"></TextBlock>
                   </StackPanel>
 
@@ -84,7 +84,7 @@
                   <StackPanel Grid.Row="7" Classes="CodeBlock WhileBlock" Orientation="Horizontal">
                     <TextBlock Text="while"></TextBlock>
                     <TextBox PlaceholderText="simpleval"></TextBox>
-                  </StackPanel>
+                  </StackPanel> -->
 
                 </Grid>
               </ScrollViewer>
@@ -98,39 +98,51 @@
       
       <Grid Grid.Column="1" RowDefinitions="50, *, Auto"
             HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+            Margin="5,0,5,0"
         >
 
-        <Border Background="{DynamicResource LeftRightDarkToLight}" />
-        <Border IsHitTestVisible="False" Background="{DynamicResource GlassEffectGradient}" />
-        <Border Height="1" VerticalAlignment="Top" Background="#80FFFFFF" IsHitTestVisible="False"/>
+        <Border Background="{DynamicResource LeftRightDarkToLight}" CornerRadius="5" />
+        <Border IsHitTestVisible="False" Background="{DynamicResource GlassEffectGradient}" CornerRadius="5" />
+        <Border Height="1" VerticalAlignment="Top" Background="#80FFFFFF" IsHitTestVisible="False" CornerRadius="5" Margin="0 1 0 0" />
         
-        <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, *" ColumnSpacing="10"
-              HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{DynamicResource LeftRightDarkToLight}"
-          >
+        <Border BorderBrush="Gray" BorderThickness="1" Padding="5,5,5,5" ClipToBounds="True">
+          <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, *" ColumnSpacing="10"
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" 
+            >
 
-          <Button Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="yes">
-            <StackPanel Orientation="Horizontal">
-              <Image Source="avares://DuszaTake3/Assets/Images/TextView.png" Height="30"></Image>
-              <Label Content="Text View" VerticalAlignment="Center"></Label>
-            </StackPanel>
-          </Button>
-          <Button Grid.Column="1" Content="Block view" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah">
-            <StackPanel Orientation="Horizontal">
-              <Image Source="avares://DuszaTake3/Assets/Images/BlockView.png" Height="30"></Image>
-              <Label Content="Block View" VerticalAlignment="Center"></Label>
-            </StackPanel>
-          </Button>
-          <Button Grid.Column="2" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}"  Content="Run"></Button>
-          <CheckBox Grid.Column="3" Content="Slow run, no tracing"></CheckBox>
-          <Button Grid.Column="4" Content="Show output file">
-            <StackPanel Orientation="Horizontal">
-              <Image Source="avares://DuszaTake3/Assets/Images/FullFolder.png" Height="30"></Image>
-              <Label Content="Show Output" VerticalAlignment="Center"></Label>
-            </StackPanel>
-          </Button>
-          <Label Grid.Column="5" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
+            <Button Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="yes">
+              <StackPanel Orientation="Horizontal">
+                <Image Source="avares://DuszaTake3/Assets/Images/TextView.png" Height="30"></Image>
+                <Label Content="Text View" VerticalAlignment="Center"></Label>
+              </StackPanel>
+            </Button>
+            <Button Grid.Column="1" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah" Background="Transparent">
+              <StackPanel Orientation="Horizontal">
+                <Image Source="avares://DuszaTake3/Assets/Images/BlockView.png" Height="30"></Image>
+                <Label Content="Block View" VerticalAlignment="Center"></Label>
+              </StackPanel>
+            </Button>
 
-        </Grid>
+
+            <Button Grid.Column="2" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}">
+              <StackPanel Orientation="Horizontal">
+                <Image Source="avares://DuszaTake3/Assets/Images/Run.png" Height="30"/>
+                <Label Content="Run Program" VerticalAlignment="Center"></Label>
+              </StackPanel>  
+            </Button>
+            <CheckBox Grid.Column="3" Content="Slow run, no tracing"></CheckBox>
+            
+            
+            <Button Grid.Column="4">
+              <StackPanel Orientation="Horizontal">
+                <Image Source="avares://DuszaTake3/Assets/Images/FullFolder.png" Height="30"></Image>
+                <Label Content="Show Output" VerticalAlignment="Center"></Label>
+              </StackPanel>
+            </Button>
+            <Label Grid.Column="5" Content="Lines: 0/1000" HorizontalAlignment="Right" VerticalAlignment="Center"></Label>
+
+          </Grid>
+        </Border>
 
         <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
           <ScrollViewer IsVisible="{Binding BlockViewVisibility}">
