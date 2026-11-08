@@ -9,17 +9,24 @@ namespace Minescript
     public class Compiler
     {
         
+        private int _goldMined = 0;
+        private int _currLines = 0;
+        private const int MAX_LINES = 1000;
         private string _inputPath;
         private string _outputPath;
-        private const int MAX_LINES = 1000;
-        private int _currLines = 0;
-        private Robot _robot;
-        private Map _map;
-        private int _goldMined = 0;
-        private readonly List<string> _logLines = new();
-        public IReadOnlyList<string> LogLines => _logLines;
+        private string _cur;
         
+        private IEnumerator<int> _run;
+        private StreamWriter _log;
+        
+        private Map _map;
+        private Robot _robot;
+        
+        private readonly List<string> _logLines = new();
+        private readonly HashSet<int> _breakpoints = new();
         private Dictionary<string, M_Object> _variables = new Dictionary<string, M_Object>();
+        
+        public IReadOnlyList<string> LogLines => _logLines;
         public Robot GetRobot() => _robot;
         private string[] _keywords = new []
         {
@@ -33,11 +40,7 @@ namespace Minescript
         private void NotifyMapChange() => OnMapChange?.Invoke(_map.GetMap(), _map.GetExplored(), _goldMined, _robot, _variables);
         
         
-        private StreamWriter _log;
-        private string _cur;
 
-        private IEnumerator<int> _run;
-        private readonly HashSet<int> _breakpoints = new();
         public int CurrentLine { get; private set; } = -1;
         public bool Finished { get; private set; }
         public IReadOnlyDictionary<string, M_Object> Variables => _variables;
@@ -61,6 +64,7 @@ namespace Minescript
         
         private string[] _mapLines;
         private int _height, _width;
+        
 
         public void Load()
         {
@@ -108,6 +112,11 @@ namespace Minescript
             catch (MineScriptError e)
             {
                 _cur += " " + e.ErrorCode; EndLine(); _log.WriteLine("EOR");
+            }
+            catch (Exception)
+            {
+                _cur += "Something went wrong"; EndLine();
+                _log.WriteLine("Something went wrong");
             }
             Finished = true;
             CurrentLine = -1;
