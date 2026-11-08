@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.VisualTree;
+using DuszaTake3.ViewModels;
 using Minescript;
 
 namespace DuszaTake3.Views;
@@ -49,7 +51,14 @@ public partial class EditorPage : UserControl
         }
         goldAmount = collectedGoldAmount;
 
+        goldDisplay.Content = goldAmount.ToString() + "@";
+
         RenderMap(newMap);
+    }
+
+    private void ReloadMapTab()
+    {
+        return;
     }
 
     private void PopulateGridMap(List<List<char>> inputMap)
@@ -123,7 +132,7 @@ public partial class EditorPage : UserControl
             'v' => (1, 0),
             '<' => (0, -1),
             '>' => (0, 1),
-            _   => (0, 0)
+            _ => (0, 0)
         };
 
         var facing = (robotRow + dr, robotCol + dc);
@@ -140,13 +149,13 @@ public partial class EditorPage : UserControl
                 else if (_visited.Contains((r, c)) || facing == (r, c))
                     want = map[r][c];
                 else
-                    want = '■'; 
+                    want = '■';
 
                 if (_shown[r, c] == want) continue;
                 _shown[r, c] = want;
 
                 SetLabel(_labels[(r + 1 + _rowOffset, c + 1 + _colOffset)], want);
-                }
+            }
         }
     }
 
@@ -162,9 +171,9 @@ public partial class EditorPage : UserControl
         };
     }
 
-    private static bool IsArrow((int,int) at)
+    private static bool IsArrow((int, int) at)
     {
-        return new Vector2(at.Item1,at.Item2) == Global.compilerInstance?.GetRobot().GetPosition();
+        return new Vector2(at.Item1, at.Item2) == Global.compilerInstance?.GetRobot().GetPosition();
     }
 
     // private static (int Row, int Col)? FindArrow(List<List<char>> map)
@@ -211,14 +220,111 @@ public partial class EditorPage : UserControl
     }
 
 
+    private void resetManualProtection()
+    {
+        manualProtection.IsVisible = true;
+        manualProtectionCheckBox.IsChecked = false;
+
+        robotControlPanel.IsVisible = !manualProtection.IsVisible;
+    }
+
+    private void AddNewBlock(object? sender, PointerPressedEventArgs e)
+    {
+        var classes = (sender as StackPanel)?.Classes;
+
+        if (classes == null) return;
+        if (classes.Count == 0) return;
+
+        switch (classes[1])
+        {
+            case "StepBlock":
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("step forward simpleval"));
+                break;
+            case "TurnBlock":
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("turn by simpleval"));
+                break;
+            case "MineBlock":
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("mine here"));
+                break;
+            case "PrintBlock":
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("print simpleval"));
+                break;
+            case "SetBlock":
+                StackPanel stackpanel = UIHelper.MatchCodeToBlock("set ident to simpleval");
+                var comboBox = new ComboBox
+                {
+                    Items = {"value", "not", "isThere"}
+                };
+
+                UIHelper.operatorValues.ToList().ForEach(x => comboBox.Items.Add(x));
+                comboBox.SelectionChanged += CreatedValueBlockValueChanged;
+
+                stackpanel.Children.Remove(stackpanel.Children[3]);
+                stackpanel.Children.Add(comboBox);
+
+                PasteNewCodeBlock(stackpanel);
+                break;
+            case "IfBlock":
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("if simpleval"));
+                break;
+            case "ElseBlock":
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("else"));
+                break;
+            case "WhileBlock":
+                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("while simpleval"));
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void PasteNewCodeBlock(StackPanel stackPanel)
+    {
+        UIHelper.CodeBlockToBePasted = stackPanel;
+        UIHelper.SpawnHighlighter();
+    }
+
+    private void CreatedValueBlockValueChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        ComboBox? comboBox = (ComboBox?)sender;
+
+        if (comboBox == null) return;
+
+        StackPanel? parent = (StackPanel?)comboBox.Parent;
+
+        if (parent == null) return;
+
+        string selectedValue = comboBox.SelectedItem == null ? "simpleval" : (string)comboBox.SelectedItem;
+
+        switch (selectedValue)
+        {
+            case "not":
+                parent.Children.Remove(comboBox);
+                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.NOT, ["simpleval"]));
+                break;
+            case "isThere":
+                parent.Children.Remove(comboBox);
+                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.ISTHERE, ["simpleval"]));
+                break;
+            case "value":
+                parent.Children.Remove(comboBox);
+                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.VALUEONLY, ["simpleval"]));
+                break;
+            default:
+                parent.Children.Remove(comboBox);
+                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.OPERATION, ["simpleval", selectedValue, "simpleval"]));
+                break;
+        }
+    }
 
     private void CheckBox_IsCheckedChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        CheckBox? chkBox = sender as CheckBox;
-        chkBox?.GetVisualParent()?.IsVisible = false;
+        if (manualProtectionCheckBox.IsChecked != true) return;
 
-        robotControlPanel.IsVisible = true;
+        manualProtection.IsVisible = false;
+        robotControlPanel.IsVisible = !manualProtection.IsVisible;
 
+        stepBtn.IsEnabled = false;
     }
 
     private void Check_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -240,4 +346,18 @@ public partial class EditorPage : UserControl
     {
         Global.compilerInstance?.ManualMine();
     }
+
+    private void Run_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        if (slowRunChkb.IsChecked == true) stepBtn.IsEnabled = true;
+        resetManualProtection();
+
+        
+    }
+
+    private void Num_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
+{
+    if (sender is NumericUpDown n && n.Value is null)
+        n.Value = n.Minimum;
+}
 }

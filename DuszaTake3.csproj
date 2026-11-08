@@ -15,9 +15,9 @@
     <None Update="input.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <AvaloniaXaml Include="Styles\Style.axaml">
+    <!-- <AvaloniaXaml Include="Styles\Style.axaml">
       <BuildAction>Page</BuildAction>
-    </AvaloniaXaml>
+    </AvaloniaXaml> -->
   </ItemGroup>
 
   <ItemGroup>

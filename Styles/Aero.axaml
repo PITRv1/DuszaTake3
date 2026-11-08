@@ -1,0 +1,246 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Design.PreviewWith>
+    <Border Padding="20">
+      <!-- Add Controls for Previewer Here -->
+    </Border>
+  </Design.PreviewWith>
+
+    <Styles.Resources>
+        <LinearGradientBrush x:Key="AeroNormal" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#F2F2F2"/><GradientStop Offset="0.5" Color="#EBEBEB"/>
+            <GradientStop Offset="0.5" Color="#DDDDDD"/><GradientStop Offset="1" Color="#CFCFCF"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AeroHover" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#EAF6FD"/><GradientStop Offset="0.5" Color="#D9F0FC"/>
+            <GradientStop Offset="0.5" Color="#BEE6FD"/><GradientStop Offset="1" Color="#A7D9F5"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AeroPressed" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#C4E5F6"/><GradientStop Offset="0.5" Color="#98D1EF"/>
+            <GradientStop Offset="0.5" Color="#68B3DB"/><GradientStop Offset="1" Color="#7BC1E5"/>
+        </LinearGradientBrush>
+
+        <!-- Button -->
+        <StaticResource x:Key="ButtonBackground" ResourceKey="AeroNormal"/>
+        <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="AeroHover"/>
+        <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="AeroPressed"/>
+        <SolidColorBrush x:Key="ButtonBorderBrush" Color="#707070"/>
+        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#3C7FB1"/>
+        <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#2C628B"/>
+        <SolidColorBrush x:Key="ButtonForeground" Color="Black"/>
+        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="Black"/>
+        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="Black"/>
+
+        <!-- Slider -->
+        <StaticResource x:Key="SliderThumbBackground" ResourceKey="AeroNormal"/>
+        <StaticResource x:Key="SliderThumbBackgroundPointerOver" ResourceKey="AeroHover"/>
+        <StaticResource x:Key="SliderThumbBackgroundPressed" ResourceKey="AeroPressed"/>
+        <SolidColorBrush x:Key="SliderTrackFill" Color="#D0D0D0"/>
+        <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="#D0D0D0"/>
+        <SolidColorBrush x:Key="SliderTrackValueFill" Color="#4DA6E0"/>
+        <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#4DA6E0"/>
+
+        <ControlTheme x:Key="{x:Type Slider}" TargetType="Slider">
+            <Setter Property="MinHeight" Value="21"/>
+            <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Background="Transparent" Height="21">
+                <!-- groove -->
+                <Border Height="4" CornerRadius="2" BorderThickness="1"
+                        BorderBrush="#8E8F8F" VerticalAlignment="Center"
+                        Margin="5,0">
+                    <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0" Color="#C5C5C5"/>
+                        <GradientStop Offset="1" Color="#EBEBEB"/>
+                    </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+
+                <Track Name="PART_Track"
+                        Minimum="{TemplateBinding Minimum}"
+                        Maximum="{TemplateBinding Maximum}"
+                        Value="{TemplateBinding Value, Mode=TwoWay}"
+                        IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                        Orientation="Horizontal">
+                    <Track.DecreaseButton>
+                    <RepeatButton Name="PART_DecreaseButton" Focusable="False">
+                        <RepeatButton.Template>
+                        <ControlTemplate><Border Background="Transparent"/></ControlTemplate>
+                        </RepeatButton.Template>
+                    </RepeatButton>
+                    </Track.DecreaseButton>
+                    <Track.IncreaseButton>
+                    <RepeatButton Name="PART_IncreaseButton" Focusable="False">
+                        <RepeatButton.Template>
+                        <ControlTemplate><Border Background="Transparent"/></ControlTemplate>
+                        </RepeatButton.Template>
+                    </RepeatButton>
+                    </Track.IncreaseButton>
+                    <Thumb Width="11" Height="21" BorderBrush="#707070" BorderThickness="1"
+                        Background="{DynamicResource AeroNormal}">
+                    <Thumb.Template>
+                        <ControlTemplate>
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"/>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                    </Thumb>
+                </Track>
+                </Grid>
+            </ControlTemplate>
+            </Setter>
+
+            <Style Selector="^ /template/ Thumb:pointerover">
+            <Setter Property="Background" Value="{DynamicResource AeroHover}"/>
+            <Setter Property="BorderBrush" Value="#3C7FB1"/>
+            </Style>
+            <Style Selector="^ /template/ Thumb:pressed">
+            <Setter Property="Background" Value="{DynamicResource AeroPressed}"/>
+            <Setter Property="BorderBrush" Value="#2C628B"/>
+            </Style>
+        </ControlTheme>
+
+    </Styles.Resources>
+
+   <Style Selector="Button">
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderBrush" Value="#707070"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="3"/>
+        <Setter Property="Padding" Value="12,3"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"    Color="#F2F2F2"/>
+                <GradientStop Offset="0.5"  Color="#EBEBEB"/>
+                <GradientStop Offset="0.5"  Color="#DDDDDD"/>
+                <GradientStop Offset="1"    Color="#CFCFCF"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+
+    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="#3C7FB1"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"   Color="#EAF6FD"/>
+                <GradientStop Offset="0.5" Color="#D9F0FC"/>
+                <GradientStop Offset="0.5" Color="#BEE6FD"/>
+                <GradientStop Offset="1"   Color="#A7D9F5"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+
+    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="#2C628B"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"   Color="#C4E5F6"/>
+                <GradientStop Offset="0.5" Color="#98D1EF"/>
+                <GradientStop Offset="0.5" Color="#68B3DB"/>
+                <GradientStop Offset="1"   Color="#7BC1E5"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+
+    <!-- ============ CAPTION BUTTONS (Win7 style) ============ -->
+    <Style Selector="Button.caption">
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="0,0,-1,0"/>
+        <Setter Property="CornerRadius" Value="0,0,4,4"/>
+        <Setter Property="BorderBrush" Value="#99FFFFFF"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+        <Setter Property="FontSize" Value="9"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"   Color="#B0C4DE"/>
+                <GradientStop Offset="0.5" Color="#8AA4C8"/>
+                <GradientStop Offset="0.5" Color="#5E7FAE"/>
+                <GradientStop Offset="1"   Color="#7C9CC8"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+
+    <Style Selector="Button.caption.close">
+        <Setter Property="Width" Value="46"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"   Color="#E8A596"/>
+                <GradientStop Offset="0.5" Color="#D9705C"/>
+                <GradientStop Offset="0.5" Color="#C4331C"/>
+                <GradientStop Offset="1"   Color="#D9604A"/>
+            </LinearGradientBrush>
+        </Setter>
+
+        <Style.Resources>
+           <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#E04325"/>
+        </Style.Resources>   
+    </Style>
+
+    <Style Selector="Button.caption:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="White"/>
+    </Style>
+    <Style Selector="Button.caption.close:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0"   Color="#F4B8A8"/>
+                <GradientStop Offset="0.5" Color="#EA7E66"/>
+                <GradientStop Offset="0.5" Color="#E04325"/>
+                <GradientStop Offset="1"   Color="#F07A5E"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+
+    <!-- ============ SLIDER (Aero) ============ -->
+    <!-- Groove -->
+     
+    <Style Selector="Slider /template/ Border#TrackBackground">
+        <Setter Property="Height" Value="4"/>
+        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="#8E8F8F"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                <GradientStop Offset="0" Color="#C5C5C5"/>
+                <GradientStop Offset="1" Color="#EBEBEB"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+
+    <!-- Thumb -->
+    <Style Selector="Slider /template/ Thumb">
+        <Setter Property="Width" Value="11"/>
+        <Setter Property="Height" Value="21"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="ThumbBorder"
+                        CornerRadius="3"
+                        BorderThickness="1"
+                        BorderBrush="#00707070">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                            <GradientStop Offset="0"   Color="#F2F2F2"/>
+                            <GradientStop Offset="0.5" Color="#EBEBEB"/>
+                            <GradientStop Offset="0.5" Color="#DDDDDD"/>
+                            <GradientStop Offset="1"   Color="#CFCFCF"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Slider /template/ Thumb:pointerover /template/ Border#ThumbBorder">
+        <Setter Property="BorderBrush" Value="#3C7FB1"/>
+    </Style>
+    <Style Selector="Slider /template/ Thumb:pressed /template/ Border#ThumbBorder">
+        <Setter Property="BorderBrush" Value="#2C628B"/>
+    </Style>
+</Styles>

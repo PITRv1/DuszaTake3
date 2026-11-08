@@ -8,6 +8,8 @@ public class SimpleBlockChain
 {
     public List<SimpleBlockChain> Children = new();
 
+    public SimpleBlockChain? Parent;
+
     public StackPanel BlockData;
 
     public int HierarchyNumber = 0;
@@ -15,7 +17,7 @@ public class SimpleBlockChain
     public SimpleBlockChain(string line, int hierarchyNumber)
     {
         HierarchyNumber = hierarchyNumber;
-        BlockData = UIInterpreter.MatchCodeToBlock(line);
+        BlockData = UIHelper.MatchCodeToBlock(line);
     }
 
     public SimpleBlockChain(string line, int hierarchyNumber, List<SimpleBlockChain> children)
@@ -23,7 +25,7 @@ public class SimpleBlockChain
         HierarchyNumber = hierarchyNumber;
         Children = children.ToList();
 
-        BlockData = UIInterpreter.MatchCodeToBlock(line);
+        BlockData = UIHelper.MatchCodeToBlock(line);
         RegisterChildren();
     }
 
@@ -45,16 +47,10 @@ public class SimpleBlockChain
         }
     }
 
-    public void AddChild(string newChild, int? hierarchyNumber)
-    {
-        if (hierarchyNumber == null) hierarchyNumber = HierarchyNumber + 1;
-        Children.Add(new SimpleBlockChain(newChild, (int)hierarchyNumber));
-        RegisterChildren();
-    }
-
     public void AddChild(SimpleBlockChain newElement)
     {
         Children.Add(newElement);
+        newElement.Parent = this;
         RegisterChildren();
     }
 }

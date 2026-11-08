@@ -7,7 +7,20 @@
         x:Class="DuszaTake3.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="DuszaTake3">
+        Title="DuszaTake3"
+        WindowDecorations="BorderOnly"
+        TransparencyLevelHint="Transparent"
+        TransparencyBackgroundFallback="Transparent"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        >
+    <Window.Background>
+            <RadialGradientBrush Center="0%,50%" RadiusX="10%" RadiusY="100%">
+                <GradientStop Offset="0" Color="#6500E1FF"/>
+                <GradientStop Offset="0.9" Color="#FC08A2DF"/>
+            </RadialGradientBrush>
+            
+        </Window.Background>
 
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
@@ -15,5 +28,55 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <ContentControl Content="{Binding CurrentPage}"></ContentControl>
+  <Window.Styles>
+        <!-- Caption buttons: flat, no background until hovered -->
+        <Style Selector="Button.caption">
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="10"/>
+        </Style>
+        <Style Selector="Button.caption:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#33FFFFFF"/>
+        </Style>
+        <Style Selector="Button.close:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E81123"/>
+        </Style>
+    </Window.Styles>
+
+    <DockPanel>
+        <Panel DockPanel.Dock="Top" Height="32">
+
+            <Border x:Name="DragLayer"
+                    Background="Transparent"
+                    PointerPressed="TitleBar_PointerPressed"/>
+
+            <TextBlock Text="Programiner"
+                       VerticalAlignment="Center"
+                       Margin="12,0"
+                       IsHitTestVisible="False"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Classes="caption" Content="&#xE921;" Click="Minimize_Click"/>
+                <Button Classes="caption" x:Name="MaxButton" Content="&#xE922;" Click="Maximize_Click"/>
+                <Button Classes="caption close" Content="&#xE8BB;" Click="Close_Click"/>
+            </StackPanel>
+        </Panel>
+
+
+        <Border Background="#01000000">
+            <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <Image Source="avares://DuszaTake3/Assets/Images/BG/lopottHatterkep.jpeg"
+                       Stretch="UniformToFill"/>
+                <ContentControl Content="{Binding CurrentPage}"></ContentControl>
+            </Grid>
+        </Border>
+
+    </DockPanel>
 </Window>
