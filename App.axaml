@@ -72,6 +72,53 @@
             <GradientStop Offset="1" Color="#88000000"/>
         </LinearGradientBrush>
 
+
+        <ControlTheme x:Key="AeroPanel" TargetType="HeaderedContentControl">
+            <Setter Property="Margin" Value="1,5,5,1"/>
+            <Setter Property="Padding" Value="10,5,5,5"/>
+            <Setter Property="BorderBrush" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Background" Value="{DynamicResource BlueBackGrGradient}"/>
+
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}">
+                        <Grid RowDefinitions="Auto,*">
+
+                            <ContentPresenter Grid.Row="0"
+                                            Content="{TemplateBinding Header}"
+                                            ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                            TextElement.Foreground="Black"
+                                            VerticalContentAlignment="Center"/>
+
+                            <Border Grid.Row="1"
+                                    BorderBrush="{DynamicResource AeroPanelFrameBrush}"
+                                    BorderThickness="1">
+                                <Border BorderBrush="{DynamicResource AeroPanelBodyBorderBrush}"
+                                        BorderThickness="1"
+                                        Background="{DynamicResource AeroPanelBodyBackground}"
+                                        Padding="{DynamicResource AeroPanelBodyPadding}">
+                                    <ContentPresenter Name="PART_ContentPresenter"
+                                                    Content="{TemplateBinding Content}"
+                                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                    TextElement.Foreground="Black"/>
+                                </Border>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+
+        <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#E6FFFFFF"/>
+        <SolidColorBrush x:Key="AeroPanelBodyBorderBrush" Color="Gray"/>
+        <SolidColorBrush x:Key="AeroPanelFrameBrush" Color="White"/>
+        <Thickness x:Key="AeroPanelBodyPadding">5</Thickness>
     </Application.Resources>
 
 
