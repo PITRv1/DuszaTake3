@@ -190,16 +190,16 @@ namespace Minescript
             return (int)left.GetValue() - (int)right.GetValue();
         }
 
-        public static M_Object STRING_TO_OBJECT(string s)
-        {
-            
-            return M_TYPES_CONVERTER.STRING_TO_MTYPES(s) switch
-            {
-                M_TYPES.M_BOOLEAN_LIT => new M_Object(bool.Parse(s)),
-                M_TYPES.M_NUMBER => new M_Object(int.Parse(s)),
-                M_TYPES.M_IDENT => new M_Object(s)
-            };
-        }
+        // public static M_Object STRING_TO_OBJECT(string s)
+        // {
+        //     
+        //     return M_TYPES_CONVERTER.STRING_TO_MTYPES(s) switch
+        //     {
+        //         M_TYPES.M_BOOLEAN_LIT => new M_Object(bool.Parse(s)),
+        //         M_TYPES.M_NUMBER => new M_Object(int.Parse(s)),
+        //         M_TYPES.M_IDENT => new M_Object(s)
+        //     };
+        // }
 
         public object GetValue()
         {
