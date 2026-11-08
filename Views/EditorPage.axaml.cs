@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -39,6 +40,13 @@ public partial class EditorPage : UserControl
         Global.compilerInstance?.OnMapChange += OnMapChanged;
 
         PopulateGridMap(Global.MapData);
+
+        EditorPageViewModel.editorPageViewModelInstance?.OutputLogs.CollectionChanged += OutputScrollDown;
+    }
+
+    private void OutputScrollDown(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        outputScrollViewer.ScrollToEnd();
     }
 
     // Call this whenever the map changes

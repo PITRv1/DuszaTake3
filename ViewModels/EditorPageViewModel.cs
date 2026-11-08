@@ -54,7 +54,7 @@ public partial class EditorPageViewModel : ViewModelBase
     public ObservableCollection<string> OutputLogs {get; set;} = new();
     public ObservableCollection<StackPanel> CodeBlocks {get; set;} = new();
 
-    private List<string>? blockCodeAsList = new();
+    private List<string>? blockCodeAsList = null;
 
     public static EditorPageViewModel? editorPageViewModelInstance;
     public EditorPageViewModel()
@@ -86,6 +86,7 @@ public partial class EditorPageViewModel : ViewModelBase
         PushLogMessage("Loaded program into compiler");
 
         while (!compiler.Finished) {
+            PushLogMessage("Running next step");
             compiler.Step();
             await Task.Delay(StepSpeed, default);
         }
@@ -119,6 +120,8 @@ public partial class EditorPageViewModel : ViewModelBase
             compiler.Step();
             return;
         }
+
+        PushLogMessage("Program finished");
 
         blockCodeAsList = null;
     }
