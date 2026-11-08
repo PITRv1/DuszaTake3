@@ -225,7 +225,7 @@
                   <Grid RowDefinitions="Auto,Auto">
                     <Grid ColumnDefinitions="*,*">
                       <Label Grid.Column="0" Content="Gold:" HorizontalAlignment="Left" />
-                      <Label x:Name="goldDisplay" Grid.Column="1" Content="0"  HorizontalAlignment="Right"/>
+                      <Label Foreground="#9B6F00" x:Name="goldDisplay" Grid.Column="1" Content="0@"  HorizontalAlignment="Right"/>
                     </Grid>
                     
                     <Border Grid.Row="1" BorderThickness="1" BorderBrush="Gray" Background="{DynamicResource mapBackgrGradinet}">

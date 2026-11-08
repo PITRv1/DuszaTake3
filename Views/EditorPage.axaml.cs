@@ -51,7 +51,7 @@ public partial class EditorPage : UserControl
         }
         goldAmount = collectedGoldAmount;
 
-        goldDisplay.Content = goldAmount.ToString();
+        goldDisplay.Content = goldAmount.ToString() + "@";
 
         RenderMap(newMap);
     }
