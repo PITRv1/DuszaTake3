@@ -8,7 +8,9 @@ namespace Minescript
 {
     public class Compiler
     {
+        public event Action<string> OnPrint;
         public event Action<List<List<char>>, HashSet<(int, int)>, int, Robot, Dictionary<string, M_Object>> OnMapChange;
+        private void NotifyMapChange() => OnMapChange?.Invoke(_map.GetMap(), _map.GetExplored(), _goldMined, _robot, _variables);
         
         private int _goldMined = 0;
         private int _currLines = 0;
@@ -18,9 +20,12 @@ namespace Minescript
         private string _cur;
         
         private IEnumerator<int> _run;
+        private string[] _lines;
         private StreamWriter _log;
         
         private Map _map;
+        private string[] _mapLines;
+        private int _height, _width;
         private Robot _robot;
         
         private readonly List<string> _logLines = new();
@@ -37,13 +42,13 @@ namespace Minescript
             "if", "then", "else",            // if
             "while"                          // loop
         };
-        private void NotifyMapChange() => OnMapChange?.Invoke(_map.GetMap(), _map.GetExplored(), _goldMined, _robot, _variables);
         
         
-
+        public bool ManualMode { get; private set; }
         public int CurrentLine { get; private set; } = -1;
         public bool Finished { get; private set; }
         public IReadOnlyDictionary<string, M_Object> Variables => _variables;
+
         public void StartRun()
         {
             _run?.Dispose();
@@ -62,8 +67,6 @@ namespace Minescript
             NotifyMapChange();
         }
         
-        private string[] _mapLines;
-        private int _height, _width;
         
 
         public void Load()
@@ -124,7 +127,6 @@ namespace Minescript
             NotifyMapChange();
         }
         
-        public bool ManualMode { get; private set; }
         private void AbortRun()
         {
             if (!Finished)
@@ -190,7 +192,6 @@ namespace Minescript
             _outputPath = outputPath;
         }
 
-        private string[] _lines;
         
         private IEnumerable<int> ExecuteBlock(int start, int end)
 		{
@@ -313,7 +314,6 @@ namespace Minescript
             _variables[tokens[0]] = value;
         }
 
-        public event Action<string> OnPrint;
         public void Print(string token)
         {
             LogAdd("print");
