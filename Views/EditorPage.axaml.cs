@@ -368,12 +368,8 @@ public partial class EditorPage : UserControl
     }
 
     private void Check_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {
-       bool? result = Global.compilerInstance?.IsThere(checkType.SelectedIndex.ToString());
-       
-       if (result==null) return;
-       EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(result.ToString());
-
+    {       
+        Global.compilerInstance?.ManualIsThere(checkType.SelectedIndex.ToString());
     }
 
     private void Turn_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
