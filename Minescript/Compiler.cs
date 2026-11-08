@@ -8,6 +8,7 @@ namespace Minescript
 {
     public class Compiler
     {
+        public event Action<List<List<char>>, HashSet<(int, int)>, int, Robot, Dictionary<string, M_Object>> OnMapChange;
         
         private int _goldMined = 0;
         private int _currLines = 0;
@@ -28,7 +29,7 @@ namespace Minescript
         
         public IReadOnlyList<string> LogLines => _logLines;
         public Robot GetRobot() => _robot;
-        private string[] _keywords = new []
+        private string[] _keywords = new [] // for the next stage of the comp if we actually go through
         {
             "+", "-", "*",                   // arithmetics
             "<", "<=", ">", ">=", "=", "!=", // comparison
@@ -36,7 +37,6 @@ namespace Minescript
             "if", "then", "else",            // if
             "while"                          // loop
         };
-        public event Action<List<List<char>>, HashSet<(int, int)>, int, Robot, Dictionary<string, M_Object>> OnMapChange;
         private void NotifyMapChange() => OnMapChange?.Invoke(_map.GetMap(), _map.GetExplored(), _goldMined, _robot, _variables);
         
         
