@@ -43,8 +43,8 @@
                             HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
                 >
 
-                <Grid RowDefinitions="Auto, Auto, Auto,Auto, Auto, Auto,Auto">
-                  <StackPanel Classes="CodeBlock MineBlock">
+                <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto,">
+                  <StackPanel PointerPressed="AddNewBlock" CommandParameter="mine" Classes="CodeBlock MineBlock" >
                     <TextBlock Text="mine here"></TextBlock>
                   </StackPanel>
 
@@ -60,6 +60,29 @@
 
                   <StackPanel Grid.Row="3" Classes="CodeBlock TurnBlock">
                     <TextBlock Text="print"></TextBlock>
+                    <TextBox PlaceholderText="simpleval"></TextBox>
+                  </StackPanel>
+
+                  <StackPanel Grid.Row="4" Classes="CodeBlock SetBlock">
+                    <TextBlock Text="set"></TextBlock>
+                    <TextBox PlaceholderText="ident"></TextBox>
+                    <TextBlock Text="to"></TextBlock>
+                    <StackPanel Classes="ValueBlocks">
+                      <TextBlock Text="\{calculatedval\}"></TextBlock>
+                    </StackPanel>
+                  </StackPanel>
+
+                  <StackPanel Grid.Row="5" Classes="CodeBlock IfBlock" Orientation="Horizontal">
+                    <TextBlock Text="if"></TextBlock>
+                    <TextBox PlaceholderText="simpleval"></TextBox>
+                  </StackPanel>
+
+                  <StackPanel Grid.Row="6" Classes="CodeBlock ElseBlock" Orientation="Horizontal">
+                    <TextBlock Text="else"></TextBlock>
+                  </StackPanel>
+
+                  <StackPanel Grid.Row="7" Classes="CodeBlock WhileBlock" Orientation="Horizontal">
+                    <TextBlock Text="while"></TextBlock>
                     <TextBox PlaceholderText="simpleval"></TextBox>
                   </StackPanel>
 

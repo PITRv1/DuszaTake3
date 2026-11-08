@@ -113,8 +113,6 @@ public static class UIHelper
 
                 return codeBlock;
             case "set":
-                codeBlock.Background = CreateColorBrush("#236d83");
-
                 codeBlock.Children.Add(CreateTextBlock("set"));
                 codeBlock.Children.Add(CreateSimpleValInput(codeLineArgs[1]));
                 codeBlock.Children.Add(CreateTextBlock("to"));
@@ -136,15 +134,11 @@ public static class UIHelper
 
                 return codeBlock;
             case "if":
-                codeBlock.Background = CreateColorBrush("#750099");
-                codeBlock.Orientation = Avalonia.Layout.Orientation.Vertical;
-
                 var stackPanel = new StackPanel
                 {
                     Orientation = Avalonia.Layout.Orientation.Horizontal,
                     Spacing = 10
                 };
-
 
                 stackPanel.Children.Add(CreateTextBlock("if"));
                 stackPanel.Children.Add(CreateSimpleValInput(codeLineArgs[1]));
@@ -154,16 +148,10 @@ public static class UIHelper
                 return codeBlock;
 
             case "else":
-                codeBlock.Background = CreateColorBrush("#750099");
-                codeBlock.Orientation = Avalonia.Layout.Orientation.Vertical;
-
                 codeBlock.Children.Add(CreateTextBlock("else"));
 
                 return codeBlock;
             case "while":
-                codeBlock.Background = CreateColorBrush("#750099");
-                codeBlock.Orientation = Avalonia.Layout.Orientation.Vertical;
-
                 var whileStackPanel = new StackPanel
                 {
                     Orientation = Avalonia.Layout.Orientation.Horizontal,
@@ -205,17 +193,9 @@ public static class UIHelper
 
     private static StackPanel CreateValueBlock(VALUEBLOCKTYPE type, string[] args)
     {
-        var panel = new StackPanel
-        {
-            Orientation = Avalonia.Layout.Orientation.Horizontal,
-            Spacing = 5,
-            Background = CreateColorBrush("#23837b"),
-            MinWidth = 100,
-            Margin = new Thickness(10)
-        };
+        var panel = new StackPanel();
 
         var simpleVal1 = CreateSimpleValInput(args.Length > 0 ? args[0] : "");
-
 
         switch(type)
         {

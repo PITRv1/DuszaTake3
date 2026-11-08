@@ -16,7 +16,8 @@
         </Style>
 
         <Style Selector="^ > TextBlock">
-            <Setter Property="VerticalAlignment" Value="Center"></Setter> 
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="Height" Value="30"></Setter>
         </Style>
 
         <Style Selector="^.MineBlock">
@@ -29,6 +30,51 @@
 
         <Style Selector="^.PrintBlock">
             <Setter Property="Background" Value="#7c8323"></Setter> 
+        </Style>
+
+        <Style Selector="^.StepBlock">
+            <Setter Property="Background" Value="#7c8323"></Setter> 
+        </Style>
+
+        <Style Selector="^.SetBlock">
+            <Setter Property="Background" Value="#236d83"></Setter> 
+        </Style>
+
+        <Style Selector="^.IfBlock">
+            <Setter Property="Background" Value="#750099"></Setter> 
+            <Setter Property="Orientation" Value="Vertical"></Setter> 
+            <Setter Property="Spacing" Value="10"></Setter>
+        </Style>
+
+        <Style Selector="^.ElseBlock">
+            <Setter Property="Background" Value="#750099"></Setter> 
+            <Setter Property="Orientation" Value="Vertical"></Setter> 
+            <Setter Property="Spacing" Value="10"></Setter> 
+        </Style>
+
+        <Style Selector="^.WhileBlock">
+            <Setter Property="Background" Value="#750099"></Setter> 
+            <Setter Property="Orientation" Value="Vertical"></Setter> 
+            <Setter Property="Spacing" Value="10"></Setter>
+        </Style>
+
+    </Style>
+
+    <Style Selector="StackPanel.ValueBlocks">
+        <Setter Property="Orientation" Value="Horizontal"></Setter> 
+        <Setter Property="Spacing" Value="5"></Setter> 
+        <Setter Property="Background" Value="#23837b"></Setter> 
+        <Setter Property="MinWidth" Value="100"></Setter> 
+        <Setter Property="Margin" Value="10"></Setter>
+
+        <Style Selector="^ > TextBox">
+            <Setter Property="Background" Value="Black"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="Height" Value="30"></Setter>
+        </Style>
+
+        <Style Selector="^ > TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"></Setter> 
         </Style>
     </Style>
 
