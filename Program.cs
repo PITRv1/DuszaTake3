@@ -15,7 +15,6 @@ sealed class Program
         if (args.Length > 0)
         {
             if (args[0] == "-q")
-            // if (true)
             {
                 BasicProgramVersion.Run(args);
             } else
@@ -24,7 +23,6 @@ sealed class Program
                 BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
             }
         }
-        // BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.
