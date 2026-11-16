@@ -34,8 +34,14 @@
     <Setter Property="BorderBrush" Value="#55000000"/>
   </Style>
   <Style Selector="Border.block.command">
+    <Setter Property="Background" Value="{DynamicResource GlassOrange}"/>
+  </Style>
+   <Style Selector="Border.block.set">
     <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"/>
   </Style>
+
+
+
   <Style Selector="Border.block.control.if">
     <Setter Property="Background" Value="{DynamicResource GlassPurple}"/>
   </Style>

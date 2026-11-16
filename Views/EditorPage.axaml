@@ -40,14 +40,14 @@
                     <ItemsControl ItemsSource="{Binding Editor.Palette}">
                       <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                          <Border Classes="paletteItem">
+                          <Border Classes="paletteItem" TextElement.Foreground="White">
                             <ContentControl Content="{Binding}" IsHitTestVisible="False"/>
                           </Border>
                         </DataTemplate>
                       </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <Border x:Name="TrashZone" Classes="trash">
+                    <Border x:Name="TrashZone" Classes="trash" >
                       <TextBlock Text="Drop here to delete" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                   </StackPanel>
@@ -125,13 +125,15 @@
 
             <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                 <ScrollViewer IsVisible="{Binding BlockViewVisibility}">
-                  <views:SlotView DataContext="{Binding Editor.Program}" MinHeight="400"/>
+                    <Grid ColumnDefinitions="*,*">
+                        <views:SlotView DataContext="{Binding Editor.Program}" MinHeight="400"/>
+                    </Grid>
                 </ScrollViewer>
 
-              <ScrollViewer IsVisible="{Binding CodeViewVisibility}">
-                <ItemsControl ItemsSource="{Binding CodeLines}">
-                </ItemsControl>
-              </ScrollViewer>
+                <ScrollViewer IsVisible="{Binding CodeViewVisibility}">
+                    <ItemsControl ItemsSource="{Binding CodeLines}">
+                    </ItemsControl>
+                </ScrollViewer>
             </Grid>
         
             <HeaderedContentControl Grid.Row="2" Theme="{StaticResource AeroPanel}" Margin="0">

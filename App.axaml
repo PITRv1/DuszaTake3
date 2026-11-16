@@ -11,7 +11,7 @@
         <local:ViewLocator />
 
         <DataTemplate DataType="blocks:StepBlock">
-          <Border Classes="block command" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block command step" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <StackPanel Classes="header">
               <TextBlock Classes="keyword" Text="step forward"/>
@@ -21,7 +21,7 @@
         </DataTemplate>
 
         <DataTemplate DataType="blocks:TurnBlock">
-          <Border Classes="block command" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block command turn" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <StackPanel Classes="header">
               <TextBlock Classes="keyword" Text="turn by"/>
@@ -31,14 +31,14 @@
         </DataTemplate>
 
         <DataTemplate DataType="blocks:MineBlock">
-          <Border Classes="block command" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block command mine" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <TextBlock Classes="keyword" Text="mine here"/>
           </Border>
         </DataTemplate>
 
         <DataTemplate DataType="blocks:PrintBlock">
-          <Border Classes="block command" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block command print" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <StackPanel Classes="header">
               <TextBlock Classes="keyword" Text="print"/>
@@ -48,7 +48,7 @@
         </DataTemplate>
 
         <DataTemplate DataType="blocks:SetBlock">
-          <Border Classes="block command" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block command set" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <StackPanel Classes="header">
               <TextBlock Classes="keyword" Text="set"/>
