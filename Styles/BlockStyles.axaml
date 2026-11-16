@@ -1,0 +1,85 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <SolidColorBrush x:Key="BlockCommandBrush" Color="#DCE9FB"/>
+    <SolidColorBrush x:Key="BlockIfBrush" Color="#E3DBFA"/>
+    <SolidColorBrush x:Key="BlockWhileBrush" Color="#D6F2E0"/>
+  </Styles.Resources>
+
+  <Style Selector="Border.trash">
+    <Setter Property="Margin" Value="4,12,4,4"/>
+    <Setter Property="MinHeight" Value="56"/>
+    <Setter Property="CornerRadius" Value="6"/>
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="BorderBrush" Value="#99000000"/>
+    <Setter Property="Background" Value="#22FF0000"/>
+  </Style>
+  <Style Selector="Border.trash.hot">
+    <Setter Property="Background" Value="#88FF0000"/>
+  </Style>
+
+  <Style Selector="StackPanel.header">
+    <Setter Property="Orientation" Value="Horizontal"/>
+    <Setter Property="Spacing" Value="6"/>
+  </Style>
+  <Style Selector="TextBlock.keyword">
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style Selector="Border.block">
+    <Setter Property="CornerRadius" Value="6"/>
+    <Setter Property="Padding" Value="6"/>
+    <Setter Property="Margin" Value="0,2"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="#55000000"/>
+  </Style>
+  <Style Selector="Border.block.command">
+    <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"/>
+  </Style>
+  <Style Selector="Border.block.control.if">
+    <Setter Property="Background" Value="{DynamicResource GlassPurple}"/>
+  </Style>
+  <Style Selector="Border.block.control.while">
+    <Setter Property="Background" Value="{DynamicResource GlassPurple}"/>
+  </Style>
+  <Style Selector="Border.block.running">
+    <Setter Property="BorderBrush" Value="#FF00A0C8"/>
+    <Setter Property="BorderThickness" Value="2"/>
+  </Style>
+  <Style Selector="Border.block.error">
+    <Setter Property="BorderBrush" Value="Red"/>
+    <Setter Property="BorderThickness" Value="2"/>
+  </Style>
+  <Style Selector="Border.block.dragging">
+    <Setter Property="Opacity" Value="0.35"/>
+  </Style>
+  <Style Selector="Border.block.dropBefore">
+    <Setter Property="BoxShadow" Value="0 -4 0 0 #FF00A0C8"/>
+  </Style>
+  <Style Selector="Border.slot">
+    <Setter Property="MinHeight" Value="24"/>
+    <Setter Property="Margin" Value="14,2,0,2"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector="Border.slot.dropEnd">
+    <Setter Property="BoxShadow" Value="0 4 0 0 #FF00A0C8"/>
+  </Style>
+  <Style Selector="Border.paletteItem">
+    <Setter Property="Margin" Value="4"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector="TextBox.operand">
+    <Setter Property="MinWidth" Value="48"/>
+    <Setter Property="MinHeight" Value="24"/>
+    <Setter Property="Padding" Value="4,2"/>
+  </Style>
+  <Style Selector="TextBox.operand.invalid">
+    <Setter Property="BorderBrush" Value="Red"/>
+  </Style>
+  <Style Selector="TextBlock.dragGhost">
+    <Setter Property="Background" Value="#CC00A0C8"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="Padding" Value="8,4"/>
+  </Style>
+</Styles>

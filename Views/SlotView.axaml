@@ -1,0 +1,8 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DuszaTake3.Views.SlotView"
+             x:CompileBindings="False">
+  <Border Classes="slot" Classes.dropEnd="{Binding DropAtEnd}">
+    <ItemsControl x:Name="BlockList" ItemsSource="{Binding Items}"/>
+  </Border>
+</UserControl>

@@ -3,20 +3,48 @@
   "WorkspaceRootPath": "E:\\Documents\\Github\\DuszaTake3\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\systems\\uihelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:systems\\uihelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\styles\\blockstyles.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:styles\\blockstyles.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\viewmodels\\blockeditorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:viewmodels\\blockeditorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\viewmodels\\editorpageviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:viewmodels\\editorpageviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\styles\\style.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
-      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:styles\\style.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\viewmodels\\homepageviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:viewmodels\\homepageviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\views\\editorpage.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
       "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:views\\editorpage.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\app.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:app.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\styles\\style.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:styles\\style.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\duszatake3\\views\\editorpage.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:views\\editorpage.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,56 +54,144 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Style.axaml",
-              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\Styles\\Style.axaml",
-              "RelativeDocumentMoniker": "Styles\\Style.axaml",
-              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\Styles\\Style.axaml*",
-              "RelativeToolTip": "Styles\\Style.axaml*",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-16T07:34:47.937Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "UIHelper.cs",
-              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\Systems\\UIHelper.cs",
-              "RelativeDocumentMoniker": "Systems\\UIHelper.cs",
-              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\Systems\\UIHelper.cs",
-              "RelativeToolTip": "Systems\\UIHelper.cs",
-              "ViewState": "AgIAAH0BAAAAAAAAAAAEwJgBAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-16T07:29:22.788Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "EditorPageViewModel.cs",
-              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\EditorPageViewModel.cs",
-              "RelativeDocumentMoniker": "ViewModels\\EditorPageViewModel.cs",
-              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\EditorPageViewModel.cs",
-              "RelativeToolTip": "ViewModels\\EditorPageViewModel.cs",
-              "ViewState": "AgIAAF4AAAAAAAAAAAAawHgAAAAeAAAAAAAAAA==",
+              "Title": "MainWindow.axaml",
+              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\Views\\MainWindow.axaml",
+              "RelativeDocumentMoniker": "Views\\MainWindow.axaml",
+              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\Views\\MainWindow.axaml",
+              "RelativeToolTip": "Views\\MainWindow.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-16T10:20:17.429Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BlockEditorViewModel.cs",
+              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\BlockEditorViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\BlockEditorViewModel.cs",
+              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\BlockEditorViewModel.cs",
+              "RelativeToolTip": "ViewModels\\BlockEditorViewModel.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAUwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-15T16:51:37.384Z",
+              "WhenOpened": "2026-11-16T10:20:09.582Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "EditorPageViewModel.cs",
+              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\EditorPageViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\EditorPageViewModel.cs",
+              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\EditorPageViewModel.cs",
+              "RelativeToolTip": "ViewModels\\EditorPageViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T10:20:08.567Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "HomePageViewModel.cs",
+              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\HomePageViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\HomePageViewModel.cs",
+              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\HomePageViewModel.cs",
+              "RelativeToolTip": "ViewModels\\HomePageViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T10:20:07.334Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ViewModelBase.cs",
+              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\ViewModelBase.cs",
+              "RelativeDocumentMoniker": "ViewModels\\ViewModelBase.cs",
+              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\ViewModelBase.cs",
+              "RelativeToolTip": "ViewModels\\ViewModelBase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T10:20:06.422Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\MainViewModel.cs",
+              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\ViewModels\\MainViewModel.cs",
+              "RelativeToolTip": "ViewModels\\MainViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T10:20:04.854Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BlockStyles.axaml",
+              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\Styles\\BlockStyles.axaml",
+              "RelativeDocumentMoniker": "Styles\\BlockStyles.axaml",
+              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\Styles\\BlockStyles.axaml",
+              "RelativeToolTip": "Styles\\BlockStyles.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-16T10:11:38.934Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "App.axaml",
+              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\App.axaml",
+              "RelativeDocumentMoniker": "App.axaml",
+              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\App.axaml",
+              "RelativeToolTip": "App.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-16T10:16:54.302Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "EditorPage.axaml",
               "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\Views\\EditorPage.axaml",
               "RelativeDocumentMoniker": "Views\\EditorPage.axaml",
               "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\Views\\EditorPage.axaml",
               "RelativeToolTip": "Views\\EditorPage.axaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-15T10:29:04.161Z",
+              "WhenOpened": "2026-11-16T10:14:37.443Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "EditorPage.axaml.cs",
+              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\Views\\EditorPage.axaml.cs",
+              "RelativeDocumentMoniker": "Views\\EditorPage.axaml.cs",
+              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\Views\\EditorPage.axaml.cs",
+              "RelativeToolTip": "Views\\EditorPage.axaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T10:14:36.438Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Style.axaml",
+              "DocumentMoniker": "E:\\Documents\\Github\\DuszaTake3\\Styles\\Style.axaml",
+              "RelativeDocumentMoniker": "Styles\\Style.axaml",
+              "ToolTip": "E:\\Documents\\Github\\DuszaTake3\\Styles\\Style.axaml",
+              "RelativeToolTip": "Styles\\Style.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-16T10:11:52.957Z",
               "EditorCaption": ""
             }
           ]

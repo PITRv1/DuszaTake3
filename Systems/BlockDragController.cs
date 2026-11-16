@@ -1,0 +1,164 @@
+﻿using System;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.VisualTree;
+using DuszaTake3.Blocks;
+using DuszaTake3.Views;
+
+namespace DuszaTake3;
+
+public class BlockDragController
+{
+    private const double Threshold = 6;
+
+    private readonly Control _root;
+    private readonly TextBlock _ghost;
+
+    private BlockNode? _node;
+    private bool _isFresh;
+    private bool _dragging;
+    private Point _start;
+    private BlockSlot? _hoverSlot;
+    private int _hoverIndex;
+    private BlockNode? _markedNode;
+    private BlockSlot? _markedSlot;
+    private readonly Border _trash;
+    private bool _overTrash;
+
+    public event Action? Dropped;
+
+    public BlockDragController(Control root, Canvas overlay, Border trash) {
+        _trash = trash;
+
+        _root = root;
+        _ghost = new TextBlock { IsVisible = false, IsHitTestVisible = false };
+        _ghost.Classes.Add("dragGhost");
+        overlay.Children.Add(_ghost);
+
+        _root.AddHandler(InputElement.PointerPressedEvent, OnPressed, RoutingStrategies.Tunnel);
+        _root.AddHandler(InputElement.PointerMovedEvent, OnMoved, RoutingStrategies.Tunnel);
+        _root.AddHandler(InputElement.PointerReleasedEvent, OnReleased, RoutingStrategies.Tunnel);
+    }
+
+    private void OnPressed(object? sender, PointerPressedEventArgs e) {
+        if (!e.GetCurrentPoint(_root).Properties.IsLeftButtonPressed) return;
+        if (e.Source is not Visual source) return;
+
+        foreach (Visual visual in source.GetSelfAndVisualAncestors()) {
+            if (visual is TextBox || visual is ComboBox) return;
+
+            if (visual is Border border && border.DataContext is BlockNode node) {
+                if (border.Classes.Contains("paletteItem")) Begin(node, true, e);
+                else if (border.Classes.Contains("block")) Begin(node, false, e);
+                else continue;
+                return;
+            }
+        }
+    }
+
+    private void Begin(BlockNode node, bool isFresh, PointerPressedEventArgs e) {
+        _node = node;
+        _isFresh = isFresh;
+        _dragging = false;
+        _start = e.GetPosition(_root);
+        e.Pointer.Capture(_root);
+    }
+
+    private void OnMoved(object? sender, PointerEventArgs e) {
+        if (_node == null) return;
+
+        Point point = e.GetPosition(_root);
+
+        if (!_dragging) {
+            if (Math.Abs(point.X - _start.X) + Math.Abs(point.Y - _start.Y) < Threshold) return;
+
+            _dragging = true;
+            _node.IsDragging = !_isFresh;
+            _ghost.Text = _node.Header;
+            _ghost.IsVisible = true;
+        }
+
+        Canvas.SetLeft(_ghost, point.X + 12);
+        Canvas.SetTop(_ghost, point.Y + 12);
+        UpdateTarget(point);
+    }
+
+    private void UpdateTarget(Point point) {
+        ClearMarker();
+        _hoverSlot = null;
+        _overTrash = false;
+        _trash.Classes.Set("hot", false);
+
+        if (_root.InputHitTest(point) is not Visual hit || _node == null) return;
+
+        foreach (Visual visual in hit.GetSelfAndVisualAncestors()) {
+            if (visual == _trash) {
+                _overTrash = !_isFresh;
+                _trash.Classes.Set("hot", _overTrash);
+                return;
+            }
+
+            if (visual is SlotView slotView && slotView.Slot != null) {
+                BlockSlot slot = slotView.Slot;
+                if (!BlockRules.CanInsert(slot, _node)) continue;
+
+                _hoverSlot = slot;
+                _hoverIndex = slotView.IndexAt(point, _root);
+                Mark(slot, _hoverIndex);
+                return;
+            }
+        }
+    }
+
+    private void Mark(BlockSlot slot, int index) {
+        if (index < slot.Items.Count) {
+            _markedNode = slot.Items[index];
+            _markedNode.DropBefore = true;
+        } else {
+            _markedSlot = slot;
+            slot.DropAtEnd = true;
+        }
+    }
+
+    private void ClearMarker() {
+        if (_markedNode != null) _markedNode.DropBefore = false;
+        if (_markedSlot != null) _markedSlot.DropAtEnd = false;
+        _markedNode = null;
+        _markedSlot = null;
+    }
+
+    private void OnReleased(object? sender, PointerReleasedEventArgs e) {
+        if (_node == null) return;
+
+        BlockNode node = _node;
+        BlockSlot? slot = _hoverSlot;
+        int index = _hoverIndex;
+        bool wasDragging = _dragging;
+        bool isFresh = _isFresh;
+
+        ClearMarker();
+        node.IsDragging = false;
+        _ghost.IsVisible = false;
+        _node = null;
+        _dragging = false;
+        _hoverSlot = null;
+        e.Pointer.Capture(null);
+
+        bool overTrash = _overTrash;
+        _overTrash = false;
+        _trash.Classes.Set("hot", false);
+
+        if (wasDragging && overTrash) {
+            BlockOps.Remove(node);
+            Dropped?.Invoke();
+            return;
+        }
+
+        if (!wasDragging || slot == null) return;
+
+        BlockNode moved = isFresh ? node.Clone() : node;
+        if (BlockOps.Move(moved, slot, index)) Dropped?.Invoke();
+    }
+}

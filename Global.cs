@@ -1,29 +1,30 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
 using Avalonia.Controls;
-using DuszaTake3.ViewModels;
 using Minescript;
 
-static class Global 
+static class Global
 {
     public static Window? Window;
-    public static string[] CodeData {private set; get;} = {};
-    public static List<List<char>> MapData {private set; get;} = new();
-    public static Compiler? compilerInstance {private set; get;}
+    public static string[] CodeData { private set; get; } = { };
+    public static List<List<char>> MapData { private set; get; } = new();
+    public static Compiler? compilerInstance { private set; get; }
     public static string globalOutputPath = "";
 
-    public static void LoadStartData(string inputPath, string outputPath)
-    {   
-        if (!File.Exists(inputPath))
-        {
-            Console.WriteLine("Incorrect input file path: "+inputPath);
+    /// <summary>True once an input file has been loaded successfully.</summary>
+    public static bool HasInput { get; private set; }
+
+    // Pure data loading: this must not touch any UI, because the -q (quiet) mode uses it too.
+    public static void LoadStartData(string inputPath, string outputPath) {
+        HasInput = false;
+
+        if (!File.Exists(inputPath)) {
+            Console.WriteLine("Incorrect input file path: " + inputPath);
             return;
         }
 
-        globalOutputPath = outputPath; 
+        globalOutputPath = outputPath;
 
         string[] inputData = File.ReadAllLines(inputPath);
 
@@ -36,8 +37,7 @@ static class Global
         compilerInstance.Load();
         compilerInstance.StartRun();
 
-        for (int i = 0; i < inputData.Length; i++)
-        {
+        for (int i = 0; i < inputData.Length; i++) {
             if (i > linesUntilCode) codeData.Add(inputData[i]);
             else mapData.Add(inputData[i]);
         }
@@ -45,24 +45,22 @@ static class Global
         CodeData = codeData.ToArray();
         ReadInitialMap(mapData);
 
-        Console.WriteLine("Loaded input file: "+inputPath);
-
-        MainViewModel.ChangeToEditor();
+        HasInput = true;
+        Console.WriteLine("Loaded input file: " + inputPath);
     }
 
-    private static void ReadInitialMap(List<string> inputData)
-    {
+    private static void ReadInitialMap(List<string> inputData) {
         string[] mapDimensions = inputData[0].Split(" ");
         int mapX = Convert.ToInt32(mapDimensions[1]);
         int mapY = Convert.ToInt32(mapDimensions[0]);
 
-        for(int i = 1; i < mapY + 1; i++)
-        {
+        MapData = new List<List<char>>();   // a second loaded file must not append to the first one's map
+
+        for (int i = 1; i < mapY + 1; i++) {
             List<char> line = [];
-            for(int j = 0; j < mapX; j++)
-            {
-                line.Add(inputData[i][j]);
-            }   
+            for (int j = 0; j < mapX; j++) {
+                line.Add(j < inputData[i].Length ? inputData[i][j] : '.');
+            }
 
             MapData.Add(line);
         }

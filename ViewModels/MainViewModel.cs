@@ -6,21 +6,20 @@ namespace DuszaTake3.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
-    public MainViewModel()
-    {
+    public MainViewModel() {
         mainViewModelInstance = this;
-        if (failedToSwitch) ChangeToEditor();
+
+        // Started as "robot.exe input output": the file is already loaded, go straight to the editor.
+        if (Global.HasInput) CurrentPage = new EditorPage();
     }
 
     [ObservableProperty]
     public partial UserControl CurrentPage { get; set; } = new HomePage();
 
     private static MainViewModel? mainViewModelInstance;
-    private static bool failedToSwitch = false;
 
-    public static void ChangeToEditor()
-    {
-        if (mainViewModelInstance == null) failedToSwitch = true;
-        mainViewModelInstance?.CurrentPage = new EditorPage();
+    public static void ChangeToEditor() {
+        if (mainViewModelInstance != null)
+            mainViewModelInstance.CurrentPage = new EditorPage();
     }
 }

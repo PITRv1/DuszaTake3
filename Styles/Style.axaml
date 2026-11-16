@@ -1,19 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Design.PreviewWith>
-        <Border Padding="20">
-        
-            <StackPanel Classes="CodeBlock StepBlock FixNoChild">
-                <TextBlock Text="Step" />
-                <TextBlock Text="Forward" />
-                <TextBox Text="1" />
-
-            </StackPanel>
-
-        </Border>
-    </Design.PreviewWith>
-
 
 
 
@@ -324,22 +311,22 @@
         <Setter Property="Foreground" Value="Black"/>
     </Style>
 
-    <Style Selector="TableView.vista">
+    <Style Selector="DataGrid.vista">
         <Setter Property="Background" Value="White"/>
         <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="RowBackground" Value="White"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="#F0F0F0"/>
     </Style>
-    <Style Selector="TableView.vista TableViewRow">
+    <Style Selector="DataGrid.vista DataGridRow">
         <Setter Property="MinHeight" Value="22"/>
-        <Setter Property="BorderBrush" Value="#F0F0F0"/>
-        <Setter Property="BorderThickness" Value="0,0,0,1"/>
     </Style>
-    <Style Selector="TableView.vista TableViewRow:pointerover">
+    <Style Selector="DataGrid.vista DataGridRow:pointerover">
         <Setter Property="Background" Value="#E8F5FD"/>
     </Style>
-    <Style Selector="TableView.vista TableViewRow:selected">
+    <Style Selector="DataGrid.vista DataGridRow:selected">
         <Setter Property="Background" Value="#C1DBFC"/>
     </Style>
-    <Style Selector="TableView.vista TableViewColumnHeader">
+    <Style Selector="DataGrid.vista DataGridColumnHeader">
         <Setter Property="FontFamily" Value="Segoe UI"/>
         <Setter Property="Foreground" Value="#1E395B"/>
         <Setter Property="Background">
@@ -352,7 +339,7 @@
         </Setter>
     </Style>
 
-    <Style Selector="TableView.vista TableViewCell">
+    <Style Selector="DataGrid.vista DataGridCell">
         <Setter Property="Padding" Value="10,0"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Foreground" Value="Black"/>

@@ -10,19 +10,22 @@ sealed class Program
     // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
     // yet and stuff might break.
     [STAThread]
-    public static void Main(string[] args)
-    {
-        if (args.Length > 0)
-        {
-            if (args[0] == "-q")
-            {
-                BasicProgramVersion.Run(args);
-            } else
-            {
-                if (args.Length >= 1) Global.LoadStartData(args[0], args[1]);
-                BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
+    public static void Main(string[] args) {
+        if (args.Length > 0 && args[0] == "-q") {
+            if (args.Length < 3) {
+                Console.WriteLine("Usage: robot.exe -q input_001.txt output_001.txt");
+                return;
             }
+
+            BasicProgramVersion.Run(args);
+            return;
         }
+
+        // robot.exe input_001.txt output_001.txt  (no arguments: start on the file-picker home page)
+        if (args.Length >= 1)
+            Global.LoadStartData(args[0], args.Length >= 2 ? args[1] : "output.txt");
+
+        BuildAvaloniaApp().StartWithClassicDesktopLifetime(Array.Empty<string>());
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.

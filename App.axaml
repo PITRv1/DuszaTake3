@@ -1,5 +1,7 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:blocks="using:DuszaTake3.Blocks"
+             xmlns:views="using:DuszaTake3.Views"
              x:Class="DuszaTake3.App"
              xmlns:local="using:DuszaTake3"
              RequestedThemeVariant="Default">
@@ -7,6 +9,99 @@
 
     <Application.DataTemplates>
         <local:ViewLocator />
+
+        <DataTemplate DataType="blocks:StepBlock">
+          <Border Classes="block command" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel Classes="header">
+              <TextBlock Classes="keyword" Text="step forward"/>
+              <TextBox Classes="operand" Text="{Binding Arg.Text}" Classes.invalid="{Binding !Arg.IsValid}"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:TurnBlock">
+          <Border Classes="block command" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel Classes="header">
+              <TextBlock Classes="keyword" Text="turn by"/>
+              <TextBox Classes="operand" Text="{Binding Arg.Text}" Classes.invalid="{Binding !Arg.IsValid}"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:MineBlock">
+          <Border Classes="block command" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <TextBlock Classes="keyword" Text="mine here"/>
+          </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:PrintBlock">
+          <Border Classes="block command" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel Classes="header">
+              <TextBlock Classes="keyword" Text="print"/>
+              <TextBox Classes="operand" Text="{Binding Arg.Text}" Classes.invalid="{Binding !Arg.IsValid}"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:SetBlock">
+          <Border Classes="block command" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel Classes="header">
+              <TextBlock Classes="keyword" Text="set"/>
+              <TextBox Classes="operand ident" Text="{Binding Target.Text}" Classes.invalid="{Binding !Target.IsValid}"/>
+              <TextBlock Classes="keyword" Text="to"/>
+              <ContentControl Content="{Binding Value}"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:ValueExpr">
+          <StackPanel Classes="header">
+            <ComboBox ItemsSource="{x:Static blocks:ValueExpr.AllKinds}" SelectedItem="{Binding Kind}"/>
+            <TextBlock Classes="keyword" Text="{Binding Prefix}"
+                       IsVisible="{Binding Prefix, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+            <TextBox Classes="operand" Text="{Binding Left.Text}" Classes.invalid="{Binding !Left.IsValid}"/>
+            <ComboBox ItemsSource="{x:Static blocks:BlockRules.Operators}" SelectedItem="{Binding Operator}"
+                      IsVisible="{Binding IsBinary}"/>
+            <TextBox Classes="operand" Text="{Binding Right.Text}" Classes.invalid="{Binding !Right.IsValid}"
+                     IsVisible="{Binding IsBinary}"/>
+          </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:IfBlock">
+          <Border Classes="block control if" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel>
+              <StackPanel Classes="header">
+                <TextBlock Classes="keyword" Text="if"/>
+                <TextBox Classes="operand" Text="{Binding Condition.Text}" Classes.invalid="{Binding !Condition.IsValid}"/>
+              </StackPanel>
+              <views:SlotView DataContext="{Binding Then}"/>
+              <StackPanel IsVisible="{Binding HasElse}">
+                <TextBlock Classes="keyword" Text="else"/>
+                <views:SlotView DataContext="{Binding Else}"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:WhileBlock">
+          <Border Classes="block control while" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel>
+              <StackPanel Classes="header">
+                <TextBlock Classes="keyword" Text="while"/>
+                <TextBox Classes="operand" Text="{Binding Condition.Text}" Classes.invalid="{Binding !Condition.IsValid}"/>
+              </StackPanel>
+              <views:SlotView DataContext="{Binding Body}"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+
     </Application.DataTemplates>
 
     <Application.Resources>
@@ -470,9 +565,9 @@
 
     <Application.Styles>
         <FluentTheme />
+         <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
          <StyleInclude Source="avares://DuszaTake3/Styles/Style.axaml"/>
-        <FluentTheme />
-         <!-- <StyleInclude Source="avares://DuszaTake3/Styles/Aero.axaml"/> -->
+         <StyleInclude Source="avares://DuszaTake3/Styles/BlockStyles.axaml"/>
     </Application.Styles>
 
     

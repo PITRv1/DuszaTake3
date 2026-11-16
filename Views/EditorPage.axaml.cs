@@ -1,14 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Diagnostics;
 using System.IO;
-using System.Collections.Specialized;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
-using Avalonia.VisualTree;
+using Avalonia.Threading;
 using DuszaTake3.ViewModels;
 using Minescript;
 
@@ -28,39 +29,51 @@ public partial class EditorPage : UserControl
     private readonly Dictionary<(int, int), Label> _labels = new();
 
     public record VariableEntry(string Name, string Type, string Value);
-    public ObservableCollection<VariableEntry> Variables { get; } = new();
 
-    // Map coordinates (not display coordinates) of every square the arrow has stood on
+    // What is currently drawn on the map (map coordinates, not display coordinates)
     private char[,] _shown = new char[0, 0];
+    private BlockDragController? _dragController;
 
     private int _mapRows, _mapCols, _rowOffset, _colOffset;
 
-    public EditorPage()
-    {
+    public EditorPage() {
         InitializeComponent();
 
-        Global.compilerInstance?.OnMapChange += OnMapChanged;
+        // The page owns its view model; without it none of the bindings in the XAML work.
+        var viewModel = new EditorPageViewModel();
+        DataContext = viewModel;
+
+        _dragController = new BlockDragController(this, DragOverlay, TrashZone);
+        AddHandler(InputElement.LostFocusEvent, OnOperandLostFocus, RoutingStrategies.Bubble);
+
+        Compiler? compiler = Global.compilerInstance;
+        if (compiler != null) compiler.OnMapChange += OnMapChanged;
 
         PopulateGridMap(Global.MapData);
 
-        EditorPageViewModel.editorPageViewModelInstance?.OutputLogs.CollectionChanged += OutputScrollDown;
+        viewModel.OutputLogs.CollectionChanged += OutputScrollDown;
     }
 
-    private void OutputScrollDown(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        outputScrollViewer.ScrollToEnd();
+    // An operand that does not follow the grammar (keyword as variable name, "9lives", 101, ...) is not kept.
+    private void OnOperandLostFocus(object? sender, RoutedEventArgs e) {
+        if (e.Source is TextBox box && box.Classes.Contains("operand") && box.Classes.Contains("invalid")) {
+            box.SetCurrentValue(TextBox.TextProperty, "");
+        }
     }
 
-    // Call this whenever the map changes
-    private void OnMapChanged(List<List<char>> newMap, HashSet<(int, int)> visitedCoords, int collectedGoldAmount, Minescript.Robot robot, Dictionary<string, M_Object> variables)
-    {
+    private void OutputScrollDown(object? sender, NotifyCollectionChangedEventArgs e) {
+        // wait until the new row has been laid out, otherwise the last line stays hidden
+        Dispatcher.UIThread.Post(() => outputScrollViewer.ScrollToEnd(), DispatcherPriority.Background);
+    }
+
+    // Called by the compiler whenever the map, the robot or the variables change
+    private void OnMapChanged(List<List<char>> newMap, HashSet<(int, int)> visitedCoords, int collectedGoldAmount, Minescript.Robot robot, Dictionary<string, M_Object> variables) {
         if (!isInitMapLoaded) return;
 
         currentMap = newMap;
 
         _visited.Clear();
-        foreach ((int, int) item in visitedCoords)
-        {
+        foreach ((int, int) item in visitedCoords) {
             _visited.Add(item);
         }
         goldAmount = collectedGoldAmount;
@@ -72,47 +85,23 @@ public partial class EditorPage : UserControl
         LoadVariables(variables);
     }
 
-    private void LoadVariables(Dictionary<string, M_Object> variables)
-    {
-        // variablesList.Items.Clear();
-
-        // foreach (var pair in variables)
-        // {
-        //     var row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,80,*") };
-
-        //     var name = new TextBlock { Text = pair.Key };
-        //     var value = new TextBlock { Text = pair.Value.ToString() ?? "" };
-        //     var type = new TextBlock { Text = pair.Value.GetObjectType().ToString() };
-
-        //     Grid.SetColumn(type, 1);
-        //     Grid.SetColumn(value, 2);
-
-        //     name.Foreground = UIHelper.CreateColorBrush(Colors.Black);
-        //     value.Foreground = UIHelper.CreateColorBrush(Colors.Black);
-        //     type.Foreground = UIHelper.CreateColorBrush(Colors.Black);
-
-        //     row.Children.Add(name);
-        //     row.Children.Add(value);
-        //     row.Children.Add(type);
-
-        //     variablesList.Items.Add(row);
-        // }
-
+    private void LoadVariables(Dictionary<string, M_Object> variables) {
         variablesTable.ItemsSource = variables
-        .Select(p => new VariableEntry(p.Key, p.Value.GetType().Name, p.Value.ToString() ?? ""))
-        .ToList();
+            .Select(p => new VariableEntry(
+                p.Key,
+                p.Value.GetObjectType() == M_TYPES.M_BOOLEAN_LIT ? "boolean" : "integer",
+                p.Value.ToString()))
+            .ToList();
     }
 
-    private void PopulateGridMap(List<List<char>> inputMap)
-    {
+    private void PopulateGridMap(List<List<char>> inputMap) {
         GameDisplayMap.Children.Clear();
         GameDisplayMap.RowDefinitions.Clear();
         GameDisplayMap.ColumnDefinitions.Clear();
         _labels.Clear();
         _visited.Clear();
 
-        for (int i = 0; i < GridSize; i++)
-        {
+        for (int i = 0; i < GridSize; i++) {
             GameDisplayMap.RowDefinitions.Add(new RowDefinition(1, GridUnitType.Star));
             GameDisplayMap.ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
         }
@@ -128,14 +117,11 @@ public partial class EditorPage : UserControl
         _rowOffset = (GridSize - displayRows) / 2;
         _colOffset = (GridSize - displayCols) / 2;
 
-        for (int r = 0; r < displayRows; r++)
-        {
-            for (int c = 0; c < displayCols; c++)
-            {
+        for (int r = 0; r < displayRows; r++) {
+            for (int c = 0; c < displayCols; c++) {
                 bool isBorder = r == 0 || c == 0 || r == displayRows - 1 || c == displayCols - 1;
 
-                var label = new Label
-                {
+                var label = new Label {
                     HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center,
                     VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center
                 };
@@ -159,17 +145,15 @@ public partial class EditorPage : UserControl
         RenderMap(inputMap);
     }
 
-    private void RenderMap(List<List<char>> map)
-    {
+    private void RenderMap(List<List<char>> map) {
         var robot = Global.compilerInstance?.GetRobot();
         if (robot == null) return;
 
         var pos = robot.GetPosition();
-        int robotRow = (int)pos.y, robotCol = (int)pos.x;
+        int robotRow = pos.y, robotCol = pos.x;
         char arrow = RotationExtensions.RotationToChar(robot.GetRotation());
 
-        (int dr, int dc) = arrow switch
-        {
+        (int dr, int dc) = arrow switch {
             '^' => (-1, 0),
             'v' => (1, 0),
             '<' => (0, -1),
@@ -177,12 +161,11 @@ public partial class EditorPage : UserControl
             _ => (0, 0)
         };
 
+        // the sensor: the cell in front of the robot is always visible
         var facing = (robotRow + dr, robotCol + dc);
 
-        for (int r = 0; r < _mapRows && r < map.Count; r++)
-        {
-            for (int c = 0; c < _mapCols && c < map[r].Count; c++)
-            {
+        for (int r = 0; r < _mapRows && r < map.Count; r++) {
+            for (int c = 0; c < _mapCols && c < map[r].Count; c++) {
                 bool isRobot = r == robotRow && c == robotCol;
 
                 char want;
@@ -201,11 +184,9 @@ public partial class EditorPage : UserControl
         }
     }
 
-    private static void SetLabel(Label label, char symbol)
-    {
+    private static void SetLabel(Label label, char symbol) {
         label.Content = symbol;
-        label.Foreground = symbol switch
-        {
+        label.Foreground = symbol switch {
             '<' or '>' or '^' or 'v' => Brushes.Red,
             '@' => Brushes.Yellow,
             '.' => Brushes.Aqua,
@@ -213,194 +194,57 @@ public partial class EditorPage : UserControl
         };
     }
 
-    private static bool IsArrow((int, int) at)
-    {
-        return new Vector2(at.Item1, at.Item2) == Global.compilerInstance?.GetRobot().GetPosition();
-    }
-
-    // private static (int Row, int Col)? FindArrow(List<List<char>> map)
-    // {
-    //     for (int r = 0; r < map.Count; r++)
-    //         for (int c = 0; c < map[r].Count; c++)
-    //             if (IsArrow(map[r][c]))
-    //                 return (r, c);
-
-    //     return null;
-    // }
-
-    private ((int Row, int Col) Pos, char Symbol)? GetFacingCell(List<List<char>> onMap)
-    {
-        var map = onMap;
-
-        for (int r = 0; r < map.Count; r++)
-        {
-            for (int c = 0; c < map[r].Count; c++)
-            {
-                (int dr, int dc) = map[r][c] switch
-                {
-                    '^' => (-1, 0),
-                    'v' => (1, 0),
-                    '<' => (0, -1),
-                    '>' => (0, 1),
-                    _ => (0, 0)
-                };
-
-                if (dr == 0 && dc == 0)
-                    continue;
-
-                int nr = r + dr;
-                int nc = c + dc;
-
-                if (nr < 0 || nr >= map.Count || nc < 0 || nc >= map[nr].Count)
-                    return ((nr, nc), '#');
-
-                return ((nr, nc), map[nr][nc]);
-            }
-        }
-
-        return null;
-    }
-
-
-    private void resetManualProtection()
-    {
-        // manualProtection.IsVisible = true;
-        // manualProtectionCheckBox.IsChecked = false;
-
-        // robotControlPanel.IsVisible = !manualProtection.IsVisible;
-    }
-
-    private void AddNewBlock(object? sender, PointerPressedEventArgs e)
-    {
-        var classes = (sender as StackPanel)?.Classes;
-
-        if (classes == null) return;
-        if (classes.Count == 0) return;
-
-        switch (classes[1])
-        {
-            case "StepBlock":
-                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("step forward simpleval"));
-                break;
-            case "TurnBlock":
-                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("turn by simpleval"));
-                break;
-            case "MineBlock":
-                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("mine here"));
-                break;
-            case "PrintBlock":
-                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("print simpleval"));
-                break;
-            case "SetBlock":
-                StackPanel stackpanel = UIHelper.MatchCodeToBlock("set ident to simpleval");
-                var comboBox = new ComboBox
-                {
-                    Items = { "value", "not", "isThere" }
-                };
-
-                UIHelper.operatorValues.ToList().ForEach(x => comboBox.Items.Add(x));
-                comboBox.SelectionChanged += CreatedValueBlockValueChanged;
-
-                stackpanel.Children.Remove(stackpanel.Children[3]);
-                stackpanel.Children.Add(comboBox);
-
-                PasteNewCodeBlock(stackpanel);
-                break;
-            case "IfBlock":
-                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("if simpleval"));
-                break;
-            case "ElseBlock":
-                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("else"));
-                break;
-            case "WhileBlock":
-                PasteNewCodeBlock(UIHelper.MatchCodeToBlock("while simpleval"));
-                break;
-            default:
-                break;
-        }
-    }
-
-    private void PasteNewCodeBlock(StackPanel stackPanel)
-    {
-        UIHelper.CodeBlockToBePasted = stackPanel;
-        UIHelper.SpawnHighlighter();
-    }
-
-    private void CreatedValueBlockValueChanged(object? sender, SelectionChangedEventArgs e)
-    {
-        ComboBox? comboBox = (ComboBox?)sender;
-
-        if (comboBox == null) return;
-
-        StackPanel? parent = (StackPanel?)comboBox.Parent;
-
-        if (parent == null) return;
-
-        string selectedValue = comboBox.SelectedItem == null ? "simpleval" : (string)comboBox.SelectedItem;
-
-        switch (selectedValue)
-        {
-            case "not":
-                parent.Children.Remove(comboBox);
-                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.NOT, ["simpleval"]));
-                break;
-            case "isThere":
-                parent.Children.Remove(comboBox);
-                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.ISTHERE, ["simpleval"]));
-                break;
-            case "value":
-                parent.Children.Remove(comboBox);
-                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.VALUEONLY, ["simpleval"]));
-                break;
-            default:
-                parent.Children.Remove(comboBox);
-                parent.Children.Add(UIHelper.CreateValueBlock(VALUEBLOCKTYPE.OPERATION, ["simpleval", selectedValue, "simpleval"]));
-                break;
-        }
-    }
-
-    private void CheckBox_IsCheckedChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {
+    private void CheckBox_IsCheckedChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
         if (manualProtectionCheckBox.IsChecked != true) return;
 
         manualProtection.IsVisible = false;
         robotControlPanel.IsVisible = !manualProtection.IsVisible;
     }
 
-    private void Check_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {       
+    private void Check_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
         Global.compilerInstance?.ManualIsThere(checkType.SelectedIndex.ToString());
     }
 
-    private void Turn_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {
+    private void Turn_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
         Global.compilerInstance?.ManualTurn(Convert.ToInt32(turnAmount.Value));
     }
 
-    private void Move_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {
+    private void Move_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
         Global.compilerInstance?.ManualStep(Convert.ToInt32(moveAmount.Value));
     }
 
-    private void Mine_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {
+    private void Mine_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
         Global.compilerInstance?.ManualMine();
     }
 
-    private void Run_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {
-        resetManualProtection();
+    private void Run_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
     }
 
-    private void Num_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e)
-    {
+    private void Num_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e) {
         if (sender is NumericUpDown n && n.Value is null)
             n.Value = n.Minimum;
     }
 
-    async private void Show_Output_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {
-        Process.Start("explorer.exe", @$"{AppContext.BaseDirectory}");
+    // Opens the log file (the second command-line argument) with the system's default program.
+    private void Show_Output_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+        var vm = DataContext as EditorPageViewModel;
+
+        try {
+            string path = Path.GetFullPath(Global.globalOutputPath);
+
+            if (!File.Exists(path)) {
+                vm?.PushLogMessage("Output file not found: " + path);
+                return;
+            }
+
+            if (OperatingSystem.IsWindows())
+                Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+            else if (OperatingSystem.IsMacOS())
+                Process.Start("open", path);
+            else
+                Process.Start("xdg-open", path);
+        } catch (Exception ex) {
+            vm?.PushLogMessage("Could not open the output file: " + ex.Message);
+        }
     }
-    
 }

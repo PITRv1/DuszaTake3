@@ -72,7 +72,7 @@
 
         <Border Background="#01000000">
             <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                <Image Source="avares://DuszaTake3/Assets/Images/BG/testBg.jpg"
+                <Image Source="avares://DuszaTake3/Assets/Images/BG/lopottHatterkep.jpeg"
                        Stretch="UniformToFill"/>
                 <ContentControl Content="{Binding CurrentPage}"></ContentControl>
             </Grid>

@@ -1,13 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Collections.Specialized;
-using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.LogicalTree;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -20,87 +16,86 @@ public partial class EditorPageViewModel : ViewModelBase
     const int MENUMAXSIZE = 250;
     const int MENUMINSIZE = 50;
 
-    [ObservableProperty]
-    public partial bool BlockMenuVisibility {set; get;} = true;
+    public BlockEditorViewModel Editor { get; }
 
     [ObservableProperty]
-    public partial int BlockMenuWidth {set; get;} = MENUMAXSIZE;
-
-
-    [ObservableProperty]
-    public partial bool OutputMenuVisibility {set; get;} = true;
+    public partial bool BlockMenuVisibility { get; set; } = true;
 
     [ObservableProperty]
-    public partial int OutputMenuHeight {set; get;} = MENUMAXSIZE;
+    public partial int BlockMenuWidth { get; set; } = MENUMAXSIZE;
 
 
     [ObservableProperty]
-    public partial bool RobotMenuVisibility {set; get;} = true;
+    public partial bool OutputMenuVisibility { get; set; } = true;
 
     [ObservableProperty]
-    public partial int RobotMenuWidth {set; get;} = MENUMAXSIZE;
+    public partial int OutputMenuHeight { get; set; } = MENUMAXSIZE;
 
 
     [ObservableProperty]
-    public partial bool CodeViewVisibility {set; get;} = false;
+    public partial bool RobotMenuVisibility { get; set; } = true;
 
     [ObservableProperty]
-    public partial bool BlockViewVisibility {set; get;} = true;
+    public partial int RobotMenuWidth { get; set; } = MENUMAXSIZE;
+
 
     [ObservableProperty]
-    public partial string CodeViewCode {set; get;} = "";
+    public partial bool CodeViewVisibility { get; set; } = false;
 
     [ObservableProperty]
-    public partial int StepSpeed {set; get;} = 100;
+    public partial bool BlockViewVisibility { get; set; } = true;
 
     [ObservableProperty]
-    public partial bool SlowRunEnabled {set; get;} = false;
-    
+    public partial string CodeViewCode { get; set; } = "";
 
-    public ObservableCollection<string> OutputLogs {get; set;} = new();
-    public ObservableCollection<StackPanel> CodeBlocks {get; set;} = new();
-    public ObservableCollection<StackPanel> CodeLines {get; set;} = new();
+    [ObservableProperty]
+    public partial int StepSpeed { get; set; } = 100;
 
-    private List<string>? blockCodeAsList = null;
-    // private List<string> loadedOutput = new();
-    private int loadedOutputCount = 0;
-    private void SyncLogPosition() => loadedOutputCount = Global.compilerInstance?.LogLines.ToList().Count ?? 0;
-    private int interpreterCurrentLine = -1;
+    [ObservableProperty]
+    public partial bool SlowRunEnabled { get; set; } = false;
+
+
+    public ObservableCollection<string> OutputLogs { get; set; } = new();
+    public ObservableCollection<StackPanel> CodeLines { get; set; } = new();
+
+    // The program text that is currently shown in the text view / loaded into the compiler.
+    private List<string>? _programLines;
+    // How many compiler log entries have already been shown in the UI.
+    private int _loadedLogCount = 0;
+    // Index (0-based) of the text-view line that is currently highlighted, -1 if none.
+    private int _highlightedLine = -1;
+    // A step-by-step session is in progress.
+    private bool _stepping = false;
+    // An automatic run is in progress.
+    private bool _running = false;
 
     public static EditorPageViewModel? editorPageViewModelInstance;
-    public EditorPageViewModel()
-    {
+    public EditorPageViewModel() {
         editorPageViewModelInstance = this;
-        foreach (var item in UIHelper.CodeToSimpleBlockChain(Global.CodeData)) CodeBlocks.Add(item.BlockData);
-        LoadCodeToTextView();
+        Editor = new BlockEditorViewModel(Global.CodeData);
     }
 
-    private void LoadCodeToTextView()
-    {
+    private void LoadCodeToTextView() {
         CodeLines.Clear();
+        _highlightedLine = -1;
 
-        if (blockCodeAsList == null) return;
+        if (_programLines == null) return;
 
-        foreach (string line in blockCodeAsList)
-        {
-            var stackPanel = new StackPanel
-            {
+        foreach (string line in _programLines) {
+            var stackPanel = new StackPanel {
                 Orientation = Avalonia.Layout.Orientation.Horizontal
             };
 
-            var codeBlock = new TextBlock
-            {
+            var codeBlock = new TextBlock {
                 Text = line,
                 FontSize = 15,
-                Classes = {"textShadowWhite"},
                 FontWeight = FontWeight.Bold
             };
 
             stackPanel.Children.Add(codeBlock);
 
-            switch (line.Trim().Split(" ")[0])
-            {
-                case "set": 
+            switch (line.Trim().Split(" ")[0]) {
+                case "set":
                     codeBlock.Foreground = UIHelper.CreateColorBrush("#00304d");
                     break;
                 case "if":
@@ -117,460 +112,174 @@ public partial class EditorPageViewModel : ViewModelBase
         }
     }
 
+    // Shows every compiler log entry that has not been shown yet: highlights the executed line
+    // (text view and block view) and marks runtime errors.
+    private void TraceOutput() {
+        Compiler? compiler = Global.compilerInstance;
+        if (compiler == null) return;
 
-    private void TraceOutput()
-    {
-        if (Global.compilerInstance == null) return;
+        IReadOnlyList<string> data = compiler.LogLines;
 
-        CodeViewVisibility = true;
-        BlockViewVisibility = false;
+        for (; _loadedLogCount < data.Count; _loadedLogCount++) {
+            string entry = data[_loadedLogCount];
+            if (string.IsNullOrEmpty(entry) || entry == "EOR") continue;
 
-        var data = Global.compilerInstance.LogLines.ToList();
+            string[] parts = entry.Split(' ');
 
-        for (int i = loadedOutputCount; i < data.Count; i++)
-        {
-            loadedOutputCount = i + 1;
-            if (data[i] == "EOR" || string.IsNullOrEmpty(data[i]))
-            {
+            // "INSTRUCTION_COUNT_LIMIT_EXCEEDED" is the only log entry without a line number
+            if (!int.TryParse(parts[0], out int lineNumber)) {
+                ShowError(_highlightedLine >= 0 ? _highlightedLine + 1 : CodeLines.Count, entry);
                 continue;
             }
-
-            string[] lineArgs = data[i].Split();
-
-            string lastElement = lineArgs[lineArgs.Length-1];
-
-            if (data[i].StartsWith("L"))
-            {
-                ShowError(CodeLines.Count-1, lastElement);
-                continue;
-            }
-
-            int lineNumber = int.Parse(lineArgs[0]);
 
             ShowCurrentLine(lineNumber);
+            Editor.ShowLine(lineNumber);
 
-            if (lastElement.StartsWith("E_"))
-            {
+            string lastElement = parts[^1];
+            if (lastElement.StartsWith("E_")) {
                 ShowError(lineNumber, lastElement);
             }
         }
     }
 
-    private void ShowCurrentLine(int index)
-    {
-        try
-        {
-            if (blockCodeAsList == null)return;
+    // lineNumber is 1-based
+    private void ShowCurrentLine(int lineNumber) {
+        ResetCurrentLineColor();
 
-            if (interpreterCurrentLine > -1 || index >= CodeLines.Count)
-            {
-                CodeLines[interpreterCurrentLine].Background = UIHelper.CreateColorBrush(Colors.Transparent);
-            }
+        int index = lineNumber - 1;
+        if (index < 0 || index >= CodeLines.Count) return;
 
-            CodeLines[index-1].Background = UIHelper.CreateColorBrush("#99ffcc");
-            interpreterCurrentLine = index-1;
-        } catch(Exception) {};
+        CodeLines[index].Background = UIHelper.CreateColorBrush("#99ffcc");
+        _highlightedLine = index;
     }
 
-    private void ResetCurrentLineColor()
-    {
-        if (interpreterCurrentLine == -1) return;
-        CodeLines[interpreterCurrentLine].Background = UIHelper.CreateColorBrush(Colors.Transparent);
-        
+    private void ResetCurrentLineColor() {
+        if (_highlightedLine >= 0 && _highlightedLine < CodeLines.Count)
+            CodeLines[_highlightedLine].Background = UIHelper.CreateColorBrush(Colors.Transparent);
+
+        _highlightedLine = -1;
     }
 
-    private void ShowError(int index, string message)
-    {
-        var errorBlock = new TextBlock
-        {
+    // lineNumber is 1-based
+    private void ShowError(int lineNumber, string message) {
+        Editor.MarkError(lineNumber);
+
+        if (lineNumber < 1 || lineNumber > CodeLines.Count) return;
+
+        var errorBlock = new TextBlock {
             Text = message,
             FontSize = 15,
-            Classes = {"ErrorText"},
+            Margin = new Avalonia.Thickness(10, 0, 0, 0),
             FontWeight = FontWeight.Bold,
             Foreground = UIHelper.CreateColorBrush(Colors.White),
             Background = UIHelper.CreateColorBrush(Colors.Red)
         };
 
-        if (index >= CodeLines.Count)
-        {
-            CodeLines.Last().Children.Add(errorBlock);
-        } else
-        {
-            if (Global.compilerInstance == null) return;
-
-            CodeLines[index-1].Children.Add(errorBlock);
-        }
+        CodeLines[lineNumber - 1].Children.Add(errorBlock);
     }
 
-    [RelayCommand]
-    private async Task RunBlockCode()
-    {
-        blockCodeAsList = null;
+    // Takes the program from the block editor, loads it into the compiler and resets the robot.
+    private void LoadProgram(Compiler compiler) {
+        Editor.ClearMarks();
 
-        PushLogMessage("Automatic run started");
-        if (SlowRunEnabled) PushLogMessage("Set running speed to "+StepSpeed.ToString()+"ms");
-
-        var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList())).Trim();
-        blockCodeAsList = blockCodeAsString.Split("\n").ToList();
-
+        _programLines = new List<string>(Editor.GetCode());
         LoadCodeToTextView();
 
-        Compiler? compiler = Global.compilerInstance;
+        compiler.LoadLines(_programLines);
+        compiler.StartRun();      // also resets the map, the robot and the variables, and clears the log
 
-        if (compiler == null) return;
-
-        compiler.LoadLines(blockCodeAsList);
-        compiler.StartRun();
-        SyncLogPosition();
-
-        PushLogMessage("Loaded program into compiler");
-
-        while (!compiler.Finished) {
-            if (!compiler.Finished) PushLogMessage("Running next step"); // race condition sussy baaka
-            compiler.Step();
-            if (!SlowRunEnabled) TraceOutput();
-            await Task.Delay(SlowRunEnabled ? StepSpeed : 50, default);
-        }
-
-        blockCodeAsList = null;
-        interpreterCurrentLine = -1;
-
-        loadedOutputCount = 0;
-        PushLogMessage("Automatic run finished");
+        _loadedLogCount = 0;
     }
 
-    [RelayCommand]
-    private async Task StepRunBlockCode()
-    {
-        PushLogMessage("Running next step of program");
-
-        Compiler? compiler = Global.compilerInstance;
-
-        if (compiler == null) return;
-
-        if (blockCodeAsList == null)
-        {
-            loadedOutputCount = 0;
-            blockCodeAsList = null;
-            interpreterCurrentLine = -1;
-            ResetCurrentLineColor();
-
-            PushLogMessage("Loading code into compiler");
-
-            var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList())).Trim();
-            blockCodeAsList = blockCodeAsString.Split("\n").ToList();
-
-            LoadCodeToTextView();
-            compiler.LoadLines(blockCodeAsList);
-            compiler.StartRun();
-            SyncLogPosition();
-        }
-
-        if (!compiler.Finished)
-        {
-            compiler.Step();
-            if (!SlowRunEnabled) TraceOutput();
+    private void ReportRunEnd(Compiler compiler) {
+        if (compiler.ManualMode) {
+            PushLogMessage("Program interrupted by manual control");
             return;
         }
 
+        if (compiler.LastError != null) PushLogMessage("Error: " + compiler.LastError);
         PushLogMessage("Program finished");
-        loadedOutputCount = 0;
-        blockCodeAsList = null;
-        interpreterCurrentLine = -1;
     }
 
+    [RelayCommand]
+    private async Task RunBlockCode() {
+        Compiler? compiler = Global.compilerInstance;
+        if (compiler == null || _running) return;
+
+        _running = true;
+        _stepping = false;
+
+        try {
+            LoadProgram(compiler);
+
+            PushLogMessage("Automatic run started");
+            if (SlowRunEnabled) PushLogMessage("Set running speed to " + StepSpeed + "ms");
+
+            int steps = 0;
+            while (!compiler.Finished) {
+                compiler.Step();
+
+                if (SlowRunEnabled) await Task.Delay(StepSpeed);
+                else if (++steps % 25 == 0) await Task.Delay(1);   // keep the window responsive
+            }
+
+            // "Slow run, no tracing" shows no line highlighting; the normal run shows where it ended
+            if (!SlowRunEnabled && !compiler.ManualMode) TraceOutput();
+
+            ReportRunEnd(compiler);
+        } finally {
+            _running = false;
+        }
+    }
 
     [RelayCommand]
-    private void DeleteSelectedBlock()
-    {
-        StackPanel? selectedBlock = UIHelper.SelectedCodeBlock;
+    private void StepRunBlockCode() {
+        Compiler? compiler = Global.compilerInstance;
+        if (compiler == null || _running) return;
 
-        if (selectedBlock?.Parent is StackPanel)
-        {
-            var parent = (StackPanel)selectedBlock.Parent;
-            parent.Children.Remove(selectedBlock);
-        } else if (selectedBlock?.Parent is ItemsControl)
-        {
-            CodeBlocks.Remove(selectedBlock);
+        // First press (or the previous run is over / was interrupted): load the current blocks
+        if (!_stepping || compiler.Finished) {
+            LoadProgram(compiler);
+            _stepping = true;
+
+            PushLogMessage("Step-by-step run started");
+            compiler.Step();   // moves to the first line without executing anything
         }
 
-        DeselectCodeBlock();
-        
-    }
+        if (!compiler.Finished) compiler.Step();   // executes exactly one program line
 
-    [RelayCommand]
-    private void DeselectCodeBlock()
-    {
-        UIHelper.DeselectCodeBlock();
-    }
+        TraceOutput();
 
-    [RelayCommand]
-    private void PasteSelectedBlockCode()
-    {
-        if ( UIHelper.CodeBlockToBePasted == null) return;
-
-        var parent = UIHelper.SelectedCodeBlock?.Parent;
-
-        if (parent is StackPanel)
-        {
-            if (UIHelper.CodeBlockToBePasted == null) return;
-            
-            var parentAsPanel = (StackPanel)parent;
-            parentAsPanel.Children.Insert(parentAsPanel.Children.IndexOf(UIHelper.SelectedCodeBlock), UIHelper.CodeBlockToBePasted);
-        } else
-        {
-            if (UIHelper.CodeBlockToBePasted == null) return;
-
-            CodeBlocks.Insert(CodeBlocks.IndexOf(UIHelper.SelectedCodeBlock), UIHelper.CodeBlockToBePasted);
+        if (compiler.Finished) {
+            _stepping = false;
+            ReportRunEnd(compiler);
         }
-
-        UIHelper.CodeBlockToBePasted = null;
-        UIHelper.DeselectCodeBlock();
-        
-    }
-
-    private const int MaxNesting = 3;
-    private static readonly string[] ControlClasses = { "IfBlock", "ElseBlock", "WhileBlock" };
-
-    private static bool IsControlBlock(StackPanel panel) => ControlClasses.Any(c => panel.Classes.Contains(c));
-
-
-    private static int DepthAbove(StyledElement? element)
-    {
-        int depth = 0;
-        while (element != null)
-        {
-            if (element is StackPanel sp && IsControlBlock(sp)) depth++;
-            element = element.Parent;
-        }
-        return depth;
-    }
-
-
-    private static int DepthBelow(StackPanel block)
-    {
-        int deepestChild = block.Children
-            .OfType<StackPanel>()
-            .Select(DepthBelow)
-            .DefaultIfEmpty(0)
-            .Max();
-
-        return deepestChild + (IsControlBlock(block) ? 1 : 0);
-    }
-
-    private static bool CanNestInto(StackPanel target, StackPanel block) => DepthAbove(target) + DepthBelow(block) <= MaxNesting;
-
-    [RelayCommand]
-    private void MoveUpSelectedBlock()
-    {
-        StackPanel? selectedBlock = UIHelper.SelectedCodeBlock;
-
-        if (selectedBlock == null) return;
-        if (selectedBlock.Classes.Contains("ValueBlocks")) return;
-
-        if (selectedBlock?.Parent is StackPanel)
-        {
-            var parent = (StackPanel)selectedBlock.Parent;
-            int currentIndex = parent.Children.IndexOf(selectedBlock);
-
-            if (currentIndex == 0 || (currentIndex == 1 && parent.Classes.Contains("FixFirstChild")))
-            {
-                var grandParent = parent.Parent;
-                if (grandParent is StackPanel)
-                {
-                    var grandParentAsPanel = (StackPanel)grandParent;
-                    var parentIndex = grandParentAsPanel.Children.IndexOf(parent);
-
-                    if (parentIndex != 0)
-                    {
-                        var elementAboveParentAsPanel = (StackPanel)grandParentAsPanel.Children.ElementAt(parentIndex-1);
-                        if (elementAboveParentAsPanel.Classes.Contains("IfBlock")
-                            && CanNestInto(elementAboveParentAsPanel, selectedBlock))
-                        {
-                            parent.Children.Remove(selectedBlock);
-                            elementAboveParentAsPanel.Children.Add(selectedBlock);
-
-                            return;
-                        }
-                    }
-
-                    parent.Children.Remove(selectedBlock);
-                    grandParentAsPanel.Children.Insert(grandParentAsPanel.Children.IndexOf(parent), selectedBlock);
-                } else
-                {
-                    parent.Children.Remove(selectedBlock);
-                    CodeBlocks.Insert(CodeBlocks.IndexOf(parent), selectedBlock);
-                }
-
-                
-                return;
-            }
-
-            
-            var elementAbove = parent.Children.ElementAt(currentIndex-1);
-            if (elementAbove is StackPanel)
-            {
-                var elementAboveAsPanel = (StackPanel)elementAbove;
-                if (!elementAboveAsPanel.Classes.Contains("FixNoChild")
-                    && CanNestInto(elementAboveAsPanel, selectedBlock))
-                {
-                    parent.Children.Remove(selectedBlock);
-                    elementAboveAsPanel.Children.Add(selectedBlock);
-
-                    
-                    return;
-                }
-            }
-
-            parent.Children.Move(currentIndex, currentIndex-1);
-        } else if (selectedBlock?.Parent is ItemsControl)
-        {
-            int currentIndex = CodeBlocks.IndexOf(selectedBlock);
-            if (currentIndex == 0) return;
-
-            var elementAbove = CodeBlocks.ElementAt(currentIndex-1);
-            if (elementAbove is StackPanel)
-            {
-                if (!elementAbove.Classes.Contains("FixNoChild")
-                    && CanNestInto(elementAbove, selectedBlock))
-                {
-                    CodeBlocks.Remove(selectedBlock);
-                    elementAbove.Children.Add(selectedBlock);
-
-                    
-                    return;
-                }
-            }
-
-            CodeBlocks.Move(currentIndex, currentIndex-1);
-        }
-        
     }
 
     [RelayCommand]
-    private void MoveDownSelectedBlock()
-    {
-        StackPanel? selectedBlock = UIHelper.SelectedCodeBlock;
-
-        if (selectedBlock == null) return;
-        if (selectedBlock.Classes.Contains("ValueBlocks")) return;
-
-        if (selectedBlock?.Parent is StackPanel)
-        {
-            var parent = (StackPanel)selectedBlock.Parent;
-            int currentIndex = parent.Children.IndexOf(selectedBlock);
-
-            if (currentIndex == parent.Children.Count-1)
-            {
-                var grandParent = parent.Parent;
-                if (grandParent is StackPanel)
-                {
-                    var grandParentAsPanel = (StackPanel)grandParent;
-                    var parentIndex = grandParentAsPanel.Children.IndexOf(parent);
-
-                    if (parentIndex != grandParentAsPanel.Children.Count-1)
-                    {
-                        var elementBelowParentAsPanel = (StackPanel)grandParentAsPanel.Children.ElementAt(parentIndex+1);
-                        if (elementBelowParentAsPanel.Classes.Contains("ElseBlock")
-                            && CanNestInto(elementBelowParentAsPanel, selectedBlock))
-                        {
-                            parent.Children.Remove(selectedBlock);
-                            elementBelowParentAsPanel.Children.Insert(1, selectedBlock);
-
-                            
-                            return;
-                        }
-                        
-                    }
-
-                    parent.Children.Remove(selectedBlock);
-                    grandParentAsPanel.Children.Insert(grandParentAsPanel.Children.IndexOf(parent)+1, selectedBlock);
-                } else
-                {
-                    parent.Children.Remove(selectedBlock);
-                    CodeBlocks.Insert(CodeBlocks.IndexOf(parent)+1, selectedBlock);
-                }
-                
-                return;
-            }
-
-            var elementBelow = parent.Children.ElementAt(currentIndex+1);
-            if (elementBelow is StackPanel)
-            {
-                var elementAboveAsPanel = (StackPanel)elementBelow;
-                if (!elementAboveAsPanel.Classes.Contains("FixNoChild")
-                    && CanNestInto(elementAboveAsPanel, selectedBlock))
-                {
-                    parent.Children.Remove(selectedBlock);
-                    elementAboveAsPanel.Children.Insert(1, selectedBlock);
-                    
-                    
-                    return;
-                }
-
-            }
-
-            parent.Children.Move(currentIndex, currentIndex+1);
-        } else if (selectedBlock?.Parent is ItemsControl)
-        {
-            int currentIndex = CodeBlocks.IndexOf(selectedBlock);
-            if (currentIndex == CodeBlocks.Count-1) return;
-
-            var elementBelow = CodeBlocks.ElementAt(currentIndex+1);
-            if (elementBelow is StackPanel)
-            {
-                if (!elementBelow.Classes.Contains("FixNoChild")
-                    && CanNestInto(elementBelow, selectedBlock))
-                {
-                    if (elementBelow.Classes.Contains("FixFirstChild"))
-                    {
-                        CodeBlocks.Remove(selectedBlock);
-                        elementBelow.Children.Insert(1, selectedBlock);
-
-                        
-                        return;
-                    }
-
-                    CodeBlocks.Remove(selectedBlock);
-                    elementBelow.Children.Insert(0, selectedBlock);
-
-                    return;
-                }
-            }
-
-            CodeBlocks.Move(currentIndex, currentIndex+1);
-        }
-        
-    }
-
-
-    [RelayCommand]
-    private void ShowOrHideCodeView(string yesOrNo)
-    {
+    private void ShowOrHideCodeView(string yesOrNo) {
         if (yesOrNo == "yes") {
             CodeViewVisibility = true;
             BlockViewVisibility = false;
 
-            blockCodeAsList?.Clear();
-
-            var blockCodeAsString = SimpleStringChain.TurnChainToString(UIHelper.BlockToCode(CodeBlocks.ToList())).Trim();
-            blockCodeAsList = blockCodeAsString.Split("\n").ToList();
-
-            LoadCodeToTextView();
-            SyncLogPosition();
-            interpreterCurrentLine = -1;
-        }
-        else {
+            // While a run is in progress the text view must keep showing the program that is running.
+            // Otherwise refresh it, but only when the blocks changed (keeps trace highlighting / errors).
+            if (!_stepping && !_running) {
+                string[] code = Editor.GetCode();
+                if (_programLines == null || !code.SequenceEqual(_programLines)) {
+                    _programLines = new List<string>(code);
+                    LoadCodeToTextView();
+                }
+            }
+        } else {
             CodeViewVisibility = false;
             BlockViewVisibility = true;
         }
     }
 
     [RelayCommand]
-    private void HideOrShowMenu(string menuName)
-    {
-        switch (menuName)
-        {
+    private void HideOrShowMenu(string menuName) {
+        switch (menuName) {
             case "block":
                 BlockMenuVisibility = !BlockMenuVisibility;
                 BlockMenuWidth = BlockMenuVisibility ? MENUMAXSIZE : MENUMINSIZE;
@@ -586,14 +295,12 @@ public partial class EditorPageViewModel : ViewModelBase
         }
     }
 
-    public void PushLogMessage(string message)
-    {
+    public void PushLogMessage(string message) {
         OutputLogs.Add(message);
     }
 
     [RelayCommand]
-    public void RunClearConsole()
-    {
+    public void RunClearConsole() {
         OutputLogs.Clear();
     }
 }
