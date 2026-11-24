@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Avalonia.Controls;
 using Minescript;
 
@@ -26,20 +27,46 @@ static class Global
 
         globalOutputPath = outputPath;
 
-        string[] inputData = File.ReadAllLines(inputPath);
-
-        int linesUntilCode = int.Parse(inputData[0].Split(" ")[0]);
-
-        List<string> mapData = new();
-        List<string> codeData = new();
-
         compilerInstance = new(inputPath, outputPath);
         compilerInstance.Load();
         compilerInstance.StartRun();
 
-        for (int i = 0; i < inputData.Length; i++) {
-            if (i > linesUntilCode) codeData.Add(inputData[i]);
-            else mapData.Add(inputData[i]);
+        string[] inputData = File.ReadAllLines(inputPath);
+        int linesUntilCode = 0;
+
+        List<string> mapData = new();
+        List<string> codeData = new();
+        List<int> energyConfig = new();
+        List<int> batteryData = new();
+        List<int> rockDrillData = new();
+        List<int> goldDrillData = new();
+
+        if (Path.GetExtension(inputPath) == ".upm2")
+        {
+            Console.WriteLine("Detected file version 2.0");
+
+            // File version 2.0
+            inputData[0].Replace(" ", "").Split(",").ToList().ForEach(x => energyConfig.Add(int.Parse(x)));
+            inputData[1].Replace(" ", "").Split(",").ToList().ForEach(x => batteryData.Add(int.Parse(x)));
+            inputData[2].Replace(" ", "").Split(",").ToList().ForEach(x => rockDrillData.Add(int.Parse(x)));
+            inputData[3].Replace(" ", "").Split(",").ToList().ForEach(x => goldDrillData.Add(int.Parse(x)));
+
+            linesUntilCode = int.Parse(inputData[4].Split(" ")[0]);
+
+            for (int i = 4; i < inputData.Length; i++) {
+                if (i > linesUntilCode) codeData.Add(inputData[i]);
+                else mapData.Add(inputData[i]);
+            }
+        } else
+        {
+            // File version 1.0 (fallback)
+
+            linesUntilCode = int.Parse(inputData[0].Split(" ")[0]);
+
+            for (int i = 0; i < inputData.Length; i++) {
+                if (i > linesUntilCode) codeData.Add(inputData[i]);
+                else mapData.Add(inputData[i]);
+            }
         }
 
         CodeData = codeData.ToArray();

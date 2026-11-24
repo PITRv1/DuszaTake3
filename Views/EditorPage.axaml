@@ -13,7 +13,6 @@
     <Grid>
       <Border Margin="5,5,5,5">
         <Grid ColumnDefinitions="Auto, *, Auto">
-
           <HeaderedContentControl MinWidth="{Binding BlockMenuWidth}" Theme="{StaticResource AeroPanel}">
           
             <HeaderedContentControl.Header>
@@ -191,10 +190,11 @@
               </HeaderedContentControl.Resources>
 
                 <HeaderedContentControl.Header>
-                    <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Grid ColumnDefinitions="Auto,Auto,*,Auto">
                         <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"></Image>
-                        <Label Grid.Column="1" Classes="textShadowWhite" Content="Robot" IsVisible="{Binding RobotMenuVisibility}" VerticalContentAlignment="Center"/>
-                        <Button Grid.Column="2"
+                        <Button Grid.Column="1" Command="{Binding ShowOrHideConfigMenuCommand}" IsVisible="{Binding RobotMenuVisibility}">Config</Button>
+                        <Label Grid.Column="2" Classes="textShadowWhite" Content="Robot" IsVisible="{Binding RobotMenuVisibility}" VerticalContentAlignment="Center"/>
+                        <Button Grid.Column="3"
                                 Command="{Binding HideOrShowMenuCommand}"
                                 CommandParameter="robot">
                           
@@ -308,6 +308,83 @@
                   </Grid>
                 </ScrollViewer>
               </HeaderedContentControl> 
+
+              <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                    x:Name="ConfigMenu" Grid.ColumnSpan="3"
+                    IsVisible="{Binding ConfigMenuVisibility}"
+                    Background="#66000000"
+                    >
+                <!-- Frutiger Aero panel, same look as the Robot panel on the right -->
+                <HeaderedContentControl Theme="{StaticResource AeroPanel}"
+                                        Width="500"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <HeaderedContentControl.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="25" OffsetY="8" Opacity="0.5"/>
+                  </HeaderedContentControl.Effect>
+
+                  <HeaderedContentControl.Resources>
+                    <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+                    <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#D5BBE4FF"/>
+                  </HeaderedContentControl.Resources>
+
+                  <HeaderedContentControl.Header>
+                    <Grid ColumnDefinitions="Auto,*">
+                      <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"></Image>
+                      <Label Grid.Column="1" Classes="textShadowWhite" Content="Config" VerticalContentAlignment="Center"/>
+                    </Grid>
+                  </HeaderedContentControl.Header>
+
+                  <Border Background="{DynamicResource controlBackgrGradient}"
+                          BorderBrush="Gray" BorderThickness="0,0,0,1"
+                          Padding="20,10,20,15">
+                    <Border.Effect>
+                      <DropShadowEffect Color="Black" BlurRadius="10" OffsetY="6" Opacity="0.25"/>
+                    </Border.Effect>
+
+                    <Grid ColumnDefinitions="*, *" RowDefinitions="*, Auto" Height="300">
+                      <Grid.Styles>
+                        <Style Selector="Label">
+                          <Setter Property="Foreground" Value="White"/>
+                          <Setter Property="FontSize" Value="14"/>
+                          <Setter Property="VerticalAlignment" Value="Center"/>
+                          <Setter Property="VerticalContentAlignment" Value="Center"/>
+                          <Setter Property="Effect">
+                            <DropShadowEffect OffsetX="1" OffsetY="1" BlurRadius="2" Color="Black" Opacity="0.6"/>
+                          </Setter>
+                        </Style>
+                      </Grid.Styles>
+
+                      <Grid RowDefinitions="*,*,*,*,*,*,*">
+                        <Label Content="Idle run"></Label>
+                        <Label Grid.Row="1" Content="Movement"></Label>
+                        <Label Grid.Row="2" Content="Rotation"></Label>
+                        <Label Grid.Row="3" Content="Mining"></Label>
+                        <Label Grid.Row="4" Content="Drilling"></Label>
+                        <Label Grid.Row="5" Content="Drillhead switching"></Label>
+                        <Label Grid.Row="6" Content="Place support"></Label>
+                      </Grid>
+
+                      <Grid Grid.Column="1" RowDefinitions="*,*,*,*,*,*,*">
+                        <NumericUpDown x:Name="EmptyRunInput" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding EmptyRunValue}"></NumericUpDown>
+                        <NumericUpDown x:Name="MoveInput" Grid.Row="1" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding MoveValue}"></NumericUpDown>
+                        <NumericUpDown x:Name="TurnInput" Grid.Row="2" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding TurnValue}"></NumericUpDown>
+                        <NumericUpDown x:Name="MiningInput" Grid.Row="3" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding MiningValue}"></NumericUpDown>
+                        <NumericUpDown x:Name="DrillingInput" Grid.Row="4" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding DrillingValue}"></NumericUpDown>
+                        <NumericUpDown x:Name="DrillBitReplaceInput" Grid.Row="5" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding DrillBitReplaceValue}"></NumericUpDown>
+                        <NumericUpDown x:Name="SupportPlaceInput" Grid.Row="6" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding SupportPlaceValue}"></NumericUpDown>
+                      </Grid>
+
+                      <Grid Grid.ColumnSpan="2" Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10"
+                            Width="280" Margin="0,10,0,0"
+                            HorizontalAlignment="Center" VerticalAlignment="Center"
+                            >
+                        <Button x:Name="ConfigBackBtn" Classes="cntBtns" Command="{Binding ShowOrHideConfigMenuCommand}">Back</Button>
+                        <Button x:Name="ConfigSaveBtn" Classes="cntBtns" Grid.Column="1" Command="{Binding SaveConfigCommand}">Save</Button>
+                      </Grid>
+                    </Grid>
+                  </Border>
+                </HeaderedContentControl>
+              </Grid>
             </Grid>
         </Border>
 

@@ -55,6 +55,10 @@ namespace DuszaTake3.Blocks
                 case "print": return new PrintBlock(t[1]);
                 case "set": return new SetBlock(t[1], ValueExpr.FromTokens(t, 3));
                 case "if": return new IfBlock(t[1]);
+                case "change": return new ChangeBlock(t[1]);
+                case "drill": return new DrillBlock();
+                case "place": return new PlaceBlock();
+                case "recharge": return new RechargeBlock();
                 default: return new WhileBlock(t[1]);
             }
         }

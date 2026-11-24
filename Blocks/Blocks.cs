@@ -32,6 +32,36 @@ namespace DuszaTake3.Blocks
         public override BlockNode Clone() => new PrintBlock(Arg.Text);
     }
 
+    public class ChangeBlock : BlockNode
+    {
+        public Operand Arg { get; } = new();
+        public override BlockKind Kind => BlockKind.Change;
+        public override string Header => "change drill " + Arg.ToToken();
+        public ChangeBlock(string arg = "") { Arg.Text = arg; }
+        public override BlockNode Clone() => new ChangeBlock(Arg.Text);
+    }
+
+    public class DrillBlock : BlockNode
+    {
+        public override BlockKind Kind => BlockKind.Drill;
+        public override string Header => "drill forward";
+        public override BlockNode Clone() => new DrillBlock();
+    }
+
+    public class PlaceBlock : BlockNode
+    {
+        public override BlockKind Kind => BlockKind.Place;
+        public override string Header => "place support";
+        public override BlockNode Clone() => new PlaceBlock();
+    }
+
+        public class RechargeBlock : BlockNode
+    {
+        public override BlockKind Kind => BlockKind.Recharge;
+        public override string Header => "recharge battery";
+        public override BlockNode Clone() => new RechargeBlock();
+    }
+
     public class MineBlock : BlockNode
     {
         public override BlockKind Kind => BlockKind.Mine;

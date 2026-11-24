@@ -55,6 +55,31 @@ public partial class EditorPageViewModel : ViewModelBase
     public partial bool SlowRunEnabled { get; set; } = false;
 
 
+    [ObservableProperty]
+    public partial bool ConfigMenuVisibility { get; set; } = false;
+
+    [ObservableProperty]
+    public partial int EmptyRunValue { get; set; } = 0;        // Üres járat
+
+    [ObservableProperty]
+    public partial int MoveValue { get; set; } = 0;            // Mozgás
+
+    [ObservableProperty]
+    public partial int TurnValue { get; set; } = 0;            // Forgás
+
+    [ObservableProperty]
+    public partial int MiningValue { get; set; } = 0;          // Bányászás
+
+    [ObservableProperty]
+    public partial int DrillingValue { get; set; } = 0;        // Fúrás
+
+    [ObservableProperty]
+    public partial int DrillBitReplaceValue { get; set; } = 0; // Fúrófej kicserélése
+
+    [ObservableProperty]
+    public partial int SupportPlaceValue { get; set; } = 0;    // Támaszték lerakása
+
+
     public ObservableCollection<string> OutputLogs { get; set; } = new();
     public ObservableCollection<StackPanel> CodeLines { get; set; } = new();
 
@@ -293,6 +318,22 @@ public partial class EditorPageViewModel : ViewModelBase
                 RobotMenuWidth = RobotMenuVisibility ? MENUMAXSIZE : MENUMINSIZE;
                 break;
         }
+    }
+
+    [RelayCommand]
+    private void ShowOrHideConfigMenu() {
+        ConfigMenuVisibility = !ConfigMenuVisibility;
+    }
+
+    [RelayCommand]
+    private void SaveConfig() {
+        PushLogMessage("Idle: " + EmptyRunValue);
+        PushLogMessage("Movement: " + MoveValue);
+        PushLogMessage("Rotattion: " + TurnValue);
+        PushLogMessage("Mining: " + MiningValue);
+        PushLogMessage("Drilling: " + DrillingValue);
+        PushLogMessage("Drillhead: " + DrillBitReplaceValue);
+        PushLogMessage("Support: " + SupportPlaceValue);
     }
 
     public void PushLogMessage(string message) {
