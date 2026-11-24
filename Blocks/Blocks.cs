@@ -55,7 +55,7 @@ namespace DuszaTake3.Blocks
         public override BlockNode Clone() => new PlaceBlock();
     }
 
-        public class RechargeBlock : BlockNode
+    public class RechargeBlock : BlockNode
     {
         public override BlockKind Kind => BlockKind.Recharge;
         public override string Header => "recharge battery";

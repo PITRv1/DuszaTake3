@@ -36,6 +36,14 @@
   <Style Selector="Border.block.command">
     <Setter Property="Background" Value="{DynamicResource GlassOrange}"/>
   </Style>
+  <!-- Robot tool blocks: change drill / drill forward / place support / recharge battery (orange glass) -->
+  <Style Selector="Border.block.change, Border.block.drill, Border.block.place, Border.block.recharge">
+    <Setter Property="Background" Value="{DynamicResource GlassOrange}"/>
+    <Setter Property="BorderBrush" Value="#80A35700"/>
+  </Style>
+  <Style Selector="Border.block.change TextBlock.keyword, Border.block.drill TextBlock.keyword, Border.block.place TextBlock.keyword, Border.block.recharge TextBlock.keyword">
+    <Setter Property="Foreground" Value="White"/>
+  </Style>
    <Style Selector="Border.block.set">
     <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"/>
   </Style>

@@ -37,6 +37,37 @@
           </Border>
         </DataTemplate>
 
+        <DataTemplate DataType="blocks:ChangeBlock">
+          <Border Classes="block command change" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel Classes="header">
+              <TextBlock Classes="keyword" Text="change drill"/>
+              <TextBox Classes="operand" Text="{Binding Arg.Text}" Classes.invalid="{Binding !Arg.IsValid}"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:DrillBlock">
+          <Border Classes="block command drill" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <TextBlock Classes="keyword" Text="drill forward"/>
+          </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:PlaceBlock">
+          <Border Classes="block command place" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <TextBlock Classes="keyword" Text="place support"/>
+          </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:RechargeBlock">
+          <Border Classes="block command recharge" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <TextBlock Classes="keyword" Text="recharge battery"/>
+          </Border>
+        </DataTemplate>
+
         <DataTemplate DataType="blocks:PrintBlock">
           <Border Classes="block command print" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">

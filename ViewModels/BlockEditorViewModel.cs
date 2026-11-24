@@ -17,13 +17,17 @@ public partial class BlockEditorViewModel : ObservableObject
         Program = BlockCodec.Parse(code);
 
         Palette.Add(new SetBlock());
+        Palette.Add(new IfBlock());
+        Palette.Add(new IfBlock("", true));
+        Palette.Add(new WhileBlock());
         Palette.Add(new StepBlock());
         Palette.Add(new TurnBlock());
         Palette.Add(new MineBlock());
         Palette.Add(new PrintBlock());
-        Palette.Add(new IfBlock());
-        Palette.Add(new IfBlock("", true));
-        Palette.Add(new WhileBlock());
+        Palette.Add(new ChangeBlock());
+        Palette.Add(new DrillBlock());
+        Palette.Add(new PlaceBlock());
+        Palette.Add(new RechargeBlock());
     }
 
     public string[] GetCode() {
