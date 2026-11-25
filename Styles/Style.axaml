@@ -119,20 +119,102 @@
     
 
     <Style Selector="Grid.map">
-        <Setter Property="Background" Value="#1E1E1E"/>
+        <Setter Property="Background" Value="Transparent"/>
     </Style>
 
-    <Style Selector="Grid.map > Label.mapCell">
+    <Style Selector="Grid.map > Border.mapCell">
+        <Setter Property="Margin" Value="0.5"/>
+        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="BorderBrush" Value="#40FFFFFF"/>
+        <Setter Property="BorderThickness" Value="0.5"/>
+        <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+
+    <Style Selector="Grid.map > Border.mapCell.frame">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+
+    <Style Selector="Grid.map > Border.mapCell.unknown">
+        <Setter Property="Background" Value="{DynamicResource MapCellUnknown}"/>
+    </Style>
+
+    <Style Selector="Grid.map > Border.mapCell.empty">
+        <Setter Property="Background" Value="{DynamicResource MapCellEmpty}"/>
+    </Style>
+
+    <Style Selector="Grid.map > Border.mapCell.wall">
+        <Setter Property="Background" Value="{DynamicResource MapCellWall}"/>
+    </Style>
+
+    <Style Selector="Grid.map > Border.mapCell.bedrock">
+        <Setter Property="Background" Value="{DynamicResource MapCellBedrock}"/>
+    </Style>
+
+    <Style Selector="Grid.map > Border.mapCell.goldwall">
+        <Setter Property="Background" Value="{DynamicResource MapCellGoldWall}"/>
+    </Style>
+
+    <Style Selector="Grid.map > Border.mapCell.gold">
+        <Setter Property="Background" Value="{DynamicResource MapCellGold}"/>
+    </Style>
+
+    <Style Selector="Grid.map > Border.mapCell.robot">
+        <Setter Property="Background" Value="{DynamicResource MapCellRobot}"/>
+        <Setter Property="BorderBrush" Value="White"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+    </Style>
+
+    <!-- Robot panel readouts: one line of glass plaques above the map -->
+    <Style Selector="Border.statBox">
+        <Setter Property="CornerRadius" Value="5"/>
+        <Setter Property="Padding" Value="7,4"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="#66FFFFFF"/>
+        <Setter Property="MinHeight" Value="40"/>
+    </Style>
+
+    <Style Selector="Border.statBox TextBlock.statLabel">
+        <Setter Property="FontSize" Value="8"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="#DFF3FF"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+
+    <Style Selector="Border.statBox TextBlock.statValue">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+
+    <Style Selector="Border.statBox.gold TextBlock.statLabel">
+        <Setter Property="Foreground" Value="#6B4E00"/>
+    </Style>
+
+    <Style Selector="Border.statBox.gold TextBlock.statValue">
+        <Setter Property="Foreground" Value="#3D2C00"/>
+    </Style>
+
+    <!-- Floating Config button over the robot panel -->
+    <Style Selector="Button.configFloat">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="14,6"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="#8CFFFFFF"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="FontFamily" Value="Consolas"/>
-        <Setter Property="FontSize" Value="12"/>
-        <Setter Property="Foreground" Value="White"/>
-        <Setter Property="BorderBrush" Value="#333333"/>
-        <Setter Property="BorderThickness" Value="0.5"/>
-        <Setter Property="Padding" Value="0"/>
-        <Setter Property="Width" Value="20"/>
-        <Setter Property="Height" Value="20"/>
+        <Setter Property="Background" Value="{DynamicResource GlassEffectBlueGradient}"/>
+        <Setter Property="Effect">
+            <DropShadowEffect Color="Black" BlurRadius="8" OffsetY="3" Opacity="0.45"/>
+        </Setter>
+    </Style>
+
+    <Style Selector="Button.configFloat:pointerover">
+        <Setter Property="Background" Value="{DynamicResource GlassAqua}"/>
     </Style>
 
     <Style Selector="NumericUpDown.numInput">

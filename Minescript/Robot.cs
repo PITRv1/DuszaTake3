@@ -6,7 +6,7 @@ public class Robot
     private Vector2 _position;
     private GoldDrill _goldDrill;
     private WallDrill _wallDrill;
-    // private Drill _currentDrill;
+    private Drill _currentDrill;
     private int _battery;
     private int _batteryMax;
     
@@ -16,16 +16,24 @@ public class Robot
         _position = position;
     }
 
-    public Robot(Rotation rotation, GoldDrill goldDrill, WallDrill wallDrill, int battery)
+    public Robot(Rotation rotation, Vector2 position, GoldDrill goldDrill, WallDrill wallDrill, int battery)
     {
         _rotation = rotation;
+        _position = position;
         _goldDrill = goldDrill;
         _wallDrill = wallDrill;
         _battery = battery;
         _batteryMax = battery;
+        _currentDrill = wallDrill;
     }
     
     public int GetBattery() => _battery;
+    public int GetBatteryMax() => _batteryMax;
+    public Drill GetCurrentDrill() => _currentDrill;
+    public Drill GetGoldDrill() => _goldDrill;
+    public Drill GetWallDrill() => _wallDrill;
+    public int GetCurrentDrillIndex() => _currentDrill is GoldDrill ? 1 : 0;
+    public string GetCurrentDrillName() => _currentDrill is GoldDrill ? "Gold" : "Wall";
     public void DrainBattery()
     {
         _battery--;
@@ -50,10 +58,10 @@ public class Robot
         _wallDrill.DrainBattery();
     }
 
-    // public void ChangeDrill(int value)
-    // {
-    //     _currentDrill = value == 0 ? _goldDrill : _wallDrill;
-    // }
+    public void ChangeDrill(int value)
+    {
+        _currentDrill = value == 0 ? _wallDrill : _goldDrill;
+    }
 
     public void DrainWallDrill(int battery)
     {

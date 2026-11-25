@@ -178,10 +178,11 @@
 
           </Grid>
 
-          <!-- Robot Stuff -->
-          <HeaderedContentControl Grid.Column="2"
+          <!-- Robot Stuff: the Config button floats on its own layer above the panel -->
+          <Grid Grid.Column="2" MinWidth="{Binding RobotMenuWidth}">
+            <HeaderedContentControl
                                     Theme="{StaticResource AeroPanel}"
-                                    MinWidth="{Binding RobotMenuWidth}"
+                                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                     >
               <HeaderedContentControl.Resources>
                 <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
@@ -190,11 +191,10 @@
               </HeaderedContentControl.Resources>
 
                 <HeaderedContentControl.Header>
-                    <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
                         <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"></Image>
-                        <Button Grid.Column="1" Command="{Binding ShowOrHideConfigMenuCommand}" IsVisible="{Binding RobotMenuVisibility}">Config</Button>
-                        <Label Grid.Column="2" Classes="textShadowWhite" Content="Robot" IsVisible="{Binding RobotMenuVisibility}" VerticalContentAlignment="Center"/>
-                        <Button Grid.Column="3"
+                        <Label Grid.Column="1" Classes="textShadowWhite" Content="Robot" IsVisible="{Binding RobotMenuVisibility}" VerticalContentAlignment="Center"/>
+                        <Button Grid.Column="2"
                                 Command="{Binding HideOrShowMenuCommand}"
                                 CommandParameter="robot">
                           
@@ -208,10 +208,10 @@
                     </Grid>
                 </HeaderedContentControl.Header>
 
-                <ScrollViewer IsVisible="{Binding RobotMenuVisibility}">
+                <ScrollViewer IsVisible="{Binding RobotMenuVisibility}" HorizontalScrollBarVisibility="Disabled">
                   <Grid RowDefinitions="Auto, Auto, *">
                 
-                    <Border Background="#EEEEEE" BorderBrush="Gray" BorderThickness="0,0,0,1">
+                    <Border Background="#E6F3FAFF" BorderBrush="Gray" BorderThickness="0,0,0,1">
                       <Border.Effect>
                         <DropShadowEffect Color="Black"
                                           BlurRadius="10"
@@ -222,14 +222,34 @@
 
 
                       <Grid RowDefinitions="Auto,Auto">
-                        <Grid ColumnDefinitions="*,*">
-                          <Label Grid.Column="0" Content="Gold:" HorizontalAlignment="Left" />
-                          <Label Foreground="#9B6F00" x:Name="goldDisplay" Grid.Column="1" Content="0@"  HorizontalAlignment="Right"/>
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6" Margin="8,8,8,0">
+                          <Border Classes="statBox" Background="{DynamicResource GlassDarkBlue}">
+                            <StackPanel>
+                              <TextBlock Classes="statLabel" Text="BATTERY"/>
+                              <TextBlock Classes="statValue" x:Name="batteryDisplay" Text="0"/>
+                            </StackPanel>
+                          </Border>
+
+                          <Border Grid.Column="1" Classes="statBox" Background="{DynamicResource GlassEffectBlueGradient}">
+                            <StackPanel>
+                              <TextBlock Classes="statLabel" Text="DRILL"/>
+                              <TextBlock Classes="statValue" x:Name="drillDisplay" Text="Wall 100%"/>
+                            </StackPanel>
+                          </Border>
+
+                          <Border Grid.Column="2" Classes="statBox gold" Background="{DynamicResource GoldFrutigerGradient}">
+                            <StackPanel>
+                              <TextBlock Classes="statLabel" Text="GOLD"/>
+                              <TextBlock Classes="statValue" x:Name="goldDisplay" Text="0@"/>
+                            </StackPanel>
+                          </Border>
                         </Grid>
                     
-                        <Border Grid.Row="1" BorderThickness="1" BorderBrush="Gray" Background="{DynamicResource mapBackgrGradinet}">
-                          <Viewbox Stretch="Uniform" Margin="10,10,10,10">
-                            <Grid Classes="map" x:Name="GameDisplayMap" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"/>
+                        <Border Grid.Row="1" Margin="8,8,8,8" BorderThickness="1" BorderBrush="#4DFFFFFF"
+                                CornerRadius="5" Background="{DynamicResource MapWellGradient}">
+                          <Viewbox Stretch="Uniform" Margin="8">
+                            <Grid Classes="map" x:Name="GameDisplayMap" Width="340" Height="340"
+                                  RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"/>
                           </Viewbox>
                         </Border>
                       </Grid>
@@ -261,39 +281,46 @@
                       </Border.Effect>
                   
 
-                      <Grid RowDefinitions="*,*,*" Height="200">
-                        <Grid ColumnDefinitions="*,*">
-                          <Button Classes="cntBtns" x:Name="checkBtn" Click="Check_Button_Click" Content="Is There"/>
-                          <ComboBox x:Name="checkType" Classes="vista"
-                                    Theme="{StaticResource VistaComboBox}"
-                                    SelectedIndex="0" Width="150" Grid.Column="1"
-                                    Margin="0,0,10,0" HorizontalAlignment="Center">
-                              <ComboBoxItem>Empty Cell</ComboBoxItem>
-                              <ComboBoxItem>Wall</ComboBoxItem>
-                              <ComboBoxItem>Gold</ComboBoxItem>
-                          </ComboBox>
-                        </Grid>
+                      <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                            ColumnDefinitions="*,*" RowSpacing="5" ColumnSpacing="6">
+                        <Button Classes="cntBtns" x:Name="checkBtn" Click="Check_Button_Click" Content="Is There"/>
+                        <ComboBox x:Name="checkType" Classes="vista"
+                                  Theme="{StaticResource VistaComboBox}"
+                                  SelectedIndex="0" Grid.Column="1"
+                                  HorizontalAlignment="Stretch">
+                          <ComboBoxItem>Empty Cell</ComboBoxItem>
+                          <ComboBoxItem>Wall</ComboBoxItem>
+                          <ComboBoxItem>Gold</ComboBoxItem>
+                        </ComboBox>
 
                         <Button Classes="cntBtns" Grid.Row="1" x:Name="mineBtn" Click="Mine_Button_Click" Content="Mine"/>
+                        <Button Classes="cntBtns" Grid.Row="1" Grid.Column="1" x:Name="drillBtn" Click="Drill_Button_Click" Content="Drill"/>
 
-                        <Grid Grid.Row="2" RowDefinitions="*,Auto" ColumnDefinitions="*,*">
-                          <Button Classes="cntBtns" Grid.Column="0" Margin="0,0,5,0"
-                                  x:Name="turnBtn" Click="Turn_Button_Click" Content="Turn"/>
-                          <Button Classes="cntBtns" Grid.Column="1" Margin="5,0,0,0"
-                                  x:Name="moveBtn" Click="Move_Button_Click" Content="Move"/>
+                        <ComboBox Grid.Row="2" Grid.ColumnSpan="2" x:Name="drillType" Classes="vista"
+                                  Theme="{StaticResource VistaComboBox}"
+                                  SelectedIndex="0" HorizontalAlignment="Stretch"
+                                  SelectionChanged="Drill_Type_Changed">
+                          <ComboBoxItem>Wall drill</ComboBoxItem>
+                          <ComboBoxItem>Gold drill</ComboBoxItem>
+                        </ComboBox>
 
-                          <NumericUpDown Grid.Row="1" Grid.Column="0" x:Name="turnAmount" Classes="numInput" ValueChanged="Num_ValueChanged"
-                                        Minimum="1" Maximum="3" Value="1" Margin="0,0,10,0" HorizontalAlignment="Center"/>
-                          <NumericUpDown Grid.Row="1" Grid.Column="1" x:Name="moveAmount" Classes="numInput" ValueChanged="Num_ValueChanged"
-                                        Minimum="1" Maximum="14" Value="1" Margin="10,0,0,0" HorizontalAlignment="Center"/>
-                        </Grid>
+                        <Button Classes="cntBtns" Grid.Row="3" x:Name="turnBtn" Click="Turn_Button_Click" Content="Turn"/>
+                        <Button Classes="cntBtns" Grid.Row="3" Grid.Column="1" x:Name="moveBtn" Click="Move_Button_Click" Content="Move"/>
+
+                        <NumericUpDown Grid.Row="4" x:Name="turnAmount" Classes="numInput" ValueChanged="Num_ValueChanged"
+                                      Minimum="1" Maximum="3" Value="1" Width="100"/>
+                        <NumericUpDown Grid.Row="4" Grid.Column="1" x:Name="moveAmount" Classes="numInput" ValueChanged="Num_ValueChanged"
+                                      Minimum="1" Maximum="14" Value="1" Width="100"/>
+
+                        <Button Classes="cntBtns" Grid.Row="5" x:Name="supportBtn" Click="Place_Button_Click" Content="Place Support"/>
+                        <Button Classes="cntBtns" Grid.Row="5" Grid.Column="1" x:Name="rechargeBtn" Click="Recharge_Button_Click" Content="Recharge"/>
                       </Grid>
                     </Border>
                 
                 
                     <Border Grid.Row="2" Margin="0,10,0,0" Background="White"
                             BorderBrush="#828790" BorderThickness="1" ClipToBounds="True"
-                            MinHeight="120" Width="300">
+                            MinHeight="120" Width="230">
                       <DataGrid x:Name="variablesTable" Classes="vista" SelectionMode="Single"
                                 AutoGenerateColumns="False" IsReadOnly="True"
                                 CanUserSortColumns="False" CanUserReorderColumns="False"
@@ -307,10 +334,19 @@
                     </Border>
                   </Grid>
                 </ScrollViewer>
-              </HeaderedContentControl> 
+              </HeaderedContentControl>
 
-              <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                    x:Name="ConfigMenu" Grid.ColumnSpan="3"
+              <!-- Own layer above the panel: bottom right corner, hidden with the panel -->
+              <Button Classes="configFloat"
+                      Content="Config"
+                      Command="{Binding ShowOrHideConfigMenuCommand}"
+                      IsVisible="{Binding RobotMenuVisibility}"
+                      HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                      Margin="0,0,12,12"/>
+            </Grid>
+
+            <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                  x:Name="ConfigMenu" Grid.ColumnSpan="3"
                     IsVisible="{Binding ConfigMenuVisibility}"
                     Background="#66000000"
                     >

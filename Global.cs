@@ -29,7 +29,6 @@ static class Global
 
         compilerInstance = new(inputPath, outputPath);
         compilerInstance.Load();
-        compilerInstance.StartRun();
 
         string[] inputData = File.ReadAllLines(inputPath);
         int linesUntilCode = 0;
@@ -51,7 +50,8 @@ static class Global
             inputData[2].Replace(" ", "").Split(",").ToList().ForEach(x => rockDrillData.Add(int.Parse(x)));
             inputData[3].Replace(" ", "").Split(",").ToList().ForEach(x => goldDrillData.Add(int.Parse(x)));
 
-            linesUntilCode = int.Parse(inputData[4].Split(" ")[0]);
+            // The map dimensions sit on line 4, so the map runs up to that line plus its own height.
+            linesUntilCode = int.Parse(inputData[4].Split(" ")[0]) + 4;
 
             for (int i = 4; i < inputData.Length; i++) {
                 if (i > linesUntilCode) codeData.Add(inputData[i]);
@@ -71,6 +71,13 @@ static class Global
 
         CodeData = codeData.ToArray();
         ReadInitialMap(mapData);
+
+        // The robot needs its battery and drill capacities before the run starts.
+        compilerInstance.Configure(
+            batteryData.Count > 0 ? batteryData[0] : 100,
+            rockDrillData.Count > 0 ? rockDrillData[0] : 100,
+            goldDrillData.Count > 0 ? goldDrillData[0] : 100);
+        compilerInstance.StartRun();
 
         HasInput = true;
         Console.WriteLine("Loaded input file: " + inputPath);

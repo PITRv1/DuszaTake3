@@ -5,10 +5,13 @@ using System.Collections.Specialized;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using Avalonia.Threading;
 using DuszaTake3.ViewModels;
 using Minescript;
@@ -20,13 +23,25 @@ public partial class EditorPage : UserControl
     private const int MapMax = 15;
     private const int GridSize = MapMax + 2;
 
+    // Placeholder icon for every map tile.
+    private static readonly Bitmap TileIcon =
+        new(AssetLoader.Open(new Uri("avares://DuszaTake3/Assets/Images/eyeOpen.png")));
+
     private bool isInitMapLoaded = false;
 
     public static List<List<char>> currentMap = [];
     public static int goldAmount = 0;
     private readonly HashSet<(int, int)> _visited = new();
 
-    private readonly Dictionary<(int, int), Label> _labels = new();
+    private readonly Dictionary<(int, int), MapCell> _cells = new();
+    private bool _syncingDrill;
+
+    private sealed class MapCell(Border box, Image icon)
+    {
+        public Border Box { get; } = box;
+        public Image Icon { get; } = icon;
+        public string? TileClass { get; set; }
+    }
 
     public record VariableEntry(string Name, string Type, string Value);
 
@@ -50,6 +65,7 @@ public partial class EditorPage : UserControl
         if (compiler != null) compiler.OnMapChange += OnMapChanged;
 
         PopulateGridMap(Global.MapData);
+        RefreshRobotStats(Global.compilerInstance?.GetRobot());
 
         viewModel.OutputLogs.CollectionChanged += OutputScrollDown;
     }
@@ -78,11 +94,35 @@ public partial class EditorPage : UserControl
         }
         goldAmount = collectedGoldAmount;
 
-        goldDisplay.Content = goldAmount.ToString() + "@";
+        RefreshRobotStats(robot);
 
         RenderMap(newMap);
 
         LoadVariables(variables);
+    }
+
+    // Battery charge, the drill in use with what is left of it, and the gold collected.
+    private void RefreshRobotStats(Minescript.Robot? robot) {
+        goldDisplay.Text = goldAmount.ToString() + "@";
+
+        if (robot == null) {
+            batteryDisplay.Text = "-";
+            drillDisplay.Text = "-";
+            return;
+        }
+
+        batteryDisplay.Text = robot.GetBattery().ToString();
+
+        var drill = robot.GetCurrentDrill();
+        drillDisplay.Text = drill == null
+            ? "-"
+            : robot.GetCurrentDrillName() + " " + (int)Math.Round(drill.RemainingPercent) + "%";
+
+        if (drillType.SelectedIndex != robot.GetCurrentDrillIndex()) {
+            _syncingDrill = true;
+            drillType.SelectedIndex = robot.GetCurrentDrillIndex();
+            _syncingDrill = false;
+        }
     }
 
     private void LoadVariables(Dictionary<string, M_Object> variables) {
@@ -98,7 +138,7 @@ public partial class EditorPage : UserControl
         GameDisplayMap.Children.Clear();
         GameDisplayMap.RowDefinitions.Clear();
         GameDisplayMap.ColumnDefinitions.Clear();
-        _labels.Clear();
+        _cells.Clear();
         _visited.Clear();
 
         for (int i = 0; i < GridSize; i++) {
@@ -121,18 +161,23 @@ public partial class EditorPage : UserControl
             for (int c = 0; c < displayCols; c++) {
                 bool isBorder = r == 0 || c == 0 || r == displayRows - 1 || c == displayCols - 1;
 
-                var label = new Label {
-                    HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                    VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center
+                var icon = new Image {
+                    Source = TileIcon,
+                    Stretch = Stretch.Uniform,
+                    Margin = new Thickness(1),
+                    IsVisible = false
                 };
-                label.Classes.Add("mapCell");
 
-                SetLabel(label, isBorder ? '□' : '■');
+                var box = new Border { Child = icon };
+                box.Classes.Add("mapCell");
 
-                Grid.SetRow(label, r + _rowOffset);
-                Grid.SetColumn(label, c + _colOffset);
-                GameDisplayMap.Children.Add(label);
-                _labels[(r + _rowOffset, c + _colOffset)] = label;
+                var cell = new MapCell(box, icon);
+                SetCell(cell, isBorder ? '□' : '■');
+
+                Grid.SetRow(box, r + _rowOffset);
+                Grid.SetColumn(box, c + _colOffset);
+                GameDisplayMap.Children.Add(box);
+                _cells[(r + _rowOffset, c + _colOffset)] = cell;
             }
         }
 
@@ -179,19 +224,37 @@ public partial class EditorPage : UserControl
                 if (_shown[r, c] == want) continue;
                 _shown[r, c] = want;
 
-                SetLabel(_labels[(r + 1 + _rowOffset, c + 1 + _colOffset)], want);
+                SetCell(_cells[(r + 1 + _rowOffset, c + 1 + _colOffset)], want);
             }
         }
     }
 
-    private static void SetLabel(Label label, char symbol) {
-        label.Content = symbol;
-        label.Foreground = symbol switch {
-            '<' or '>' or '^' or 'v' => Brushes.Red,
-            '@' => Brushes.Yellow,
-            '.' => Brushes.Aqua,
-            _ => Brushes.White
+    // Every tile is a glass plaque with an icon on it; the tile class picks the colours.
+    private static void SetCell(MapCell cell, char symbol) {
+        bool isRobot = symbol is '<' or '>' or '^' or 'v';
+
+        string tile = symbol switch {
+            '□' => "frame",
+            '■' => "unknown",
+            '.' => "empty",
+            '#' => "bedrock",
+            '%' => "wall",
+            '$' => "goldwall",
+            '@' => "gold",
+            '<' or '>' or '^' or 'v' => "robot",
+            _ => "unknown"
         };
+
+        if (cell.TileClass != tile) {
+            if (cell.TileClass != null) cell.Box.Classes.Remove(cell.TileClass);
+            cell.Box.Classes.Add(tile);
+            cell.TileClass = tile;
+        }
+
+        cell.Icon.IsVisible = symbol != '□' && symbol != '■';
+        cell.Icon.RenderTransform = isRobot
+            ? new RotateTransform(symbol switch { '>' => 90, 'v' => 180, '<' => 270, _ => 0 })
+            : null;
     }
 
     private void CheckBox_IsCheckedChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
@@ -215,6 +278,28 @@ public partial class EditorPage : UserControl
 
     private void Mine_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
         Global.compilerInstance?.ManualMine();
+    }
+
+    private void Drill_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+        Global.compilerInstance?.ManualDrill();
+    }
+
+    private void Place_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+        Global.compilerInstance?.ManualPlaceSupport();
+    }
+
+    private void Recharge_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+        Global.compilerInstance?.ManualRecharge();
+    }
+
+    private void Drill_Type_Changed(object? sender, SelectionChangedEventArgs e) {
+        if (_syncingDrill || Global.compilerInstance == null) return;
+        if (sender is not ComboBox combo || combo.SelectedIndex < 0) return;
+
+        // The XAML sets the initial index while the page is still being built: nothing to change then.
+        if (combo.SelectedIndex == Global.compilerInstance.GetRobot()?.GetCurrentDrillIndex()) return;
+
+        Global.compilerInstance.ManualChangeDrill(combo.SelectedIndex);
     }
 
     private void Run_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {

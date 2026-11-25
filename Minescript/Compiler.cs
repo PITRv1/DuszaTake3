@@ -51,6 +51,18 @@ namespace Minescript
         public string LastError { get; private set; }
         public IReadOnlyDictionary<string, M_Object> Variables => _variables;
 
+        private int _batteryMax = 100;
+        private int _wallDrillMax = 100;
+        private int _goldDrillMax = 100;
+
+        /// <summary>Robot capacities from the input file header (energy, battery, rock drill, gold drill).</summary>
+        public void Configure(int battery, int wallDrill, int goldDrill)
+        {
+            _batteryMax = battery > 0 ? battery : 100;
+            _wallDrillMax = wallDrill > 0 ? wallDrill : 100;
+            _goldDrillMax = goldDrill > 0 ? goldDrill : 100;
+        }
+
         public void StartRun()
         {
             LastError = null;
@@ -61,7 +73,7 @@ namespace Minescript
 
             _map = new Map((string[])_mapLines.Clone(), _width, _height);
             var pos = _map.GetRobotPosition();
-            _robot = new Robot(_map.GetRobotRotation(), pos);
+            _robot = new Robot(_map.GetRobotRotation(), pos, new GoldDrill(_goldDrillMax), new WallDrill(_wallDrillMax), _batteryMax);
             _map.MarkExplored(pos);
             
             _log = new StreamWriter(_outputPath);
@@ -76,7 +88,11 @@ namespace Minescript
         public void Load()
         {
             using var sr = new StreamReader(_inputPath);
-            
+
+            // Version 2 files start with four header lines (energy, battery, rock drill, gold drill).
+            if (Path.GetExtension(_inputPath) == ".upm2")
+                for (int i = 0; i < 4; i++) sr.ReadLine();
+
             var first = sr.ReadLine().Split(' ');
             _height = int.Parse(first[0]);
             _width  = int.Parse(first[1]);
@@ -175,6 +191,57 @@ namespace Minescript
         {
             AbortRun();
             if (_map.MineAt(_robot.GetPosition())) _goldMined++;
+            NotifyMapChange();
+        }
+
+        public void ManualDrill()
+        {
+            AbortRun();
+            if (_robot == null || _map == null) return;
+
+            var target = _robot.InFront();
+            try
+            {
+                if (!_map.IsInBounds(target)) throw new E_NO_WALL();
+                _robot.Drill(_map.GetWallTypeAt(target), _robot.GetCurrentDrillIndex());
+                _map.Drill(target);
+                _map.MarkExplored(target);
+            }
+            catch (MineScriptError e)
+            {
+                EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(e.ErrorCode.ToString());
+            }
+            NotifyMapChange();
+        }
+
+        public void ManualChangeDrill(int drill)
+        {
+            AbortRun();
+            if (_robot == null) return;
+            _robot.ChangeDrill(drill == 0 ? 0 : 1);
+            NotifyMapChange();
+        }
+
+        public void ManualPlaceSupport()
+        {
+            AbortRun();
+            if (_robot == null || _map == null) return;
+            try
+            {
+                _map.PlaceSupport(_robot.GetPosition());
+            }
+            catch (MineScriptError e)
+            {
+                EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(e.ErrorCode.ToString());
+            }
+            NotifyMapChange();
+        }
+
+        public void ManualRecharge()
+        {
+            AbortRun();
+            if (_robot == null) return;
+            _robot.ResetBattery();
             NotifyMapChange();
         }
 
