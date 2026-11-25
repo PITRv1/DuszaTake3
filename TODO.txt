@@ -1,0 +1,41 @@
+--------------------
+MEGRENDELŐI FUNKCIÓ:
+--------------------
+*TÁMASZTÉK RENDSZER:
+ -Támasztékot oda lehet lerakni, ahol áll a robotron
+ -Végtelen támaszték van
+ -Aranyrögös mezőre is lehet támasztékot tenni, és a rög utána is kibányászható
+
+*BEOMLÁS
+ -Ha a robot fúrás után olyan mezőre kerül, amelynek 8 szomszédja közül legalább 6 üres, a bánya beomlik
+ -A beomlás az egész bányát használhatatlanná teszi, a robot megsemmisül és a program hibával leáll
+ -A beomlási feltételek teljesülését minden fúrás után, azonnal ellenőrizni kell
+
+*ENERGIA RENDSZER
+ -A robot véges energiával indul, a műveletei energiát fogyasztanak. Ezeknek a műveleteknek az energia fogyasztása változtatható
+ -Az akkumulátor kapacitása konfigurálható
+ -Aksi újratöltés és számlálás
+
+*KŐZETEK
+ -Fúrófej váltás, kicserélés, durability és típus, számlálás
+ -A kőzeteket egy új fúrás utasítássalki lehet fúrni
+ -A különböző kőzettípusok megjelenése térjen el egymástól
+ -Két új kőzettípus van: átfúrható kőzet és aranyat tartalmazó átfúrható kőzet. A korábbi falak a nem átfúrható kőzetnek felelnek meg
+ -Ha a robot nem átfúrható kőzetet próbál fúrni, a program hibával leáll
+
+
+------------------
+Új fájltípus: UPM2
+------------------
+1, 3, 3 stb.. // energia config
+2000, 2000 // battery amount with energy amount
+3500, 3500 // kőzet drill amount with durabilities
+1000, 1000 //gold drill amount with durabilities
+5, 10 // map  size
+#### // map data
+#
+#
+#
+#
+while true // code
+ mine here
