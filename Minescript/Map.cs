@@ -10,10 +10,72 @@ public class Map
     private Vector2 _size;
     private Vector2 _robotPos;
     private Rotation _robotRot;
+    private HashSet<(int, int)> _placedSupports = new();
 
     public char GetCharAt(int x, int y)
     {
         return _map[y][x];
+    }
+
+    public bool IsSupport(int x, int y)
+    {
+        return _placedSupports.Contains((x, y));
+    }
+
+    public bool IsWall(int x, int y)
+    {
+        return _map[y][x] == '#' ||  _map[y][x] == '$'  ||  _map[y][x] == '%';
+    }
+
+    private int CheckSurrounding(Vector2 position)
+    {
+        var empty = 8;
+        for (var i = 0; i < 3; i++)
+        {
+            if (IsWall(position.x - 1 + i, position.y - 1) || IsSupport(position.x - 1 + i, position.y - 1)) empty--;
+            if (IsWall(position.x - 1 + i, position.y + 1) || IsSupport(position.x - 1 + i, position.y + 1)) empty--;
+        }
+        
+        if (IsWall(position.x - 1, position.y) || IsSupport(position.x - 1, position.y)) empty--;
+        if (IsWall(position.x + 1, position.y) || IsSupport(position.x + 1, position.y)) empty--;
+        
+        return empty;
+    }
+
+    public WALL_TYPES GetWallTypeAt(Vector2 position)
+    {
+        if (!IsWall(position.x, position.y)) throw new E_NO_WALL();
+        return _map[position.y][position.x] switch
+        {
+            '#' => WALL_TYPES.NON_MINEABLE_WALL,
+            '$' => WALL_TYPES.GOLD_WALL,
+            '%' => WALL_TYPES.MINEABLE_WALL,
+        };
+
+    }
+
+    public void Drill(Vector2 position)
+    {
+        if (!IsWall(position.x, position.y))
+        {
+            throw new E_NO_WALL();
+        }
+        if ((GetCharAt(position.x, position.y) == '%' || GetCharAt(position.x, position.y) == '$') && CheckSurrounding(position) >= 6)
+        {
+            throw new E_CAVE_IN();
+        }
+        _map[position.y][position.x] = '.';
+    }
+    
+    public void PlaceSupport(Vector2 position)
+    {
+        var coord = (position.x, position.y);
+        if (!_placedSupports.Contains((coord.x, coord.y)))
+        {
+            _placedSupports.Add((coord.x, coord.y));
+            return;
+        }
+        throw new E_SUPPORT_ALREADY_EXISTS();
     }
     
     private HashSet<(int, int)> _explored = new HashSet<(int, int)>();

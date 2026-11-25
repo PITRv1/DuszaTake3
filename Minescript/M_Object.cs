@@ -8,7 +8,7 @@ namespace Minescript
     {
         private M_TYPES _type;
         private object _value;
-
+        
         public static bool operator <=(M_Object left, M_Object right)
         {
             if (right.GetObjectType() != left.GetObjectType())

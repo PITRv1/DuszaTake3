@@ -299,7 +299,60 @@ namespace Minescript
                 case "step":
                     StepForward(tokens[2]);
                     break;
+                case "place":
+                    Place();
+                    break;
+                case "drill":
+                    Drill(tokens[2]);
+                    break;
+                case "recharge":
+                    Recharge();
+                    break;
             }
+        }
+
+        private int Check()
+        {
+            LogAdd("checkWall");
+            var wall = _map.GetWallTypeAt(_robot.InFront());
+            var result = -1;
+            if (wall == WALL_TYPES.MINEABLE_WALL)
+            {
+                result = 0;
+            }
+            else if (wall == WALL_TYPES.GOLD_WALL)
+            {
+                result = 1;
+            }
+            LogAdd(result.ToString());
+            return result;
+        } 
+
+        private void Recharge()
+        {
+            LogAdd("recharge battery");
+            _robot.ResetBattery();
+        }
+
+        private void Drill(string token)
+        {
+            var inFront = _robot.InFront();
+            LogAdd("drill forward");
+            var obj = StringToObject(token);
+            LogAdd(obj.ToString());
+            if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            var value = (int)obj.GetValue();
+            if (value < 0 || value > 1) throw new E_BAD_ARG();
+            var pos = _robot.GetPosition();
+            _robot.Drill(_map.GetWallTypeAt(pos), value);
+            _map.Drill(pos);
+            
+        }
+
+        private void Place()
+        {
+            LogAdd("place support");
+            _map.PlaceSupport(_robot.GetPosition());
         }
 
         private int FindBlockEnd(int header)
