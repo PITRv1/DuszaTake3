@@ -116,7 +116,7 @@
                 <Button Grid.Column="9" Click="Show_Output_Button_Click">
                   <StackPanel Orientation="Horizontal">
                     <Image Source="avares://DuszaTake3/Assets/Images/FullFolder.png" Height="30"></Image>
-                    <Label Content="Show Output" VerticalAlignment="Center"></Label>
+                    <Label Content="Export output" VerticalAlignment="Center"></Label>
                   </StackPanel>
                 </Button>
               </Grid>

@@ -3,8 +3,8 @@
 ---
 ## AI-MODELLEK
 ### ÁLTALÁNOS HASZNÁLAT
-> **EchoGPT**
->> EchoGPT saját modell
+> **EcoGPT**
+>> EcoGPT saját modell
 >
 > **Claude**
 >> Claude Sonnet 5.5
