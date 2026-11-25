@@ -12,6 +12,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using DuszaTake3.ViewModels;
 using Minescript;
@@ -311,25 +312,46 @@ public partial class EditorPage : UserControl
     }
 
     // Opens the log file (the second command-line argument) with the system's default program.
-    private void Show_Output_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+    private async void Show_Output_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
         var vm = DataContext as EditorPageViewModel;
 
         try {
-            string path = Path.GetFullPath(Global.globalOutputPath);
+            string sourcePath = Path.GetFullPath(Global.globalOutputPath);
 
-            if (!File.Exists(path)) {
-                vm?.PushLogMessage("Output file not found: " + path);
+            if (!File.Exists(sourcePath)) {
+                vm?.PushLogMessage("Output file not found: " + sourcePath);
                 return;
             }
 
-            if (OperatingSystem.IsWindows())
-                Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
-            else if (OperatingSystem.IsMacOS())
-                Process.Start("open", path);
-            else
-                Process.Start("xdg-open", path);
+            var folders = await Global.Window!.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions {
+                Title = "Choose where to export the output file",
+                AllowMultiple = false
+            });
+
+            if (folders.Count == 0) return;
+
+            string? exportDir = folders[0].TryGetLocalPath();
+            if (exportDir is null) {
+                vm?.PushLogMessage("The selected folder is not a local path.");
+                return;
+            }
+
+            string destPath = Path.Combine(exportDir, Path.GetFileName(sourcePath));
+            File.Copy(sourcePath, destPath, overwrite: true);
+            vm?.PushLogMessage("Output exported to: " + destPath);
+
+            OpenFolder(exportDir);
         } catch (Exception ex) {
-            vm?.PushLogMessage("Could not open the output file: " + ex.Message);
+            vm?.PushLogMessage("Could not export the output file: " + ex.Message);
         }
+    }
+
+    private static void OpenFolder(string folderPath) {
+        if (OperatingSystem.IsWindows())
+            Process.Start(new ProcessStartInfo("explorer.exe", $"\"{folderPath}\"") { UseShellExecute = true });
+        else if (OperatingSystem.IsMacOS())
+            Process.Start("open", $"\"{folderPath}\"");
+        else
+            Process.Start("xdg-open", $"\"{folderPath}\"");
     }
 }

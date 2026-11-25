@@ -35,7 +35,7 @@ static class Global
 
         List<string> mapData = new();
         List<string> codeData = new();
-        List<int> energyConfig = new();
+        List<int> envConfig = new();
         List<int> batteryData = new();
         List<int> rockDrillData = new();
         List<int> goldDrillData = new();
@@ -45,7 +45,7 @@ static class Global
             Console.WriteLine("Detected file version 2.0");
 
             // File version 2.0
-            inputData[0].Replace(" ", "").Split(",").ToList().ForEach(x => energyConfig.Add(int.Parse(x)));
+            inputData[0].Replace(" ", "").Split(",").ToList().ForEach(x => envConfig.Add(int.Parse(x)));
             inputData[1].Replace(" ", "").Split(",").ToList().ForEach(x => batteryData.Add(int.Parse(x)));
             inputData[2].Replace(" ", "").Split(",").ToList().ForEach(x => rockDrillData.Add(int.Parse(x)));
             inputData[3].Replace(" ", "").Split(",").ToList().ForEach(x => goldDrillData.Add(int.Parse(x)));
