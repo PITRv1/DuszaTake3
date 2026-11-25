@@ -15,11 +15,11 @@ public abstract class Drill
     public double RemainingPercent => MaxDurability <= 0 ? 0 : System.Math.Max(0, _durability) * 100.0 / MaxDurability;
 
     public bool IsDrained => _durability <= 0;
-    public void DrainBattery()
+    public void DrainDurability()
     {
         _durability--;
     }
-    public void DrainBattery(int durability)
+    public void DrainDurability(int durability)
     {
         _durability -= durability;
     }

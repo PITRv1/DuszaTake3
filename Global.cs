@@ -11,6 +11,8 @@ static class Global
     public static string[] CodeData { private set; get; } = { };
     public static List<List<char>> MapData { private set; get; } = new();
     public static Compiler? compilerInstance { private set; get; }
+    public static Stats? statsInstance { private set; get; }
+    public static Config? configInstance { private set; get; }
     public static string globalOutputPath = "";
 
     /// <summary>True once an input file has been loaded successfully.</summary>
@@ -29,6 +31,7 @@ static class Global
 
         compilerInstance = new(inputPath, outputPath);
         compilerInstance.Load();
+        statsInstance = new();
 
         string[] inputData = File.ReadAllLines(inputPath);
         int linesUntilCode = 0;
@@ -57,6 +60,8 @@ static class Global
                 if (i > linesUntilCode) codeData.Add(inputData[i]);
                 else mapData.Add(inputData[i]);
             }
+
+            configInstance = new(energyConfig, batteryData, rockDrillData, goldDrillData);
         } else
         {
             // File version 1.0 (fallback)

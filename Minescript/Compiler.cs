@@ -203,7 +203,7 @@ namespace Minescript
             try
             {
                 if (!_map.IsInBounds(target)) throw new E_NO_WALL();
-                _robot.Drill(_map.GetWallTypeAt(target), _robot.GetCurrentDrillIndex());
+                _robot.Drill(_map.GetWallTypeAt(target));
                 _map.Drill(target);
                 _map.MarkExplored(target);
             }
@@ -370,7 +370,7 @@ namespace Minescript
                     Place();
                     break;
                 case "drill":
-                    Drill(tokens[2]);
+                    Drill();
                     break;
                 case "recharge":
                     Recharge();
@@ -401,17 +401,12 @@ namespace Minescript
             _robot.ResetBattery();
         }
 
-        private void Drill(string token)
+        private void Drill()
         {
             var inFront = _robot.InFront();
             LogAdd("drill forward");
-            var obj = StringToObject(token);
-            LogAdd(obj.ToString());
-            if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
-            var value = (int)obj.GetValue();
-            if (value < 0 || value > 1) throw new E_BAD_ARG();
             var pos = _robot.GetPosition();
-            _robot.Drill(_map.GetWallTypeAt(pos), value);
+            _robot.Drill(_map.GetWallTypeAt(pos));
             _map.Drill(pos);
             
         }
@@ -420,6 +415,7 @@ namespace Minescript
         {
             LogAdd("place support");
             _map.PlaceSupport(_robot.GetPosition());
+            _robot.PlaceSupport();
         }
 
         private int FindBlockEnd(int header)
@@ -546,6 +542,7 @@ namespace Minescript
             
             _goldMined++;
             _map.MarkExplored(_robot.GetPosition());
+            _robot.MineHere();
         }
 
         public void TurnBy(string token)

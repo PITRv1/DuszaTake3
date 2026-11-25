@@ -21,7 +21,8 @@ public enum M_ERROR
     E_WRONG_DRILL,
     E_CANNOT_MINE,
     E_SUPPORT_ALREADY_EXISTS,
-    E_CAVE_IN
+    E_CAVE_IN,
+    E_NO_ENERGY
 }
 
 public abstract class MineScriptError : Exception
@@ -45,3 +46,4 @@ public class E_CANNOT_BREAK         : MineScriptError { public E_CANNOT_BREAK() 
 public class E_CANNOT_MINE         : MineScriptError { public E_CANNOT_MINE()         : base(M_ERROR.E_CANNOT_MINE) {} }
 public class E_SUPPORT_ALREADY_EXISTS : MineScriptError { public E_SUPPORT_ALREADY_EXISTS()         : base(M_ERROR.E_SUPPORT_ALREADY_EXISTS) {} }
 public class E_CAVE_IN : MineScriptError { public E_CAVE_IN()         : base(M_ERROR.E_CAVE_IN) {} }
+public class E_NO_ENERGY : MineScriptError { public E_NO_ENERGY()         : base(M_ERROR.E_NO_ENERGY) {} }

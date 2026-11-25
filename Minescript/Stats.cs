@@ -5,7 +5,7 @@ public class Stats
     private int _batteryChanged   = 0;
     private int _goldDrillChanged = 0;
     private int _wallDrillChanged = 0;
-    private int _goldMined = 0;
+    private int _goldMined        = 0;
     
     public void IncrementBatteryChanged() => _batteryChanged++;
     public void IncrementGoldDrillChanged() => _goldDrillChanged++;
@@ -16,12 +16,5 @@ public class Stats
     public int BatteryChanged => _batteryChanged;
     public int GoldDrillChanged => _goldDrillChanged;
     public int WallDrillChanged => _wallDrillChanged;
-    public static Stats StatsInstance;
-    
-
-    public Stats()
-    {
-        StatsInstance = this;
-    }
 
 }

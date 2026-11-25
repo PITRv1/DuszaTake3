@@ -64,7 +64,7 @@ public class Map
         {
             throw new E_CAVE_IN();
         }
-        _map[position.y][position.x] = '.';
+        _map[position.y][position.x] = _map[position.y][position.x] == '%' ?  '.' : '@';
     }
     
     public void PlaceSupport(Vector2 position)
