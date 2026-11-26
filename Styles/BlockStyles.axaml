@@ -56,13 +56,21 @@
   <Style Selector="Border.block.control.while">
     <Setter Property="Background" Value="{DynamicResource GlassPurple}"/>
   </Style>
+  <!-- Execution trace: the running block gets a thick bright outline and a glow around it -->
   <Style Selector="Border.block.running">
-    <Setter Property="BorderBrush" Value="#FF00A0C8"/>
-    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="BorderBrush" Value="#FFFFFFFF"/>
+    <Setter Property="BorderThickness" Value="3"/>
+    <Setter Property="BoxShadow" Value="0 0 0 2 #FF23E8FF, 0 0 20 7 #CC00A0C8"/>
   </Style>
+  <!-- Error: the red gradient background wins over the block colours and over the trace outline -->
   <Style Selector="Border.block.error">
-    <Setter Property="BorderBrush" Value="Red"/>
-    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="Background" Value="{DynamicResource BlockErrorGradient}"/>
+    <Setter Property="BorderBrush" Value="#FFFFEDED"/>
+    <Setter Property="BorderThickness" Value="3"/>
+    <Setter Property="BoxShadow" Value="0 0 0 2 #FFFF3B30, 0 0 22 9 #CCA80700"/>
+  </Style>
+  <Style Selector="Border.block.error TextBlock.keyword">
+    <Setter Property="Foreground" Value="White"/>
   </Style>
   <Style Selector="Border.block.dragging">
     <Setter Property="Opacity" Value="0.35"/>

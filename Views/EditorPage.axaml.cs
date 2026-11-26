@@ -23,6 +23,7 @@ public partial class EditorPage : UserControl
 {
     private const int MapMax = 15;
     private const int GridSize = MapMax + 2;
+    private const double CellSize = 21;
 
     // Placeholder icon for every map tile; it is what a tile type without an icon of its own uses.
     private static readonly Bitmap FallbackIcon =
@@ -66,7 +67,6 @@ public partial class EditorPage : UserControl
 
     private readonly Dictionary<(int, int), MapCell> _cells = new();
     private readonly EditorPageViewModel _viewModel;
-    private bool _syncingDrill;
 
     // One map cell as a stack of layers: tile at the bottom, robot above it, support on top.
     private sealed class MapCell(Border box, Image tileIcon, Image robotIcon, Image supportIcon)
@@ -173,16 +173,13 @@ public partial class EditorPage : UserControl
 
         batteryDisplay.Text = robot.GetBattery().ToString();
 
-        var drill = robot.GetCurrentDrill();
+        int drillIndex = drillType.SelectedIndex == 1 ? 1 : 0;
+        var drill = drillIndex == 1 ? robot.GetGoldDrill() : robot.GetWallDrill();
+        string drillName = drillIndex == 1 ? "Gold" : "Wall";
+
         drillDisplay.Text = drill == null
             ? "-"
-            : robot.GetCurrentDrillName() + " " + (int)Math.Round(drill.RemainingPercent) + "%";
-
-        if (drillType.SelectedIndex != robot.GetCurrentDrillIndex()) {
-            _syncingDrill = true;
-            drillType.SelectedIndex = robot.GetCurrentDrillIndex();
-            _syncingDrill = false;
-        }
+            : drillName + " " + (int)Math.Round(drill.RemainingPercent) + "%";
     }
 
     private void LoadVariables(Dictionary<string, M_Object> variables) {
@@ -223,9 +220,12 @@ public partial class EditorPage : UserControl
         _visited.Clear();
 
         for (int i = 0; i < GridSize; i++) {
-            GameDisplayMap.RowDefinitions.Add(new RowDefinition(1, GridUnitType.Star));
-            GameDisplayMap.ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
+            GameDisplayMap.RowDefinitions.Add(new RowDefinition(CellSize, GridUnitType.Pixel));
+            GameDisplayMap.ColumnDefinitions.Add(new ColumnDefinition(CellSize, GridUnitType.Pixel));
         }
+
+        GameDisplayMap.Width = GridSize * CellSize;
+        GameDisplayMap.Height = GridSize * CellSize;
 
         if (inputMap.Count == 0) return;
 
@@ -407,7 +407,7 @@ public partial class EditorPage : UserControl
     }
 
     private void Drill_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
-        Global.compilerInstance?.ManualDrill();
+        Global.compilerInstance?.ManualDrill(drillType.SelectedIndex == 1 ? 1 : 0);
     }
 
     private void Place_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
@@ -421,10 +421,14 @@ public partial class EditorPage : UserControl
     // A manual control was rejected: warn about it in a modal window, so the main window cannot be
     // focused again until the popup is closed with OK or its close button.
     private void ShowManualError(string message) {
-        var popup = new ErrorPopup(message);
+        var popup = new ErrorPopup(message, true, true);
 
         if (message == M_ERROR.E_CAVE_IN.ToString()) {
             popup.Closed += (_, _) => Global.compilerInstance?.ResetRun();
+        } else {
+            popup.Closed += (_, _) => {
+                if (popup.ResetRequested) Global.compilerInstance?.ResetRun();
+            };
         }
 
         PopupHost.ShowModal(popup, Global.Window);
@@ -442,13 +446,11 @@ public partial class EditorPage : UserControl
     }
 
     private void Drill_Type_Changed(object? sender, SelectionChangedEventArgs e) {
-        if (_syncingDrill || Global.compilerInstance == null) return;
+        if (drillDisplay is null || Global.compilerInstance == null) return;
         if (sender is not ComboBox combo || combo.SelectedIndex < 0) return;
 
         // The XAML sets the initial index while the page is still being built: nothing to change then.
-        if (combo.SelectedIndex == Global.compilerInstance.GetRobot()?.GetCurrentDrillIndex()) return;
-
-        Global.compilerInstance.ManualChangeDrill(combo.SelectedIndex);
+        RefreshRobotStats(Global.compilerInstance.GetRobot());
     }
 
     private void Run_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
