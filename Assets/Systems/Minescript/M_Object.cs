@@ -143,6 +143,8 @@ namespace Minescript
                     break;
                 case M_TYPES.M_NUMBER:
                     return (int)left.GetValue() == (int)right.GetValue();
+                case M_TYPES.M_LIST:
+                    return (List<M_Object>)left.GetValue() == (List<M_Object>)right.GetValue();
             }
             throw new Exception();
         }

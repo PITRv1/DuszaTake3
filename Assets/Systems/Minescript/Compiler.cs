@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
+using Avalonia.Xaml.Interactions.Custom;
 using DuszaTake3.ViewModels;
 
 namespace Minescript
@@ -452,7 +454,7 @@ namespace Minescript
                     Set(tokens.Skip(1).ToArray());
                     break;
                 case "print":
-                    Print(tokens[1]);
+                    Print(tokens.Skip(1).ToArray());
                     break;
                 case "turn":
                     TurnBy(tokens[2]);
@@ -473,18 +475,123 @@ namespace Minescript
                     ChangeBattery();
                     break;
                 case "add":
-                    // Add(tokens.Skip(1).ToArray());
+                    Add(tokens.Skip(1).ToArray());
                     break;
-                
+                case "replace":
+                    Replace(tokens.Skip(1).ToArray());
+                    break;
+                case "insert":
+                    Insert(tokens.Skip(1).ToArray());
+                    break;
+                case "removeAt":
+                    RemoveAt(tokens.Skip(1).ToArray());
+                    break;
+                case "remove":
+                    Remove(tokens.Skip(1).ToArray());
+                    break;
+                    
             }
         }
 
-        // private void Add(string[] tokens)
-        // {
-        //     var obj = StringToObject(tokens[0]);
-        //     var list = tokens[2];
-        //     var 
-        // }
+        private bool Contains(string listName, string objName)
+        {
+            ListHelper(objName, listName, out var list, out var obj);
+            foreach (var x in list)
+            {
+                if (x.GetObjectType() == obj.GetObjectType())
+                    if (x == obj) return true;
+            }
+            return false;
+        }
+        
+        private bool Contains(List<M_Object> list, M_Object obj)
+        {
+            foreach (var x in list)
+            {
+                if (x == obj) return true;
+            }
+            return false;
+        }
+
+        private void Remove(string[] tokens)
+        {
+            ListHelper(tokens[0], tokens[2], out var list, out var obj);
+            if (!Contains(list, obj)) throw new E_LIST_DOES_NOT_CONTAIN();
+            list.Remove(obj);
+        }
+
+        private void RemoveAt(string[] tokens)
+        {
+            var listObj = StringToObject(tokens[2]);
+            if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
+            var list = (List<M_Object>)listObj.GetValue();
+            if (tokens[0] == "all")
+            {
+                list.Clear();
+                return;
+            }
+            var index = StringToObject(tokens[0]);
+            if (index.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            var i = (int)index.GetValue();
+            if (i < 0 || i >= list.Count) throw new E_OUT_OF_RANGE();
+            list.RemoveAt(i);
+        }
+
+        private int LengthOfList(string listName)
+        {
+            var listObj = StringToObject(listName);
+            if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
+            var list = (List<M_Object>)listObj.GetValue();
+            return list.Count;
+        }
+
+        private M_Object GetAtList(string listName, string rawIndex)
+        {
+            var listObj = StringToObject(listName);
+            if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
+            var list = (List<M_Object>)listObj.GetValue();
+            var index = StringToObject(rawIndex);
+            if (index.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            var i = (int)index.GetValue();
+            if (i < 0 || i >= list.Count) throw new E_OUT_OF_RANGE();
+            return list[i];
+        }
+
+        private void Insert(string[] tokens)
+        {
+            ListHelper(tokens[0], tokens[4], out var list, out var obj);
+            var index = StringToObject(tokens[2]);
+            if (index.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            var i = (int)index.GetValue();
+            if (i < 0 || i > list.Count) throw new E_OUT_OF_RANGE();
+            list.Insert(i, obj);
+        }
+
+        private void ListHelper(string rawObject, string listName, out List<M_Object> list, out M_Object obj)
+        {
+            obj = StringToObject(rawObject);
+            var listObj = StringToObject(listName);
+            if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
+            list = (List<M_Object>)listObj.GetValue();
+        }
+
+        private void Replace(string[] tokens)
+        {
+            ListHelper(tokens[5], tokens[3], out var list, out var obj);
+            var index = StringToObject(tokens[1]);
+            if (index.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            var i = (int)index.GetValue();
+            if (i < 0 || i >= list.Count) throw new E_OUT_OF_RANGE();
+            list[i] = obj;
+        }
+
+        private void Add(string[] tokens)
+        {
+            ListHelper(tokens[0], tokens[2], out var list, out var obj);
+            list.Add(obj);
+        }
+        
+        
 
         // private void Make()
         // {
@@ -569,10 +676,10 @@ namespace Minescript
             _variables[tokens[0]] = value;
         }
 
-        public void Print(string token)
+        public void Print(string[] token)
         {
             LogAdd("print");
-            var v = StringToObject(token);
+            var v = Evaluate(token);
             string s = v.ToString().ToLower();
             Console.WriteLine(s);
             EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(s);
@@ -691,6 +798,7 @@ namespace Minescript
             if (_variables.TryGetValue(str, out var obj)) return obj;
             if (bool.TryParse(str, out bool b)) return new M_Object(b);
             if (int.TryParse(str, out int i)) return new M_Object(i);
+            if (str == "list") return new M_Object("list");
             throw new E_UNINITIALIZED();
         }
 
@@ -860,6 +968,9 @@ namespace Minescript
             if (rhs[0] == "isThere") return new M_Object(IsThere(rhs[1]));
             if (rhs[0] == "getStat") return new M_Object(GetStat(rhs[1]));
             if (rhs[0] == "checkWall") return new M_Object(CheckWall());
+            if (rhs[0] == "item") return GetAtList(rhs[3], rhs[1]);
+            if (rhs[0] == "length") return new M_Object(LengthOfList(rhs[2]));
+            if (rhs[1] == "contains") return new M_Object(Contains(rhs[0], rhs[2]));
             if (rhs[0] == "not")
             {
                 var v = StringToObject(rhs[1]);

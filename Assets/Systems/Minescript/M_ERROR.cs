@@ -24,6 +24,8 @@ public enum M_ERROR
     E_CAVE_IN,
     E_NO_ENERGY,
     E_NO_BATTERIES,
+    E_OUT_OF_RANGE,
+    E_LIST_DOES_NOT_CONTAIN
 }
 
 public abstract class MineScriptError : Exception
@@ -49,3 +51,5 @@ public class E_SUPPORT_ALREADY_EXISTS : MineScriptError { public E_SUPPORT_ALREA
 public class E_CAVE_IN : MineScriptError { public E_CAVE_IN()         : base(M_ERROR.E_CAVE_IN) {} }
 public class E_NO_ENERGY : MineScriptError { public E_NO_ENERGY()         : base(M_ERROR.E_NO_ENERGY) {} }
 public class E_NO_BATTERIES : MineScriptError { public E_NO_BATTERIES()         : base(M_ERROR.E_NO_BATTERIES) {} }
+public class E_OUT_OF_RANGE : MineScriptError { public E_OUT_OF_RANGE()         : base(M_ERROR.E_OUT_OF_RANGE) {} }
+public class E_LIST_DOES_NOT_CONTAIN : MineScriptError { public E_LIST_DOES_NOT_CONTAIN()         : base(M_ERROR.E_LIST_DOES_NOT_CONTAIN) {} }
