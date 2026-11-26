@@ -473,7 +473,7 @@ namespace Minescript
                     ChangeBattery();
                     break;
                 case "add":
-                    Add(tokens.Skip(1).ToArray());
+                    // Add(tokens.Skip(1).ToArray());
                     break;
                 
             }
