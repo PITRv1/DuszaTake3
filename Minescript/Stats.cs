@@ -34,6 +34,15 @@ public class Stats
         _goldDrillPercent.Add(goldDrillPercent);
     }
 
+    public void Reset()
+    {
+        _batteryChanged = 0;
+        _goldDrillChanged = 0;
+        _wallDrillChanged = 0;
+        _goldMined = 0;
+        ResetHistory();
+    }
+
     public void ResetHistory()
     {
         _batteryPercent.Clear();

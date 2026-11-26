@@ -461,6 +461,7 @@
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="RowBackground" Value="White"/>
         <Setter Property="HorizontalGridLinesBrush" Value="#F0F0F0"/>
+        <Setter Property="FontSize" Value="11"/>
     </Style>
     <Style Selector="DataGrid.vista DataGridRow">
         <Setter Property="MinHeight" Value="22"/>
@@ -473,6 +474,8 @@
     </Style>
     <Style Selector="DataGrid.vista DataGridColumnHeader">
         <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Padding" Value="4,0"/>
         <Setter Property="Foreground" Value="#1E395B"/>
         <Setter Property="Background">
             <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
@@ -485,7 +488,8 @@
     </Style>
 
     <Style Selector="DataGrid.vista DataGridCell">
-        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Padding" Value="4,0"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Foreground" Value="Black"/>
     </Style>

@@ -103,6 +103,7 @@ public partial class EditorPage : UserControl
         Compiler? compiler = Global.compilerInstance;
         if (compiler != null) compiler.OnMapChange += OnMapChanged;
         if (compiler != null) compiler.OnManualError += ShowManualError;
+        if (compiler != null) compiler.OnCaveIn += ShowCaveInError;
 
         PopulateGridMap(Global.MapData);
         ShowAlreadyExploredCells(compiler?.GetMap());
@@ -420,7 +421,19 @@ public partial class EditorPage : UserControl
     // A manual control was rejected: warn about it in a modal window, so the main window cannot be
     // focused again until the popup is closed with OK or its close button.
     private void ShowManualError(string message) {
-        PopupHost.ShowModal(new ErrorPopup(message), Global.Window);
+        var popup = new ErrorPopup(message);
+
+        if (message == M_ERROR.E_CAVE_IN.ToString()) {
+            popup.Closed += (_, _) => Global.compilerInstance?.ResetRun();
+        }
+
+        PopupHost.ShowModal(popup, Global.Window);
+    }
+
+    private void ShowCaveInError() {
+        var popup = new ErrorPopup(M_ERROR.E_CAVE_IN.ToString(), false);
+        popup.Closed += (_, _) => Global.compilerInstance?.ResetRun();
+        PopupHost.ShowModal(popup, Global.Window);
     }
 
     // The power configuration lives in its own window, so it can stay open over the map.

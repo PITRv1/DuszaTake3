@@ -28,6 +28,7 @@ namespace Minescript
 
         /// <summary>A manual control was rejected; the view shows this as a warning popup.</summary>
         public event Action<string>? OnManualError;
+        public event Action? OnCaveIn;
 
         private void ReportManualError(MineScriptError e)
         {
@@ -111,6 +112,12 @@ namespace Minescript
             _run = ExecuteBlock(0, _lines.Length).GetEnumerator();
             NotifyMapChange();
         }
+
+        public void ResetRun()
+        {
+            Global.statsInstance?.Reset();
+            StartRun();
+        }
         
         
 
@@ -178,6 +185,7 @@ namespace Minescript
             {
                 LastError = e.ErrorCode.ToString();
                 _cur += " " + LastError; EndLine(); WriteLog("EOR"); Finish();
+                if (e.ErrorCode == M_ERROR.E_CAVE_IN) OnCaveIn?.Invoke();
             }
             catch (Exception ex)                     // a bug: don't invent log lines
             {
@@ -198,22 +206,41 @@ namespace Minescript
             ManualMode = true;
         }
 
-        public void ManualTurn(int n) { AbortRun(); for (int i = 0; i < n; i++) _robot.Rotate(); NotifyMapChange(); }
+        public void ManualTurn(int n)
+        {
+            AbortRun();
+            try
+            {
+                for (int i = 0; i < n; i++) _robot.Rotate();
+            }
+            catch (MineScriptError e)
+            {
+                ReportManualError(e);
+            }
+            NotifyMapChange();
+        }
 
         public void ManualStep(int n)
         {
             AbortRun();
-            for (int i = 0; i < n; i++)
+            try
             {
-                var next = _robot.InFront();
-                if (_map.IsInBounds(next) )
+                for (int i = 0; i < n; i++)
                 {
-                    if (!_map.IsWall(next.x, next.y))
+                    var next = _robot.InFront();
+                    if (_map.IsInBounds(next) )
                     {
-                        _robot.StepForward();
-                        _map.MarkExplored(_robot.GetPosition());
+                        if (!_map.IsWall(next.x, next.y))
+                        {
+                            _robot.StepForward();
+                            _map.MarkExplored(_robot.GetPosition());
+                        }
                     }
                 }
+            }
+            catch (MineScriptError e)
+            {
+                ReportManualError(e);
             }
             NotifyMapChange();
         }
@@ -235,7 +262,16 @@ namespace Minescript
         public void ManualMine()
         {
             AbortRun();
-            if (_map.MineAt(_robot.GetPosition())) _goldMined++;
+            if (_robot == null || _map == null) return;
+
+            try
+            {
+                MineHereAction();
+            }
+            catch (MineScriptError e)
+            {
+                ReportManualError(e);
+            }
             NotifyMapChange();
         }
 
@@ -263,7 +299,14 @@ namespace Minescript
         {
             AbortRun();
             if (_robot == null) return;
-            _robot.ChangeDrill(drill == 0 ? 0 : 1);
+            try
+            {
+                _robot.ChangeDrill(drill == 0 ? 0 : 1);
+            }
+            catch (MineScriptError e)
+            {
+                ReportManualError(e);
+            }
             NotifyMapChange();
         }
 
@@ -271,9 +314,12 @@ namespace Minescript
         {
             AbortRun();
             if (_robot == null || _map == null) return;
+            var position = _robot.GetPosition();
             try
             {
-                _map.PlaceSupport(_robot.GetPosition());
+                if (_map.IsSupport(position.x, position.y)) throw new E_SUPPORT_ALREADY_EXISTS();
+                _robot.PlaceSupport();
+                _map.PlaceSupport(position);
             }
             catch (MineScriptError e)
             {
@@ -448,19 +494,19 @@ namespace Minescript
 
         private void Drill()
         {
-            var inFront = _robot.InFront();
+            var target = _robot.InFront();
             LogAdd("drill forward");
-            var pos = _robot.GetPosition();
-            _robot.Drill(_map.GetWallTypeAt(pos));
-            _map.Drill(pos);
-            
+            _robot.Drill(_map.GetWallTypeAt(target));
+            _map.Drill(target);
         }
 
         private void Place()
         {
             LogAdd("place support");
-            _map.PlaceSupport(_robot.GetPosition());
+            var position = _robot.GetPosition();
+            if (_map.IsSupport(position.x, position.y)) throw new E_SUPPORT_ALREADY_EXISTS();
             _robot.PlaceSupport();
+            _map.PlaceSupport(position);
         }
 
         private int FindBlockEnd(int header)
@@ -579,15 +625,18 @@ namespace Minescript
         public void MineHere()
         {
             LogAdd("mine here");
-            
-            if (!_map.MineAt(_robot.GetPosition()))
-            {
-                throw new E_NO_GOLD();
-            }
-            
-            _goldMined++;
-            _map.MarkExplored(_robot.GetPosition());
+            MineHereAction();
+        }
+
+        private void MineHereAction()
+        {
+            var position = _robot.GetPosition();
+            if (_map.GetCharAt(position) != '@') throw new E_NO_GOLD();
+
             _robot.MineHere();
+            _map.MineAt(position);
+            _goldMined++;
+            _map.MarkExplored(position);
         }
 
         public void TurnBy(string token)

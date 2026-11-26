@@ -13,9 +13,11 @@ public partial class ErrorPopup : Window
         PopupHost.Apply(this);
     }
 
-    public ErrorPopup(string message) : this()
+    public ErrorPopup(string message, bool manualControl = true) : this()
     {
-        messageText.Text = "The manual control could not be carried out:\n" + message;
+        messageText.Text = manualControl
+            ? "The manual control could not be carried out:\n" + message
+            : message;
     }
 
     // The window has no OS title bar, so its header does the dragging.

@@ -13,7 +13,7 @@ namespace DuszaTake3.ViewModels;
 
 public partial class EditorPageViewModel : ViewModelBase
 {
-    const int MENUMAXSIZE = 300;
+    const int MENUMAXSIZE = 350;
     const int MENUMINSIZE = 50;
 
     public BlockEditorViewModel Editor { get; }
@@ -157,23 +157,44 @@ public partial class EditorPageViewModel : ViewModelBase
         SupportPlaceValue = values.PlaceSupport;
     }
 
+    // Text view: one numbered row per program line. The code itself is a SelectableTextBlock,
+    // so it can be selected with the mouse and copied with Ctrl+C or the right-click menu.
+    private const double CodeFontSize = 18;
+
     private void LoadCodeToTextView() {
         CodeLines.Clear();
         _highlightedLine = -1;
 
         if (_programLines == null) return;
 
-        foreach (string line in _programLines) {
+        for (int i = 0; i < _programLines.Count; i++) {
+            string line = _programLines[i];
+
             var stackPanel = new StackPanel {
                 Orientation = Avalonia.Layout.Orientation.Horizontal
             };
 
-            var codeBlock = new TextBlock {
+            var lineNumber = new TextBlock {
+                Text = (i + 1).ToString(),
+                FontSize = CodeFontSize,
+                FontWeight = FontWeight.Bold,
+                Foreground = UIHelper.CreateColorBrush("#fafcff"),
+                TextAlignment = TextAlignment.Right,
+                Width = 44,
+                Margin = new Avalonia.Thickness(0, 0, 12, 0)
+            };
+
+            var codeBlock = new SelectableTextBlock {
                 Text = line,
-                FontSize = 15,
+                FontSize = CodeFontSize,
                 FontWeight = FontWeight.Bold
             };
 
+            var copyItem = new MenuItem { Header = "Copy" };
+            copyItem.Click += (_, _) => codeBlock.Copy();
+            codeBlock.ContextMenu = new ContextMenu { ItemsSource = new object[] { copyItem } };
+
+            stackPanel.Children.Add(lineNumber);
             stackPanel.Children.Add(codeBlock);
 
             switch (line.Trim().Split(" ")[0]) {
@@ -250,7 +271,7 @@ public partial class EditorPageViewModel : ViewModelBase
 
         var errorBlock = new TextBlock {
             Text = message,
-            FontSize = 15,
+            FontSize = CodeFontSize,
             Margin = new Avalonia.Thickness(10, 0, 0, 0),
             FontWeight = FontWeight.Bold,
             Foreground = UIHelper.CreateColorBrush(Colors.White),
