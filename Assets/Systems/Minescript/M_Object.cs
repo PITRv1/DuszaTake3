@@ -233,15 +233,18 @@ namespace Minescript
             _value = value;
         }
         
-        public M_Object(object value, M_TYPES type)
+        public M_Object(string type)
         {
             switch (type)
             {
-                case M_TYPES.M_LIST:
+                case "list":
                     _value = new List<M_Object>();
+                    _type = M_TYPES.M_LIST;
                     break;
+                default:
+                    throw new E_BAD_ARG();
             }
-            _type = type;
+            
         }
 
         public override string ToString()

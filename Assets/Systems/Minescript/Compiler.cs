@@ -70,10 +70,11 @@ namespace Minescript
             "if", "then", "else",            // if
             "while"                          // loop
         };
-        // private readonly HashSet<string> _specialObjects = new()
-        // {
-        //     
-        // }
+
+        private readonly HashSet<string> _specialObjects = new()
+        {
+            "list", 
+        };
         
         public HashSet<string> Keywords => _keywords;
         
@@ -107,7 +108,7 @@ namespace Minescript
 
             _map = new Map((string[])_mapLines.Clone(), _width, _height);
             var pos = _map.GetRobotPosition();
-            _robot = new Robot(_map.GetRobotRotation(), pos, new GoldDrill(_goldDrillMax), new WallDrill(_wallDrillMax), _batteryMax);
+            _robot = new Robot(_map.GetRobotRotation(), pos, new GoldDrill(_goldDrillMax), new WallDrill(_wallDrillMax), Global.configInstance != null ? Global.configInstance.Batteries : new List<int>(_batteryMax));
             _map.MarkExplored(pos);
             
             _log = new StreamWriter(_outputPath);
@@ -279,7 +280,7 @@ namespace Minescript
             NotifyMapChange();
         }
 
-        public void ManualDrill()
+        public void ManualDrill(int drill)
         {
             AbortRun();
             if (_robot == null || _map == null) return;
@@ -288,7 +289,7 @@ namespace Minescript
             try
             {
                 if (!_map.IsInBounds(target)) throw new E_NO_WALL();
-                _robot.Drill(_map.GetWallTypeAt(target));
+                _robot.Drill(_map.GetWallTypeAt(target), drill);
                 _map.Drill(target);
                 _map.MarkExplored(target);
             }
@@ -299,20 +300,20 @@ namespace Minescript
             NotifyMapChange();
         }
 
-        public void ManualChangeDrill(int drill)
-        {
-            AbortRun();
-            if (_robot == null) return;
-            try
-            {
-                _robot.ChangeDrill(drill == 0 ? 0 : 1);
-            }
-            catch (MineScriptError e)
-            {
-                ReportManualError(e);
-            }
-            NotifyMapChange();
-        }
+        // public void ManualChangeDrill(int drill)
+        // {
+        //     AbortRun();
+        //     if (_robot == null) return;
+        //     try
+        //     {
+        //         _robot.ChangeDrill(drill == 0 ? 0 : 1);
+        //     }
+        //     catch (MineScriptError e)
+        //     {
+        //         ReportManualError(e);
+        //     }
+        //     NotifyMapChange();
+        // }
 
         public void ManualPlaceSupport()
         {
@@ -465,7 +466,7 @@ namespace Minescript
                     Place();
                     break;
                 case "drill":
-                    Drill();
+                    Drill(tokens[2]);
                     break;
                 case "change" when tokens.Length > 1 && tokens[1] == "battery":
                     ChangeBattery();
@@ -477,7 +478,7 @@ namespace Minescript
         {
             
         }
-
+        
         private int Check()
         {
             LogAdd("checkWall");
@@ -501,11 +502,14 @@ namespace Minescript
             _robot.ResetBattery();
         }
 
-        private void Drill()
+        private void Drill(string token)
         {
             var target = _robot.InFront();
             LogAdd("drill forward");
-            _robot.Drill(_map.GetWallTypeAt(target));
+            var obj = StringToObject(token);
+            LogAdd(obj.ToString());
+            if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            _robot.Drill(_map.GetWallTypeAt(target), (int)obj.GetValue());
             _map.Drill(target);
         }
 
@@ -544,8 +548,8 @@ namespace Minescript
 
         public void Set(string[] tokens)
         {
-            
-            var value = Evaluate(tokens.Skip(2).ToArray());
+            var afterTo = tokens.Skip(2).ToArray();
+            var value = Evaluate(afterTo);
             if (_variables.TryGetValue(tokens[0], out var old) &&
                 old.GetObjectType() != value.GetObjectType())
                 throw new E_TYPE_MISMATCH();
@@ -563,6 +567,49 @@ namespace Minescript
         }
         
         private void LogAdd(string s) { _cur += " " + s; }
+
+        public int GetStat(string token)
+        {
+            LogAdd("getStat");
+            int result;
+            var obj = StringToObject(token);
+            LogAdd(obj.ToString());
+            var pos = _robot.InFront();
+            if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            switch ((int)obj.GetValue())
+            {
+                case 0: // batteries left
+                    result = _robot.GetBatteriesAmount();
+                    LogAdd(result.ToString().ToLower());
+                    return result;
+                case 1:  // current battery level
+                    result = _robot.GetBattery();
+                    LogAdd(result.ToString().ToLower());
+                    return result;
+                case 2: // wall drill durabilty
+                    result = _robot.GetWallDrill().Durability;
+                    LogAdd(result.ToString().ToLower());
+                    return result;
+                case 3: // gold wall drill durabilty
+                    result = _robot.GetGoldDrill().Durability;
+                    LogAdd(result.ToString().ToLower());
+                    return result;
+                default:
+                    throw new E_BAD_ARG();
+            }
+        }
+
+        public int CheckWall()
+        {
+            var wall = _map.GetWallTypeAt(_robot.InFront());
+            return wall switch
+            {
+                WALL_TYPES.NON_MINEABLE_WALL => -1,
+                WALL_TYPES.MINEABLE_WALL => 0,
+                WALL_TYPES.GOLD_WALL => 1,
+                _ => -1
+            };
+        }
         
         public bool IsThere(string token)
         {
@@ -645,7 +692,6 @@ namespace Minescript
             var position = _robot.GetPosition();
             if (_map.GetCharAt(position) != '@') throw new E_NO_GOLD();
 
-            _robot.MineHere();
             _map.MineAt(position);
             _goldMined++;
             _map.MarkExplored(position);
@@ -792,9 +838,15 @@ namespace Minescript
         }
         private M_Object Evaluate(string[] rhs)
         {
-            if (rhs.Length == 1) return StringToObject(rhs[0]);
+            if (rhs.Length == 1)
+            {
+                if (_specialObjects.Contains(rhs[0]))
+                    return new M_Object(rhs[0]);
+                return StringToObject(rhs[0]);
+            }
             if (rhs[0] == "isThere") return new M_Object(IsThere(rhs[1]));
-        
+            if (rhs[0] == "getStat") return new M_Object(GetStat(rhs[1]));
+            if (rhs[0] == "checkWall") return new M_Object(CheckWall());
             if (rhs[0] == "not")
             {
                 var v = StringToObject(rhs[1]);

@@ -18,7 +18,7 @@ public class Config
     public bool UseEnergy { private set; get; } = false;
     public bool UseDrillDurability { private set; get; } = false;
     public readonly Dictionary<EnergyValues, int> EnergyValues = new Dictionary<EnergyValues, int>();
-    public readonly Stack<int> Batteries = new Stack<int>();
+    public readonly List<int> Batteries = new List<int>();
     public readonly List<int> GoldDrillDurability = new();
     public readonly List<int> WallDrillDurability = new();
     public int WrongDrillMultiplier { private set; get; } = 1;
@@ -32,11 +32,7 @@ public class Config
         EnergyValues.Add(Minescript.EnergyValues.TURN, energyValues[2]);
         EnergyValues.Add(Minescript.EnergyValues.PLACE, energyValues[3]);
         EnergyValues.Add(Minescript.EnergyValues.CHANGE, energyValues[4]);
-        batteryValues.Reverse();
-        foreach (var x in batteryValues)
-        {
-            Batteries.Push(x);
-        }
+        Batteries.AddRange(Batteries);
         GoldDrillDurability.AddRange(rockDrillValues);
         WallDrillDurability.AddRange(wallDrillValues);
         WrongDrillMultiplier = wrongDrillMultiplier;
