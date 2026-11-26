@@ -111,6 +111,21 @@ static class Global
         compilerInstance.StartRun();
     }
 
+    /// <summary>Drops the loaded file, so the user can pick another one from the file select page.</summary>
+    public static void ResetLoad() {
+        compilerInstance?.Stop();
+
+        compilerInstance = null;
+        statsInstance = null;
+        configInstance = null;
+        powerConfigInstance = null;
+        MapData = new List<List<char>>();
+        CodeData = [];
+        globalOutputPath = "";
+        HasInput = false;
+        LoadFailed = false;
+    }
+
     /// <summary>Keeps the saved power values, in the program and in the energy system.</summary>
     public static void SavePowerConfig(PowerConfig powerConfig) {
         powerConfigInstance = powerConfig.Copy();

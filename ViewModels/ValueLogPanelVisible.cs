@@ -13,7 +13,7 @@ namespace DuszaTake3.ViewModels;
 
 public partial class EditorPageViewModel : ViewModelBase
 {
-    const int MENUMAXSIZE = 250;
+    const int MENUMAXSIZE = 300;
     const int MENUMINSIZE = 50;
 
     public BlockEditorViewModel Editor { get; }
@@ -38,10 +38,10 @@ public partial class EditorPageViewModel : ViewModelBase
     public partial bool RobotMenuVisibility { get; set; } = true;
 
     [ObservableProperty]
-    public partial bool StatisticsVisibility { get; set; } = true;
+    public partial int RobotMenuWidth { get; set; } = MENUMAXSIZE;
 
     [ObservableProperty]
-    public partial int RobotMenuWidth { get; set; } = MENUMAXSIZE;
+    public partial bool ToolbarLabelsVisible { get; set; } = true;
 
 
     [ObservableProperty]
@@ -376,9 +376,6 @@ public partial class EditorPageViewModel : ViewModelBase
                 break;
             case "value":
                 ValueLogVisibility = !ValueLogVisibility;
-                break;
-            case "statistics":
-                StatisticsVisibility = !StatisticsVisibility;
                 break;
         }
     }

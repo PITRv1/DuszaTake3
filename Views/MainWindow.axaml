@@ -6,7 +6,7 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="DuszaTake3.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        MinWidth="1780" MinHeight="900"
+        MinWidth="1400" MinHeight="900"
         Icon="/Assets/avalonia-logo.ico"
         Title="DuszaTake3"
         WindowDecorations="BorderOnly"

@@ -22,4 +22,10 @@ public partial class MainViewModel : ViewModelBase
         if (mainViewModelInstance != null)
             mainViewModelInstance.CurrentPage = new EditorPage();
     }
+
+    // Back to the file select page after the loaded file was dropped.
+    public static void ChangeToHome() {
+        if (mainViewModelInstance != null)
+            mainViewModelInstance.CurrentPage = new HomePage();
+    }
 }

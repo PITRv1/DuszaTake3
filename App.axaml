@@ -187,6 +187,14 @@
             <GradientStop Offset="1.0"  Color="#4EFFFFFF"/>
         </LinearGradientBrush>
 
+        <LinearGradientBrush x:Key="GlassEffectGradientSelected" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.0"  Color="#80FFFFFF"/>
+            <GradientStop Offset="0.45"  Color="#5CFFFFFF"/>
+
+            <GradientStop Offset="0.52"  Color="#5C000000"/>
+            <GradientStop Offset="1.0"  Color="#A6FFFFFF"/>
+        </LinearGradientBrush>
+
         <LinearGradientBrush x:Key="GlassEffectBlueGradient" StartPoint="0%,0%" EndPoint="0%,100%">
             <GradientStop Offset="0.0"  Color="#c5f1f7"/>
             <GradientStop Offset="0.45"  Color="#6992b6"/>

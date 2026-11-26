@@ -162,7 +162,7 @@ public class Map
         {
             for (int j = 0; j < _size.x; j++)
             {
-                if (_map[i][j] != '.' && _map[i][j] != '#' && _map[i][j] != '@')
+                if (_map[i][j] == '>' || _map[i][j] == 'v' || _map[i][j] == '<' || _map[i][j] == '^')
                 {
                     return new Vector2(j, i);
                 }

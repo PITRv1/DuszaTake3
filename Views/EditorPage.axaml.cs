@@ -26,10 +26,17 @@ public partial class EditorPage : UserControl
 
     // Placeholder icon for every map tile; it is what a tile type without an icon of its own uses.
     private static readonly Bitmap FallbackIcon =
-        new(AssetLoader.Open(new Uri("avares://DuszaTake3/Assets/Images/eyeOpen.png")));
+        new(AssetLoader.Open(new Uri("avares://DuszaTake3/Assets/Images/EmptyTile.png")));
 
     // Tile icons per tile type. A type listed here draws its own icon, every other type uses the fallback.
     public static readonly Dictionary<char, Bitmap> TileIcons = new();
+
+    static EditorPage() {
+        SetTileIcon('#', "avares://DuszaTake3/Assets/Images/HardRock.png");
+        SetTileIcon('%', "avares://DuszaTake3/Assets/Images/SoftRock.png");
+        SetTileIcon('$', "avares://DuszaTake3/Assets/Images/GoldRock.png");
+        SetTileIcon('@', "avares://DuszaTake3/Assets/Images/Gold.png");
+    }
 
     // Gives one tile type its own icon; a null or empty path puts the tile back on the fallback icon.
     public static void SetTileIcon(char tile, string? assetPath) {
@@ -45,8 +52,11 @@ public partial class EditorPage : UserControl
         TileIcons.TryGetValue(tile, out Bitmap? icon) ? icon : FallbackIcon;
 
     // The robot and the supports are separate layers, so they are drawn with their own pictures.
-    private static readonly Bitmap RobotIcon = FallbackIcon;
-    private static readonly Bitmap SupportIcon = FallbackIcon;
+    private static readonly Bitmap RobotIcon = 
+        new(AssetLoader.Open(new Uri("avares://DuszaTake3/Assets/Images/Jaqueen.png")));
+    private static readonly Bitmap SupportIcon =
+        new(AssetLoader.Open(new Uri("avares://DuszaTake3/Assets/Images/Support.png")));
+
 
     private bool isInitMapLoaded = false;
 
@@ -99,6 +109,23 @@ public partial class EditorPage : UserControl
         RefreshRobotStats(Global.compilerInstance?.GetRobot());
 
         _viewModel.OutputLogs.CollectionChanged += OutputScrollDown;
+
+        if (Global.Window != null) Global.Window.SizeChanged += OnWindowSizeChanged;
+        UpdateToolbarLabels();
+    }
+
+    private void OnWindowSizeChanged(object? sender, SizeChangedEventArgs e) {
+        UpdateToolbarLabels();
+    }
+
+    private void UpdateToolbarLabels() {
+        double width = Global.Window?.ClientSize.Width ?? 0;
+        _viewModel.ToolbarLabelsVisible = width <= 0 || width >= 1800;
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e) {
+        base.OnDetachedFromVisualTree(e);
+        if (Global.Window != null) Global.Window.SizeChanged -= OnWindowSizeChanged;
     }
 
     // An operand that does not follow the grammar (keyword as variable name, "9lives", 101, ...) is not kept.
@@ -182,7 +209,9 @@ public partial class EditorPage : UserControl
             _visited.Add(cell);
         }
 
-        RenderMap(Global.MapData);
+        // The loaded map still holds the robot character where it started; the map model already
+        // turned that cell into floor, so the tile under the robot gets the floor colour.
+        RenderMap(map.GetMap());
     }
 
     private void PopulateGridMap(List<List<char>> inputMap) {
@@ -410,6 +439,12 @@ public partial class EditorPage : UserControl
     }
 
     private void Run_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+    }
+
+    // Drops the loaded file and goes back to the file select page.
+    private void LoadNewInput_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+        Global.ResetLoad();
+        MainViewModel.ChangeToHome();
     }
 
     private void Num_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e) {

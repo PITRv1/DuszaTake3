@@ -71,36 +71,37 @@
             <Border Height="1" VerticalAlignment="Top" Background="#80FFFFFF" IsHitTestVisible="False" CornerRadius="5" Margin="0 1 0 0" />
         
             <Border BorderBrush="Gray" BorderThickness="1" Padding="5,5,5,5" ClipToBounds="True">
-              <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto" ColumnSpacing="10"
+              <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, *, Auto" ColumnSpacing="10"
                     HorizontalAlignment="Stretch" VerticalAlignment="Stretch" 
                 >
 
-                <Button Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="yes">
+                <Button Classes="viewToggle" Classes.selected="{Binding CodeViewVisibility}" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="yes" ToolTip.Tip="Text View" MinWidth="40">
                   <StackPanel Orientation="Horizontal">
                     <Image Source="avares://DuszaTake3/Assets/Images/TextView.png" Height="30"></Image>
-                    <Label Content="Text View" VerticalAlignment="Center"></Label>
+                    <Label Content="Text View" IsVisible="{Binding ToolbarLabelsVisible}" VerticalAlignment="Center"></Label>
                   </StackPanel>
                 </Button>
 
-                <Button Grid.Column="1" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah">
+                <Button Grid.Column="1" Classes="viewToggle" Classes.selected="{Binding BlockViewVisibility}" Command="{Binding ShowOrHideCodeViewCommand}" CommandParameter="hellnah" ToolTip.Tip="Block View" MinWidth="40">
                   <StackPanel Orientation="Horizontal">
                     <Image Source="avares://DuszaTake3/Assets/Images/BlockView.png" Height="30"></Image>
-                    <Label Content="Block View" VerticalAlignment="Center"></Label>
+                    <Label Content="Block View" IsVisible="{Binding ToolbarLabelsVisible}" VerticalAlignment="Center"></Label>
                   </StackPanel>
                 </Button>
 
                 <ContentControl Grid.Column="2" Theme="{StaticResource SplitSeparator}"/>
 
-                <Button Grid.Column="3" x:Name="stepBtn" Command="{Binding StepRunBlockCodeCommand}">
+                <Button Grid.Column="3" x:Name="stepBtn" Command="{Binding StepRunBlockCodeCommand}" ToolTip.Tip="Step Program" MinWidth="40">
                   <StackPanel Orientation="Horizontal">
-                    <Label Content="Step Program" VerticalAlignment="Center"></Label>
+                    <Image Source="avares://DuszaTake3/Assets/Images/StepProgram.png" Height="30"></Image>
+                    <Label Content="Step Program" IsVisible="{Binding ToolbarLabelsVisible}" VerticalAlignment="Center"></Label>
                   </StackPanel>  
                 </Button>
 
-                <Button Grid.Column="4" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}">
+                <Button Grid.Column="4" Click="Run_Button_Click" Command="{Binding RunBlockCodeCommand}" ToolTip.Tip="Run Program" MinWidth="40">
                   <StackPanel Orientation="Horizontal">
                     <Image Source="avares://DuszaTake3/Assets/Images/Run.png" Height="30"/>
-                    <Label Content="Run Program" VerticalAlignment="Center"></Label>
+                    <Label Content="Run Program" IsVisible="{Binding ToolbarLabelsVisible}" VerticalAlignment="Center"></Label>
                   </StackPanel>  
                 </Button>
 
@@ -108,15 +109,23 @@
 
                 <Label Grid.Column="6" Content="Speed (ms)" VerticalAlignment="Center" Foreground="Black" ></Label>
 
-                <NumericUpDown Grid.Column="7" Minimum="100" Maximum="1000" Value="{Binding StepSpeed}" Classes="numInput"></NumericUpDown>
+                <NumericUpDown Grid.Column="7" Minimum="100" Maximum="1000" Value="{Binding StepSpeed}" Classes="numInput" Width="86"></NumericUpDown>
 
                 <ContentControl Grid.Column="8" Theme="{StaticResource SplitSeparator}"/>
 
             
-                <Button Grid.Column="9" Click="Show_Output_Button_Click">
+                <Button Grid.Column="9" Click="Show_Output_Button_Click" ToolTip.Tip="Export output" MinWidth="40">
                   <StackPanel Orientation="Horizontal">
                     <Image Source="avares://DuszaTake3/Assets/Images/FullFolder.png" Height="30"></Image>
-                    <Label Content="Export output" VerticalAlignment="Center"></Label>
+                    <Label Content="Export output" IsVisible="{Binding ToolbarLabelsVisible}" VerticalAlignment="Center"></Label>
+                  </StackPanel>
+                </Button>
+
+                <!-- Right end of the toolbar: drop this file and pick another one -->
+                <Button Grid.Column="11" Click="LoadNewInput_Button_Click" ToolTip.Tip="Load new input file" MinWidth="40">
+                  <StackPanel Orientation="Horizontal">
+                    <Image Source="avares://DuszaTake3/Assets/Images/EmptyFolder.png" Height="30"></Image>
+                    <Label Content="Load new input file" IsVisible="{Binding ToolbarLabelsVisible}" VerticalAlignment="Center"></Label>
                   </StackPanel>
                 </Button>
               </Grid>
@@ -293,7 +302,8 @@
                                 CornerRadius="5" Background="{DynamicResource MapWellGradient}">
                           <Viewbox Stretch="Uniform" Margin="8">
                             <Grid Classes="map" x:Name="GameDisplayMap" Width="340" Height="340"
-                                  RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"/>
+                                  RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"
+                                  />
                           </Viewbox>
                         </Border>
                       </Grid>
@@ -369,21 +379,13 @@
                       </HeaderedContentControl.Resources>
 
                       <HeaderedContentControl.Header>
-                        <Grid ColumnDefinitions="Auto,*,Auto">
-                          <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"></Image>
-                          <Label Grid.Column="1" Classes="textShadowWhite" Content="Statistics" IsVisible="{Binding StatisticsVisibility}" VerticalContentAlignment="Center"/>
-                          <Button Grid.Column="2" Command="{Binding HideOrShowMenuCommand}" CommandParameter="statistics">
-                            <Panel>
-                              <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"
-                                    IsVisible="{Binding StatisticsVisibility}"/>
-                              <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"
-                                    IsVisible="{Binding !StatisticsVisibility}"/>
-                            </Panel>
-                          </Button>
+                        <Grid ColumnDefinitions="Auto,*">
+                          <Image Source="avares://DuszaTake3/Assets/Images/StatsTab.png" Height="30"></Image>
+                          <Label Grid.Column="1" Classes="textShadowWhite" Content="Statistics" VerticalContentAlignment="Center"/>
                         </Grid>
                       </HeaderedContentControl.Header>
 
-                      <Border IsVisible="{Binding StatisticsVisibility}" Padding="8">
+                      <Border Padding="8">
                         <StackPanel Spacing="8">
                           <ItemsControl ItemsSource="{Binding Statistics.Values}">
                             <ItemsControl.ItemTemplate>
@@ -427,11 +429,15 @@
 
               <!-- Own layer above the panel: bottom right corner, hidden with the panel -->
               <Button Classes="configFloat"
-                      Content="Config"
                       Click="Config_Button_Click"
                       IsVisible="{Binding RobotMenuVisibility}"
                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                      Margin="0,0,12,12"/>
+                      Margin="0,0,12,12">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Image Source="avares://DuszaTake3/Assets/Images/ConfigsTab.png" Height="24"></Image>
+                  <Label Content="Config" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
             </Grid>
 
             </Grid>

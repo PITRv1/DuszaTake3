@@ -112,6 +112,19 @@
         <Setter Property="CornerRadius" Value="3"/>
     </Style>
 
+    <!-- View buttons (text / block): the selected one is the pressed radio button of the pair -->
+    <Style Selector="Button.viewToggle.selected">
+        <Setter Property="Background" Value="{DynamicResource GlassEffectGradientSelected}" />
+        <Setter Property="BorderBrush" Value="#CCFFFFFF" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <Style Selector="Button.viewToggle.selected:pointerover">
+        <Setter Property="Background" Value="{DynamicResource GlassEffectGradientSelected}" />
+        <Setter Property="BorderBrush" Value="#E6FFFFFF" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
     <Style Selector="Border.carved">
     
         <Setter Property="BorderBrush" Value="{DynamicResource BorderGradient}" />
@@ -176,7 +189,7 @@
 
     <!-- Robot panel readouts: one line of glass plaques above the map -->
     <Style Selector="Border.statBox">
-        <Setter Property="CornerRadius" Value="5"/>
+        <Setter Property="CornerRadius" Value="3"/>
         <Setter Property="Padding" Value="7,4"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="BorderBrush" Value="#66FFFFFF"/>

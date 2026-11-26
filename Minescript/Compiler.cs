@@ -152,6 +152,15 @@ namespace Minescript
             return 0;
         }
 
+        /// <summary>Ends the current run early; used when the loaded file is dropped.</summary>
+        public void Stop()
+        {
+            _run?.Dispose();
+            Finished = true;
+            CurrentLine = -1;
+            _log?.Close();
+        }
+
         public void Step()
         {
             if (Finished) return;
@@ -199,7 +208,7 @@ namespace Minescript
                 var next = _robot.InFront();
                 if (_map.IsInBounds(next) )
                 {
-                    if (_map.GetCharAt(next) != '#')
+                    if (!_map.IsWall(next.x, next.y))
                     {
                         _robot.StepForward();
                         _map.MarkExplored(_robot.GetPosition());
@@ -552,7 +561,7 @@ namespace Minescript
             for (int i = 0; i < (int)n.GetValue(); i++)
             {
                 var next = _robot.InFront();
-                if (!_map.IsInBounds(next) || _map.GetCharAt(next) == '#')
+                if (!_map.IsInBounds(next) || _map.IsWall(next.x, next.y))
                     throw new E_BEDROCK_HIT();
                 _robot.StepForward();
                 _map.MarkExplored(_robot.GetPosition());
