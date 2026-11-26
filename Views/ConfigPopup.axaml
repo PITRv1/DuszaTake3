@@ -1,0 +1,207 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:DuszaTake3.ViewModels"
+        x:Class="DuszaTake3.Views.ConfigPopup"
+        x:DataType="vm:EditorPageViewModel"
+        Title="Config"
+        Icon="/Assets/avalonia-logo.ico"
+        Width="700" Height="520"
+        CanResize="False" CanMinimize="False" CanMaximize="False"
+        ShowInTaskbar="False"
+        Topmost="True"
+        WindowStartupLocation="CenterOwner"
+        WindowDecorations="BorderOnly"
+        TransparencyLevelHint="Transparent"
+        TransparencyBackgroundFallback="Transparent"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="-1">
+
+  <Window.Background>
+    <!-- Same background as the main window, so the header never follows the system theme -->
+    <RadialGradientBrush Center="0%,50%" RadiusX="10%" RadiusY="100%">
+      <GradientStop Offset="0" Color="#6500E1FF"/>
+      <GradientStop Offset="0.9" Color="#FC08A2DF"/>
+    </RadialGradientBrush>
+  </Window.Background>
+
+  <Window.Styles>
+    <!-- Caption buttons: flat, no background until hovered (same as the main window) -->
+    <Style Selector="Button.caption">
+      <Setter Property="Width" Value="46"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="10"/>
+    </Style>
+    <Style Selector="Button.caption:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#33FFFFFF"/>
+    </Style>
+    <Style Selector="Button.close:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#E81123"/>
+    </Style>
+  </Window.Styles>
+
+  <DockPanel>
+    <!-- The main window's title bar: draggable, with its own close button -->
+    <Panel DockPanel.Dock="Top" Height="32">
+      <Border x:Name="DragLayer"
+              Background="Transparent"
+              PointerPressed="TitleBar_PointerPressed"/>
+
+      <TextBlock Text="Config"
+                 VerticalAlignment="Center"
+                 Margin="12,0"
+                 IsHitTestVisible="False"/>
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Classes="caption close" Content="&#xE8BB;" Click="Back_Click"/>
+      </StackPanel>
+    </Panel>
+
+    <!-- Frutiger Aero panel, same look as the Robot panel on the right -->
+    <HeaderedContentControl Theme="{StaticResource AeroPanel}" Margin="6,0,6,6">
+      <HeaderedContentControl.Effect>
+        <DropShadowEffect Color="Black" BlurRadius="25" OffsetY="8" Opacity="0.5"/>
+      </HeaderedContentControl.Effect>
+
+      <HeaderedContentControl.Resources>
+        <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+        <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#D5BBE4FF"/>
+      </HeaderedContentControl.Resources>
+
+      <HeaderedContentControl.Header>
+        <Grid ColumnDefinitions="Auto,*">
+          <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"></Image>
+          <Label Grid.Column="1" Classes="textShadowWhite" Content="Config" VerticalContentAlignment="Center"/>
+        </Grid>
+      </HeaderedContentControl.Header>
+
+      <Border Background="{DynamicResource controlBackgrGradient}"
+              BorderBrush="Gray" BorderThickness="0,0,0,1"
+              Padding="20,10,20,15">
+        <Border.Effect>
+          <DropShadowEffect Color="Black" BlurRadius="10" OffsetY="6" Opacity="0.25"/>
+        </Border.Effect>
+
+        <Grid RowDefinitions="*,Auto" RowSpacing="8">
+          <StackPanel Spacing="6">
+            <StackPanel.Styles>
+              <Style Selector="Label">
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Effect">
+                  <DropShadowEffect OffsetX="1" OffsetY="1" BlurRadius="2" Color="Black" Opacity="0.6"/>
+                </Setter>
+              </Style>
+              <!-- Value display: a small raised box with a light gray gradient, black text and a white outline -->
+              <Style Selector="Border.valueBox">
+                <Setter Property="CornerRadius" Value="3"/>
+                <Setter Property="BorderBrush" Value="White"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Padding" Value="6,2"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                <Setter Property="BoxShadow" Value="1 1 3 0 #66000000"/>
+                <Setter Property="Background">
+                  <LinearGradientBrush StartPoint="0%,100%" EndPoint="100%,0%">
+                    <GradientStop Offset="0" Color="#FFCFCFCF"/>
+                    <GradientStop Offset="1" Color="#FFF3F3F3"/>
+                  </LinearGradientBrush>
+                </Setter>
+              </Style>
+              <Style Selector="Border.valueBox TextBlock">
+                <Setter Property="Foreground" Value="Black"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="HorizontalAlignment" Value="Right"/>
+              </Style>
+            </StackPanel.Styles>
+
+            <!-- A v1 file has no power configuration: the predefined one can be loaded from here -->
+            <Border x:Name="PowerConfigWarning"
+                    IsVisible="{Binding PowerConfigMissing}"
+                    CornerRadius="5" Padding="10,8"
+                    BorderBrush="#D9FFFFFF" BorderThickness="1"
+                    Background="#40FFE08A">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <TextBlock Text="This file defines no power configuration."
+                           Foreground="#3D2C00" FontSize="13" TextWrapping="Wrap"
+                           VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Classes="configLoadDefault"
+                        Content="Load default power configuration"
+                        Command="{Binding LoadDefaultPowerConfigCommand}"/>
+              </Grid>
+            </Border>
+
+            <ScrollViewer MaxHeight="260" HorizontalScrollBarVisibility="Disabled">
+              <Grid ColumnDefinitions="150,*,60" RowSpacing="4"
+                    RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                <Label Content="Idle run"/>
+                <Slider Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding EmptyRunValue}"/>
+                <Border Grid.Column="2" Classes="valueBox">
+                  <TextBlock Text="{Binding EmptyRunValue}"/>
+                </Border>
+
+                <Label Grid.Row="1" Content="Movement"/>
+                <Slider Grid.Row="1" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding MoveValue}"/>
+                <Border Grid.Row="1" Grid.Column="2" Classes="valueBox">
+                  <TextBlock Text="{Binding MoveValue}"/>
+                </Border>
+
+                <Label Grid.Row="2" Content="Rotation"/>
+                <Slider Grid.Row="2" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding TurnValue}"/>
+                <Border Grid.Row="2" Grid.Column="2" Classes="valueBox">
+                  <TextBlock Text="{Binding TurnValue}"/>
+                </Border>
+
+                <Label Grid.Row="3" Content="Mining"/>
+                <Slider Grid.Row="3" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding MiningValue}"/>
+                <Border Grid.Row="3" Grid.Column="2" Classes="valueBox">
+                  <TextBlock Text="{Binding MiningValue}"/>
+                </Border>
+
+                <Label Grid.Row="4" Content="Drilling"/>
+                <Slider Grid.Row="4" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding DrillingValue}"/>
+                <Border Grid.Row="4" Grid.Column="2" Classes="valueBox">
+                  <TextBlock Text="{Binding DrillingValue}"/>
+                </Border>
+
+                <Label Grid.Row="5" Content="Drillhead switching"/>
+                <Slider Grid.Row="5" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding DrillBitReplaceValue}"/>
+                <Border Grid.Row="5" Grid.Column="2" Classes="valueBox">
+                  <TextBlock Text="{Binding DrillBitReplaceValue}"/>
+                </Border>
+
+                <Label Grid.Row="6" Content="Place support"/>
+                <Slider Grid.Row="6" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding SupportPlaceValue}"/>
+                <Border Grid.Row="6" Grid.Column="2" Classes="valueBox">
+                  <TextBlock Text="{Binding SupportPlaceValue}"/>
+                </Border>
+              </Grid>
+            </ScrollViewer>
+          </StackPanel>
+
+          <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+            <Button x:Name="ConfigBackBtn" Classes="cntBtns back" Click="Back_Click">Back</Button>
+            <Button x:Name="ConfigResetBtn" Classes="cntBtns" Grid.Column="1" Command="{Binding ResetToDefaultCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="6"
+                          HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="18"/>
+                <TextBlock Text="Reset to default" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Button x:Name="ConfigSaveBtn" Classes="cntBtns" Grid.Column="2" Command="{Binding SaveConfigCommand}">Save</Button>
+          </Grid>
+        </Grid>
+      </Border>
+    </HeaderedContentControl>
+  </DockPanel>
+</Window>

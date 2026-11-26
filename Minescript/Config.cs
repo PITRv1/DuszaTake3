@@ -41,4 +41,13 @@ public class Config
         WallDrillDurability.AddRange(wallDrillValues);
         WrongDrillMultiplier = wrongDrillMultiplier;
     }
+
+    public void Apply(PowerConfig powerConfig)
+    {
+        EnergyValues[Minescript.EnergyValues.MOVE] = powerConfig.Movement;
+        EnergyValues[Minescript.EnergyValues.DRILL] = powerConfig.Drilling;
+        EnergyValues[Minescript.EnergyValues.TURN] = powerConfig.Rotation;
+        EnergyValues[Minescript.EnergyValues.PLACE] = powerConfig.PlaceSupport;
+        EnergyValues[Minescript.EnergyValues.CHANGE] = powerConfig.DrillSwitch;
+    }
 }

@@ -27,7 +27,7 @@ public partial class BlockEditorViewModel : ObservableObject
         Palette.Add(new ChangeBlock());
         Palette.Add(new DrillBlock());
         Palette.Add(new PlaceBlock());
-        Palette.Add(new RechargeBlock());
+        Palette.Add(new ChangeBatteryBlock());
     }
 
     public string[] GetCode() {

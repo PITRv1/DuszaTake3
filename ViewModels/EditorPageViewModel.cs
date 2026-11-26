@@ -18,6 +18,8 @@ public partial class EditorPageViewModel : ViewModelBase
 
     public BlockEditorViewModel Editor { get; }
 
+    public StatisticsViewModel Statistics { get; } = new();
+
     [ObservableProperty]
     public partial bool BlockMenuVisibility { get; set; } = true;
 
@@ -36,6 +38,9 @@ public partial class EditorPageViewModel : ViewModelBase
     public partial bool RobotMenuVisibility { get; set; } = true;
 
     [ObservableProperty]
+    public partial bool StatisticsVisibility { get; set; } = true;
+
+    [ObservableProperty]
     public partial int RobotMenuWidth { get; set; } = MENUMAXSIZE;
 
 
@@ -44,6 +49,21 @@ public partial class EditorPageViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial bool BlockViewVisibility { get; set; } = true;
+
+    // The panel stays hidden until a run has produced values, so it starts collapsed and unavailable.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ValueLogPanelVisible))]
+    [NotifyPropertyChangedFor(nameof(ValueLogToggleVisible))]
+    public partial bool ValueLogVisibility { get; set; } = false;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ValueLogPanelVisible))]
+    [NotifyPropertyChangedFor(nameof(ValueLogToggleVisible))]
+    public partial bool ValueLogAvailable { get; set; } = false;
+
+    public bool ValueLogPanelVisible => ValueLogAvailable && ValueLogVisibility;
+
+    public bool ValueLogToggleVisible => ValueLogAvailable && !ValueLogVisibility;
 
     [ObservableProperty]
     public partial string CodeViewCode { get; set; } = "";
@@ -55,28 +75,36 @@ public partial class EditorPageViewModel : ViewModelBase
     public partial bool SlowRunEnabled { get; set; } = false;
 
 
+    // True while the loaded file has no power configuration of its own.
     [ObservableProperty]
-    public partial bool ConfigMenuVisibility { get; set; } = false;
+    public partial bool PowerConfigMissing { get; set; } = false;
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
     public partial int EmptyRunValue { get; set; } = 0;        // Üres járat
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
     public partial int MoveValue { get; set; } = 0;            // Mozgás
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
     public partial int TurnValue { get; set; } = 0;            // Forgás
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
     public partial int MiningValue { get; set; } = 0;          // Bányászás
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
     public partial int DrillingValue { get; set; } = 0;        // Fúrás
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
     public partial int DrillBitReplaceValue { get; set; } = 0; // Fúrófej kicserélése
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
     public partial int SupportPlaceValue { get; set; } = 0;    // Támaszték lerakása
 
 
@@ -94,10 +122,39 @@ public partial class EditorPageViewModel : ViewModelBase
     // An automatic run is in progress.
     private bool _running = false;
 
+    // The three power value sets: the defaults of this session, the values last saved, and the values
+    // the menu shows right now. They are kept apart so a reset or a save cannot mix them up.
+    private PowerConfig? _defaultPowerValues;
+    private PowerConfig _savedPowerValues = new();
+
     public static EditorPageViewModel? editorPageViewModelInstance;
     public EditorPageViewModel() {
         editorPageViewModelInstance = this;
         Editor = new BlockEditorViewModel(Global.CodeData);
+        LoadPowerValues();
+    }
+
+    private void LoadPowerValues() {
+        PowerConfig? loaded = Global.powerConfigInstance;
+
+        PowerConfigMissing = loaded == null;
+        _defaultPowerValues = loaded?.Copy();
+        _savedPowerValues = loaded?.Copy() ?? new PowerConfig();
+
+        ApplyPowerValues(loaded ?? new PowerConfig());
+    }
+
+    private PowerConfig CurrentPowerValues() => new(
+        EmptyRunValue, MoveValue, TurnValue, MiningValue, DrillingValue, DrillBitReplaceValue, SupportPlaceValue);
+
+    private void ApplyPowerValues(PowerConfig values) {
+        EmptyRunValue = values.Idle;
+        MoveValue = values.Movement;
+        TurnValue = values.Rotation;
+        MiningValue = values.Mining;
+        DrillingValue = values.Drilling;
+        DrillBitReplaceValue = values.DrillSwitch;
+        SupportPlaceValue = values.PlaceSupport;
     }
 
     private void LoadCodeToTextView() {
@@ -317,16 +374,43 @@ public partial class EditorPageViewModel : ViewModelBase
                 RobotMenuVisibility = !RobotMenuVisibility;
                 RobotMenuWidth = RobotMenuVisibility ? MENUMAXSIZE : MENUMINSIZE;
                 break;
+            case "value":
+                ValueLogVisibility = !ValueLogVisibility;
+                break;
+            case "statistics":
+                StatisticsVisibility = !StatisticsVisibility;
+                break;
         }
     }
 
     [RelayCommand]
-    private void ShowOrHideConfigMenu() {
-        ConfigMenuVisibility = !ConfigMenuVisibility;
+    private void LoadDefaultPowerConfig() {
+        PowerConfig defaults = PowerConfig.CreateDefault();
+
+        Global.UseDefaultPowerConfig();
+
+        _defaultPowerValues = defaults;
+        PowerConfigMissing = false;
+        ApplyPowerValues(defaults);
+        ResetToDefaultCommand.NotifyCanExecuteChanged();
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanResetToDefault))]
+    private void ResetToDefault() {
+        if (_defaultPowerValues == null) return;
+        ApplyPowerValues(_defaultPowerValues);
+    }
+
+    private bool CanResetToDefault() => _defaultPowerValues != null;
+
+    [RelayCommand(CanExecute = nameof(CanSaveConfig))]
     private void SaveConfig() {
+        _savedPowerValues = CurrentPowerValues();
+        Global.SavePowerConfig(_savedPowerValues);
+
+        // The saved values are the current ones now, so there is nothing left to save.
+        SaveConfigCommand.NotifyCanExecuteChanged();
+
         PushLogMessage("Idle: " + EmptyRunValue);
         PushLogMessage("Movement: " + MoveValue);
         PushLogMessage("Rotattion: " + TurnValue);
@@ -335,6 +419,9 @@ public partial class EditorPageViewModel : ViewModelBase
         PushLogMessage("Drillhead: " + DrillBitReplaceValue);
         PushLogMessage("Support: " + SupportPlaceValue);
     }
+
+    // Saving is only worth it while the menu differs from what was saved last, not from the defaults.
+    private bool CanSaveConfig() => !CurrentPowerValues().Equals(_savedPowerValues);
 
     public void PushLogMessage(string message) {
         OutputLogs.Add(message);

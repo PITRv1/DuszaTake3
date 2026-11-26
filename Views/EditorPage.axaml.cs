@@ -24,9 +24,29 @@ public partial class EditorPage : UserControl
     private const int MapMax = 15;
     private const int GridSize = MapMax + 2;
 
-    // Placeholder icon for every map tile.
-    private static readonly Bitmap TileIcon =
+    // Placeholder icon for every map tile; it is what a tile type without an icon of its own uses.
+    private static readonly Bitmap FallbackIcon =
         new(AssetLoader.Open(new Uri("avares://DuszaTake3/Assets/Images/eyeOpen.png")));
+
+    // Tile icons per tile type. A type listed here draws its own icon, every other type uses the fallback.
+    public static readonly Dictionary<char, Bitmap> TileIcons = new();
+
+    // Gives one tile type its own icon; a null or empty path puts the tile back on the fallback icon.
+    public static void SetTileIcon(char tile, string? assetPath) {
+        if (string.IsNullOrWhiteSpace(assetPath)) {
+            TileIcons.Remove(tile);
+            return;
+        }
+
+        TileIcons[tile] = new Bitmap(AssetLoader.Open(new Uri(assetPath)));
+    }
+
+    private static Bitmap GetTileIcon(char tile) =>
+        TileIcons.TryGetValue(tile, out Bitmap? icon) ? icon : FallbackIcon;
+
+    // The robot and the supports are separate layers, so they are drawn with their own pictures.
+    private static readonly Bitmap RobotIcon = FallbackIcon;
+    private static readonly Bitmap SupportIcon = FallbackIcon;
 
     private bool isInitMapLoaded = false;
 
@@ -35,19 +55,27 @@ public partial class EditorPage : UserControl
     private readonly HashSet<(int, int)> _visited = new();
 
     private readonly Dictionary<(int, int), MapCell> _cells = new();
+    private readonly EditorPageViewModel _viewModel;
     private bool _syncingDrill;
 
-    private sealed class MapCell(Border box, Image icon)
+    // One map cell as a stack of layers: tile at the bottom, robot above it, support on top.
+    private sealed class MapCell(Border box, Image tileIcon, Image robotIcon, Image supportIcon)
     {
         public Border Box { get; } = box;
-        public Image Icon { get; } = icon;
+        public Image TileIcon { get; } = tileIcon;
+        public Image RobotIcon { get; } = robotIcon;
+        public Image SupportIcon { get; } = supportIcon;
         public string? TileClass { get; set; }
+        public bool Dimmed { get; set; }
     }
 
     public record VariableEntry(string Name, string Type, string Value);
 
+    // What one cell shows: the tile under the robot, whether that tile is dimmed, and the two upper layers.
+    private readonly record struct CellState(char Tile, bool Dimmed, bool HasRobot, char RobotArrow, bool HasSupport);
+
     // What is currently drawn on the map (map coordinates, not display coordinates)
-    private char[,] _shown = new char[0, 0];
+    private CellState[,] _shown = new CellState[0, 0];
     private BlockDragController? _dragController;
 
     private int _mapRows, _mapCols, _rowOffset, _colOffset;
@@ -56,19 +84,21 @@ public partial class EditorPage : UserControl
         InitializeComponent();
 
         // The page owns its view model; without it none of the bindings in the XAML work.
-        var viewModel = new EditorPageViewModel();
-        DataContext = viewModel;
+        _viewModel = new EditorPageViewModel();
+        DataContext = _viewModel;
 
         _dragController = new BlockDragController(this, DragOverlay, TrashZone);
         AddHandler(InputElement.LostFocusEvent, OnOperandLostFocus, RoutingStrategies.Bubble);
 
         Compiler? compiler = Global.compilerInstance;
         if (compiler != null) compiler.OnMapChange += OnMapChanged;
+        if (compiler != null) compiler.OnManualError += ShowManualError;
 
         PopulateGridMap(Global.MapData);
+        ShowAlreadyExploredCells(compiler?.GetMap());
         RefreshRobotStats(Global.compilerInstance?.GetRobot());
 
-        viewModel.OutputLogs.CollectionChanged += OutputScrollDown;
+        _viewModel.OutputLogs.CollectionChanged += OutputScrollDown;
     }
 
     // An operand that does not follow the grammar (keyword as variable name, "9lives", 101, ...) is not kept.
@@ -96,6 +126,7 @@ public partial class EditorPage : UserControl
         goldAmount = collectedGoldAmount;
 
         RefreshRobotStats(robot);
+        _viewModel.Statistics.Refresh();
 
         RenderMap(newMap);
 
@@ -133,6 +164,25 @@ public partial class EditorPage : UserControl
                 p.Value.GetObjectType() == M_TYPES.M_BOOLEAN_LIT ? "boolean" : "integer",
                 p.Value.ToString()))
             .ToList();
+
+        // The value panel only appears once a run has produced values; after that its eye button
+        // controls it and the program does not hide it again.
+        if (variables.Count > 0 && !_viewModel.ValueLogAvailable) {
+            _viewModel.ValueLogAvailable = true;
+            _viewModel.ValueLogVisibility = true;
+        }
+    }
+
+    // The starting cell was revealed before this page existed (the run already began), so it is drawn
+    // as discovered instead of unknown until the first map change arrives.
+    private void ShowAlreadyExploredCells(Minescript.Map? map) {
+        if (map == null) return;
+
+        foreach ((int, int) cell in map.GetExplored()) {
+            _visited.Add(cell);
+        }
+
+        RenderMap(Global.MapData);
     }
 
     private void PopulateGridMap(List<List<char>> inputMap) {
@@ -162,18 +212,38 @@ public partial class EditorPage : UserControl
             for (int c = 0; c < displayCols; c++) {
                 bool isBorder = r == 0 || c == 0 || r == displayRows - 1 || c == displayCols - 1;
 
-                var icon = new Image {
-                    Source = TileIcon,
+                var tileIcon = new Image {
+                    Source = FallbackIcon,
                     Stretch = Stretch.Uniform,
                     Margin = new Thickness(1),
                     IsVisible = false
                 };
 
-                var box = new Border { Child = icon };
+                var robotIcon = new Image {
+                    Source = RobotIcon,
+                    Stretch = Stretch.Uniform,
+                    Margin = new Thickness(1),
+                    IsVisible = false
+                };
+
+                var supportIcon = new Image {
+                    Source = SupportIcon,
+                    Stretch = Stretch.Uniform,
+                    Margin = new Thickness(1),
+                    IsVisible = false
+                };
+
+                // The order of these children is the layer order: tile, robot, support.
+                var layers = new Grid();
+                layers.Children.Add(tileIcon);
+                layers.Children.Add(robotIcon);
+                layers.Children.Add(supportIcon);
+
+                var box = new Border { Child = layers };
                 box.Classes.Add("mapCell");
 
-                var cell = new MapCell(box, icon);
-                SetCell(cell, isBorder ? '□' : '■');
+                var cell = new MapCell(box, tileIcon, robotIcon, supportIcon);
+                RenderCell(cell, new CellState(isBorder ? '□' : '■', false, false, '\0', false));
 
                 Grid.SetRow(box, r + _rowOffset);
                 Grid.SetColumn(box, c + _colOffset);
@@ -182,18 +252,23 @@ public partial class EditorPage : UserControl
             }
         }
 
-        _shown = new char[_mapRows, _mapCols];
+        _shown = new CellState[_mapRows, _mapCols];
         for (int r = 0; r < _mapRows; r++)
-            for (int c = 0; c < _mapCols; c++)
-                _shown[r, c] = '■';
+            for (int c = 0; c < _mapCols; c++) {
+                _shown[r, c] = new CellState('■', false, false, '\0', false);
+                RenderCell(_cells[(r + 1 + _rowOffset, c + 1 + _colOffset)], _shown[r, c]);
+            }
 
         isInitMapLoaded = true;
         RenderMap(inputMap);
     }
 
     private void RenderMap(List<List<char>> map) {
-        var robot = Global.compilerInstance?.GetRobot();
+        var compiler = Global.compilerInstance;
+        var robot = compiler?.GetRobot();
         if (robot == null) return;
+
+        var mapModel = compiler?.GetMap();
 
         var pos = robot.GetPosition();
         int robotRow = pos.y, robotCol = pos.x;
@@ -212,39 +287,33 @@ public partial class EditorPage : UserControl
 
         for (int r = 0; r < _mapRows && r < map.Count; r++) {
             for (int c = 0; c < _mapCols && c < map[r].Count; c++) {
+                bool isVisited = _visited.Contains((r, c));
+                bool isSensor = facing == (r, c);
                 bool isRobot = r == robotRow && c == robotCol;
 
-                char want;
-                if (isRobot)
-                    want = arrow;
-                else if (_visited.Contains((r, c)) || facing == (r, c))
-                    want = map[r][c];
-                else
-                    want = '■';
+                // The tile is what the map holds; the robot no longer replaces it, it sits on top of it.
+                char tile = isVisited || isSensor ? map[r][c] : '■';
 
-                if (_shown[r, c] == want) continue;
-                _shown[r, c] = want;
+                var state = new CellState(
+                    tile,
+                    // a cell the sensor only glimpsed is drawn dimmer than a visited one
+                    isSensor && !isVisited,
+                    isRobot,
+                    isRobot ? arrow : '\0',
+                    mapModel?.IsSupport(c, r) ?? false);
 
-                SetCell(_cells[(r + 1 + _rowOffset, c + 1 + _colOffset)], want);
+                if (_shown[r, c] == state) continue;
+                _shown[r, c] = state;
+
+                RenderCell(_cells[(r + 1 + _rowOffset, c + 1 + _colOffset)], state);
             }
         }
     }
 
     // Every tile is a glass plaque with an icon on it; the tile class picks the colours.
-    private static void SetCell(MapCell cell, char symbol) {
-        bool isRobot = symbol is '<' or '>' or '^' or 'v';
-
-        string tile = symbol switch {
-            '□' => "frame",
-            '■' => "unknown",
-            '.' => "empty",
-            '#' => "bedrock",
-            '%' => "wall",
-            '$' => "goldwall",
-            '@' => "gold",
-            '<' or '>' or '^' or 'v' => "robot",
-            _ => "unknown"
-        };
+    // The robot and the supports are extra layers above the plaque, so the tile stays visible under them.
+    private static void RenderCell(MapCell cell, CellState state) {
+        string tile = TileClassFor(state.Tile, state.HasSupport);
 
         if (cell.TileClass != tile) {
             if (cell.TileClass != null) cell.Box.Classes.Remove(cell.TileClass);
@@ -252,11 +321,37 @@ public partial class EditorPage : UserControl
             cell.TileClass = tile;
         }
 
-        cell.Icon.IsVisible = symbol != '□' && symbol != '■';
-        cell.Icon.RenderTransform = isRobot
-            ? new RotateTransform(symbol switch { '>' => 90, 'v' => 180, '<' => 270, _ => 0 })
+        if (cell.Dimmed != state.Dimmed) {
+            if (state.Dimmed) cell.Box.Classes.Add("dim");
+            else cell.Box.Classes.Remove("dim");
+            cell.Dimmed = state.Dimmed;
+        }
+
+        // Tile layer: its own icon, and it stays visible while the robot stands on the cell.
+        cell.TileIcon.Source = GetTileIcon(state.Tile);
+        cell.TileIcon.IsVisible = state.Tile != '□' && state.Tile != '■';
+
+        // Robot layer: the arrow shows which way it faces.
+        cell.RobotIcon.IsVisible = state.HasRobot;
+        cell.RobotIcon.RenderTransform = state.HasRobot
+            ? new RotateTransform(state.RobotArrow switch { '>' => 90, 'v' => 180, '<' => 270, _ => 0 })
             : null;
+
+        // Support layer: above the robot, so the robot passes underneath it.
+        cell.SupportIcon.IsVisible = state.HasSupport;
     }
+
+    // A supported empty cell is drawn greener than a plain empty one; every other type keeps its colour.
+    private static string TileClassFor(char symbol, bool hasSupport) => symbol switch {
+        '□' => "frame",
+        '■' => "unknown",
+        '.' => hasSupport ? "emptysupport" : "empty",
+        '#' => "bedrock",
+        '%' => "wall",
+        '$' => "goldwall",
+        '@' => "gold",
+        _ => "unknown"
+    };
 
     private void CheckBox_IsCheckedChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
         if (manualProtectionCheckBox.IsChecked != true) return;
@@ -289,8 +384,19 @@ public partial class EditorPage : UserControl
         Global.compilerInstance?.ManualPlaceSupport();
     }
 
-    private void Recharge_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
-        Global.compilerInstance?.ManualRecharge();
+    private void ChangeBattery_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+        Global.compilerInstance?.ManualChangeBattery();
+    }
+
+    // A manual control was rejected: warn about it in a modal window, so the main window cannot be
+    // focused again until the popup is closed with OK or its close button.
+    private void ShowManualError(string message) {
+        PopupHost.ShowModal(new ErrorPopup(message), Global.Window);
+    }
+
+    // The power configuration lives in its own window, so it can stay open over the map.
+    private void Config_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+        PopupHost.ShowModal(new ConfigPopup(_viewModel), Global.Window);
     }
 
     private void Drill_Type_Changed(object? sender, SelectionChangedEventArgs e) {

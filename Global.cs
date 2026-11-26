@@ -13,21 +13,44 @@ static class Global
     public static Compiler? compilerInstance { private set; get; }
     public static Stats? statsInstance { private set; get; }
     public static Config? configInstance { private set; get; }
+    public static PowerConfig? powerConfigInstance { private set; get; }
     public static string globalOutputPath = "";
 
     /// <summary>True once an input file has been loaded successfully.</summary>
     public static bool HasInput { get; private set; }
 
+    /// <summary>True when the last load attempt failed because of broken or wrong file contents.</summary>
+    public static bool LoadFailed { get; private set; }
+
     // Pure data loading: this must not touch any UI, because the -q (quiet) mode uses it too.
     public static void LoadStartData(string inputPath, string outputPath) {
         HasInput = false;
+        LoadFailed = false;
 
         if (!File.Exists(inputPath)) {
             Console.WriteLine("Incorrect input file path: " + inputPath);
             return;
         }
 
+        try {
+            ReadStartData(inputPath, outputPath);
+            HasInput = true;
+            Console.WriteLine("Loaded input file: " + inputPath);
+        } catch (Exception ex) {
+            // Broken or wrong data must not take the program down: the file select screen shows a
+            // message instead and the user can pick another file.
+            Console.WriteLine("Could not load input file: " + ex.Message);
+            compilerInstance = null;
+            LoadFailed = true;
+        }
+    }
+
+    private static void ReadStartData(string inputPath, string outputPath) {
         globalOutputPath = outputPath;
+
+        // A second loaded file must not keep the first one's power configuration.
+        configInstance = null;
+        powerConfigInstance = null;
 
         compilerInstance = new(inputPath, outputPath);
         compilerInstance.Load();
@@ -38,7 +61,7 @@ static class Global
 
         List<string> mapData = new();
         List<string> codeData = new();
-        List<int> envConfig = new();
+        List<int> energyConfig = new();
         List<int> batteryData = new();
         List<int> rockDrillData = new();
         List<int> goldDrillData = new();
@@ -48,7 +71,7 @@ static class Global
             Console.WriteLine("Detected file version 2.0");
 
             // File version 2.0
-            inputData[0].Replace(" ", "").Split(",").ToList().ForEach(x => envConfig.Add(int.Parse(x)));
+            inputData[0].Replace(" ", "").Split(",").ToList().ForEach(x => energyConfig.Add(int.Parse(x)));
             inputData[1].Replace(" ", "").Split(",").ToList().ForEach(x => batteryData.Add(int.Parse(x)));
             inputData[2].Replace(" ", "").Split(",").ToList().ForEach(x => rockDrillData.Add(int.Parse(x)));
             inputData[3].Replace(" ", "").Split(",").ToList().ForEach(x => goldDrillData.Add(int.Parse(x)));
@@ -61,7 +84,10 @@ static class Global
                 else mapData.Add(inputData[i]);
             }
 
-            configInstance = new(energyConfig, batteryData, rockDrillData, goldDrillData);
+            powerConfigInstance = PowerConfig.FromValues(energyConfig);
+            configInstance = new(
+                [powerConfigInstance.Movement, powerConfigInstance.Drilling, powerConfigInstance.Rotation, powerConfigInstance.PlaceSupport, powerConfigInstance.DrillSwitch],
+                batteryData, rockDrillData, goldDrillData);
         } else
         {
             // File version 1.0 (fallback)
@@ -83,9 +109,18 @@ static class Global
             rockDrillData.Count > 0 ? rockDrillData[0] : 100,
             goldDrillData.Count > 0 ? goldDrillData[0] : 100);
         compilerInstance.StartRun();
+    }
 
-        HasInput = true;
-        Console.WriteLine("Loaded input file: " + inputPath);
+    /// <summary>Keeps the saved power values, in the program and in the energy system.</summary>
+    public static void SavePowerConfig(PowerConfig powerConfig) {
+        powerConfigInstance = powerConfig.Copy();
+        configInstance?.Apply(powerConfig);
+    }
+
+    /// <summary>The predefined configuration a v1 file can be started with.</summary>
+    public static void UseDefaultPowerConfig() {
+        powerConfigInstance = PowerConfig.CreateDefault();
+        configInstance?.Apply(powerConfigInstance);
     }
 
     private static void ReadInitialMap(List<string> inputData) {

@@ -33,6 +33,10 @@ public partial class MainWindow : Window
     private void Close_Click(object? sender, RoutedEventArgs e) =>
         Close();
 
+    // A popup window dims the main window while it is open.
+    public void SetPopupDim(bool dimmed) =>
+        PopupDim.IsVisible = dimmed;
+
     private void ToggleMaximize()
     {
         WindowState = WindowState == WindowState.Maximized

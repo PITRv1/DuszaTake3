@@ -1,0 +1,33 @@
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+
+namespace DuszaTake3.Views;
+
+// Warning window for a manual control that could not be carried out.
+public partial class ErrorPopup : Window
+{
+    public ErrorPopup()
+    {
+        InitializeComponent();
+        PopupHost.Apply(this);
+    }
+
+    public ErrorPopup(string message) : this()
+    {
+        messageText.Text = "The manual control could not be carried out:\n" + message;
+    }
+
+    // The window has no OS title bar, so its header does the dragging.
+    private void TitleBar_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+            return;
+
+        BeginMoveDrag(e);
+    }
+
+    private void Close_Click(object? sender, RoutedEventArgs e) => Close();
+
+    private void Ok_Click(object? sender, RoutedEventArgs e) => Close();
+}

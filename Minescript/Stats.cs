@@ -1,4 +1,6 @@
-﻿namespace Minescript;
+﻿using System.Collections.Generic;
+
+namespace Minescript;
 
 public class Stats
 {
@@ -6,6 +8,10 @@ public class Stats
     private int _goldDrillChanged = 0;
     private int _wallDrillChanged = 0;
     private int _goldMined        = 0;
+
+    private readonly List<double> _batteryPercent   = new();
+    private readonly List<double> _wallDrillPercent = new();
+    private readonly List<double> _goldDrillPercent = new();
     
     public void IncrementBatteryChanged() => _batteryChanged++;
     public void IncrementGoldDrillChanged() => _goldDrillChanged++;
@@ -17,4 +23,21 @@ public class Stats
     public int GoldDrillChanged => _goldDrillChanged;
     public int WallDrillChanged => _wallDrillChanged;
 
+    public IReadOnlyList<double> BatteryPercent => _batteryPercent;
+    public IReadOnlyList<double> WallDrillPercent => _wallDrillPercent;
+    public IReadOnlyList<double> GoldDrillPercent => _goldDrillPercent;
+
+    public void RecordSample(double batteryPercent, double wallDrillPercent, double goldDrillPercent)
+    {
+        _batteryPercent.Add(batteryPercent);
+        _wallDrillPercent.Add(wallDrillPercent);
+        _goldDrillPercent.Add(goldDrillPercent);
+    }
+
+    public void ResetHistory()
+    {
+        _batteryPercent.Clear();
+        _wallDrillPercent.Clear();
+        _goldDrillPercent.Clear();
+    }
 }

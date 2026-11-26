@@ -6,6 +6,7 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="DuszaTake3.Views.MainWindow"
         x:DataType="vm:MainViewModel"
+        MinWidth="1780" MinHeight="900"
         Icon="/Assets/avalonia-logo.ico"
         Title="DuszaTake3"
         WindowDecorations="BorderOnly"
@@ -50,6 +51,7 @@
         </Style>
     </Window.Styles>
 
+    <Grid>
     <DockPanel>
         <Panel DockPanel.Dock="Top" Height="32">
 
@@ -79,4 +81,8 @@
         </Border>
 
     </DockPanel>
+
+        <!-- Popups dim the whole window while they are open, the same way the config menu dims the editor -->
+        <Border x:Name="PopupDim" Background="#66000000" IsVisible="False"/>
+    </Grid>
 </Window>

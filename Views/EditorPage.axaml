@@ -133,6 +133,50 @@
                     <ItemsControl ItemsSource="{Binding CodeLines}">
                     </ItemsControl>
                 </ScrollViewer>
+
+                <!-- Floating value log: last child, so it is drawn above the block and code views -->
+                <Border IsVisible="{Binding ValueLogPanelVisible}"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Margin="0,10,28,0" Width="290" MaxHeight="320">
+                  <HeaderedContentControl Theme="{StaticResource AeroPanel}">
+                    <HeaderedContentControl.Resources>
+                      <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+                      <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#D5BBE4FF"/>
+                    </HeaderedContentControl.Resources>
+
+                    <HeaderedContentControl.Header>
+                      <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Image Source="avares://DuszaTake3/Assets/Images/OutputTab.png" Height="30"></Image>
+                        <Label Grid.Column="1" Classes="textShadowWhite" Content="Values" VerticalContentAlignment="Center"/>
+                        <Button Grid.Column="2" Command="{Binding HideOrShowMenuCommand}" CommandParameter="value">
+                          <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"/>
+                        </Button>
+                      </Grid>
+                    </HeaderedContentControl.Header>
+
+                    <Border Background="White" BorderBrush="#828790" BorderThickness="1" ClipToBounds="True"
+                            MinHeight="120" Width="270" HorizontalAlignment="Center">
+                      <DataGrid x:Name="variablesTable" Classes="vista" SelectionMode="Single"
+                                AutoGenerateColumns="False" IsReadOnly="True"
+                                CanUserSortColumns="False" CanUserReorderColumns="False"
+                                HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                          <DataGridTextColumn Header="Variable Name" Binding="{Binding Name}"  Width="*"/>
+                          <DataGridTextColumn Header="Type"          Binding="{Binding Type}"  Width="*"/>
+                          <DataGridTextColumn Header="Value"         Binding="{Binding Value}" Width="*"/>
+                        </DataGrid.Columns>
+                      </DataGrid>
+                    </Border>
+                  </HeaderedContentControl>
+                </Border>
+
+                <!-- Collapsed state: only the small floating button, same toggle -->
+                <Button IsVisible="{Binding ValueLogToggleVisible}"
+                        Command="{Binding HideOrShowMenuCommand}" CommandParameter="value"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Margin="0,10,28,0">
+                  <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"/>
+                </Button>
             </Grid>
         
             <HeaderedContentControl Grid.Row="2" Theme="{StaticResource AeroPanel}" Margin="0">
@@ -209,7 +253,7 @@
                 </HeaderedContentControl.Header>
 
                 <ScrollViewer IsVisible="{Binding RobotMenuVisibility}" HorizontalScrollBarVisibility="Disabled">
-                  <Grid RowDefinitions="Auto, Auto, *">
+                  <Grid RowDefinitions="Auto, Auto, Auto">
                 
                     <Border Background="#E6F3FAFF" BorderBrush="Gray" BorderThickness="0,0,0,1">
                       <Border.Effect>
@@ -313,25 +357,70 @@
                                       Minimum="1" Maximum="14" Value="1" Width="100"/>
 
                         <Button Classes="cntBtns" Grid.Row="5" x:Name="supportBtn" Click="Place_Button_Click" Content="Place Support"/>
-                        <Button Classes="cntBtns" Grid.Row="5" Grid.Column="1" x:Name="rechargeBtn" Click="Recharge_Button_Click" Content="Recharge"/>
+                        <Button Classes="cntBtns" Grid.Row="5" Grid.Column="1" x:Name="changeBatteryBtn" Click="ChangeBattery_Button_Click" Content="Change Battery"/>
                       </Grid>
                     </Border>
-                
-                
-                    <Border Grid.Row="2" Margin="0,10,0,0" Background="White"
-                            BorderBrush="#828790" BorderThickness="1" ClipToBounds="True"
-                            MinHeight="120" Width="230">
-                      <DataGrid x:Name="variablesTable" Classes="vista" SelectionMode="Single"
-                                AutoGenerateColumns="False" IsReadOnly="True"
-                                CanUserSortColumns="False" CanUserReorderColumns="False"
-                                HeadersVisibility="Column" GridLinesVisibility="Horizontal">
-                        <DataGrid.Columns>
-                          <DataGridTextColumn Header="Variable Name" Binding="{Binding Name}"  Width="*"/>
-                          <DataGridTextColumn Header="Type"          Binding="{Binding Type}"  Width="*"/>
-                          <DataGridTextColumn Header="Value"         Binding="{Binding Value}" Width="*"/>
-                        </DataGrid.Columns>
-                      </DataGrid>
-                    </Border>
+
+                    <!-- Statistics tab, in the spot the value display used to have -->
+                    <HeaderedContentControl Grid.Row="2" Margin="0,10,0,0" Theme="{StaticResource AeroPanel}">
+                      <HeaderedContentControl.Resources>
+                        <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+                        <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#E6F3FAFF"/>
+                      </HeaderedContentControl.Resources>
+
+                      <HeaderedContentControl.Header>
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                          <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"></Image>
+                          <Label Grid.Column="1" Classes="textShadowWhite" Content="Statistics" IsVisible="{Binding StatisticsVisibility}" VerticalContentAlignment="Center"/>
+                          <Button Grid.Column="2" Command="{Binding HideOrShowMenuCommand}" CommandParameter="statistics">
+                            <Panel>
+                              <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"
+                                    IsVisible="{Binding StatisticsVisibility}"/>
+                              <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"
+                                    IsVisible="{Binding !StatisticsVisibility}"/>
+                            </Panel>
+                          </Button>
+                        </Grid>
+                      </HeaderedContentControl.Header>
+
+                      <Border IsVisible="{Binding StatisticsVisibility}" Padding="8">
+                        <StackPanel Spacing="8">
+                          <ItemsControl ItemsSource="{Binding Statistics.Values}">
+                            <ItemsControl.ItemTemplate>
+                              <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,1">
+                                  <TextBlock Text="{Binding Label}" FontSize="12" Foreground="#1E395B"/>
+                                  <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="12" FontWeight="Bold" Foreground="Black"/>
+                                </Grid>
+                              </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                          </ItemsControl>
+
+                          <TextBlock Text="Battery %" FontSize="11" FontWeight="Bold" Foreground="#1E395B"/>
+                          <views:TrendChart Height="70"
+                                            Values="{Binding Statistics.BatteryHistory}"
+                                            Fill="{DynamicResource ChartWellGradient}"
+                                            Stroke="{DynamicResource ChartBatteryLine}"
+                                            GridLineBrush="{DynamicResource ChartGridLineBrush}"/>
+
+                          <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto">
+                            <Border Width="10" Height="10" CornerRadius="2" VerticalAlignment="Center"
+                                    Background="{DynamicResource ChartWallDrillLine}"/>
+                            <TextBlock Grid.Column="1" Text="Wall drill" FontSize="11" Foreground="#1E395B" Margin="4,0,0,0"/>
+                            <Border Grid.Column="3" Width="10" Height="10" CornerRadius="2" VerticalAlignment="Center"
+                                    Background="{DynamicResource ChartGoldDrillLine}"/>
+                            <TextBlock Grid.Column="4" Text="Gold drill" FontSize="11" Foreground="#1E395B" Margin="4,0,0,0"/>
+                          </Grid>
+                          <views:TrendChart Height="90"
+                                            Values="{Binding Statistics.WallDrillHistory}"
+                                            SecondaryValues="{Binding Statistics.GoldDrillHistory}"
+                                            Fill="{DynamicResource ChartWellGradient}"
+                                            Stroke="{DynamicResource ChartWallDrillLine}"
+                                            SecondaryStroke="{DynamicResource ChartGoldDrillLine}"
+                                            GridLineBrush="{DynamicResource ChartGridLineBrush}"/>
+                        </StackPanel>
+                      </Border>
+                    </HeaderedContentControl>
                   </Grid>
                 </ScrollViewer>
               </HeaderedContentControl>
@@ -339,88 +428,12 @@
               <!-- Own layer above the panel: bottom right corner, hidden with the panel -->
               <Button Classes="configFloat"
                       Content="Config"
-                      Command="{Binding ShowOrHideConfigMenuCommand}"
+                      Click="Config_Button_Click"
                       IsVisible="{Binding RobotMenuVisibility}"
                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
                       Margin="0,0,12,12"/>
             </Grid>
 
-            <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                  x:Name="ConfigMenu" Grid.ColumnSpan="3"
-                    IsVisible="{Binding ConfigMenuVisibility}"
-                    Background="#66000000"
-                    >
-                <!-- Frutiger Aero panel, same look as the Robot panel on the right -->
-                <HeaderedContentControl Theme="{StaticResource AeroPanel}"
-                                        Width="500"
-                                        HorizontalAlignment="Center" VerticalAlignment="Center">
-                  <HeaderedContentControl.Effect>
-                    <DropShadowEffect Color="Black" BlurRadius="25" OffsetY="8" Opacity="0.5"/>
-                  </HeaderedContentControl.Effect>
-
-                  <HeaderedContentControl.Resources>
-                    <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
-                    <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#D5BBE4FF"/>
-                  </HeaderedContentControl.Resources>
-
-                  <HeaderedContentControl.Header>
-                    <Grid ColumnDefinitions="Auto,*">
-                      <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"></Image>
-                      <Label Grid.Column="1" Classes="textShadowWhite" Content="Config" VerticalContentAlignment="Center"/>
-                    </Grid>
-                  </HeaderedContentControl.Header>
-
-                  <Border Background="{DynamicResource controlBackgrGradient}"
-                          BorderBrush="Gray" BorderThickness="0,0,0,1"
-                          Padding="20,10,20,15">
-                    <Border.Effect>
-                      <DropShadowEffect Color="Black" BlurRadius="10" OffsetY="6" Opacity="0.25"/>
-                    </Border.Effect>
-
-                    <Grid ColumnDefinitions="*, *" RowDefinitions="*, Auto" Height="300">
-                      <Grid.Styles>
-                        <Style Selector="Label">
-                          <Setter Property="Foreground" Value="White"/>
-                          <Setter Property="FontSize" Value="14"/>
-                          <Setter Property="VerticalAlignment" Value="Center"/>
-                          <Setter Property="VerticalContentAlignment" Value="Center"/>
-                          <Setter Property="Effect">
-                            <DropShadowEffect OffsetX="1" OffsetY="1" BlurRadius="2" Color="Black" Opacity="0.6"/>
-                          </Setter>
-                        </Style>
-                      </Grid.Styles>
-
-                      <Grid RowDefinitions="*,*,*,*,*,*,*">
-                        <Label Content="Idle run"></Label>
-                        <Label Grid.Row="1" Content="Movement"></Label>
-                        <Label Grid.Row="2" Content="Rotation"></Label>
-                        <Label Grid.Row="3" Content="Mining"></Label>
-                        <Label Grid.Row="4" Content="Drilling"></Label>
-                        <Label Grid.Row="5" Content="Drillhead switching"></Label>
-                        <Label Grid.Row="6" Content="Place support"></Label>
-                      </Grid>
-
-                      <Grid Grid.Column="1" RowDefinitions="*,*,*,*,*,*,*">
-                        <NumericUpDown x:Name="EmptyRunInput" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding EmptyRunValue}"></NumericUpDown>
-                        <NumericUpDown x:Name="MoveInput" Grid.Row="1" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding MoveValue}"></NumericUpDown>
-                        <NumericUpDown x:Name="TurnInput" Grid.Row="2" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding TurnValue}"></NumericUpDown>
-                        <NumericUpDown x:Name="MiningInput" Grid.Row="3" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding MiningValue}"></NumericUpDown>
-                        <NumericUpDown x:Name="DrillingInput" Grid.Row="4" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding DrillingValue}"></NumericUpDown>
-                        <NumericUpDown x:Name="DrillBitReplaceInput" Grid.Row="5" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding DrillBitReplaceValue}"></NumericUpDown>
-                        <NumericUpDown x:Name="SupportPlaceInput" Grid.Row="6" Classes="numInput" VerticalAlignment="Center" HorizontalAlignment="Right" Minimum="0" Value="{Binding SupportPlaceValue}"></NumericUpDown>
-                      </Grid>
-
-                      <Grid Grid.ColumnSpan="2" Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10"
-                            Width="280" Margin="0,10,0,0"
-                            HorizontalAlignment="Center" VerticalAlignment="Center"
-                            >
-                        <Button x:Name="ConfigBackBtn" Classes="cntBtns" Command="{Binding ShowOrHideConfigMenuCommand}">Back</Button>
-                        <Button x:Name="ConfigSaveBtn" Classes="cntBtns" Grid.Column="1" Command="{Binding SaveConfigCommand}">Save</Button>
-                      </Grid>
-                    </Grid>
-                  </Border>
-                </HeaderedContentControl>
-              </Grid>
             </Grid>
         </Border>
 

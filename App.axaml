@@ -61,10 +61,10 @@
           </Border>
         </DataTemplate>
 
-        <DataTemplate DataType="blocks:RechargeBlock">
-          <Border Classes="block command recharge" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+        <DataTemplate DataType="blocks:ChangeBatteryBlock">
+          <Border Classes="block command changebattery" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
-            <TextBlock Classes="keyword" Text="recharge battery"/>
+            <TextBlock Classes="keyword" Text="change battery"/>
           </Border>
         </DataTemplate>
 
@@ -249,6 +249,13 @@
             <GradientStop Offset="1" Color="#FF8FC6E0"/>
         </LinearGradientBrush>
 
+        <!-- Empty cell carrying a support: a greener shade of the empty tile -->
+        <LinearGradientBrush x:Key="MapCellEmptySupport" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#FFE7FBEC"/>
+            <GradientStop Offset="0.5" Color="#FFAFE6C1"/>
+            <GradientStop Offset="1" Color="#FF7CC898"/>
+        </LinearGradientBrush>
+
         <LinearGradientBrush x:Key="MapCellWall" StartPoint="0%,0%" EndPoint="0%,100%">
             <GradientStop Offset="0" Color="#FFC8D6E2"/>
             <GradientStop Offset="0.5" Color="#FF8297A8"/>
@@ -278,6 +285,29 @@
             <GradientStop Offset="0.5" Color="#FF8FE3F5"/>
             <GradientStop Offset="1" Color="#FF35B6D6"/>
         </LinearGradientBrush>
+
+        <!-- Statistics charts -->
+        <LinearGradientBrush x:Key="ChartWellGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0" Color="#FFFFFFFF"/>
+            <GradientStop Offset="1" Color="#FFDCEFFA"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="ChartBatteryLine" StartPoint="0%,0%" EndPoint="100%,0%">
+            <GradientStop Offset="0" Color="#FF1F8B52"/>
+            <GradientStop Offset="1" Color="#FF6FD8A0"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="ChartWallDrillLine" StartPoint="0%,0%" EndPoint="100%,0%">
+            <GradientStop Offset="0" Color="#FF1D3F80"/>
+            <GradientStop Offset="1" Color="#FF6FA8E8"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="ChartGoldDrillLine" StartPoint="0%,0%" EndPoint="100%,0%">
+            <GradientStop Offset="0" Color="#FFA86A05"/>
+            <GradientStop Offset="1" Color="#FFFFD24A"/>
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="ChartGridLineBrush" Color="#331E395B"/>
 
         <LinearGradientBrush x:Key="controlBackgrGradient" StartPoint="50%,0%" EndPoint="50%,100%">
             <GradientStop Offset="0" Color="#6293ca"/>
@@ -340,6 +370,14 @@
             <GradientStop Offset="0.48" Color="#793CCBD0"/>
             <GradientStop Offset="0.52" Color="#7416A6B0"/>
             <GradientStop Offset="1.00" Color="#713FC7CC"/>
+        </LinearGradientBrush>
+
+        <!-- Config menu Back button: the red variant of the glass buttons -->
+        <LinearGradientBrush x:Key="RedGlassGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#CCFF9B96"/>
+            <GradientStop Offset="0.48" Color="#C2E2453F"/>
+            <GradientStop Offset="0.52" Color="#B8991F1B"/>
+            <GradientStop Offset="1.00" Color="#BFD95B52"/>
         </LinearGradientBrush>
 
         <ControlTheme x:Key="AeroPanel" TargetType="HeaderedContentControl">
@@ -559,6 +597,67 @@
         <Style Selector="^:disabled /template/ Border#Frame">
             <Setter Property="Opacity" Value="0.6"/>
         </Style>
+    </ControlTheme>
+
+    <!-- Config slider: a light gray groove with a vertical metal thumb that has a white border
+         and a soft shadow -->
+    <ControlTheme x:Key="AeroSlider" TargetType="Slider">
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid VerticalAlignment="Center" Background="Transparent">
+                    <!-- Groove, drawn here so it is never hidden by the track buttons -->
+                    <Border Height="8" CornerRadius="4" VerticalAlignment="Center"
+                            Background="#FFD6D6D6"/>
+
+                    <Track x:Name="PART_Track"
+                           Minimum="{TemplateBinding Minimum}"
+                           Maximum="{TemplateBinding Maximum}"
+                           Value="{TemplateBinding Value, Mode=TwoWay}"
+                           IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                           Orientation="Horizontal">
+                        <Track.DecreaseButton>
+                            <RepeatButton Name="PART_DecreaseButton" Focusable="False" Background="Transparent">
+                                <RepeatButton.Template>
+                                    <ControlTemplate>
+                                        <Border Background="{TemplateBinding Background}"/>
+                                    </ControlTemplate>
+                                </RepeatButton.Template>
+                            </RepeatButton>
+                        </Track.DecreaseButton>
+
+                        <Track.IncreaseButton>
+                            <RepeatButton Name="PART_IncreaseButton" Focusable="False" Background="Transparent">
+                                <RepeatButton.Template>
+                                    <ControlTemplate>
+                                        <Border Background="{TemplateBinding Background}"/>
+                                    </ControlTemplate>
+                                </RepeatButton.Template>
+                            </RepeatButton>
+                        </Track.IncreaseButton>
+
+                        <Thumb Name="thumb" Width="14" Height="24"
+                               BorderBrush="White" BorderThickness="1">
+                            <Thumb.Background>
+                                <LinearGradientBrush StartPoint="100%,100%" EndPoint="100%,0%">
+                                    <GradientStop Offset="0" Color="#FF4F4F4F"/>
+                                    <GradientStop Offset="1" Color="#FFF2F2F2"/>
+                                </LinearGradientBrush>
+                            </Thumb.Background>
+                            <Thumb.Template>
+                                <ControlTemplate>
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="2"
+                                            BoxShadow="1 1 4 0 #73000000"/>
+                                </ControlTemplate>
+                            </Thumb.Template>
+                        </Thumb>
+                    </Track>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
     </ControlTheme>
 
     <ControlTheme x:Key="VistaComboBox" TargetType="ComboBox">

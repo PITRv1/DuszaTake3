@@ -9,7 +9,32 @@ namespace Minescript
     public class Compiler // even tho it's an interpreter but bruh
     {
         public event Action<List<List<char>>, HashSet<(int, int)>, int, Robot, Dictionary<string, M_Object>> OnMapChange;
-        private void NotifyMapChange() => OnMapChange?.Invoke(_map.GetMap(), _map.GetExplored(), _goldMined, _robot, _variables);
+        private void NotifyMapChange()
+        {
+            RecordStats();
+            OnMapChange?.Invoke(_map.GetMap(), _map.GetExplored(), _goldMined, _robot, _variables);
+        }
+
+        private void RecordStats()
+        {
+            if (Global.statsInstance == null || _robot == null) return;
+
+            double battery = _batteryMax <= 0 ? 0 : System.Math.Max(0, _robot.GetBattery()) * 100.0 / _batteryMax;
+            double wall = _robot.GetWallDrill()?.RemainingPercent ?? 0;
+            double gold = _robot.GetGoldDrill()?.RemainingPercent ?? 0;
+
+            Global.statsInstance.RecordSample(battery, wall, gold);
+        }
+
+        /// <summary>A manual control was rejected; the view shows this as a warning popup.</summary>
+        public event Action<string>? OnManualError;
+
+        private void ReportManualError(MineScriptError e)
+        {
+            string code = e.ErrorCode.ToString();
+            EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(code);
+            OnManualError?.Invoke(code);
+        }
         
         private int _goldMined = 0;
         private int _currLines = 0;
@@ -33,6 +58,9 @@ namespace Minescript
         
         public IReadOnlyList<string> LogLines => _logLines;
         public Robot GetRobot() => _robot;
+
+        /// <summary>The current map, so the view can read supports and tiles without a second event.</summary>
+        public Map GetMap() => _map;
         private readonly HashSet<string> _keywords = new () // for the next stage of the comp if we actually go through
         {
             "+", "-", "*",                   // arithmetics
@@ -70,6 +98,7 @@ namespace Minescript
             _run?.Dispose();
             _log?.Close();
             _variables.Clear(); _currLines = 0; _goldMined = 0; Finished = false; ManualMode = false;
+            Global.statsInstance?.ResetHistory();
 
             _map = new Map((string[])_mapLines.Clone(), _width, _height);
             var pos = _map.GetRobotPosition();
@@ -183,7 +212,14 @@ namespace Minescript
         public void ManualIsThere(string token)
         {
             AbortRun();
-            EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(IsThere(token).ToString());
+            try
+            {
+                EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(IsThere(token).ToString());
+            }
+            catch (MineScriptError e)
+            {
+                ReportManualError(e);
+            }
             NotifyMapChange();
         }
         
@@ -209,7 +245,7 @@ namespace Minescript
             }
             catch (MineScriptError e)
             {
-                EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(e.ErrorCode.ToString());
+                ReportManualError(e);
             }
             NotifyMapChange();
         }
@@ -232,12 +268,12 @@ namespace Minescript
             }
             catch (MineScriptError e)
             {
-                EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(e.ErrorCode.ToString());
+                ReportManualError(e);
             }
             NotifyMapChange();
         }
 
-        public void ManualRecharge()
+        public void ManualChangeBattery()
         {
             AbortRun();
             if (_robot == null) return;
@@ -372,8 +408,8 @@ namespace Minescript
                 case "drill":
                     Drill();
                     break;
-                case "recharge":
-                    Recharge();
+                case "change" when tokens.Length > 1 && tokens[1] == "battery":
+                    ChangeBattery();
                     break;
             }
         }
@@ -395,9 +431,9 @@ namespace Minescript
             return result;
         } 
 
-        private void Recharge()
+        private void ChangeBattery()
         {
-            LogAdd("recharge battery");
+            LogAdd("change battery");
             _robot.ResetBattery();
         }
 

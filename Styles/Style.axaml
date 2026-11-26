@@ -143,6 +143,15 @@
         <Setter Property="Background" Value="{DynamicResource MapCellEmpty}"/>
     </Style>
 
+    <Style Selector="Grid.map > Border.mapCell.emptysupport">
+        <Setter Property="Background" Value="{DynamicResource MapCellEmptySupport}"/>
+    </Style>
+
+    <!-- A cell the robot's sensor revealed but the robot never entered: a dimmer version of its colour -->
+    <Style Selector="Grid.map > Border.mapCell.dim">
+        <Setter Property="Opacity" Value="0.55"/>
+    </Style>
+
     <Style Selector="Grid.map > Border.mapCell.wall">
         <Setter Property="Background" Value="{DynamicResource MapCellWall}"/>
     </Style>
@@ -313,6 +322,47 @@
         <Setter Property="BorderBrush" Value="#EBEBEB"/>
         <Setter Property="BorderThickness" Value="1"/>
 
+    </Style>
+
+    <!-- Back button of the config menu: red glass, the same shape as the other counter buttons -->
+    <Style Selector="Button.cntBtns.back">
+        <Setter Property="Background" Value="{DynamicResource RedGlassGradient}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="BorderBrush" Value="#CCFFFFFF"/>
+    </Style>
+
+    <Style Selector="Button.cntBtns.back:pointerover">
+        <Setter Property="Background" Value="#CCE86A63"/>
+        <Setter Property="BorderBrush" Value="#CCFFFFFF"/>
+    </Style>
+
+    <!-- Loads the predefined power configuration from the warning panel -->
+    <Style Selector="Button.configLoadDefault">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="10,5"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="#8CFFFFFF"/>
+        <Setter Property="Background" Value="{DynamicResource GlassEffectBlueGradient}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.configLoadDefault:pointerover">
+        <Setter Property="Background" Value="{DynamicResource GlassAqua}"/>
+    </Style>
+
+    <!-- Config sliders: whole steps only, the value label next to them shows what is set.
+         The blue track and the metal thumb come from the AeroSlider control theme. -->
+    <Style Selector="Slider.aero">
+        <Setter Property="Theme" Value="{StaticResource AeroSlider}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="MinWidth" Value="150"/>
+        <Setter Property="IsSnapToTickEnabled" Value="True"/>
+        <Setter Property="TickFrequency" Value="1"/>
     </Style>
 
     <!-- Header cell -->
