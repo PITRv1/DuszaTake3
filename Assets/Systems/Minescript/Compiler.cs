@@ -56,6 +56,7 @@ namespace Minescript
         private readonly List<string> _logLines = new();
         private readonly HashSet<int> _breakpoints = new();
         private Dictionary<string, M_Object> _variables = new Dictionary<string, M_Object>();
+        private List<string> _objectNames = new List<string>();
         
         public IReadOnlyList<string> LogLines => _logLines;
         public Robot GetRobot() => _robot;
@@ -341,7 +342,6 @@ namespace Minescript
             NotifyMapChange();
         }
 
-
         public void RunToBreakpoint()
         {
             do Step(); while (!Finished && !_breakpoints.Contains(CurrentLine));
@@ -471,30 +471,41 @@ namespace Minescript
                 case "change" when tokens.Length > 1 && tokens[1] == "battery":
                     ChangeBattery();
                     break;
+                case "add":
+                    Add(tokens.Skip(1).ToArray());
+                    break;
+                
             }
         }
 
-        private void Make()
-        {
-            
-        }
+        // private void Add(string[] tokens)
+        // {
+        //     var obj = StringToObject(tokens[0]);
+        //     var list = tokens[2];
+        //     var 
+        // }
+
+        // private void Make()
+        // {
+        //     
+        // }
         
-        private int Check()
-        {
-            LogAdd("checkWall");
-            var wall = _map.GetWallTypeAt(_robot.InFront());
-            var result = -1;
-            if (wall == WALL_TYPES.MINEABLE_WALL)
-            {
-                result = 0;
-            }
-            else if (wall == WALL_TYPES.GOLD_WALL)
-            {
-                result = 1;
-            }
-            LogAdd(result.ToString());
-            return result;
-        } 
+        // private int Check()
+        // {
+        //     LogAdd("checkWall");
+        //     var wall = _map.GetWallTypeAt(_robot.InFront());
+        //     var result = -1;
+        //     if (wall == WALL_TYPES.MINEABLE_WALL)
+        //     {
+        //         result = 0;
+        //     }
+        //     else if (wall == WALL_TYPES.GOLD_WALL)
+        //     {
+        //         result = 1;
+        //     }
+        //     LogAdd(result.ToString());
+        //     return result;
+        // } 
 
         private void ChangeBattery()
         {
@@ -509,6 +520,7 @@ namespace Minescript
             var obj = StringToObject(token);
             LogAdd(obj.ToString());
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            if ((int)obj.GetValue() < 0 ||  (int)obj.GetValue() > 1) throw new E_BAD_ARG();
             _robot.Drill(_map.GetWallTypeAt(target), (int)obj.GetValue());
             _map.Drill(target);
         }

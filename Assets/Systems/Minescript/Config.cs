@@ -32,7 +32,7 @@ public class Config
         EnergyValues.Add(Minescript.EnergyValues.TURN, energyValues[2]);
         EnergyValues.Add(Minescript.EnergyValues.PLACE, energyValues[3]);
         EnergyValues.Add(Minescript.EnergyValues.CHANGE, energyValues[4]);
-        Batteries.AddRange(Batteries);
+        Batteries.AddRange(batteryValues);
         GoldDrillDurability.AddRange(rockDrillValues);
         WallDrillDurability.AddRange(wallDrillValues);
         WrongDrillMultiplier = wrongDrillMultiplier;

@@ -48,7 +48,10 @@ public class Robot
     public void ResetBattery()
     {
         if (Global.configInstance?.UseEnergy == true)
-            _battery = _batteries.Pop();
+            if (_batteries.Count > 0)
+                _battery = _batteries.Pop();
+            else
+                throw new E_NO_BATTERIES();
         Global.statsInstance?.IncrementBatteryChanged();
     }
 
