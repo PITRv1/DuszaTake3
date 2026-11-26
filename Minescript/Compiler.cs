@@ -70,6 +70,10 @@ namespace Minescript
             "if", "then", "else",            // if
             "while"                          // loop
         };
+        // private readonly HashSet<string> _specialObjects = new()
+        // {
+        //     
+        // }
         
         public HashSet<string> Keywords => _keywords;
         
@@ -469,6 +473,11 @@ namespace Minescript
             }
         }
 
+        private void Make()
+        {
+            
+        }
+
         private int Check()
         {
             LogAdd("checkWall");
@@ -530,9 +539,12 @@ namespace Minescript
 
             return level;
         }
+        
+        
 
         public void Set(string[] tokens)
         {
+            
             var value = Evaluate(tokens.Skip(2).ToArray());
             if (_variables.TryGetValue(tokens[0], out var old) &&
                 old.GetObjectType() != value.GetObjectType())

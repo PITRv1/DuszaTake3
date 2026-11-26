@@ -8,7 +8,8 @@ namespace Minescript
     {
         M_BOOLEAN_LIT,
         M_IDENT,
-        M_NUMBER
+        M_NUMBER,
+        M_LIST
     }
     
     public static class M_TYPES_CONVERTER
@@ -19,7 +20,7 @@ namespace Minescript
             {
                 M_TYPES.M_BOOLEAN_LIT => TypeCode.Boolean,
                 M_TYPES.M_NUMBER => TypeCode.Int32,
-                M_TYPES.M_IDENT => TypeCode.String
+                M_TYPES.M_IDENT => TypeCode.String,
             };
         }
 
