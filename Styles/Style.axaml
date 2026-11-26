@@ -136,10 +136,10 @@
     </Style>
 
     <Style Selector="Grid.map > Border.mapCell">
-        <Setter Property="Margin" Value="0.5"/>
+        <Setter Property="Margin" Value="1"/>
         <Setter Property="CornerRadius" Value="2"/>
-        <Setter Property="BorderBrush" Value="#40FFFFFF"/>
-        <Setter Property="BorderThickness" Value="0.5"/>
+        <Setter Property="BorderBrush" Value="#66FFFFFF"/>
+        <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="ClipToBounds" Value="True"/>
     </Style>
 
@@ -184,7 +184,7 @@
     <Style Selector="Grid.map > Border.mapCell.robot">
         <Setter Property="Background" Value="{DynamicResource MapCellRobot}"/>
         <Setter Property="BorderBrush" Value="White"/>
-        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="BorderThickness" Value="2"/>
     </Style>
 
     <!-- Robot panel readouts: one line of glass plaques above the map -->
@@ -244,7 +244,6 @@
         <Setter Property="ClipValueToMinMax" Value="True"/>
         <Setter Property="Increment" Value="1"/>
         <Setter Property="FormatString" Value="0"/>
-        <Setter Property="Width" Value="150"/>
         <Setter Property="MaxHeight" Value="30"/>
     </Style>
 

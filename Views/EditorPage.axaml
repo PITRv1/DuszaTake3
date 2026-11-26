@@ -298,13 +298,14 @@
                           </Border>
                         </Grid>
                     
-                        <Border Grid.Row="1" Margin="8,8,8,8" BorderThickness="1" BorderBrush="#4DFFFFFF"
-                                CornerRadius="5" Background="{DynamicResource MapWellGradient}">
-                          <Viewbox Stretch="Uniform" Margin="8">
-                            <Grid Classes="map" x:Name="GameDisplayMap" Width="340" Height="340"
-                                  RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"
-                                  />
-                          </Viewbox>
+                        <Border Grid.Row="1" Margin="6" BorderThickness="1" BorderBrush="#4DFFFFFF"
+                                CornerRadius="5" Background="{DynamicResource MapWellGradient}"
+                                UseLayoutRounding="True">
+                          <Grid Classes="map" x:Name="GameDisplayMap"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"
+                                UseLayoutRounding="True"
+                                RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"
+                                />
                         </Border>
                       </Grid>
                     </Border>
@@ -335,7 +336,7 @@
                       </Border.Effect>
                   
 
-                      <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                      <Grid RowDefinitions="Auto,Auto,Auto,Auto"
                             ColumnDefinitions="*,*" RowSpacing="5" ColumnSpacing="6">
                         <Button Classes="cntBtns" x:Name="checkBtn" Click="Check_Button_Click" Content="Is There"/>
                         <ComboBox x:Name="checkType" Classes="vista"
@@ -348,26 +349,30 @@
                         </ComboBox>
 
                         <Button Classes="cntBtns" Grid.Row="1" x:Name="mineBtn" Click="Mine_Button_Click" Content="Mine"/>
-                        <Button Classes="cntBtns" Grid.Row="1" Grid.Column="1" x:Name="drillBtn" Click="Drill_Button_Click" Content="Drill"/>
+                        <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                          <Button Classes="cntBtns" x:Name="drillBtn" Click="Drill_Button_Click" Content="Drill"/>
+                          <ComboBox Grid.Column="1" x:Name="drillType" Classes="vista"
+                                    Theme="{StaticResource VistaComboBox}"
+                                    SelectedIndex="0" HorizontalAlignment="Stretch" MinWidth="0"
+                                    SelectionChanged="Drill_Type_Changed">
+                            <ComboBoxItem>Wall drill</ComboBoxItem>
+                            <ComboBoxItem>Gold drill</ComboBoxItem>
+                          </ComboBox>
+                        </Grid>
 
-                        <ComboBox Grid.Row="2" Grid.ColumnSpan="2" x:Name="drillType" Classes="vista"
-                                  Theme="{StaticResource VistaComboBox}"
-                                  SelectedIndex="0" HorizontalAlignment="Stretch"
-                                  SelectionChanged="Drill_Type_Changed">
-                          <ComboBoxItem>Wall drill</ComboBoxItem>
-                          <ComboBoxItem>Gold drill</ComboBoxItem>
-                        </ComboBox>
+                        <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                          <Button Classes="cntBtns" x:Name="turnBtn" Click="Turn_Button_Click" Content="Turn"/>
+                          <NumericUpDown Grid.Column="1" x:Name="turnAmount" Classes="numInput" ValueChanged="Num_ValueChanged"
+                                        Minimum="1" Maximum="3" Value="1" HorizontalAlignment="Stretch"/>
+                        </Grid>
+                        <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                          <Button Classes="cntBtns" x:Name="moveBtn" Click="Move_Button_Click" Content="Move"/>
+                          <NumericUpDown Grid.Column="1" x:Name="moveAmount" Classes="numInput" ValueChanged="Num_ValueChanged"
+                                        Minimum="1" Maximum="14" Value="1" HorizontalAlignment="Stretch"/>
+                        </Grid>
 
-                        <Button Classes="cntBtns" Grid.Row="3" x:Name="turnBtn" Click="Turn_Button_Click" Content="Turn"/>
-                        <Button Classes="cntBtns" Grid.Row="3" Grid.Column="1" x:Name="moveBtn" Click="Move_Button_Click" Content="Move"/>
-
-                        <NumericUpDown Grid.Row="4" x:Name="turnAmount" Classes="numInput" ValueChanged="Num_ValueChanged"
-                                      Minimum="1" Maximum="3" Value="1" Width="100"/>
-                        <NumericUpDown Grid.Row="4" Grid.Column="1" x:Name="moveAmount" Classes="numInput" ValueChanged="Num_ValueChanged"
-                                      Minimum="1" Maximum="14" Value="1" Width="100"/>
-
-                        <Button Classes="cntBtns" Grid.Row="5" x:Name="supportBtn" Click="Place_Button_Click" Content="Place Support"/>
-                        <Button Classes="cntBtns" Grid.Row="5" Grid.Column="1" x:Name="changeBatteryBtn" Click="ChangeBattery_Button_Click" Content="Change Battery"/>
+                        <Button Classes="cntBtns" Grid.Row="3" x:Name="supportBtn" Click="Place_Button_Click" Content="Place Support"/>
+                        <Button Classes="cntBtns" Grid.Row="3" Grid.Column="1" x:Name="changeBatteryBtn" Click="ChangeBattery_Button_Click" Content="Change Battery"/>
                       </Grid>
                     </Border>
 

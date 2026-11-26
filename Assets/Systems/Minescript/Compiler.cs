@@ -120,6 +120,7 @@ namespace Minescript
 
         public void ResetRun()
         {
+            EditorPageViewModel.editorPageViewModelInstance?.Editor.ClearMarks();
             Global.statsInstance?.Reset();
             StartRun();
         }

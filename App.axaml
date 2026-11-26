@@ -372,6 +372,14 @@
             <GradientStop Offset="1.00" Color="#FF2B5BB0"/>
         </LinearGradientBrush>
 
+        <!-- Block view: the block that raised a runtime error -->
+        <LinearGradientBrush x:Key="BlockErrorGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FFF06A5E"/>
+            <GradientStop Offset="0.48" Color="#FFD62B22"/>
+            <GradientStop Offset="0.52" Color="#FF9E110B"/>
+            <GradientStop Offset="1.00" Color="#FFC21E14"/>
+        </LinearGradientBrush>
+
 
         <LinearGradientBrush x:Key="GlassAqua" StartPoint="0%,0%" EndPoint="0%,100%">
             <GradientStop Offset="0.00" Color="#807FE8E8"/>
