@@ -187,7 +187,7 @@ public partial class EditorPageViewModel : ViewModelBase
             var codeBlock = new SelectableTextBlock {
                 Text = line,
                 FontSize = CodeFontSize,
-                FontWeight = FontWeight.Bold
+                FontWeight = FontWeight.UltraBold
             };
 
             var copyItem = new MenuItem { Header = "Copy" };

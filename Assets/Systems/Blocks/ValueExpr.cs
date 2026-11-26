@@ -7,7 +7,7 @@ namespace DuszaTake3.Blocks
 {
     public partial class ValueExpr : ObservableObject
     {
-        public static ValueKind[] AllKinds { get; } = { ValueKind.Simple, ValueKind.Binary, ValueKind.Not, ValueKind.IsThere };
+        public static ValueKind[] AllKinds { get; } = { ValueKind.Simple, ValueKind.Binary, ValueKind.Not, ValueKind.IsThere, ValueKind.GetStat };
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(Prefix))]
@@ -32,6 +32,7 @@ namespace DuszaTake3.Blocks
             switch (Kind) {
                 case ValueKind.Not: return "not " + Left.ToToken();
                 case ValueKind.IsThere: return "isThere " + Left.ToToken();
+                case ValueKind.GetStat: return "getStat " + Left.ToToken();
                 case ValueKind.Binary: return Left.ToToken() + " " + Operator + " " + Right.ToToken();
                 default: return Left.ToToken();
             }
