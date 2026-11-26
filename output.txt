@@ -5,5 +5,12 @@
 5 isThere 2 false
 6
 10
+11 step forward 1
+12 isThere 1 false
+13
+4
+5 isThere 2 false
+6
+10
 11 step forward 1 E_BEDROCK_HIT
 EOR

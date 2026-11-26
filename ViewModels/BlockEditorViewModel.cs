@@ -24,7 +24,6 @@ public partial class BlockEditorViewModel : ObservableObject
         Palette.Add(new TurnBlock());
         Palette.Add(new MineBlock());
         Palette.Add(new PrintBlock());
-        Palette.Add(new ChangeBlock());
         Palette.Add(new DrillBlock());
         Palette.Add(new PlaceBlock());
         Palette.Add(new ChangeBatteryBlock());

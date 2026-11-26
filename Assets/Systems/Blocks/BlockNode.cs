@@ -6,7 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 namespace DuszaTake3.Blocks;
 
 public enum BlockKind { Step, Turn, Mine, Print, Set, If, While, Drill, Change, Place, ChangeBattery }
-public enum ValueKind { Simple, Binary, Not, IsThere }
+public enum ValueKind { Simple, Binary, Not, IsThere, GetStat }
 
 public readonly record struct CodeLine(int Number, string Text, BlockNode Node);
 

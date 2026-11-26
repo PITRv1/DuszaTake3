@@ -187,7 +187,7 @@ public partial class EditorPageViewModel : ViewModelBase
             var codeBlock = new SelectableTextBlock {
                 Text = line,
                 FontSize = CodeFontSize,
-                FontWeight = FontWeight.Bold
+                FontWeight = FontWeight.UltraBold
             };
 
             var copyItem = new MenuItem { Header = "Copy" };
@@ -326,8 +326,10 @@ public partial class EditorPageViewModel : ViewModelBase
                 else if (++steps % 25 == 0) await Task.Delay(1);   // keep the window responsive
             }
 
-            // "Slow run, no tracing" shows no line highlighting; the normal run shows where it ended
-            if (!SlowRunEnabled && !compiler.ManualMode) TraceOutput();
+            // "Slow run, no tracing" shows no line highlighting; the normal run shows where it ended.
+            // A run that ended on an error is always traced, so the failing line and block are marked
+            // the same way a step-by-step run marks them.
+            if (!compiler.ManualMode && (!SlowRunEnabled || compiler.LastError != null)) TraceOutput();
 
             ReportRunEnd(compiler);
         } finally {

@@ -37,20 +37,13 @@
           </Border>
         </DataTemplate>
 
-        <DataTemplate DataType="blocks:ChangeBlock">
-          <Border Classes="block command change" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
-                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
-            <StackPanel Classes="header">
-              <TextBlock Classes="keyword" Text="change drill"/>
-              <TextBox Classes="operand" Text="{Binding Arg.Text}" Classes.invalid="{Binding !Arg.IsValid}"/>
-            </StackPanel>
-          </Border>
-        </DataTemplate>
-
         <DataTemplate DataType="blocks:DrillBlock">
           <Border Classes="block command drill" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel Classes="header">
             <TextBlock Classes="keyword" Text="drill forward"/>
+              <TextBox Classes="operand" Text="{Binding Arg.Text}" Classes.invalid="{Binding !Arg.IsValid}"/>
+            </StackPanel>
           </Border>
         </DataTemplate>
 
@@ -147,6 +140,9 @@
         </FontFamily>
         <FontFamily x:Key="Segoe UI Bold Italic">
             avares://DuszaTake3/Assets/Fonts#Segoe UI Bold Italic
+        </FontFamily>
+        <FontFamily x:Key="Consolas">
+            avares://DuszaTake3/Assets/Fonts#Consolas Bold
         </FontFamily>
 
 
