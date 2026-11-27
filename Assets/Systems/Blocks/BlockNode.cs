@@ -5,8 +5,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace DuszaTake3.Blocks;
 
-public enum BlockKind { Step, Turn, Mine, Print, Set, If, While, Drill, Change, Place, ChangeBattery }
-public enum ValueKind { Simple, Binary, Not, IsThere, GetStat }
+public enum BlockKind { Step, Turn, Mine, Print, Set, If, While, Drill, Change, Place, ChangeBattery, ListAdd, ListRemove, ListRemoveAt, ListInsert, ListReplace, Expression }
+public enum ValueKind { Simple, Unary, Binary, ListItem, ListLength, ListContains }
 
 public readonly record struct CodeLine(int Number, string Text, BlockNode Node);
 
@@ -33,6 +33,9 @@ public abstract partial class BlockNode : ObservableObject
 
     [ObservableProperty]
     public partial bool DropBefore { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsCollapsed { get; set; }
 
     public int Height() {
         int deepest = 0;

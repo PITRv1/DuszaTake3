@@ -107,8 +107,126 @@ public partial class EditorPageViewModel : ViewModelBase
     [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
     public partial int SupportPlaceValue { get; set; } = 0;    // Támaszték lerakása
 
+    [ObservableProperty]
+    public partial int EmptyRunSlider { get; set; } = 0;
 
-    public ObservableCollection<string> OutputLogs { get; set; } = new();
+    [ObservableProperty]
+    public partial int MoveSlider { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int TurnSlider { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int MiningSlider { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int DrillingSlider { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int DrillBitReplaceSlider { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int SupportPlaceSlider { get; set; } = 0;
+
+    partial void OnEmptyRunValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        EmptyRunSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnEmptyRunSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        EmptyRunValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnMoveValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        MoveSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnMoveSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        MoveValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnTurnValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        TurnSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnTurnSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        TurnValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnMiningValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        MiningSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnMiningSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        MiningValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnDrillingValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        DrillingSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnDrillingSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        DrillingValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnDrillBitReplaceValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        DrillBitReplaceSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnDrillBitReplaceSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        DrillBitReplaceValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnSupportPlaceValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        SupportPlaceSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnSupportPlaceSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        SupportPlaceValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    public ObservableCollection<ConsoleEntry> OutputLogs { get; set; } = new();
     public ObservableCollection<StackPanel> CodeLines { get; set; } = new();
 
     // The program text that is currently shown in the text view / loaded into the compiler.
@@ -126,6 +244,9 @@ public partial class EditorPageViewModel : ViewModelBase
     // the menu shows right now. They are kept apart so a reset or a save cannot mix them up.
     private PowerConfig? _defaultPowerValues;
     private PowerConfig _savedPowerValues = new();
+
+    private const int PowerSliderMaximum = 20;
+    private bool _syncingPowerSlider;
 
     public static EditorPageViewModel? editorPageViewModelInstance;
     public EditorPageViewModel() {
@@ -296,12 +417,12 @@ public partial class EditorPageViewModel : ViewModelBase
 
     private void ReportRunEnd(Compiler compiler) {
         if (compiler.ManualMode) {
-            PushLogMessage("Program interrupted by manual control");
+            PushLogMessage("Program interrupted by manual control", ConsoleLogType.Run);
             return;
         }
 
-        if (compiler.LastError != null) PushLogMessage("Error: " + compiler.LastError);
-        PushLogMessage("Program finished");
+        if (compiler.LastError != null) PushLogMessage("Error: " + compiler.LastError, ConsoleLogType.Error);
+        PushLogMessage("Program finished", ConsoleLogType.Run);
     }
 
     [RelayCommand]
@@ -315,8 +436,8 @@ public partial class EditorPageViewModel : ViewModelBase
         try {
             LoadProgram(compiler);
 
-            PushLogMessage("Automatic run started");
-            if (SlowRunEnabled) PushLogMessage("Set running speed to " + StepSpeed + "ms");
+            PushLogMessage("Automatic run started", ConsoleLogType.Run);
+            if (SlowRunEnabled) PushLogMessage("Set running speed to " + StepSpeed + "ms", ConsoleLogType.Run);
 
             int steps = 0;
             while (!compiler.Finished) {
@@ -347,7 +468,7 @@ public partial class EditorPageViewModel : ViewModelBase
             LoadProgram(compiler);
             _stepping = true;
 
-            PushLogMessage("Step-by-step run started");
+            PushLogMessage("Step-by-step run started", ConsoleLogType.Run);
             compiler.Step();   // moves to the first line without executing anything
         }
 
@@ -431,20 +552,20 @@ public partial class EditorPageViewModel : ViewModelBase
         // The saved values are the current ones now, so there is nothing left to save.
         SaveConfigCommand.NotifyCanExecuteChanged();
 
-        PushLogMessage("Idle: " + EmptyRunValue);
-        PushLogMessage("Movement: " + MoveValue);
-        PushLogMessage("Rotattion: " + TurnValue);
-        PushLogMessage("Mining: " + MiningValue);
-        PushLogMessage("Drilling: " + DrillingValue);
-        PushLogMessage("Drillhead: " + DrillBitReplaceValue);
-        PushLogMessage("Support: " + SupportPlaceValue);
+        PushLogMessage("Idle: " + EmptyRunValue, ConsoleLogType.Config);
+        PushLogMessage("Movement: " + MoveValue, ConsoleLogType.Config);
+        PushLogMessage("Rotattion: " + TurnValue, ConsoleLogType.Config);
+        PushLogMessage("Mining: " + MiningValue, ConsoleLogType.Config);
+        PushLogMessage("Drilling: " + DrillingValue, ConsoleLogType.Config);
+        PushLogMessage("Drillhead: " + DrillBitReplaceValue, ConsoleLogType.Config);
+        PushLogMessage("Support: " + SupportPlaceValue, ConsoleLogType.Config);
     }
 
     // Saving is only worth it while the menu differs from what was saved last, not from the defaults.
     private bool CanSaveConfig() => !CurrentPowerValues().Equals(_savedPowerValues);
 
-    public void PushLogMessage(string message) {
-        OutputLogs.Add(message);
+    public void PushLogMessage(string message, ConsoleLogType type = ConsoleLogType.Info) {
+        OutputLogs.Add(new ConsoleEntry(message, type));
     }
 
     [RelayCommand]

@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
+using DuszaTake3.ViewModels;
+using Minescript;
 
 namespace DuszaTake3.Blocks
 {
@@ -28,7 +28,9 @@ namespace DuszaTake3.Blocks
                 while (stack.Count > 0 && stack[^1].Indent >= indent) stack.RemoveAt(stack.Count - 1);
 
                 BlockSlot target = stack.Count == 0 ? root : stack[^1].Slot;
-                string[] tokens = trimmed.Split(' ');
+                string[] tokens = trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+                if (tokens.Length == 0) continue;
 
                 if (tokens[0] == "else") {
                     if (target.Items.Count > 0 && target.Items[^1] is IfBlock ifBlock) {
@@ -49,16 +51,30 @@ namespace DuszaTake3.Blocks
 
         private static BlockNode CreateNode(string[] t) {
             switch (t[0]) {
-                case "step": return new StepBlock(t[2]);
-                case "turn": return new TurnBlock(t[2]);
+                case "step": return new StepBlock(ParseExpr(t, 2));
+                case "turn": return new TurnBlock(ParseExpr(t, 2));
                 case "mine": return new MineBlock();
-                case "print": return new PrintBlock(t[1]);
-                case "set": return new SetBlock(t[1], ValueExpr.FromTokens(t, 3));
-                case "if": return new IfBlock(t[1]);
+                case "print": return new PrintBlock(ParseExpr(t, 1));
+                case "set": return new SetBlock(t.Length > 1 ? t[1] : "", ParseExpr(t, 3));
+                case "if": return new IfBlock(ParseExpr(t, 1));
                 case "change": return new ChangeBatteryBlock();
-                case "drill": return new DrillBlock();
+                case "drill": return new DrillBlock(t.Length > 2 ? t[2] : "1");
                 case "place": return new PlaceBlock();
-                default: return new WhileBlock(t[1]);
+                case "add": return new ListAddBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "");
+                case "remove": return new ListRemoveBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "");
+                case "removeAt": return new ListRemoveAtBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "");
+                case "insert": return new ListInsertBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "", t.Length > 5 ? t[5] : "");
+                case "replace": return new ListReplaceBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "", t.Length > 5 ? t[5] : "");
+                default: return new WhileBlock(ParseExpr(t, 1));
+            }
+        }
+
+        private static ValueExpr ParseExpr(string[] t, int start) {
+            try {
+                return ValueExpr.FromTokens(t, start);
+            } catch (MineScriptError e) {
+                EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(e.ErrorCode.ToString(), ConsoleLogType.Error);
+                return ValueExpr.Raw(start < t.Length ? string.Join(" ", t, start, t.Length - start) : "");
             }
         }
 

@@ -85,9 +85,9 @@ public class Robot
         DrainBattery(EnergyValues.PLACE);
     } 
 
-    public void Drill(WALL_TYPES type, int drillNum)
+    public void Drill(WALL_TYPES type, DRILL_TYPES drillType)
     {
-        Drill drill = drillNum == 0 ? _wallDrill : _goldDrill; 
+        Drill drill = drillType == DRILL_TYPES.GOLD_DRILL ? _goldDrill : _wallDrill;
         if (drill.IsDrained)
         {
             throw new E_DRILL_BROKE();

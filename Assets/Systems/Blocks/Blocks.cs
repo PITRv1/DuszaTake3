@@ -1,43 +1,69 @@
-﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Minescript;
 
 namespace DuszaTake3.Blocks
 {
     public class StepBlock : BlockNode
     {
-        public Operand Arg { get; } = new();
+        public ValueExpr Arg { get; }
         public override BlockKind Kind => BlockKind.Step;
-        public override string Header => "step forward " + Arg.ToToken();
-        public StepBlock(string arg = "1") { Arg.Text = arg; }
-        public override BlockNode Clone() => new StepBlock(Arg.Text);
+        public override string Header => "step forward " + Arg.ToText();
+
+        public StepBlock(ValueExpr? arg = null) {
+            Arg = arg ?? new ValueExpr();
+        }
+
+        public override BlockNode Clone() => new StepBlock(Arg.Clone());
     }
 
     public class TurnBlock : BlockNode
     {
-        public Operand Arg { get; } = new();
+        public ValueExpr Arg { get; }
         public override BlockKind Kind => BlockKind.Turn;
-        public override string Header => "turn by " + Arg.ToToken();
-        public TurnBlock(string arg = "1") { Arg.Text = arg; }
-        public override BlockNode Clone() => new TurnBlock(Arg.Text);
+        public override string Header => "turn by " + Arg.ToText();
+
+        public TurnBlock(ValueExpr? arg = null) {
+            Arg = arg ?? new ValueExpr();
+        }
+
+        public override BlockNode Clone() => new TurnBlock(Arg.Clone());
     }
 
     public class PrintBlock : BlockNode
     {
-        public Operand Arg { get; } = new();
+        public ValueExpr Arg { get; }
         public override BlockKind Kind => BlockKind.Print;
-        public override string Header => "print " + Arg.ToToken();
-        public PrintBlock(string arg = "") { Arg.Text = arg; }
-        public override BlockNode Clone() => new PrintBlock(Arg.Text);
+        public override string Header => "print " + Arg.ToText();
+
+        public PrintBlock(ValueExpr? arg = null) {
+            Arg = arg ?? new ValueExpr();
+        }
+
+        public override BlockNode Clone() => new PrintBlock(Arg.Clone());
     }
 
     public class DrillBlock : BlockNode
     {
-        public Operand Arg { get; } = new();
+        public Operand Arg { get; } = new() { DrillOnly = true };
         public override BlockKind Kind => BlockKind.Drill;
         public override string Header => "drill forward " + Arg.ToToken();
-        public DrillBlock(string arg = "0") { Arg.Text = arg; }
+
+        public int DrillIndex {
+            get {
+                if (Arg.Text == ((int)DRILL_TYPES.WALL_DRILL).ToString()) return 0;
+                if (Arg.Text == ((int)DRILL_TYPES.GOLD_DRILL).ToString()) return 1;
+                return -1;
+            }
+            set {
+                if (value == 0) Arg.Text = ((int)DRILL_TYPES.WALL_DRILL).ToString();
+                else if (value == 1) Arg.Text = ((int)DRILL_TYPES.GOLD_DRILL).ToString();
+            }
+        }
+
+        public DrillBlock(string arg = "1") {
+            Arg.Text = arg;
+        }
 
         public override BlockNode Clone() => new DrillBlock(Arg.Text);
     }
@@ -78,12 +104,91 @@ namespace DuszaTake3.Blocks
         public override BlockNode Clone() => new SetBlock(Target.Text, Value.Clone());
     }
 
+    public class ListAddBlock : BlockNode
+    {
+        public Operand Item { get; } = new();
+        public Operand List { get; } = new() { IdentOnly = true };
+        public override BlockKind Kind => BlockKind.ListAdd;
+        public override string Header => "add " + Item.ToToken() + " to " + List.ToToken();
+
+        public ListAddBlock(string item = "", string list = "") {
+            Item.Text = item;
+            List.Text = list;
+        }
+
+        public override BlockNode Clone() => new ListAddBlock(Item.Text, List.Text);
+    }
+
+    public class ListRemoveBlock : BlockNode
+    {
+        public Operand Item { get; } = new();
+        public Operand List { get; } = new() { IdentOnly = true };
+        public override BlockKind Kind => BlockKind.ListRemove;
+        public override string Header => "remove " + Item.ToToken() + " from " + List.ToToken();
+
+        public ListRemoveBlock(string item = "", string list = "") {
+            Item.Text = item;
+            List.Text = list;
+        }
+
+        public override BlockNode Clone() => new ListRemoveBlock(Item.Text, List.Text);
+    }
+
+    public class ListRemoveAtBlock : BlockNode
+    {
+        public Operand Index { get; } = new();
+        public Operand List { get; } = new() { IdentOnly = true };
+        public override BlockKind Kind => BlockKind.ListRemoveAt;
+        public override string Header => "removeAt " + Index.ToToken() + " from " + List.ToToken();
+
+        public ListRemoveAtBlock(string index = "", string list = "") {
+            Index.Text = index;
+            List.Text = list;
+        }
+
+        public override BlockNode Clone() => new ListRemoveAtBlock(Index.Text, List.Text);
+    }
+
+    public class ListInsertBlock : BlockNode
+    {
+        public Operand Item { get; } = new();
+        public Operand Index { get; } = new();
+        public Operand List { get; } = new() { IdentOnly = true };
+        public override BlockKind Kind => BlockKind.ListInsert;
+        public override string Header => "insert " + Item.ToToken() + " at " + Index.ToToken() + " in " + List.ToToken();
+
+        public ListInsertBlock(string item = "", string index = "", string list = "") {
+            Item.Text = item;
+            Index.Text = index;
+            List.Text = list;
+        }
+
+        public override BlockNode Clone() => new ListInsertBlock(Item.Text, Index.Text, List.Text);
+    }
+
+    public class ListReplaceBlock : BlockNode
+    {
+        public Operand Index { get; } = new();
+        public Operand List { get; } = new() { IdentOnly = true };
+        public Operand Item { get; } = new();
+        public override BlockKind Kind => BlockKind.ListReplace;
+        public override string Header => "replace " + Index.ToToken() + " in " + List.ToToken() + " with " + Item.ToToken();
+
+        public ListReplaceBlock(string index = "", string list = "", string item = "") {
+            Index.Text = index;
+            List.Text = list;
+            Item.Text = item;
+        }
+
+        public override BlockNode Clone() => new ListReplaceBlock(Index.Text, List.Text, Item.Text);
+    }
+
     public partial class IfBlock : BlockNode
     {
         private readonly BlockSlot[] _thenOnly;
         private readonly BlockSlot[] _both;
 
-        public Operand Condition { get; } = new();
+        public ValueExpr Condition { get; }
         public BlockSlot Then { get; }
         public BlockSlot Else { get; }
 
@@ -91,11 +196,11 @@ namespace DuszaTake3.Blocks
         public partial bool HasElse { get; set; }
 
         public override BlockKind Kind => BlockKind.If;
-        public override string Header => "if " + Condition.ToToken();
+        public override string Header => "if " + Condition.ToText();
         public override IReadOnlyList<BlockSlot> Slots => HasElse ? _both : _thenOnly;
 
-        public IfBlock(string condition = "", bool hasElse = false) {
-            Condition.Text = condition;
+        public IfBlock(ValueExpr? condition = null, bool hasElse = false) {
+            Condition = condition ?? new ValueExpr();
             HasElse = hasElse;
             Then = new BlockSlot("Then", this);
             Else = new BlockSlot("Else", this);
@@ -104,7 +209,7 @@ namespace DuszaTake3.Blocks
         }
 
         public override BlockNode Clone() {
-            var copy = new IfBlock(Condition.Text, HasElse);
+            var copy = new IfBlock(Condition.Clone(), HasElse);
             CloneInto(Then, copy.Then);
             CloneInto(Else, copy.Else);
             return copy;
@@ -115,23 +220,39 @@ namespace DuszaTake3.Blocks
     {
         private readonly BlockSlot[] _slots;
 
-        public Operand Condition { get; } = new();
+        public ValueExpr Condition { get; }
         public BlockSlot Body { get; }
 
         public override BlockKind Kind => BlockKind.While;
-        public override string Header => "while " + Condition.ToToken();
+        public override string Header => "while " + Condition.ToText();
         public override IReadOnlyList<BlockSlot> Slots => _slots;
 
-        public WhileBlock(string condition = "") {
-            Condition.Text = condition;
+        public WhileBlock(ValueExpr? condition = null) {
+            Condition = condition ?? new ValueExpr();
             Body = new BlockSlot("Body", this);
             _slots = new[] { Body };
         }
 
         public override BlockNode Clone() {
-            var copy = new WhileBlock(Condition.Text);
+            var copy = new WhileBlock(Condition.Clone());
             CloneInto(Body, copy.Body);
             return copy;
         }
+    }
+
+    public class ExprBlock : BlockNode
+    {
+        private readonly string _header;
+
+        public ValueExpr Value { get; }
+        public override BlockKind Kind => BlockKind.Expression;
+        public override string Header => _header;
+
+        public ExprBlock(string header, ValueExpr value) {
+            _header = header;
+            Value = value;
+        }
+
+        public override BlockNode Clone() => new ExprBlock(_header, Value.Clone());
     }
 }

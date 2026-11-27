@@ -1,21 +1,121 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="using:System">
   <Styles.Resources>
     <SolidColorBrush x:Key="BlockCommandBrush" Color="#DCE9FB"/>
     <SolidColorBrush x:Key="BlockIfBrush" Color="#E3DBFA"/>
     <SolidColorBrush x:Key="BlockWhileBrush" Color="#D6F2E0"/>
+    <Thickness x:Key="BlockPadding">6</Thickness>
+    <sys:Double x:Key="BlockExpressionMaxWidth">480</sys:Double>
+    <sys:Double x:Key="BlockExpressionHeight">40</sys:Double>
+    <sys:Double x:Key="BlockOperandHeight">26</sys:Double>
+
+    <SolidColorBrush x:Key="PaletteScrollThumb" Color="#593CCBD0"/>
+    <SolidColorBrush x:Key="PaletteGroupHover" Color="#FF0F6F7A"/>
+    <SolidColorBrush x:Key="PaletteGroupPressed" Color="#FF0B4E57"/>
+
+    <ControlTheme x:Key="PaletteScrollBar" TargetType="ScrollBar">
+      <Setter Property="Width" Value="14"/>
+      <Setter Property="MinWidth" Value="14"/>
+      <Setter Property="Margin" Value="0,4,2,4"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Track Name="PART_Track"
+                   Orientation="{TemplateBinding Orientation}"
+                   IsDirectionReversed="True"
+                   Minimum="{TemplateBinding Minimum}"
+                   Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}"
+                   ViewportSize="{TemplateBinding ViewportSize}"
+                   Margin="3,6">
+              <Track.DecreaseButton>
+                <RepeatButton Name="PART_LineUpButton" Focusable="False" IsVisible="False"/>
+              </Track.DecreaseButton>
+              <Track.IncreaseButton>
+                <RepeatButton Name="PART_LineDownButton" Focusable="False" IsVisible="False"/>
+              </Track.IncreaseButton>
+              <Thumb Name="thumb" MinHeight="28"
+                     Background="{DynamicResource PaletteScrollThumb}">
+                <Thumb.Template>
+                  <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" CornerRadius="3"/>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Thumb">
+        <Setter Property="Background" Value="{DynamicResource GlassAqua}"/>
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="0.5"/>
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="PaletteGroupButton" TargetType="ToggleButton">
+      <Setter Property="CornerRadius" Value="5"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="#8CFFFFFF"/>
+      <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border Name="Frame"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter Name="PART_ContentPresenter"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Frame">
+        <Setter Property="Background" Value="{DynamicResource PaletteGroupHover}"/>
+        <Setter Property="BorderBrush" Value="#E6FFFFFF"/>
+      </Style>
+      <Style Selector="^:pressed /template/ Border#Frame">
+        <Setter Property="Background" Value="{DynamicResource PaletteGroupPressed}"/>
+        <Setter Property="BorderBrush" Value="#E6FFFFFF"/>
+      </Style>
+      <Style Selector="^:checked /template/ Border#Frame">
+        <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"/>
+      </Style>
+      <Style Selector="^:checked:pointerover /template/ Border#Frame">
+        <Setter Property="Background" Value="{DynamicResource PaletteGroupHover}"/>
+        <Setter Property="BorderBrush" Value="#E6FFFFFF"/>
+      </Style>
+      <Style Selector="^:checked:pressed /template/ Border#Frame">
+        <Setter Property="Background" Value="{DynamicResource PaletteGroupPressed}"/>
+        <Setter Property="BorderBrush" Value="#E6FFFFFF"/>
+      </Style>
+      <Style Selector="^:focus-visible /template/ Border#Frame">
+        <Setter Property="BoxShadow" Value="0 0 0 2 #FF7FE8E8"/>
+      </Style>
+      <Style Selector="^:disabled /template/ Border#Frame">
+        <Setter Property="Opacity" Value="0.5"/>
+      </Style>
+    </ControlTheme>
   </Styles.Resources>
 
   <Style Selector="Border.trash">
-    <Setter Property="Margin" Value="4,12,4,4"/>
-    <Setter Property="MinHeight" Value="56"/>
-    <Setter Property="CornerRadius" Value="6"/>
+    <Setter Property="Margin" Value="3"/>
+    <Setter Property="CornerRadius" Value="5"/>
     <Setter Property="BorderThickness" Value="2"/>
-    <Setter Property="BorderBrush" Value="#99000000"/>
-    <Setter Property="Background" Value="#22FF0000"/>
+    <Setter Property="BorderBrush" Value="#B3FF3B30"/>
+    <Setter Property="Background" Value="{DynamicResource BlockDeleteGradient}"/>
   </Style>
   <Style Selector="Border.trash.hot">
-    <Setter Property="Background" Value="#88FF0000"/>
+    <Setter Property="BorderBrush" Value="#FFFFEDED"/>
+    <Setter Property="BorderThickness" Value="3"/>
   </Style>
 
   <Style Selector="StackPanel.header">
@@ -26,10 +126,31 @@
     <Setter Property="VerticalAlignment" Value="Center"/>
     <Setter Property="FontWeight" Value="SemiBold"/>
   </Style>
+  <Style Selector="StackPanel.header TextBlock.keyword">
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="StackPanel.header TextBox">
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <!-- The keyword row stays on the first line when the block's expression wraps onto more lines.
+       The child combinators keep the rule on this block and off the blocks nested inside it. -->
+  <Style Selector="Border.block.multiline > StackPanel.header > TextBlock.keyword">
+    <Setter Property="VerticalAlignment" Value="Top"/>
+  </Style>
+  <Style Selector="Border.block.multiline > StackPanel.header > TextBox">
+    <Setter Property="VerticalAlignment" Value="Top"/>
+  </Style>
+  <Style Selector="Border.block.multiline > StackPanel > StackPanel.header > TextBlock.keyword">
+    <Setter Property="VerticalAlignment" Value="Top"/>
+  </Style>
+  <Style Selector="Border.block.multiline > StackPanel > StackPanel.header > TextBox">
+    <Setter Property="VerticalAlignment" Value="Top"/>
+  </Style>
   <Style Selector="Border.block">
     <Setter Property="CornerRadius" Value="6"/>
-    <Setter Property="Padding" Value="6"/>
+    <Setter Property="Padding" Value="{StaticResource BlockPadding}"/>
     <Setter Property="Margin" Value="0,2"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="BorderBrush" Value="#55000000"/>
   </Style>
@@ -46,6 +167,21 @@
   </Style>
    <Style Selector="Border.block.set">
     <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"/>
+  </Style>
+  <!-- List blocks: the reddish orange glass accent shared by every list statement -->
+  <Style Selector="Border.block.list">
+    <Setter Property="Background" Value="{DynamicResource GlassListOrange}"/>
+    <Setter Property="BorderBrush" Value="#B0992A0C"/>
+  </Style>
+  <Style Selector="Border.block.list TextBlock.keyword">
+    <Setter Property="Foreground" Value="White"/>
+  </Style>
+  <Style Selector="Border.block.exprBlock">
+    <Setter Property="Background" Value="{DynamicResource GlassExpressionGreen}"/>
+    <Setter Property="BorderBrush" Value="#B31B7A42"/>
+  </Style>
+  <Style Selector="Border.block.exprBlock TextBlock.keyword">
+    <Setter Property="Foreground" Value="White"/>
   </Style>
 
 
@@ -80,6 +216,7 @@
   </Style>
   <Style Selector="Border.slot">
     <Setter Property="MinHeight" Value="24"/>
+    <Setter Property="MinWidth" Value="200"/>
     <Setter Property="Margin" Value="14,2,0,2"/>
     <Setter Property="Background" Value="Transparent"/>
   </Style>
@@ -91,14 +228,120 @@
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Background" Value="Transparent"/>
   </Style>
+  <!-- Blocks tab: one collapsible Aero header per block group -->
+  <Style Selector="ScrollViewer.palette /template/ ScrollBar">
+    <Setter Property="Theme" Value="{StaticResource PaletteScrollBar}"/>
+  </Style>
+  <Style Selector="ToggleButton.paletteGroup">
+    <Setter Property="Theme" Value="{StaticResource PaletteGroupButton}"/>
+    <Setter Property="Margin" Value="4,8,4,2"/>
+    <Setter Property="Padding" Value="8,4"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="TextBlock.paletteGroupTitle">
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="ToggleButton.paletteGroup Path">
+    <Setter Property="Stroke" Value="White"/>
+    <Setter Property="StrokeThickness" Value="2"/>
+    <Setter Property="StrokeLineCap" Value="Round"/>
+    <Setter Property="StrokeJoin" Value="Round"/>
+    <Setter Property="RenderTransformOrigin" Value="50%,50%"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="RenderTransform" Value="rotate(180deg)"/>
+  </Style>
+  <Style Selector="ToggleButton.paletteGroup:checked Path">
+    <Setter Property="RenderTransform" Value="rotate(0deg)"/>
+  </Style>
   <Style Selector="TextBox.operand">
     <Setter Property="MinWidth" Value="48"/>
-    <Setter Property="MinHeight" Value="24"/>
+    <Setter Property="Height" Value="{StaticResource BlockOperandHeight}"/>
     <Setter Property="Padding" Value="4,2"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
   </Style>
   <Style Selector="TextBox.operand.invalid">
     <Setter Property="BorderBrush" Value="Red"/>
   </Style>
+  <Style Selector="TextBox.operand.ident">
+    <Setter Property="Height" Value="{StaticResource BlockExpressionHeight}"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Border.expr.dropTarget">
+    <Setter Property="BoxShadow" Value="0 0 0 2 #FF00A0C8"/>
+  </Style>
+  <Style Selector="Border.expr">
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="Padding" Value="3"/>
+    <Setter Property="Margin" Value="0,1"/>
+    <Setter Property="MinHeight" Value="{StaticResource BlockExpressionHeight}"/>
+    <Setter Property="MaxWidth" Value="{StaticResource BlockExpressionMaxWidth}"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="#33000000"/>
+  </Style>
+  <!-- A list operation inside an expression: the same teal accent, on the frame -->
+  <Style Selector="Border.expr.list">
+    <Setter Property="BorderBrush" Value="{DynamicResource ListAccentBrush}"/>
+    <Setter Property="BorderThickness" Value="2"/>
+  </Style>
+  <Style Selector="Border.expr TextBlock.keyword">
+    <Setter Property="Foreground" Value="#FF1E2A3A"/>
+  </Style>
+  <Style Selector="TextBlock.exprLabel">
+    <Setter Property="Margin" Value="{StaticResource BlockPadding}"/>
+  </Style>
+  <!-- The combo boxes inside the blocks use the same Vista look as the ones under the map -->
+  <Style Selector="ComboBox.exprOp">
+    <Setter Property="Theme" Value="{StaticResource VistaComboBox}"/>
+    <Setter Property="MinWidth" Value="64"/>
+    <Setter Property="Height" Value="{StaticResource BlockOperandHeight}"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <!-- Collapse arrow: a small glass button on the right of a block or an expression -->
+  <Style Selector="ToggleButton.foldToggle">
+    <Setter Property="Width" Value="20"/>
+    <Setter Property="Height" Value="20"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Margin" Value="4,4,0,0"/>
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="BorderBrush" Value="#E6FFFFFF"/>
+    <Setter Property="Background" Value="{DynamicResource GlassEffectBlueGradient}"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="ToggleButton.foldToggle:pointerover">
+    <Setter Property="Background" Value="{DynamicResource GlassAqua}"/>
+  </Style>
+  <!-- Expanded: the arrow points up (fold it away), collapsed: it points down (open it again) -->
+  <Style Selector="ToggleButton.foldToggle Path">
+    <Setter Property="Stroke" Value="White"/>
+    <Setter Property="StrokeThickness" Value="2"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="StrokeLineCap" Value="Round"/>
+    <Setter Property="StrokeJoin" Value="Round"/>
+    <Setter Property="RenderTransformOrigin" Value="50%,50%"/>
+    <Setter Property="RenderTransform" Value="rotate(180deg)"/>
+  </Style>
+  <Style Selector="ToggleButton.foldToggle:checked Path">
+    <Setter Property="RenderTransform" Value="rotate(0deg)"/>
+  </Style>
+
+  <!-- Stands in for the folded part of a block -->
+  <Style Selector="TextBlock.foldEllipsis">
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Margin" Value="4,0,2,0"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+
   <Style Selector="TextBlock.dragGhost">
     <Setter Property="Background" Value="#CC00A0C8"/>
     <Setter Property="Foreground" Value="White"/>

@@ -7,6 +7,8 @@ namespace DuszaTake3.Views;
 
 public partial class MainWindow : Window
 {
+    private bool _closeConfirmed;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -32,6 +34,22 @@ public partial class MainWindow : Window
 
     private void Close_Click(object? sender, RoutedEventArgs e) =>
         Close();
+
+    protected override void OnClosing(WindowClosingEventArgs e) {
+        base.OnClosing(e);
+
+        if (_closeConfirmed) return;
+
+        e.Cancel = true;
+        ConfirmClose();
+    }
+
+    private async void ConfirmClose() {
+        if (!await ConfirmPopup.Confirm(this, "Do you really want to close the application?")) return;
+
+        _closeConfirmed = true;
+        Close();
+    }
 
     // A popup window dims the main window while it is open.
     public void SetPopupDim(bool dimmed) =>

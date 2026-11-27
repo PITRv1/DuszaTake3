@@ -11,22 +11,32 @@ public partial class BlockEditorViewModel : ObservableObject
     private BlockNode? _running;
 
     public BlockSlot Program { get; private set; }
-    public ObservableCollection<BlockNode> Palette { get; } = new();
+    public ObservableCollection<PaletteGroup> PaletteGroups { get; } = new();
 
     public BlockEditorViewModel(string[] code) {
         Program = BlockCodec.Parse(code);
 
-        Palette.Add(new SetBlock());
-        Palette.Add(new IfBlock());
-        Palette.Add(new IfBlock("", true));
-        Palette.Add(new WhileBlock());
-        Palette.Add(new StepBlock());
-        Palette.Add(new TurnBlock());
-        Palette.Add(new MineBlock());
-        Palette.Add(new PrintBlock());
-        Palette.Add(new DrillBlock());
-        Palette.Add(new PlaceBlock());
-        Palette.Add(new ChangeBatteryBlock());
+        AddGroup("Control flow", new IfBlock(), new IfBlock(null, true), new WhileBlock());
+        AddGroup("Variables", new SetBlock());
+        AddGroup("Movement and actions", new StepBlock(), new TurnBlock(), new MineBlock(),
+            new DrillBlock(), new PlaceBlock(), new ChangeBatteryBlock());
+        AddGroup("Output", new PrintBlock());
+        AddGroup("Lists", new ListAddBlock(), new ListRemoveBlock(), new ListRemoveAtBlock(),
+            new ListInsertBlock(), new ListReplaceBlock());
+        AddGroup("Expressions",
+            new ExprBlock("value", ValueExpr.Raw("5")),
+            new ExprBlock("not", new ValueExpr { Kind = ValueKind.Unary, Operator = "not" }),
+            new ExprBlock("a + b", new ValueExpr { Kind = ValueKind.Binary }),
+            new ExprBlock("item of", new ValueExpr { Kind = ValueKind.ListItem }),
+            new ExprBlock("length of", new ValueExpr { Kind = ValueKind.ListLength }),
+            new ExprBlock("contains", new ValueExpr { Kind = ValueKind.ListContains }));
+    }
+
+    private void AddGroup(string title, params BlockNode[] blocks) {
+        var group = new PaletteGroup(title);
+
+        foreach (BlockNode block in blocks) group.Items.Add(block);
+        PaletteGroups.Add(group);
     }
 
     public string[] GetCode() {
@@ -42,13 +52,29 @@ public partial class BlockEditorViewModel : ObservableObject
         if (logLine < 1 || logLine > _lines.Count) return;
 
         _running = _lines[logLine - 1].Node;
+        ExpandAncestors(_running);
         _running.IsRunning = true;
     }
 
     // Marks the block of the given (1-based) program line as the one that raised a runtime error.
     public void MarkError(int logLine) {
         if (logLine < 1 || logLine > _lines.Count) return;
-        _lines[logLine - 1].Node.HasError = true;
+
+        BlockNode node = _lines[logLine - 1].Node;
+        ExpandAncestors(node);
+        node.HasError = true;
+    }
+
+    // A collapsed block would hide the trace or the error, so the block and everything around it expand.
+    private static void ExpandAncestors(BlockNode node) {
+        node.IsCollapsed = false;
+
+        BlockNode? owner = node.ParentSlot?.Owner;
+
+        while (owner != null) {
+            owner.IsCollapsed = false;
+            owner = owner.ParentSlot?.Owner;
+        }
     }
 
     // Removes the running / error highlighting from every block (called before a new run).
@@ -63,5 +89,18 @@ public partial class BlockEditorViewModel : ObservableObject
             node.HasError = false;
             foreach (BlockSlot child in node.Slots) ClearSlot(child);
         }
+    }
+}
+
+public partial class PaletteGroup : ObservableObject
+{
+    public string Title { get; }
+    public ObservableCollection<BlockNode> Items { get; } = new();
+
+    [ObservableProperty]
+    public partial bool IsExpanded { get; set; } = true;
+
+    public PaletteGroup(string title) {
+        Title = title;
     }
 }

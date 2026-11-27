@@ -27,6 +27,6 @@ public abstract class Drill
 
 public enum DRILL_TYPES
 {
-    GOLD_DRILL,
-    WALL_DRILL
+    WALL_DRILL = 1,
+    GOLD_DRILL = 2
 }

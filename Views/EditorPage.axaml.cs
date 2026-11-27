@@ -24,6 +24,7 @@ public partial class EditorPage : UserControl
     private const int MapMax = 15;
     private const int GridSize = MapMax + 2;
     private const double CellSize = 21;
+    private const double ToolbarLabelsMinWidth = 1900;
 
     // Placeholder icon for every map tile; it is what a tile type without an icon of its own uses.
     private static readonly Bitmap FallbackIcon =
@@ -121,7 +122,7 @@ public partial class EditorPage : UserControl
 
     private void UpdateToolbarLabels() {
         double width = Global.Window?.ClientSize.Width ?? 0;
-        _viewModel.ToolbarLabelsVisible = width <= 0 || width >= 1800;
+        _viewModel.ToolbarLabelsVisible = width <= 0 || width >= ToolbarLabelsMinWidth;
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e) {
@@ -184,10 +185,7 @@ public partial class EditorPage : UserControl
 
     private void LoadVariables(Dictionary<string, M_Object> variables) {
         variablesTable.ItemsSource = variables
-            .Select(p => new VariableEntry(
-                p.Key,
-                p.Value.GetObjectType() == M_TYPES.M_BOOLEAN_LIT ? "boolean" : "integer",
-                p.Value.ToString()))
+            .Select(p => new VariableEntry(p.Key, TypeName(p.Value), FormatValue(p.Value)))
             .ToList();
 
         // The value panel only appears once a run has produced values; after that its eye button
@@ -196,6 +194,27 @@ public partial class EditorPage : UserControl
             _viewModel.ValueLogAvailable = true;
             _viewModel.ValueLogVisibility = true;
         }
+    }
+
+    private static string TypeName(M_Object value) => value.GetObjectType() switch
+    {
+        M_TYPES.M_BOOLEAN_LIT => "boolean",
+        M_TYPES.M_LIST => "list",
+        _ => "integer"
+    };
+
+    private static string FormatValue(M_Object value) =>
+        FormatValue(value, new HashSet<object>(ReferenceEqualityComparer.Instance));
+
+    private static string FormatValue(M_Object value, HashSet<object> seen) {
+        if (value.GetObjectType() != M_TYPES.M_LIST) return value.ToString();
+
+        var list = (List<M_Object>)value.GetValue();
+        if (!seen.Add(list)) return "[...]";
+
+        string text = "[" + string.Join(", ", list.Select(item => FormatValue(item, seen))) + "]";
+        seen.Remove(list);
+        return text;
     }
 
     // The starting cell was revealed before this page existed (the run already began), so it is drawn
@@ -407,7 +426,8 @@ public partial class EditorPage : UserControl
     }
 
     private void Drill_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
-        Global.compilerInstance?.ManualDrill(drillType.SelectedIndex == 1 ? 1 : 0);
+        DRILL_TYPES drill = drillType.SelectedIndex == 1 ? DRILL_TYPES.GOLD_DRILL : DRILL_TYPES.WALL_DRILL;
+        Global.compilerInstance?.ManualDrill(drill);
     }
 
     private void Place_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
@@ -457,7 +477,9 @@ public partial class EditorPage : UserControl
     }
 
     // Drops the loaded file and goes back to the file select page.
-    private void LoadNewInput_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+    private async void LoadNewInput_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+        if (!await ConfirmPopup.Confirm(Global.Window, "Do you really want to go back and open a new file? The current file will be unloaded.")) return;
+
         Global.ResetLoad();
         MainViewModel.ChangeToHome();
     }
@@ -475,7 +497,7 @@ public partial class EditorPage : UserControl
             string sourcePath = Path.GetFullPath(Global.globalOutputPath);
 
             if (!File.Exists(sourcePath)) {
-                vm?.PushLogMessage("Output file not found: " + sourcePath);
+                vm?.PushLogMessage("Output file not found: " + sourcePath, ConsoleLogType.Error);
                 return;
             }
 
@@ -488,7 +510,7 @@ public partial class EditorPage : UserControl
 
             string? exportDir = folders[0].TryGetLocalPath();
             if (exportDir is null) {
-                vm?.PushLogMessage("The selected folder is not a local path.");
+                vm?.PushLogMessage("The selected folder is not a local path.", ConsoleLogType.Error);
                 return;
             }
 
@@ -498,7 +520,7 @@ public partial class EditorPage : UserControl
 
             OpenFolder(exportDir);
         } catch (Exception ex) {
-            vm?.PushLogMessage("Could not export the output file: " + ex.Message);
+            vm?.PushLogMessage("Could not export the output file: " + ex.Message, ConsoleLogType.Error);
         }
     }
 

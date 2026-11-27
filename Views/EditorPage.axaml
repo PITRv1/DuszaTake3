@@ -30,30 +30,46 @@
               </Grid>
             </HeaderedContentControl.Header>
 
-            <Grid  ColumnDefinitions="*, Auto">
+            <Grid  ColumnDefinitions="*, Auto" Background="{DynamicResource BlockPanelGradient}">
               <Grid RowDefinitions="Auto, *" HorizontalAlignment="Stretch">
-                <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
-                HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
+                <ScrollViewer Grid.Row="1" Classes="palette" IsVisible="{Binding BlockMenuVisibility}"
+                HorizontalAlignment="Stretch"  VerticalAlignment="Stretch" HorizontalScrollBarVisibility="Disabled"
                 >
                   <StackPanel>
-                    <ItemsControl ItemsSource="{Binding Editor.Palette}">
+                    <ItemsControl ItemsSource="{Binding Editor.PaletteGroups}">
                       <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                          <Border Classes="paletteItem" TextElement.Foreground="White">
-                            <ContentControl Content="{Binding}" IsHitTestVisible="False"/>
-                          </Border>
+                          <StackPanel>
+                            <ToggleButton Classes="paletteGroup" IsChecked="{Binding IsExpanded, Mode=TwoWay}">
+                              <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Classes="paletteGroupTitle" Text="{Binding Title}"/>
+                                <Path Grid.Column="1" Data="M 0,3 L 4,7 L 8,3"/>
+                              </Grid>
+                            </ToggleButton>
+
+                            <ItemsControl ItemsSource="{Binding Items}" IsVisible="{Binding IsExpanded}">
+                              <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                  <Border Classes="paletteItem" TextElement.Foreground="White">
+                                    <ContentControl Content="{Binding}" IsHitTestVisible="False"/>
+                                  </Border>
+                                </DataTemplate>
+                              </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                          </StackPanel>
                         </DataTemplate>
                       </ItemsControl.ItemTemplate>
                     </ItemsControl>
-
-                    <Border x:Name="TrashZone" Classes="trash" >
-                      <TextBlock Text="Drop here to delete" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
                   </StackPanel>
 
                 </ScrollViewer>
             
               </Grid>
+
+              <Border x:Name="TrashZone" Grid.ColumnSpan="2" Classes="trash" IsVisible="False">
+                <TextBlock Text="Drop here to delete" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="White" FontSize="16" FontWeight="Bold"/>
+              </Border>
             
             </Grid>
   
@@ -105,9 +121,9 @@
                   </StackPanel>  
                 </Button>
 
-                <CheckBox Grid.Column="5" x:Name="slowRunChkb" Content="Slow run, no tracing" IsChecked="{Binding SlowRunEnabled}"></CheckBox>
+                <CheckBox Grid.Column="5" x:Name="slowRunChkb" Content="Slow run" IsChecked="{Binding SlowRunEnabled}"></CheckBox>
 
-                <Label Grid.Column="6" Content="Speed (ms)" VerticalAlignment="Center" Foreground="Black" ></Label>
+                <Label Grid.Column="6" Content="Speed" VerticalAlignment="Center" Foreground="Black" ></Label>
 
                 <NumericUpDown Grid.Column="7" Minimum="100" Maximum="1000" Value="{Binding StepSpeed}" Classes="numInput" Width="86"></NumericUpDown>
 
@@ -132,14 +148,15 @@
             </Border>
 
             <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                <ScrollViewer IsVisible="{Binding BlockViewVisibility}">
-                    <Grid ColumnDefinitions="*,*">
-                        <views:SlotView DataContext="{Binding Editor.Program}" MinHeight="400"/>
-                    </Grid>
+                <ScrollViewer IsVisible="{Binding BlockViewVisibility}" HorizontalScrollBarVisibility="Auto">
+                    <views:SlotView DataContext="{Binding Editor.Program}" MinHeight="400"/>
                 </ScrollViewer>
 
-                <ScrollViewer IsVisible="{Binding CodeViewVisibility}">
-                    <ItemsControl ItemsSource="{Binding CodeLines}" Classes="CodeView">
+                <ScrollViewer IsVisible="{Binding CodeViewVisibility}"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding CodeLines}" Classes="CodeView"
+                                  HorizontalAlignment="Left">
                     </ItemsControl>
                 </ScrollViewer>
 
@@ -172,7 +189,14 @@
                         <DataGrid.Columns>
                           <DataGridTextColumn Header="Variable"      Binding="{Binding Name}"  Width="*"/>
                           <DataGridTextColumn Header="Type"          Binding="{Binding Type}"  Width="Auto"/>
-                          <DataGridTextColumn Header="Value"         Binding="{Binding Value}" Width="*"/>
+                          <DataGridTemplateColumn Header="Value" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                              <DataTemplate>
+                                <TextBlock Text="{Binding Value}" TextWrapping="Wrap" FontSize="11"
+                                           VerticalAlignment="Center"/>
+                              </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                          </DataGridTemplateColumn>
                         </DataGrid.Columns>
                       </DataGrid>
                     </Border>
@@ -221,9 +245,15 @@
                 <ScrollViewer Grid.Row="1" IsVisible="{Binding OutputMenuVisibility}" Height="{Binding OutputMenuHeight}"
                               HorizontalAlignment="Stretch" VerticalAlignment="Stretch"  x:Name="outputScrollViewer"
                   >
-                  <ItemsControl ItemsSource="{Binding OutputLogs}" 
+                  <ItemsControl ItemsSource="{Binding OutputLogs}" Classes="console"
                                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                   >
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <TextBlock Classes="consoleLine" Text="{Binding Message}" TextWrapping="Wrap"
+                                   Foreground="{Binding Type, Converter={StaticResource ConsoleTypeBrush}}"/>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
                   </ItemsControl>
                 </ScrollViewer>
               </Grid>

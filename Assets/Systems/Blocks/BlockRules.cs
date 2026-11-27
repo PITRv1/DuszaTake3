@@ -1,15 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
+using System;
+using Minescript;
 
 namespace DuszaTake3.Blocks
 {
     public static class BlockRules
     {
         public const int MaxDepth = 3;
+        public const int MaxExpressionDepth = 4;
 
-        public static string[] Operators { get; } = { "+", "-", "*", "=", "<>", "<", "<=", ">", ">=", "and", "or" };
+        public static string[] Operators { get; } = ExprText.BinaryOperators;
+        public static string[] UnaryOperators { get; } = { "not", "isThere", "getStat" };
 
         private static readonly string[] Keywords =
         {
@@ -53,7 +53,13 @@ namespace DuszaTake3.Blocks
             return IsValidIdent(text);
         }
 
+        public static bool IsValidDrill(string text) {
+            return int.TryParse(text, out int id) && Enum.IsDefined(typeof(DRILL_TYPES), id);
+        }
+
         public static bool CanInsert(BlockSlot target, BlockNode node) {
+            if (node.Kind == BlockKind.Expression) return false;
+
             BlockNode? owner = target.Owner;
 
             while (owner != null) {

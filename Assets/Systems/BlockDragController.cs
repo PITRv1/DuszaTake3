@@ -21,9 +21,11 @@ public class BlockDragController
     private bool _dragging;
     private Point _start;
     private BlockSlot? _hoverSlot;
+    private ValueExpr? _hoverExpr;
     private int _hoverIndex;
     private BlockNode? _markedNode;
     private BlockSlot? _markedSlot;
+    private ValueExpr? _markedExpr;
     private readonly Border _trash;
     private bool _overTrash;
 
@@ -47,7 +49,7 @@ public class BlockDragController
         if (e.Source is not Visual source) return;
 
         foreach (Visual visual in source.GetSelfAndVisualAncestors()) {
-            if (visual is TextBox || visual is ComboBox) return;
+            if (visual is TextBox || visual is ComboBox || visual is Button) return;
 
             if (visual is Border border && border.DataContext is BlockNode node) {
                 if (border.Classes.Contains("paletteItem")) Begin(node, true, e);
@@ -78,6 +80,7 @@ public class BlockDragController
             _node.IsDragging = !_isFresh;
             _ghost.Text = _node.Header;
             _ghost.IsVisible = true;
+            _trash.IsVisible = true;
         }
 
         Canvas.SetLeft(_ghost, point.X + 12);
@@ -88,6 +91,7 @@ public class BlockDragController
     private void UpdateTarget(Point point) {
         ClearMarker();
         _hoverSlot = null;
+        _hoverExpr = null;
         _overTrash = false;
         _trash.Classes.Set("hot", false);
 
@@ -97,6 +101,15 @@ public class BlockDragController
             if (visual == _trash) {
                 _overTrash = !_isFresh;
                 _trash.Classes.Set("hot", _overTrash);
+                return;
+            }
+
+            if (visual is Border { DataContext: ValueExpr expr } && visual.Classes.Contains("expr")) {
+                if (_node.Kind != BlockKind.Expression) continue;
+
+                _hoverExpr = expr;
+                _markedExpr = expr;
+                expr.DropTarget = true;
                 return;
             }
 
@@ -125,8 +138,10 @@ public class BlockDragController
     private void ClearMarker() {
         if (_markedNode != null) _markedNode.DropBefore = false;
         if (_markedSlot != null) _markedSlot.DropAtEnd = false;
+        if (_markedExpr != null) _markedExpr.DropTarget = false;
         _markedNode = null;
         _markedSlot = null;
+        _markedExpr = null;
     }
 
     private void OnReleased(object? sender, PointerReleasedEventArgs e) {
@@ -134,6 +149,7 @@ public class BlockDragController
 
         BlockNode node = _node;
         BlockSlot? slot = _hoverSlot;
+        ValueExpr? expr = _hoverExpr;
         int index = _hoverIndex;
         bool wasDragging = _dragging;
         bool isFresh = _isFresh;
@@ -141,9 +157,11 @@ public class BlockDragController
         ClearMarker();
         node.IsDragging = false;
         _ghost.IsVisible = false;
+        _trash.IsVisible = false;
         _node = null;
         _dragging = false;
         _hoverSlot = null;
+        _hoverExpr = null;
         e.Pointer.Capture(null);
 
         bool overTrash = _overTrash;
@@ -156,7 +174,15 @@ public class BlockDragController
             return;
         }
 
-        if (!wasDragging || slot == null) return;
+        if (!wasDragging) return;
+
+        if (expr != null && node is ExprBlock exprBlock) {
+            expr.CopyFrom(exprBlock.Value);
+            Dropped?.Invoke();
+            return;
+        }
+
+        if (slot == null) return;
 
         BlockNode moved = isFresh ? node.Clone() : node;
         if (BlockOps.Move(moved, slot, index)) Dropped?.Invoke();
