@@ -60,6 +60,11 @@ namespace DuszaTake3.Blocks
                 case "change": return new ChangeBatteryBlock();
                 case "drill": return new DrillBlock(t.Length > 2 ? t[2] : "1");
                 case "place": return new PlaceBlock();
+                case "add": return new ListAddBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "");
+                case "remove": return new ListRemoveBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "");
+                case "removeAt": return new ListRemoveAtBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "");
+                case "insert": return new ListInsertBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "", t.Length > 5 ? t[5] : "");
+                case "replace": return new ListReplaceBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "", t.Length > 5 ? t[5] : "");
                 default: return new WhileBlock(ParseExpr(t, 1));
             }
         }

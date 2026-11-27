@@ -73,6 +73,11 @@
    <Style Selector="Border.block.set">
     <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"/>
   </Style>
+  <!-- List blocks: the teal glass accent shared by every list statement -->
+  <Style Selector="Border.block.list">
+    <Setter Property="Background" Value="{DynamicResource GlassAqua}"/>
+    <Setter Property="BorderBrush" Value="#B00E6A78"/>
+  </Style>
 
 
 
@@ -140,6 +145,11 @@
     <Setter Property="HorizontalAlignment" Value="Left"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="BorderBrush" Value="#33000000"/>
+  </Style>
+  <!-- A list operation inside an expression: the same teal accent, on the frame -->
+  <Style Selector="Border.expr.list">
+    <Setter Property="BorderBrush" Value="{DynamicResource ListAccentBrush}"/>
+    <Setter Property="BorderThickness" Value="2"/>
   </Style>
   <Style Selector="Border.expr TextBlock.keyword">
     <Setter Property="Foreground" Value="#FF1E2A3A"/>

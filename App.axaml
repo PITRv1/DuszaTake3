@@ -99,19 +99,99 @@
           </views:FoldPanel>
         </DataTemplate>
 
+        <DataTemplate DataType="blocks:ListAddBlock">
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel Classes="header">
+                <TextBlock Classes="keyword" Text="add"/>
+                <TextBox Classes="operand" Text="{Binding Item.Text}" Classes.invalid="{Binding !Item.IsValid}" ToolTip.Tip="Value to add"/>
+                <TextBlock Classes="keyword" Text="to"/>
+                <TextBox Classes="operand ident" Text="{Binding List.Text}" Classes.invalid="{Binding !List.IsValid}" ToolTip.Tip="List variable"/>
+                <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+              </StackPanel>
+            </Border>
+          </views:FoldPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:ListRemoveBlock">
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel Classes="header">
+                <TextBlock Classes="keyword" Text="remove"/>
+                <TextBox Classes="operand" Text="{Binding Item.Text}" Classes.invalid="{Binding !Item.IsValid}" ToolTip.Tip="Value to remove"/>
+                <TextBlock Classes="keyword" Text="from"/>
+                <TextBox Classes="operand ident" Text="{Binding List.Text}" Classes.invalid="{Binding !List.IsValid}" ToolTip.Tip="List variable"/>
+                <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+              </StackPanel>
+            </Border>
+          </views:FoldPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:ListRemoveAtBlock">
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel Classes="header">
+                <TextBlock Classes="keyword" Text="removeAt"/>
+                <TextBox Classes="operand" Text="{Binding Index.Text}" Classes.invalid="{Binding !Index.IsValid}" ToolTip.Tip="Index, or all to empty the list"/>
+                <TextBlock Classes="keyword" Text="from"/>
+                <TextBox Classes="operand ident" Text="{Binding List.Text}" Classes.invalid="{Binding !List.IsValid}" ToolTip.Tip="List variable"/>
+                <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+              </StackPanel>
+            </Border>
+          </views:FoldPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:ListInsertBlock">
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel Classes="header">
+                <TextBlock Classes="keyword" Text="insert"/>
+                <TextBox Classes="operand" Text="{Binding Item.Text}" Classes.invalid="{Binding !Item.IsValid}" ToolTip.Tip="Value to insert"/>
+                <TextBlock Classes="keyword" Text="at"/>
+                <TextBox Classes="operand" Text="{Binding Index.Text}" Classes.invalid="{Binding !Index.IsValid}" ToolTip.Tip="Index"/>
+                <TextBlock Classes="keyword" Text="in"/>
+                <TextBox Classes="operand ident" Text="{Binding List.Text}" Classes.invalid="{Binding !List.IsValid}" ToolTip.Tip="List variable"/>
+                <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+              </StackPanel>
+            </Border>
+          </views:FoldPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:ListReplaceBlock">
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel Classes="header">
+                <TextBlock Classes="keyword" Text="replace"/>
+                <TextBox Classes="operand" Text="{Binding Index.Text}" Classes.invalid="{Binding !Index.IsValid}" ToolTip.Tip="Index"/>
+                <TextBlock Classes="keyword" Text="in"/>
+                <TextBox Classes="operand ident" Text="{Binding List.Text}" Classes.invalid="{Binding !List.IsValid}" ToolTip.Tip="List variable"/>
+                <TextBlock Classes="keyword" Text="with"/>
+                <TextBox Classes="operand" Text="{Binding Item.Text}" Classes.invalid="{Binding !Item.IsValid}" ToolTip.Tip="New value"/>
+                <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+              </StackPanel>
+            </Border>
+          </views:FoldPanel>
+        </DataTemplate>
+
         <DataTemplate DataType="blocks:ValueExpr">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="expr" Background="{Binding Level, Converter={StaticResource ExprDepthBrush}}">
+            <Border Classes="expr" Classes.list="{Binding IsListKind}" Background="{Binding Level, Converter={StaticResource ExprDepthBrush}}">
               <Panel>
                 <views:ExprWrapPanel IsVisible="{Binding !IsCollapsed}">
                   <ComboBox Classes="exprKind" ItemsSource="{x:Static blocks:ValueExpr.AllKinds}"
                             SelectedItem="{Binding Kind}" IsEnabled="{Binding CanNest}"/>
-                  <TextBlock Classes="keyword exprLabel" Text="{Binding Prefix}" IsVisible="{Binding IsUnary}"/>
+                  <TextBlock Classes="keyword exprLabel" Text="{Binding Prefix}" IsVisible="{Binding HasPrefix}"/>
                   <TextBox Classes="operand" Text="{Binding Leaf.Text}" Classes.invalid="{Binding !Leaf.IsValid}"
                            IsVisible="{Binding IsLeaf}"/>
                   <ContentControl Content="{Binding FirstChild}" HorizontalAlignment="Left"/>
                   <ComboBox Classes="exprOp" ItemsSource="{x:Static blocks:BlockRules.Operators}"
                             SelectedItem="{Binding Operator}" IsVisible="{Binding IsBinary}"/>
+                  <TextBlock Classes="keyword exprLabel" Text="{Binding Middle}" IsVisible="{Binding HasMiddle}"/>
                   <ContentControl Content="{Binding SecondChild}" HorizontalAlignment="Left"/>
                 </views:ExprWrapPanel>
                 <WrapPanel IsVisible="{Binding IsCollapsed}" VerticalAlignment="Center">
@@ -359,6 +439,9 @@
         </LinearGradientBrush>
 
         <SolidColorBrush x:Key="ChartGridLineBrush" Color="#331E395B"/>
+
+        <!-- List blocks: one shared teal accent for the statement blocks and the list expressions -->
+        <SolidColorBrush x:Key="ListAccentBrush" Color="#FF0E6A78"/>
 
         <LinearGradientBrush x:Key="controlBackgrGradient" StartPoint="50%,0%" EndPoint="50%,100%">
             <GradientStop Offset="0" Color="#6293ca"/>

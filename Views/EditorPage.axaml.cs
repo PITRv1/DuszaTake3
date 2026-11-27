@@ -184,10 +184,7 @@ public partial class EditorPage : UserControl
 
     private void LoadVariables(Dictionary<string, M_Object> variables) {
         variablesTable.ItemsSource = variables
-            .Select(p => new VariableEntry(
-                p.Key,
-                p.Value.GetObjectType() == M_TYPES.M_BOOLEAN_LIT ? "boolean" : "integer",
-                p.Value.ToString()))
+            .Select(p => new VariableEntry(p.Key, TypeName(p.Value), FormatValue(p.Value)))
             .ToList();
 
         // The value panel only appears once a run has produced values; after that its eye button
@@ -196,6 +193,27 @@ public partial class EditorPage : UserControl
             _viewModel.ValueLogAvailable = true;
             _viewModel.ValueLogVisibility = true;
         }
+    }
+
+    private static string TypeName(M_Object value) => value.GetObjectType() switch
+    {
+        M_TYPES.M_BOOLEAN_LIT => "boolean",
+        M_TYPES.M_LIST => "list",
+        _ => "integer"
+    };
+
+    private static string FormatValue(M_Object value) =>
+        FormatValue(value, new HashSet<object>(ReferenceEqualityComparer.Instance));
+
+    private static string FormatValue(M_Object value, HashSet<object> seen) {
+        if (value.GetObjectType() != M_TYPES.M_LIST) return value.ToString();
+
+        var list = (List<M_Object>)value.GetValue();
+        if (!seen.Add(list)) return "[...]";
+
+        string text = "[" + string.Join(", ", list.Select(item => FormatValue(item, seen))) + "]";
+        seen.Remove(list);
+        return text;
     }
 
     // The starting cell was revealed before this page existed (the run already began), so it is drawn

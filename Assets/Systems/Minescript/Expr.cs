@@ -54,8 +54,52 @@ namespace Minescript
         public override int Precedence => ExprText.Precedence(Operator);
     }
 
+    public sealed class ListItemExpr : ExprNode
+    {
+        public ExprNode Index { get; }
+        public ExprNode List { get; }
+
+        public ListItemExpr(ExprNode index, ExprNode list)
+        {
+            Index = index;
+            List = list;
+        }
+
+        public override int Depth => 1 + Math.Max(Index.Depth, List.Depth);
+        public override int Precedence => ExprText.ListPrecedence;
+    }
+
+    public sealed class ListLengthExpr : ExprNode
+    {
+        public ExprNode Operand { get; }
+
+        public ListLengthExpr(ExprNode operand)
+        {
+            Operand = operand;
+        }
+
+        public override int Depth => 1 + Operand.Depth;
+        public override int Precedence => ExprText.ListPrecedence;
+    }
+
+    public sealed class ListContainsExpr : ExprNode
+    {
+        public ExprNode List { get; }
+        public ExprNode Item { get; }
+
+        public ListContainsExpr(ExprNode list, ExprNode item)
+        {
+            List = list;
+            Item = item;
+        }
+
+        public override int Depth => 1 + Math.Max(List.Depth, Item.Depth);
+        public override int Precedence => ExprText.ListPrecedence;
+    }
+
     public static class ExprText
     {
+        public const int ListPrecedence = 0;
         public const int OrPrecedence = 1;
         public const int AndPrecedence = 2;
         public const int ComparisonPrecedence = 3;
@@ -81,6 +125,9 @@ namespace Minescript
             LiteralExpr literal => literal.Text,
             UnaryExpr unary => unary.Operator + " " + Wrap(unary.Operand, UnaryPrecedence, false),
             BinaryExpr binary => Wrap(binary.Left, binary.Precedence, false) + " " + binary.Operator + " " + Wrap(binary.Right, binary.Precedence, true),
+            ListItemExpr item => "item " + Paren(item.Index) + " of " + Paren(item.List),
+            ListLengthExpr length => "length of " + Paren(length.Operand),
+            ListContainsExpr contains => Paren(contains.List) + " contains " + Paren(contains.Item),
             _ => node.ToString() ?? ""
         };
 
@@ -90,6 +137,10 @@ namespace Minescript
             bool needsParentheses = childPrecedence < parentPrecedence || (right && childPrecedence == parentPrecedence);
 
             return needsParentheses ? "( " + text + " )" : text;
+        }
+
+        private static string Paren(ExprNode child) {
+            return child is LiteralExpr ? Write(child) : "( " + Write(child) + " )";
         }
     }
 
@@ -108,9 +159,17 @@ namespace Minescript
         }
 
         private static ExprNode ParseOr(Cursor cursor) {
+            ExprNode left = ParseContains(cursor);
+
+            while (cursor.Match("or")) left = new BinaryExpr("or", left, ParseContains(cursor));
+
+            return left;
+        }
+
+        private static ExprNode ParseContains(Cursor cursor) {
             ExprNode left = ParseAnd(cursor);
 
-            while (cursor.Match("or")) left = new BinaryExpr("or", left, ParseAnd(cursor));
+            while (cursor.Match("contains")) left = new ListContainsExpr(left, ParseAnd(cursor));
 
             return left;
         }
@@ -161,6 +220,12 @@ namespace Minescript
                 return new UnaryExpr(op, ParseUnary(cursor));
             }
 
+            if (op == "length" && cursor.PeekIs(1, "of")) {
+                cursor.Advance();
+                cursor.Advance();
+                return new ListLengthExpr(ParseUnary(cursor));
+            }
+
             return ParsePrimary(cursor);
         }
 
@@ -175,8 +240,29 @@ namespace Minescript
 
             string token = cursor.Next();
             if (token == ")") throw new E_BAD_OPERAND();
+            if (token == "item" && TryParseItem(cursor, out ExprNode item)) return item;
 
             return new LiteralExpr(token);
+        }
+
+        private static bool TryParseItem(Cursor cursor, out ExprNode node) {
+            node = new LiteralExpr("item");
+            int start = cursor.Position;
+
+            try {
+                ExprNode index = ParseOr(cursor);
+
+                if (!cursor.Match("of")) {
+                    cursor.Position = start;
+                    return false;
+                }
+
+                node = new ListItemExpr(index, ParseOr(cursor));
+                return true;
+            } catch (MineScriptError) {
+                cursor.Position = start;
+                return false;
+            }
         }
 
         private sealed class Cursor
@@ -192,6 +278,13 @@ namespace Minescript
             public bool AtEnd => _index >= _tokens.Count;
             public string Peek => AtEnd ? "" : _tokens[_index];
             public string Previous => _tokens[_index - 1];
+
+            public int Position {
+                get => _index;
+                set => _index = value;
+            }
+
+            public bool PeekIs(int offset, string token) => _index + offset < _tokens.Count && _tokens[_index + offset] == token;
 
             public string Next() {
                 if (AtEnd) throw new E_BAD_OPERAND();

@@ -513,6 +513,12 @@ namespace Minescript
             return false;
         }
 
+        private bool Contains(M_Object listObj, M_Object obj)
+        {
+            if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
+            return Contains((List<M_Object>)listObj.GetValue(), obj);
+        }
+
         private void Remove(string[] tokens)
         {
             ListHelper(tokens[0], tokens[2], out var list, out var obj);
@@ -537,20 +543,22 @@ namespace Minescript
             list.RemoveAt(i);
         }
 
-        private int LengthOfList(string listName)
+        private int LengthOfList(string listName) => LengthOfList(StringToObject(listName));
+
+        private int LengthOfList(M_Object listObj)
         {
-            var listObj = StringToObject(listName);
             if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
             var list = (List<M_Object>)listObj.GetValue();
             return list.Count;
         }
 
-        private M_Object GetAtList(string listName, string rawIndex)
+        private M_Object GetAtList(string listName, string rawIndex) =>
+            GetAtList(StringToObject(listName), StringToObject(rawIndex));
+
+        private M_Object GetAtList(M_Object listObj, M_Object index)
         {
-            var listObj = StringToObject(listName);
             if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
             var list = (List<M_Object>)listObj.GetValue();
-            var index = StringToObject(rawIndex);
             if (index.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
             var i = (int)index.GetValue();
             if (i < 0 || i >= list.Count) throw new E_OUT_OF_RANGE();
@@ -577,8 +585,8 @@ namespace Minescript
 
         private void Replace(string[] tokens)
         {
-            ListHelper(tokens[5], tokens[3], out var list, out var obj);
-            var index = StringToObject(tokens[1]);
+            ListHelper(tokens[4], tokens[2], out var list, out var obj);
+            var index = StringToObject(tokens[0]);
             if (index.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
             var i = (int)index.GetValue();
             if (i < 0 || i >= list.Count) throw new E_OUT_OF_RANGE();
@@ -838,16 +846,8 @@ namespace Minescript
         {
             if (rhs.Length == 0) return StringToObject("");
             if (rhs.Length == 1 && rhs[0] == "checkWall") return new M_Object(CheckWall());
-            if (rhs[0] == "item")
-            {
-                if (rhs.Length != 4) throw new E_BAD_ARG();
-                return GetAtList(rhs[3], rhs[1]);
-            }
-            if (rhs[0] == "length")
-            {
-                if (rhs.Length != 3) throw new E_BAD_ARG();
-                return new M_Object(LengthOfList(rhs[2]));
-            }
+            if (rhs[0] == "item" && rhs.Length == 4) return GetAtList(rhs[3], rhs[1]);
+            if (rhs[0] == "length" && rhs.Length == 3) return new M_Object(LengthOfList(rhs[2]));
             if (rhs.Length == 3 && rhs[1] == "contains") return new M_Object(Contains(rhs[0], rhs[2]));
 
             return EvalNode(ExprParser.Parse(rhs, 0));
@@ -863,6 +863,12 @@ namespace Minescript
                     return EvalUnary(unary);
                 case BinaryExpr binary:
                     return EvalBinary(binary);
+                case ListItemExpr item:
+                    return GetAtList(EvalNode(item.List), EvalNode(item.Index));
+                case ListLengthExpr length:
+                    return new M_Object(LengthOfList(EvalNode(length.Operand)));
+                case ListContainsExpr contains:
+                    return new M_Object(Contains(EvalNode(contains.List), EvalNode(contains.Item)));
                 default:
                     throw new E_BAD_OPERAND();
             }

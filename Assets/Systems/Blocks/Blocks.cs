@@ -104,6 +104,85 @@ namespace DuszaTake3.Blocks
         public override BlockNode Clone() => new SetBlock(Target.Text, Value.Clone());
     }
 
+    public class ListAddBlock : BlockNode
+    {
+        public Operand Item { get; } = new();
+        public Operand List { get; } = new() { IdentOnly = true };
+        public override BlockKind Kind => BlockKind.ListAdd;
+        public override string Header => "add " + Item.ToToken() + " to " + List.ToToken();
+
+        public ListAddBlock(string item = "", string list = "") {
+            Item.Text = item;
+            List.Text = list;
+        }
+
+        public override BlockNode Clone() => new ListAddBlock(Item.Text, List.Text);
+    }
+
+    public class ListRemoveBlock : BlockNode
+    {
+        public Operand Item { get; } = new();
+        public Operand List { get; } = new() { IdentOnly = true };
+        public override BlockKind Kind => BlockKind.ListRemove;
+        public override string Header => "remove " + Item.ToToken() + " from " + List.ToToken();
+
+        public ListRemoveBlock(string item = "", string list = "") {
+            Item.Text = item;
+            List.Text = list;
+        }
+
+        public override BlockNode Clone() => new ListRemoveBlock(Item.Text, List.Text);
+    }
+
+    public class ListRemoveAtBlock : BlockNode
+    {
+        public Operand Index { get; } = new();
+        public Operand List { get; } = new() { IdentOnly = true };
+        public override BlockKind Kind => BlockKind.ListRemoveAt;
+        public override string Header => "removeAt " + Index.ToToken() + " from " + List.ToToken();
+
+        public ListRemoveAtBlock(string index = "", string list = "") {
+            Index.Text = index;
+            List.Text = list;
+        }
+
+        public override BlockNode Clone() => new ListRemoveAtBlock(Index.Text, List.Text);
+    }
+
+    public class ListInsertBlock : BlockNode
+    {
+        public Operand Item { get; } = new();
+        public Operand Index { get; } = new();
+        public Operand List { get; } = new() { IdentOnly = true };
+        public override BlockKind Kind => BlockKind.ListInsert;
+        public override string Header => "insert " + Item.ToToken() + " at " + Index.ToToken() + " in " + List.ToToken();
+
+        public ListInsertBlock(string item = "", string index = "", string list = "") {
+            Item.Text = item;
+            Index.Text = index;
+            List.Text = list;
+        }
+
+        public override BlockNode Clone() => new ListInsertBlock(Item.Text, Index.Text, List.Text);
+    }
+
+    public class ListReplaceBlock : BlockNode
+    {
+        public Operand Index { get; } = new();
+        public Operand List { get; } = new() { IdentOnly = true };
+        public Operand Item { get; } = new();
+        public override BlockKind Kind => BlockKind.ListReplace;
+        public override string Header => "replace " + Index.ToToken() + " in " + List.ToToken() + " with " + Item.ToToken();
+
+        public ListReplaceBlock(string index = "", string list = "", string item = "") {
+            Index.Text = index;
+            List.Text = list;
+            Item.Text = item;
+        }
+
+        public override BlockNode Clone() => new ListReplaceBlock(Index.Text, List.Text, Item.Text);
+    }
+
     public partial class IfBlock : BlockNode
     {
         private readonly BlockSlot[] _thenOnly;

@@ -136,8 +136,11 @@
                     <views:SlotView DataContext="{Binding Editor.Program}" MinHeight="400"/>
                 </ScrollViewer>
 
-                <ScrollViewer IsVisible="{Binding CodeViewVisibility}">
-                    <ItemsControl ItemsSource="{Binding CodeLines}" Classes="CodeView">
+                <ScrollViewer IsVisible="{Binding CodeViewVisibility}"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding CodeLines}" Classes="CodeView"
+                                  HorizontalAlignment="Left">
                     </ItemsControl>
                 </ScrollViewer>
 
@@ -170,7 +173,14 @@
                         <DataGrid.Columns>
                           <DataGridTextColumn Header="Variable"      Binding="{Binding Name}"  Width="*"/>
                           <DataGridTextColumn Header="Type"          Binding="{Binding Type}"  Width="Auto"/>
-                          <DataGridTextColumn Header="Value"         Binding="{Binding Value}" Width="*"/>
+                          <DataGridTemplateColumn Header="Value" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                              <DataTemplate>
+                                <TextBlock Text="{Binding Value}" TextWrapping="Wrap" FontSize="11"
+                                           VerticalAlignment="Center"/>
+                              </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                          </DataGridTemplateColumn>
                         </DataGrid.Columns>
                       </DataGrid>
                     </Border>
