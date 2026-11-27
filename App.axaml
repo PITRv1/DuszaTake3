@@ -48,7 +48,7 @@
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <StackPanel Classes="header">
               <TextBlock Classes="keyword" Text="drill forward"/>
-              <ComboBox Classes="exprOp" SelectedIndex="{Binding DrillIndex, Mode=TwoWay}" MinWidth="96"
+              <ComboBox Classes="exprOp vista" SelectedIndex="{Binding DrillIndex, Mode=TwoWay}" MinWidth="96"
                         ToolTip.Tip="1 = wall drill, 2 = gold drill">
                 <ComboBoxItem Content="Wall drill"/>
                 <ComboBoxItem Content="Gold drill"/>
@@ -183,13 +183,13 @@
             <Border Classes="expr" Classes.list="{Binding IsListKind}" Background="{Binding Level, Converter={StaticResource ExprDepthBrush}}">
               <Panel>
                 <views:ExprWrapPanel IsVisible="{Binding !IsCollapsed}">
-                  <ComboBox Classes="exprKind" ItemsSource="{x:Static blocks:ValueExpr.AllKinds}"
+                  <ComboBox Classes="exprKind vista" ItemsSource="{x:Static blocks:ValueExpr.AllKinds}"
                             SelectedItem="{Binding Kind}" IsEnabled="{Binding CanNest}"/>
                   <TextBlock Classes="keyword exprLabel" Text="{Binding Prefix}" IsVisible="{Binding HasPrefix}"/>
                   <TextBox Classes="operand" Text="{Binding Leaf.Text}" Classes.invalid="{Binding !Leaf.IsValid}"
                            IsVisible="{Binding IsLeaf}"/>
                   <ContentControl Content="{Binding FirstChild}" HorizontalAlignment="Left"/>
-                  <ComboBox Classes="exprOp" ItemsSource="{x:Static blocks:BlockRules.Operators}"
+                  <ComboBox Classes="exprOp vista" ItemsSource="{x:Static blocks:BlockRules.Operators}"
                             SelectedItem="{Binding Operator}" IsVisible="{Binding IsBinary}"/>
                   <TextBlock Classes="keyword exprLabel" Text="{Binding Middle}" IsVisible="{Binding HasMiddle}"/>
                   <ContentControl Content="{Binding SecondChild}" HorizontalAlignment="Left"/>
@@ -247,6 +247,7 @@
 
     <Application.Resources>
         <local:ExprDepthBrushConverter x:Key="ExprDepthBrush"/>
+        <local:ConsoleTypeBrushConverter x:Key="ConsoleTypeBrush"/>
 
 
         <FontFamily x:Key="Segoe UI">
@@ -440,8 +441,15 @@
 
         <SolidColorBrush x:Key="ChartGridLineBrush" Color="#331E395B"/>
 
-        <!-- List blocks: one shared teal accent for the statement blocks and the list expressions -->
-        <SolidColorBrush x:Key="ListAccentBrush" Color="#FF0E6A78"/>
+        <!-- List blocks: one shared reddish orange accent for the statement blocks and the list expressions -->
+        <SolidColorBrush x:Key="ListAccentBrush" Color="#FFB33A16"/>
+
+        <!-- Console lines: yellow for the config values of the UI, green for the run messages,
+             red for the errors and blue for the prints; the shades stay readable on the dark panel -->
+        <SolidColorBrush x:Key="ConsoleConfigBrush" Color="#FFFFD65C"/>
+        <SolidColorBrush x:Key="ConsoleRunBrush" Color="#FF74E08B"/>
+        <SolidColorBrush x:Key="ConsoleErrorBrush" Color="#FFFF7B6E"/>
+        <SolidColorBrush x:Key="ConsolePrintBrush" Color="#FF8CCBFF"/>
 
         <LinearGradientBrush x:Key="controlBackgrGradient" StartPoint="50%,0%" EndPoint="50%,100%">
             <GradientStop Offset="0" Color="#6293ca"/>
@@ -538,6 +546,14 @@
             <GradientStop Offset="1.00" Color="#713FC7CC"/>
         </LinearGradientBrush>
 
+        <!-- List blocks: reddish orange glass, dark enough for the white keywords -->
+        <LinearGradientBrush x:Key="GlassListOrange" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FFE0704A"/>
+            <GradientStop Offset="0.48" Color="#FFD2502A"/>
+            <GradientStop Offset="0.52" Color="#FFA02E12"/>
+            <GradientStop Offset="1.00" Color="#FFC94524"/>
+        </LinearGradientBrush>
+
         <!-- Config menu Back button: the red variant of the glass buttons -->
         <LinearGradientBrush x:Key="RedGlassGradient" StartPoint="0%,0%" EndPoint="0%,100%">
             <GradientStop Offset="0.00" Color="#CCFF9B96"/>
@@ -561,7 +577,7 @@
                                       IsVisible="{TemplateBinding ShowToggle}"
                                       IsChecked="{Binding IsCollapsed, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                                       ToolTip.Tip="Collapse or expand">
-                            <Path Data="M 0,3 L 4,7 L 8,3"/>
+                            <Path Data="M 0,3 L 5,8 L 10,3"/>
                         </ToggleButton>
                     </Grid>
                 </ControlTemplate>

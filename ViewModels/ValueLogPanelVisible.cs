@@ -108,7 +108,7 @@ public partial class EditorPageViewModel : ViewModelBase
     public partial int SupportPlaceValue { get; set; } = 0;    // Támaszték lerakása
 
 
-    public ObservableCollection<string> OutputLogs { get; set; } = new();
+    public ObservableCollection<ConsoleEntry> OutputLogs { get; set; } = new();
     public ObservableCollection<StackPanel> CodeLines { get; set; } = new();
 
     // The program text that is currently shown in the text view / loaded into the compiler.
@@ -296,12 +296,12 @@ public partial class EditorPageViewModel : ViewModelBase
 
     private void ReportRunEnd(Compiler compiler) {
         if (compiler.ManualMode) {
-            PushLogMessage("Program interrupted by manual control");
+            PushLogMessage("Program interrupted by manual control", ConsoleLogType.Run);
             return;
         }
 
-        if (compiler.LastError != null) PushLogMessage("Error: " + compiler.LastError);
-        PushLogMessage("Program finished");
+        if (compiler.LastError != null) PushLogMessage("Error: " + compiler.LastError, ConsoleLogType.Error);
+        PushLogMessage("Program finished", ConsoleLogType.Run);
     }
 
     [RelayCommand]
@@ -315,8 +315,8 @@ public partial class EditorPageViewModel : ViewModelBase
         try {
             LoadProgram(compiler);
 
-            PushLogMessage("Automatic run started");
-            if (SlowRunEnabled) PushLogMessage("Set running speed to " + StepSpeed + "ms");
+            PushLogMessage("Automatic run started", ConsoleLogType.Run);
+            if (SlowRunEnabled) PushLogMessage("Set running speed to " + StepSpeed + "ms", ConsoleLogType.Run);
 
             int steps = 0;
             while (!compiler.Finished) {
@@ -347,7 +347,7 @@ public partial class EditorPageViewModel : ViewModelBase
             LoadProgram(compiler);
             _stepping = true;
 
-            PushLogMessage("Step-by-step run started");
+            PushLogMessage("Step-by-step run started", ConsoleLogType.Run);
             compiler.Step();   // moves to the first line without executing anything
         }
 
@@ -431,20 +431,20 @@ public partial class EditorPageViewModel : ViewModelBase
         // The saved values are the current ones now, so there is nothing left to save.
         SaveConfigCommand.NotifyCanExecuteChanged();
 
-        PushLogMessage("Idle: " + EmptyRunValue);
-        PushLogMessage("Movement: " + MoveValue);
-        PushLogMessage("Rotattion: " + TurnValue);
-        PushLogMessage("Mining: " + MiningValue);
-        PushLogMessage("Drilling: " + DrillingValue);
-        PushLogMessage("Drillhead: " + DrillBitReplaceValue);
-        PushLogMessage("Support: " + SupportPlaceValue);
+        PushLogMessage("Idle: " + EmptyRunValue, ConsoleLogType.Config);
+        PushLogMessage("Movement: " + MoveValue, ConsoleLogType.Config);
+        PushLogMessage("Rotattion: " + TurnValue, ConsoleLogType.Config);
+        PushLogMessage("Mining: " + MiningValue, ConsoleLogType.Config);
+        PushLogMessage("Drilling: " + DrillingValue, ConsoleLogType.Config);
+        PushLogMessage("Drillhead: " + DrillBitReplaceValue, ConsoleLogType.Config);
+        PushLogMessage("Support: " + SupportPlaceValue, ConsoleLogType.Config);
     }
 
     // Saving is only worth it while the menu differs from what was saved last, not from the defaults.
     private bool CanSaveConfig() => !CurrentPowerValues().Equals(_savedPowerValues);
 
-    public void PushLogMessage(string message) {
-        OutputLogs.Add(message);
+    public void PushLogMessage(string message, ConsoleLogType type = ConsoleLogType.Info) {
+        OutputLogs.Add(new ConsoleEntry(message, type));
     }
 
     [RelayCommand]

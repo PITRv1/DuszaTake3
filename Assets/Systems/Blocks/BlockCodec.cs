@@ -73,7 +73,7 @@ namespace DuszaTake3.Blocks
             try {
                 return ValueExpr.FromTokens(t, start);
             } catch (MineScriptError e) {
-                EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(e.ErrorCode.ToString());
+                EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(e.ErrorCode.ToString(), ConsoleLogType.Error);
                 return ValueExpr.Raw(start < t.Length ? string.Join(" ", t, start, t.Length - start) : "");
             }
         }

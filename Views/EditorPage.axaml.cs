@@ -24,6 +24,7 @@ public partial class EditorPage : UserControl
     private const int MapMax = 15;
     private const int GridSize = MapMax + 2;
     private const double CellSize = 21;
+    private const double ToolbarLabelsMinWidth = 1900;
 
     // Placeholder icon for every map tile; it is what a tile type without an icon of its own uses.
     private static readonly Bitmap FallbackIcon =
@@ -121,7 +122,7 @@ public partial class EditorPage : UserControl
 
     private void UpdateToolbarLabels() {
         double width = Global.Window?.ClientSize.Width ?? 0;
-        _viewModel.ToolbarLabelsVisible = width <= 0 || width >= 1800;
+        _viewModel.ToolbarLabelsVisible = width <= 0 || width >= ToolbarLabelsMinWidth;
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e) {
@@ -494,7 +495,7 @@ public partial class EditorPage : UserControl
             string sourcePath = Path.GetFullPath(Global.globalOutputPath);
 
             if (!File.Exists(sourcePath)) {
-                vm?.PushLogMessage("Output file not found: " + sourcePath);
+                vm?.PushLogMessage("Output file not found: " + sourcePath, ConsoleLogType.Error);
                 return;
             }
 
@@ -507,7 +508,7 @@ public partial class EditorPage : UserControl
 
             string? exportDir = folders[0].TryGetLocalPath();
             if (exportDir is null) {
-                vm?.PushLogMessage("The selected folder is not a local path.");
+                vm?.PushLogMessage("The selected folder is not a local path.", ConsoleLogType.Error);
                 return;
             }
 
@@ -517,7 +518,7 @@ public partial class EditorPage : UserControl
 
             OpenFolder(exportDir);
         } catch (Exception ex) {
-            vm?.PushLogMessage("Could not export the output file: " + ex.Message);
+            vm?.PushLogMessage("Could not export the output file: " + ex.Message, ConsoleLogType.Error);
         }
     }
 

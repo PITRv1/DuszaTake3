@@ -36,12 +36,27 @@
                 HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
                 >
                   <StackPanel>
-                    <ItemsControl ItemsSource="{Binding Editor.Palette}">
+                    <ItemsControl ItemsSource="{Binding Editor.PaletteGroups}">
                       <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                          <Border Classes="paletteItem" TextElement.Foreground="White">
-                            <ContentControl Content="{Binding}" IsHitTestVisible="False"/>
-                          </Border>
+                          <StackPanel>
+                            <ToggleButton Classes="paletteGroup" IsChecked="{Binding IsExpanded, Mode=TwoWay}">
+                              <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Classes="paletteGroupTitle" Text="{Binding Title}"/>
+                                <Path Grid.Column="1" Data="M 0,3 L 4,7 L 8,3"/>
+                              </Grid>
+                            </ToggleButton>
+
+                            <ItemsControl ItemsSource="{Binding Items}" IsVisible="{Binding IsExpanded}">
+                              <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                  <Border Classes="paletteItem" TextElement.Foreground="White">
+                                    <ContentControl Content="{Binding}" IsHitTestVisible="False"/>
+                                  </Border>
+                                </DataTemplate>
+                              </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                          </StackPanel>
                         </DataTemplate>
                       </ItemsControl.ItemTemplate>
                     </ItemsControl>
@@ -105,9 +120,9 @@
                   </StackPanel>  
                 </Button>
 
-                <CheckBox Grid.Column="5" x:Name="slowRunChkb" Content="Slow run, no tracing" IsChecked="{Binding SlowRunEnabled}"></CheckBox>
+                <CheckBox Grid.Column="5" x:Name="slowRunChkb" Content="Slow run" IsChecked="{Binding SlowRunEnabled}"></CheckBox>
 
-                <Label Grid.Column="6" Content="Speed (ms)" VerticalAlignment="Center" Foreground="Black" ></Label>
+                <Label Grid.Column="6" Content="Speed" VerticalAlignment="Center" Foreground="Black" ></Label>
 
                 <NumericUpDown Grid.Column="7" Minimum="100" Maximum="1000" Value="{Binding StepSpeed}" Classes="numInput" Width="86"></NumericUpDown>
 
@@ -229,9 +244,15 @@
                 <ScrollViewer Grid.Row="1" IsVisible="{Binding OutputMenuVisibility}" Height="{Binding OutputMenuHeight}"
                               HorizontalAlignment="Stretch" VerticalAlignment="Stretch"  x:Name="outputScrollViewer"
                   >
-                  <ItemsControl ItemsSource="{Binding OutputLogs}" 
+                  <ItemsControl ItemsSource="{Binding OutputLogs}" Classes="console"
                                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                   >
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <TextBlock Classes="consoleLine" Text="{Binding Message}" TextWrapping="Wrap"
+                                   Foreground="{Binding Type, Converter={StaticResource ConsoleTypeBrush}}"/>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
                   </ItemsControl>
                 </ScrollViewer>
               </Grid>

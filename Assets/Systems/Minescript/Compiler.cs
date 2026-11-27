@@ -35,7 +35,7 @@ namespace Minescript
         private void ReportManualError(MineScriptError e)
         {
             string code = e.ErrorCode.ToString();
-            EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(code);
+            EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(code, ConsoleLogType.Error);
             OnManualError?.Invoke(code);
         }
         
@@ -259,7 +259,7 @@ namespace Minescript
             AbortRun();
             try
             {
-                EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(IsThere(token).ToString());
+                EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(IsThere(token).ToString(), ConsoleLogType.Config);
             }
             catch (MineScriptError e)
             {
@@ -691,7 +691,7 @@ namespace Minescript
             var v = Evaluate(token);
             string s = v.ToString().ToLower();
             Console.WriteLine(s);
-            EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(s);
+            EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(s, ConsoleLogType.Print);
             LogAdd(s);
         }
         

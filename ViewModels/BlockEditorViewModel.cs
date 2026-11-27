@@ -11,27 +11,25 @@ public partial class BlockEditorViewModel : ObservableObject
     private BlockNode? _running;
 
     public BlockSlot Program { get; private set; }
-    public ObservableCollection<BlockNode> Palette { get; } = new();
+    public ObservableCollection<PaletteGroup> PaletteGroups { get; } = new();
 
     public BlockEditorViewModel(string[] code) {
         Program = BlockCodec.Parse(code);
 
-        Palette.Add(new SetBlock());
-        Palette.Add(new IfBlock());
-        Palette.Add(new IfBlock(null, true));
-        Palette.Add(new WhileBlock());
-        Palette.Add(new StepBlock());
-        Palette.Add(new TurnBlock());
-        Palette.Add(new MineBlock());
-        Palette.Add(new PrintBlock());
-        Palette.Add(new DrillBlock());
-        Palette.Add(new PlaceBlock());
-        Palette.Add(new ChangeBatteryBlock());
-        Palette.Add(new ListAddBlock());
-        Palette.Add(new ListRemoveBlock());
-        Palette.Add(new ListRemoveAtBlock());
-        Palette.Add(new ListInsertBlock());
-        Palette.Add(new ListReplaceBlock());
+        AddGroup("Control flow", new IfBlock(), new IfBlock(null, true), new WhileBlock());
+        AddGroup("Variables", new SetBlock());
+        AddGroup("Movement and actions", new StepBlock(), new TurnBlock(), new MineBlock(),
+            new DrillBlock(), new PlaceBlock(), new ChangeBatteryBlock());
+        AddGroup("Output", new PrintBlock());
+        AddGroup("Lists", new ListAddBlock(), new ListRemoveBlock(), new ListRemoveAtBlock(),
+            new ListInsertBlock(), new ListReplaceBlock());
+    }
+
+    private void AddGroup(string title, params BlockNode[] blocks) {
+        var group = new PaletteGroup(title);
+
+        foreach (BlockNode block in blocks) group.Items.Add(block);
+        PaletteGroups.Add(group);
     }
 
     public string[] GetCode() {
@@ -84,5 +82,18 @@ public partial class BlockEditorViewModel : ObservableObject
             node.HasError = false;
             foreach (BlockSlot child in node.Slots) ClearSlot(child);
         }
+    }
+}
+
+public partial class PaletteGroup : ObservableObject
+{
+    public string Title { get; }
+    public ObservableCollection<BlockNode> Items { get; } = new();
+
+    [ObservableProperty]
+    public partial bool IsExpanded { get; set; } = true;
+
+    public PaletteGroup(string title) {
+        Title = title;
     }
 }
