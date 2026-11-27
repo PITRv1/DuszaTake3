@@ -14,7 +14,12 @@
       <Border Margin="5,5,5,5">
         <Grid ColumnDefinitions="Auto, *, Auto">
           <HeaderedContentControl MinWidth="{Binding BlockMenuWidth}" Theme="{StaticResource AeroPanel}">
-          
+            <HeaderedContentControl.Resources>
+              <!-- Original Vista frame; only the inner body is a semi-transparent black well -->
+              <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#00a4b33c"/>
+              <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+            </HeaderedContentControl.Resources>
+
             <HeaderedContentControl.Header>
               <Grid ColumnDefinitions="Auto, *, Auto" HorizontalAlignment="Stretch">
                 <Image Source="avares://DuszaTake3/Assets/Images/BlockTab.png" Height="30"></Image>
@@ -30,33 +35,37 @@
               </Grid>
             </HeaderedContentControl.Header>
 
-            <Grid  ColumnDefinitions="*, Auto" Background="{DynamicResource BlockPanelGradient}">
+            <Grid  ColumnDefinitions="*, Auto">
               <Grid RowDefinitions="Auto, *" HorizontalAlignment="Stretch">
                 <ScrollViewer Grid.Row="1" Classes="palette" IsVisible="{Binding BlockMenuVisibility}"
                 HorizontalAlignment="Stretch"  VerticalAlignment="Stretch" HorizontalScrollBarVisibility="Disabled"
+                AllowAutoHide="False"
                 >
                   <StackPanel>
                     <ItemsControl ItemsSource="{Binding Editor.PaletteGroups}">
                       <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                          <StackPanel>
-                            <ToggleButton Classes="paletteGroup" IsChecked="{Binding IsExpanded, Mode=TwoWay}">
-                              <Grid ColumnDefinitions="*,Auto">
-                                <TextBlock Classes="paletteGroupTitle" Text="{Binding Title}"/>
-                                <Path Grid.Column="1" Data="M 0,3 L 4,7 L 8,3"/>
-                              </Grid>
-                            </ToggleButton>
+                          <!-- The header glass extends under its blocks, so the group is one cohesive block -->
+                          <Border Classes="paletteGroupShell">
+                            <StackPanel>
+                              <ToggleButton Classes="paletteGroup" IsChecked="{Binding IsExpanded, Mode=TwoWay}">
+                                <Grid ColumnDefinitions="*,Auto">
+                                  <TextBlock Classes="paletteGroupTitle" Text="{Binding Title}"/>
+                                  <Path Grid.Column="1" Data="M 0,3 L 4,7 L 8,3"/>
+                                </Grid>
+                              </ToggleButton>
 
-                            <ItemsControl ItemsSource="{Binding Items}" IsVisible="{Binding IsExpanded}">
-                              <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                  <Border Classes="paletteItem" TextElement.Foreground="White">
-                                    <ContentControl Content="{Binding}" IsHitTestVisible="False"/>
-                                  </Border>
-                                </DataTemplate>
-                              </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                          </StackPanel>
+                              <ItemsControl ItemsSource="{Binding Items}" IsVisible="{Binding IsExpanded}" Margin="0,2,0,0">
+                                <ItemsControl.ItemTemplate>
+                                  <DataTemplate>
+                                    <Border Classes="paletteItem" TextElement.Foreground="White">
+                                      <ContentControl Content="{Binding}" IsHitTestVisible="False"/>
+                                    </Border>
+                                  </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                              </ItemsControl>
+                            </StackPanel>
+                          </Border>
                         </DataTemplate>
                       </ItemsControl.ItemTemplate>
                     </ItemsControl>
@@ -214,7 +223,8 @@
         
             <HeaderedContentControl Grid.Row="2" Theme="{StaticResource AeroPanel}" Margin="0">
               <HeaderedContentControl.Resources>
-                  <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#3F000000"/>
+                  <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+                  <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="Transparent"/>
               </HeaderedContentControl.Resources>
 
               <HeaderedContentControl.Header>
@@ -241,7 +251,8 @@
                 </Grid>
               </HeaderedContentControl.Header>
 
-              <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch" RowDefinitions="Auto, *">
+              <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch" RowDefinitions="Auto, *"
+                    Background="{DynamicResource ConsoleBackgroundGradient}">
                 <ScrollViewer Grid.Row="1" IsVisible="{Binding OutputMenuVisibility}" Height="{Binding OutputMenuHeight}"
                               HorizontalAlignment="Stretch" VerticalAlignment="Stretch"  x:Name="outputScrollViewer"
                   >
@@ -263,7 +274,7 @@
 
           <!-- Robot Stuff: the Config button floats on its own layer above the panel -->
           <Grid Grid.Column="2" MinWidth="{Binding RobotMenuWidth}">
-            <HeaderedContentControl
+            <HeaderedContentControl x:Name="RobotWindowPanel"
                                     Theme="{StaticResource AeroPanel}"
                                     HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                     >
@@ -291,7 +302,8 @@
                     </Grid>
                 </HeaderedContentControl.Header>
 
-                <ScrollViewer IsVisible="{Binding RobotMenuVisibility}" HorizontalScrollBarVisibility="Disabled">
+                <ScrollViewer IsVisible="{Binding RobotMenuVisibility}" HorizontalScrollBarVisibility="Disabled"
+                              AllowAutoHide="False">
                   <Grid RowDefinitions="Auto, Auto, Auto">
                 
                     <Border Background="#E6F3FAFF" BorderBrush="Gray" BorderThickness="0,0,0,1">
@@ -466,6 +478,7 @@
               <Button Classes="configFloat"
                       Click="Config_Button_Click"
                       IsVisible="{Binding RobotMenuVisibility}"
+                      Width="{Binding #RobotWindowPanel.Bounds.Width, Converter={StaticResource HalfSize}}"
                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
                       Margin="0,0,12,12">
                 <StackPanel Orientation="Horizontal" Spacing="6">

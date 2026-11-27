@@ -167,12 +167,12 @@ public partial class EditorPage : UserControl
         goldDisplay.Text = goldAmount.ToString() + "@";
 
         if (robot == null) {
-            batteryDisplay.Text = "-";
+            batteryDisplay.Text = Global.BatteryDefined ? "-" : "Not defined";
             drillDisplay.Text = "-";
             return;
         }
 
-        batteryDisplay.Text = robot.GetBattery().ToString();
+        batteryDisplay.Text = Global.BatteryDefined ? robot.GetBattery().ToString() : "Not defined";
 
         int drillIndex = drillType.SelectedIndex == 1 ? 1 : 0;
         var drill = drillIndex == 1 ? robot.GetGoldDrill() : robot.GetWallDrill();

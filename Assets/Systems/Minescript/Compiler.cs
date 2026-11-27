@@ -985,9 +985,23 @@ namespace Minescript
                     return new M_Object(LengthOfList(EvalNode(length.Operand)));
                 case ListContainsExpr contains:
                     return new M_Object(Contains(EvalNode(contains.List), EvalNode(contains.Item)));
+                case PickRandomExpr pick:
+                    return PickRandom(EvalNode(pick.From), EvalNode(pick.To));
                 default:
                     throw new E_BAD_OPERAND();
             }
+        }
+
+        // Inclusive on both ends: "pick random 1 to 6" returns 1, 2, 3, 4, 5 or 6.
+        private M_Object PickRandom(M_Object from, M_Object to)
+        {
+            if (from.GetObjectType() != M_TYPES.M_NUMBER || to.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+
+            int first = (int)from.GetValue();
+            int last = (int)to.GetValue();
+            if (first > last) throw new E_BAD_ARG();
+
+            return new M_Object(Random.Shared.Next(first, last + 1));
         }
 
         private M_Object EvalUnary(UnaryExpr unary)

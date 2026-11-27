@@ -1,0 +1,14 @@
+1 3
+..>
+set a to pick random 4 to 4
+print a
+set low to pick random 0 to 0
+print low
+set r to pick random 1 to 9
+set ok to r >= 1
+set ok2 to r <= 9
+print ok
+print ok2
+set top to pick random 1 to ( 3 + 2 )
+set inTop to top <= 5
+print inTop

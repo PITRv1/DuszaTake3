@@ -8,62 +8,18 @@
     <SolidColorBrush x:Key="BlockWhileBrush" Color="#D6F2E0"/>
     <Thickness x:Key="BlockPadding">6</Thickness>
     <sys:Double x:Key="BlockExpressionMaxWidth">480</sys:Double>
+    <sys:Double x:Key="BlockCallExpressionMaxWidth">4000</sys:Double>
     <sys:Double x:Key="BlockExpressionHeight">40</sys:Double>
     <sys:Double x:Key="BlockOperandHeight">26</sys:Double>
 
-    <SolidColorBrush x:Key="PaletteScrollThumb" Color="#A63CCBD0"/>
-    <SolidColorBrush x:Key="PaletteGroupHover" Color="#FF0F6F7A"/>
-    <SolidColorBrush x:Key="PaletteGroupPressed" Color="#FF0B4E57"/>
-
-    <ControlTheme x:Key="PaletteScrollBar" TargetType="ScrollBar">
-      <Setter Property="Width" Value="14"/>
-      <Setter Property="MinWidth" Value="14"/>
-      <Setter Property="Margin" Value="0,4,2,4"/>
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate>
-            <Track Name="PART_Track"
-                   Orientation="{TemplateBinding Orientation}"
-                   IsDirectionReversed="True"
-                   Minimum="{TemplateBinding Minimum}"
-                   Maximum="{TemplateBinding Maximum}"
-                   Value="{TemplateBinding Value, Mode=TwoWay}"
-                   ViewportSize="{TemplateBinding ViewportSize}"
-                   Margin="3,6">
-              <Track.DecreaseButton>
-                <RepeatButton Name="PART_LineUpButton" Focusable="False" IsVisible="False"/>
-              </Track.DecreaseButton>
-              <Track.IncreaseButton>
-                <RepeatButton Name="PART_LineDownButton" Focusable="False" IsVisible="False"/>
-              </Track.IncreaseButton>
-              <Thumb Name="thumb" MinHeight="28"
-                     Background="{DynamicResource PaletteScrollThumb}">
-                <Thumb.Template>
-                  <ControlTemplate>
-                    <Border Background="{TemplateBinding Background}" CornerRadius="3"/>
-                  </ControlTemplate>
-                </Thumb.Template>
-              </Thumb>
-            </Track>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-      <Style Selector="^:pointerover /template/ Thumb">
-        <Setter Property="Background" Value="{DynamicResource GlassAqua}"/>
-      </Style>
-      <Style Selector="^ /template/ Thumb:pressed">
-        <Setter Property="Background" Value="{DynamicResource PaletteGroupPressed}"/>
-      </Style>
-      <Style Selector="^:disabled">
-        <Setter Property="Opacity" Value="0.5"/>
-      </Style>
-    </ControlTheme>
+    <SolidColorBrush x:Key="PaletteGroupHover" Color="#26FFFFFF"/>
+    <SolidColorBrush x:Key="PaletteGroupPressed" Color="#40FFFFFF"/>
 
     <ControlTheme x:Key="PaletteGroupButton" TargetType="ToggleButton">
       <Setter Property="CornerRadius" Value="5"/>
-      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderThickness" Value="0"/>
       <Setter Property="BorderBrush" Value="#8CFFFFFF"/>
-      <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"/>
+      <Setter Property="Background" Value="Transparent"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate>
@@ -84,22 +40,18 @@
       </Setter>
       <Style Selector="^:pointerover /template/ Border#Frame">
         <Setter Property="Background" Value="{DynamicResource PaletteGroupHover}"/>
-        <Setter Property="BorderBrush" Value="#E6FFFFFF"/>
       </Style>
       <Style Selector="^:pressed /template/ Border#Frame">
         <Setter Property="Background" Value="{DynamicResource PaletteGroupPressed}"/>
-        <Setter Property="BorderBrush" Value="#E6FFFFFF"/>
       </Style>
       <Style Selector="^:checked /template/ Border#Frame">
-        <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"/>
+        <Setter Property="Background" Value="Transparent"/>
       </Style>
       <Style Selector="^:checked:pointerover /template/ Border#Frame">
         <Setter Property="Background" Value="{DynamicResource PaletteGroupHover}"/>
-        <Setter Property="BorderBrush" Value="#E6FFFFFF"/>
       </Style>
       <Style Selector="^:checked:pressed /template/ Border#Frame">
         <Setter Property="Background" Value="{DynamicResource PaletteGroupPressed}"/>
-        <Setter Property="BorderBrush" Value="#E6FFFFFF"/>
       </Style>
       <Style Selector="^:focus-visible /template/ Border#Frame">
         <Setter Property="BoxShadow" Value="0 0 0 2 #FF7FE8E8"/>
@@ -248,12 +200,13 @@
     <Setter Property="BorderThickness" Value="3"/>
     <Setter Property="BoxShadow" Value="0 0 0 2 #FF23E8FF, 0 0 20 7 #CC00A0C8"/>
   </Style>
-  <!-- Error: the red gradient background wins over the block colours and over the trace outline -->
+  <!-- Error: the red gradient background wins over the block colours and over the trace outline.
+       The ring is inset, so the highlight stays inside the block instead of glowing over its neighbours. -->
   <Style Selector="Border.block.error">
     <Setter Property="Background" Value="{DynamicResource BlockErrorGradient}"/>
     <Setter Property="BorderBrush" Value="#FFFFEDED"/>
     <Setter Property="BorderThickness" Value="3"/>
-    <Setter Property="BoxShadow" Value="0 0 0 2 #FFFF3B30, 0 0 22 9 #CCA80700"/>
+    <Setter Property="BoxShadow" Value="inset 0 0 0 2 #FFFF3B30"/>
   </Style>
   <Style Selector="Border.block.error TextBlock.keyword">
     <Setter Property="Foreground" Value="White"/>
@@ -296,22 +249,27 @@
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Background" Value="Transparent"/>
   </Style>
-  <!-- Blocks tab: one collapsible Aero header per block group -->
-  <Style Selector="ScrollViewer.palette /template/ ScrollBar">
-    <Setter Property="Theme" Value="{StaticResource PaletteScrollBar}"/>
+  <!-- Blocks tab: one collapsible glass header per block group, the blocks sit on the header itself -->
+  <Style Selector="Border.paletteGroupShell">
+    <Setter Property="Margin" Value="4,6,4,2"/>
+    <Setter Property="Padding" Value="3,3,3,5"/>
+    <Setter Property="CornerRadius" Value="6"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="#66FFFFFF"/>
+    <Setter Property="Background" Value="{DynamicResource GlassBlockGroupGradient}"/>
   </Style>
   <Style Selector="ToggleButton.paletteGroup">
     <Setter Property="Theme" Value="{StaticResource PaletteGroupButton}"/>
-    <Setter Property="Margin" Value="4,8,4,2"/>
-    <Setter Property="Padding" Value="8,4"/>
+    <Setter Property="Margin" Value="0"/>
+    <Setter Property="Padding" Value="8,5"/>
     <Setter Property="HorizontalAlignment" Value="Stretch"/>
     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
     <Setter Property="VerticalContentAlignment" Value="Center"/>
   </Style>
   <Style Selector="TextBlock.paletteGroupTitle">
     <Setter Property="Foreground" Value="White"/>
-    <Setter Property="FontSize" Value="14"/>
-    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="FontSize" Value="17"/>
+    <Setter Property="FontWeight" Value="Normal"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
   </Style>
   <Style Selector="ToggleButton.paletteGroup Path">
@@ -360,7 +318,17 @@
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="BorderBrush" Value="#33000000"/>
   </Style>
-  <Style Selector="Border.expr TextBlock.keyword">
+  <!-- A call with many arguments is one unbreakable row, so its expression well grows to fit it
+       instead of holding the usual expression width and letting the arguments run off the box -->
+  <Style Selector="Border.expr.call">
+    <Setter Property="MaxWidth" Value="{StaticResource BlockCallExpressionMaxWidth}"/>
+  </Style>
+  <Style Selector="Border.expr TextBlock.exprLabel">
+    <Setter Property="Foreground" Value="#FF1E2A3A"/>
+  </Style>
+  <!-- Only the expression's own collapsed row gets the dark label colour; blocks nested inside
+       the expression keep their own keyword colours. -->
+  <Style Selector="Border.expr > Panel > WrapPanel > TextBlock.foldEllipsis">
     <Setter Property="Foreground" Value="#FF1E2A3A"/>
   </Style>
   <Style Selector="TextBlock.exprLabel">
@@ -412,9 +380,9 @@
     <Setter Property="FontWeight" Value="SemiBold"/>
   </Style>
 
-  <Style Selector="TextBlock.dragGhost">
-    <Setter Property="Background" Value="#CC00A0C8"/>
-    <Setter Property="Foreground" Value="White"/>
-    <Setter Property="Padding" Value="8,4"/>
+  <!-- What follows the pointer while a block is dragged: the block itself, lifted off the canvas -->
+  <Style Selector="Border.dragGhost">
+    <Setter Property="Opacity" Value="0.92"/>
+    <Setter Property="BoxShadow" Value="0 8 18 2 #66000000"/>
   </Style>
 </Styles>

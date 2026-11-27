@@ -28,7 +28,8 @@ public partial class BlockEditorViewModel : ObservableObject
             new ExprBlock("a + b", new ValueExpr { Kind = ValueKind.Binary }),
             new ExprBlock("item of", new ValueExpr { Kind = ValueKind.ListItem }),
             new ExprBlock("length of", new ValueExpr { Kind = ValueKind.ListLength }),
-            new ExprBlock("contains", new ValueExpr { Kind = ValueKind.ListContains }));
+            new ExprBlock("contains", new ValueExpr { Kind = ValueKind.ListContains }),
+            new ExprBlock("pick random", new ValueExpr { Kind = ValueKind.PickRandom }));
         AddGroup("Function", new FunctionBlock(), new CallBlock(), new ArgumentBlock());
     }
 

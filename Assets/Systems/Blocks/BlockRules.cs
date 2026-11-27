@@ -14,7 +14,7 @@ namespace DuszaTake3.Blocks
         private static readonly string[] Keywords =
         {
         "and", "by", "else", "false", "forward", "here", "if", "isThere", "mine",
-        "not", "or", "print", "set", "step", "to", "true", "turn", "while"
+        "not", "or", "pick", "print", "random", "set", "step", "to", "true", "turn", "while"
     };
 
         public static bool IsKeyword(string text) {

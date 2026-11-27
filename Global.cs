@@ -22,6 +22,9 @@ static class Global
     /// <summary>True when the last load attempt failed because of broken or wrong file contents.</summary>
     public static bool LoadFailed { get; private set; }
 
+    /// <summary>True when the loaded file defines a battery, which only the version 2 files do.</summary>
+    public static bool BatteryDefined { get; private set; }
+
     // Pure data loading: this must not touch any UI, because the -q (quiet) mode uses it too.
     public static void LoadStartData(string inputPath, string outputPath) {
         HasInput = false;
@@ -84,13 +87,16 @@ static class Global
                 else mapData.Add(inputData[i]);
             }
 
+            BatteryDefined = batteryData.Count > 0;
+
             powerConfigInstance = PowerConfig.FromValues(energyConfig);
             configInstance = new(
                 [powerConfigInstance.Movement, powerConfigInstance.Drilling, powerConfigInstance.Rotation, powerConfigInstance.PlaceSupport, powerConfigInstance.DrillSwitch],
                 batteryData, rockDrillData, goldDrillData);
         } else
         {
-            // File version 1.0 (fallback)
+            // File version 1.0 (fallback): no battery and no drill capacities in the file
+            BatteryDefined = false;
 
             linesUntilCode = int.Parse(inputData[0].Split(" ")[0]);
 
@@ -124,6 +130,7 @@ static class Global
         globalOutputPath = "";
         HasInput = false;
         LoadFailed = false;
+        BatteryDefined = false;
     }
 
     /// <summary>Keeps the saved power values, in the program and in the energy system.</summary>
