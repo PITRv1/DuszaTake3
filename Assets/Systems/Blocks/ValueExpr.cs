@@ -6,10 +6,7 @@ namespace DuszaTake3.Blocks
 {
     public partial class ValueExpr : ObservableObject
     {
-        public static ValueKind[] AllKinds { get; } = { ValueKind.Simple, ValueKind.Binary, ValueKind.Not, ValueKind.IsThere, ValueKind.GetStat, ValueKind.List, ValueKind.ListItem, ValueKind.ListLength, ValueKind.ListContains };
-
         public int Level { get; }
-        public bool CanNest => Level < BlockRules.MaxExpressionDepth && Left != null;
 
         public ValueExpr? Left { get; private set; }
         public ValueExpr? Right { get; private set; }
@@ -31,10 +28,14 @@ namespace DuszaTake3.Blocks
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(Depth))]
+        [NotifyPropertyChangedFor(nameof(Prefix))]
         public partial string Operator { get; set; } = "+";
 
         [ObservableProperty]
         public partial bool IsCollapsed { get; set; }
+
+        [ObservableProperty]
+        public partial bool DropTarget { get; set; }
 
         public ValueExpr(int level = 0) {
             Level = level;
@@ -46,19 +47,18 @@ namespace DuszaTake3.Blocks
         }
 
         public bool IsBinary => Kind == ValueKind.Binary;
-        public bool IsUnary => Kind == ValueKind.Not || Kind == ValueKind.IsThere || Kind == ValueKind.GetStat || Kind == ValueKind.ListLength;
+        public bool IsUnary => Kind == ValueKind.Unary;
         public bool IsLeaf => Kind == ValueKind.Simple;
-        public bool IsList => Kind == ValueKind.List;
-        public bool IsListKind => IsList || Kind == ValueKind.ListItem || Kind == ValueKind.ListLength || Kind == ValueKind.ListContains;
-        public bool HasPrefix => IsUnary || IsList || Kind == ValueKind.ListItem;
+        public bool IsListKind => Kind == ValueKind.ListItem || Kind == ValueKind.ListLength || Kind == ValueKind.ListContains;
+        public bool HasPrefix => Kind == ValueKind.ListItem || Kind == ValueKind.ListLength;
         public bool HasMiddle => Kind == ValueKind.ListItem || Kind == ValueKind.ListContains;
         public string Middle => Kind == ValueKind.ListItem ? "of" : Kind == ValueKind.ListContains ? "contains" : "";
-        public ValueExpr? FirstChild => IsLeaf || IsList ? null : Left;
+        public ValueExpr? FirstChild => IsLeaf ? null : Left;
         public ValueExpr? SecondChild => IsBinary || Kind == ValueKind.ListItem || Kind == ValueKind.ListContains ? Right : null;
 
         public int Depth {
             get {
-                if (Kind == ValueKind.Simple || Kind == ValueKind.List) return 0;
+                if (Kind == ValueKind.Simple) return 0;
 
                 int left = Left?.Depth ?? 0;
                 int right = IsBinary || Kind == ValueKind.ListItem || Kind == ValueKind.ListContains ? Right?.Depth ?? 0 : 0;
@@ -67,27 +67,21 @@ namespace DuszaTake3.Blocks
         }
 
         public string Prefix => Kind switch {
-            ValueKind.Not => "not",
-            ValueKind.IsThere => "isThere",
-            ValueKind.GetStat => "getStat",
-            ValueKind.List => "list",
+            ValueKind.Unary => Operator,
             ValueKind.ListItem => "item",
             ValueKind.ListLength => "length of",
             _ => ""
         };
 
         partial void OnKindChanged(ValueKind value) {
-            if (value != ValueKind.Simple && value != ValueKind.List && Left == null) Kind = ValueKind.Simple;
+            if (value != ValueKind.Simple && Left == null) Kind = ValueKind.Simple;
         }
 
         public string ToText() => ExprText.Write(ToNode());
 
         public ExprNode ToNode() => Kind switch {
             ValueKind.Binary => new BinaryExpr(Operator, ChildNode(Left), ChildNode(Right)),
-            ValueKind.Not => new UnaryExpr("not", ChildNode(Left)),
-            ValueKind.IsThere => new UnaryExpr("isThere", ChildNode(Left)),
-            ValueKind.GetStat => new UnaryExpr("getStat", ChildNode(Left)),
-            ValueKind.List => new LiteralExpr("list"),
+            ValueKind.Unary => new UnaryExpr(Operator, ChildNode(Left)),
             ValueKind.ListItem => new ListItemExpr(ChildNode(Left), ChildNode(Right)),
             ValueKind.ListLength => new ListLengthExpr(ChildNode(Left)),
             ValueKind.ListContains => new ListContainsExpr(ChildNode(Left), ChildNode(Right)),
@@ -105,9 +99,8 @@ namespace DuszaTake3.Blocks
                     expr.Leaf.Text = literal.Text;
                     break;
                 case UnaryExpr unary:
-                    expr.Kind = unary.Operator == "not" ? ValueKind.Not
-                        : unary.Operator == "isThere" ? ValueKind.IsThere
-                        : ValueKind.GetStat;
+                    expr.Kind = ValueKind.Unary;
+                    expr.Operator = unary.Operator;
                     expr.Left = FromNode(unary.Operand, level + 1);
                     break;
                 case BinaryExpr binary:
@@ -161,6 +154,19 @@ namespace DuszaTake3.Blocks
             }
 
             return copy;
+        }
+
+        public void CopyFrom(ValueExpr source) {
+            ValueExpr copy = source.Clone(Level);
+
+            Left = copy.Left;
+            Right = copy.Right;
+            Operator = copy.Operator;
+            Leaf.Text = copy.Leaf.Text;
+            Kind = copy.Kind;
+
+            OnPropertyChanged(nameof(FirstChild));
+            OnPropertyChanged(nameof(SecondChild));
         }
     }
 }

@@ -30,4 +30,9 @@ public partial class ConfigPopup : Window
     }
 
     private void Back_Click(object? sender, RoutedEventArgs e) => Close();
+
+    private void Num_ValueChanged(object? sender, NumericUpDownValueChangedEventArgs e) {
+        if (sender is NumericUpDown n && n.Value is null)
+            n.Value = n.Minimum;
+    }
 }

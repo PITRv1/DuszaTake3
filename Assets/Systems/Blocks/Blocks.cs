@@ -239,4 +239,20 @@ namespace DuszaTake3.Blocks
             return copy;
         }
     }
+
+    public class ExprBlock : BlockNode
+    {
+        private readonly string _header;
+
+        public ValueExpr Value { get; }
+        public override BlockKind Kind => BlockKind.Expression;
+        public override string Header => _header;
+
+        public ExprBlock(string header, ValueExpr value) {
+            _header = header;
+            Value = value;
+        }
+
+        public override BlockNode Clone() => new ExprBlock(_header, Value.Clone());
+    }
 }

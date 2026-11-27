@@ -9,6 +9,7 @@ namespace DuszaTake3.Blocks
         public const int MaxExpressionDepth = 4;
 
         public static string[] Operators { get; } = ExprText.BinaryOperators;
+        public static string[] UnaryOperators { get; } = { "not", "isThere", "getStat" };
 
         private static readonly string[] Keywords =
         {
@@ -57,6 +58,8 @@ namespace DuszaTake3.Blocks
         }
 
         public static bool CanInsert(BlockSlot target, BlockNode node) {
+            if (node.Kind == BlockKind.Expression) return false;
+
             BlockNode? owner = target.Owner;
 
             while (owner != null) {

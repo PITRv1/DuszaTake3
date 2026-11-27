@@ -477,7 +477,9 @@ public partial class EditorPage : UserControl
     }
 
     // Drops the loaded file and goes back to the file select page.
-    private void LoadNewInput_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+    private async void LoadNewInput_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
+        if (!await ConfirmPopup.Confirm(Global.Window, "Do you really want to go back and open a new file? The current file will be unloaded.")) return;
+
         Global.ResetLoad();
         MainViewModel.ChangeToHome();
     }

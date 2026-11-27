@@ -107,6 +107,124 @@ public partial class EditorPageViewModel : ViewModelBase
     [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
     public partial int SupportPlaceValue { get; set; } = 0;    // Támaszték lerakása
 
+    [ObservableProperty]
+    public partial int EmptyRunSlider { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int MoveSlider { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int TurnSlider { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int MiningSlider { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int DrillingSlider { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int DrillBitReplaceSlider { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial int SupportPlaceSlider { get; set; } = 0;
+
+    partial void OnEmptyRunValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        EmptyRunSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnEmptyRunSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        EmptyRunValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnMoveValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        MoveSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnMoveSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        MoveValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnTurnValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        TurnSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnTurnSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        TurnValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnMiningValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        MiningSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnMiningSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        MiningValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnDrillingValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        DrillingSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnDrillingSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        DrillingValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnDrillBitReplaceValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        DrillBitReplaceSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnDrillBitReplaceSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        DrillBitReplaceValue = value;
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnSupportPlaceValueChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        SupportPlaceSlider = Math.Min(value, PowerSliderMaximum);
+        _syncingPowerSlider = false;
+    }
+
+    partial void OnSupportPlaceSliderChanged(int value) {
+        if (_syncingPowerSlider) return;
+        _syncingPowerSlider = true;
+        SupportPlaceValue = value;
+        _syncingPowerSlider = false;
+    }
 
     public ObservableCollection<ConsoleEntry> OutputLogs { get; set; } = new();
     public ObservableCollection<StackPanel> CodeLines { get; set; } = new();
@@ -126,6 +244,9 @@ public partial class EditorPageViewModel : ViewModelBase
     // the menu shows right now. They are kept apart so a reset or a save cannot mix them up.
     private PowerConfig? _defaultPowerValues;
     private PowerConfig _savedPowerValues = new();
+
+    private const int PowerSliderMaximum = 20;
+    private bool _syncingPowerSlider;
 
     public static EditorPageViewModel? editorPageViewModelInstance;
     public EditorPageViewModel() {

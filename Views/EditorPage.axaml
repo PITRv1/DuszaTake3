@@ -32,8 +32,8 @@
 
             <Grid  ColumnDefinitions="*, Auto" Background="{DynamicResource BlockPanelGradient}">
               <Grid RowDefinitions="Auto, *" HorizontalAlignment="Stretch">
-                <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
-                HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
+                <ScrollViewer Grid.Row="1" Classes="palette" IsVisible="{Binding BlockMenuVisibility}"
+                HorizontalAlignment="Stretch"  VerticalAlignment="Stretch" HorizontalScrollBarVisibility="Disabled"
                 >
                   <StackPanel>
                     <ItemsControl ItemsSource="{Binding Editor.PaletteGroups}">
@@ -60,15 +60,16 @@
                         </DataTemplate>
                       </ItemsControl.ItemTemplate>
                     </ItemsControl>
-
-                    <Border x:Name="TrashZone" Classes="trash" >
-                      <TextBlock Text="Drop here to delete" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
                   </StackPanel>
 
                 </ScrollViewer>
             
               </Grid>
+
+              <Border x:Name="TrashZone" Grid.ColumnSpan="2" Classes="trash" IsVisible="False">
+                <TextBlock Text="Drop here to delete" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="White" FontSize="16" FontWeight="Bold"/>
+              </Border>
             
             </Grid>
   

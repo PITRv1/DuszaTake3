@@ -178,14 +178,21 @@
           </views:FoldPanel>
         </DataTemplate>
 
+        <DataTemplate DataType="blocks:ExprBlock">
+          <Border Classes="block exprBlock" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <ContentControl Content="{Binding Value}" VerticalAlignment="Center"/>
+          </Border>
+        </DataTemplate>
+
         <DataTemplate DataType="blocks:ValueExpr">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
             <Border Classes="expr" Classes.list="{Binding IsListKind}" Background="{Binding Level, Converter={StaticResource ExprDepthBrush}}">
               <Panel>
                 <views:ExprWrapPanel IsVisible="{Binding !IsCollapsed}">
-                  <ComboBox Classes="exprKind vista" ItemsSource="{x:Static blocks:ValueExpr.AllKinds}"
-                            SelectedItem="{Binding Kind}" IsEnabled="{Binding CanNest}"/>
                   <TextBlock Classes="keyword exprLabel" Text="{Binding Prefix}" IsVisible="{Binding HasPrefix}"/>
+                  <ComboBox Classes="exprOp vista" ItemsSource="{x:Static blocks:BlockRules.UnaryOperators}"
+                            SelectedItem="{Binding Operator}" IsVisible="{Binding IsUnary}"/>
                   <TextBox Classes="operand" Text="{Binding Leaf.Text}" Classes.invalid="{Binding !Leaf.IsValid}"
                            IsVisible="{Binding IsLeaf}"/>
                   <ContentControl Content="{Binding FirstChild}" HorizontalAlignment="Left"/>
@@ -514,6 +521,11 @@
             <GradientStop Offset="1.00" Color="#FFC21E14"/>
         </LinearGradientBrush>
 
+        <RadialGradientBrush x:Key="BlockDeleteGradient" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="70%" RadiusY="70%">
+            <GradientStop Offset="0" Color="#A6FF2D20"/>
+            <GradientStop Offset="1" Color="#40FF2D20"/>
+        </RadialGradientBrush>
+
         <!-- Expression nesting depth: every level is one shade darker than the level around it.
              Each gradient runs from whitish at the top to gray at the bottom; depth 0 to 3 use
              the four gradients below and anything deeper uses the darkest one. -->
@@ -552,6 +564,13 @@
             <GradientStop Offset="0.48" Color="#FFD2502A"/>
             <GradientStop Offset="0.52" Color="#FFA02E12"/>
             <GradientStop Offset="1.00" Color="#FFC94524"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="GlassExpressionGreen" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FF5CB87E"/>
+            <GradientStop Offset="0.48" Color="#FF2E9457"/>
+            <GradientStop Offset="0.52" Color="#FF1B7A42"/>
+            <GradientStop Offset="1.00" Color="#FF39A05D"/>
         </LinearGradientBrush>
 
         <!-- Config menu Back button: the red variant of the glass buttons -->

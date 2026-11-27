@@ -23,6 +23,13 @@ public partial class BlockEditorViewModel : ObservableObject
         AddGroup("Output", new PrintBlock());
         AddGroup("Lists", new ListAddBlock(), new ListRemoveBlock(), new ListRemoveAtBlock(),
             new ListInsertBlock(), new ListReplaceBlock());
+        AddGroup("Expressions",
+            new ExprBlock("value", ValueExpr.Raw("5")),
+            new ExprBlock("not", new ValueExpr { Kind = ValueKind.Unary, Operator = "not" }),
+            new ExprBlock("a + b", new ValueExpr { Kind = ValueKind.Binary }),
+            new ExprBlock("item of", new ValueExpr { Kind = ValueKind.ListItem }),
+            new ExprBlock("length of", new ValueExpr { Kind = ValueKind.ListLength }),
+            new ExprBlock("contains", new ValueExpr { Kind = ValueKind.ListContains }));
     }
 
     private void AddGroup(string title, params BlockNode[] blocks) {
