@@ -169,10 +169,10 @@ namespace Minescript
         {
             if (!_funcs.TryGetValue(t[nameIndex], out FuncDef f)) throw new InvalidOperationException($"no function '{t[nameIndex]}'");
             var args = t.Skip(nameIndex + 1).ToArray();
-            if (args.Length != f.Params.Length) throw new E_WRONG_ARG_COUNT();
+            if (args.Length < f.Params.Length) throw new E_WRONG_ARG_COUNT();
             
             var frame = new Dictionary<string, M_Object>();
-            for (int i = 0; i < args.Length; i++)
+            for (int i = 0; i < f.Params.Length; i++)
             {
                 frame[f.Params[i]] = StringToObject(args[i]);
             }

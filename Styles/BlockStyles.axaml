@@ -192,6 +192,9 @@
   <Style Selector="Border.block.control.while">
     <Setter Property="Background" Value="{DynamicResource GlassPurple}"/>
   </Style>
+  <Style Selector="Border.block.control.function">
+    <Setter Property="Background" Value="{DynamicResource GlassPurple}"/>
+  </Style>
   <!-- Execution trace: the running block gets a thick bright outline and a glow around it -->
   <Style Selector="Border.block.running">
     <Setter Property="BorderBrush" Value="#FFFFFFFF"/>
@@ -223,6 +226,24 @@
   <Style Selector="Border.slot.dropEnd">
     <Setter Property="BoxShadow" Value="0 4 0 0 #FF00A0C8"/>
   </Style>
+  <!-- Function arguments: a visible box in the header that lines the dropped argument blocks up side by side -->
+  <Style Selector="Border.slot.arguments">
+    <Setter Property="MinWidth" Value="96"/>
+    <Setter Property="MinHeight" Value="32"/>
+    <Setter Property="Margin" Value="0"/>
+    <Setter Property="Padding" Value="3"/>
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="#8CFFFFFF"/>
+    <Setter Property="Background" Value="#33000000"/>
+  </Style>
+  <Style Selector="Border.slot.arguments.dropEnd">
+    <Setter Property="BoxShadow" Value="4 0 0 0 #FF00A0C8"/>
+  </Style>
+  <Style Selector="Border.slot.arguments Border.block.dropBefore">
+    <Setter Property="BoxShadow" Value="-4 0 0 0 #FF00A0C8"/>
+  </Style>
+
   <Style Selector="Border.paletteItem">
     <Setter Property="Margin" Value="4"/>
     <Setter Property="Cursor" Value="Hand"/>
@@ -284,11 +305,6 @@
     <Setter Property="HorizontalAlignment" Value="Left"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="BorderBrush" Value="#33000000"/>
-  </Style>
-  <!-- A list operation inside an expression: the same teal accent, on the frame -->
-  <Style Selector="Border.expr.list">
-    <Setter Property="BorderBrush" Value="{DynamicResource ListAccentBrush}"/>
-    <Setter Property="BorderThickness" Value="2"/>
   </Style>
   <Style Selector="Border.expr TextBlock.keyword">
     <Setter Property="Foreground" Value="#FF1E2A3A"/>

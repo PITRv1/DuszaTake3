@@ -23,7 +23,6 @@ namespace DuszaTake3.Blocks
         [NotifyPropertyChangedFor(nameof(HasPrefix))]
         [NotifyPropertyChangedFor(nameof(HasMiddle))]
         [NotifyPropertyChangedFor(nameof(Middle))]
-        [NotifyPropertyChangedFor(nameof(IsListKind))]
         public partial ValueKind Kind { get; set; } = ValueKind.Simple;
 
         [ObservableProperty]
@@ -49,7 +48,6 @@ namespace DuszaTake3.Blocks
         public bool IsBinary => Kind == ValueKind.Binary;
         public bool IsUnary => Kind == ValueKind.Unary;
         public bool IsLeaf => Kind == ValueKind.Simple;
-        public bool IsListKind => Kind == ValueKind.ListItem || Kind == ValueKind.ListLength || Kind == ValueKind.ListContains;
         public bool HasPrefix => Kind == ValueKind.ListItem || Kind == ValueKind.ListLength;
         public bool HasMiddle => Kind == ValueKind.ListItem || Kind == ValueKind.ListContains;
         public string Middle => Kind == ValueKind.ListItem ? "of" : Kind == ValueKind.ListContains ? "contains" : "";

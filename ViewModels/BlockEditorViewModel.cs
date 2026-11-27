@@ -18,9 +18,8 @@ public partial class BlockEditorViewModel : ObservableObject
 
         AddGroup("Control flow", new IfBlock(), new IfBlock(null, true), new WhileBlock());
         AddGroup("Variables", new SetBlock());
-        AddGroup("Movement and actions", new StepBlock(), new TurnBlock(), new MineBlock(),
+        AddGroup("Movement and actions", new StepBlock(), new TurnBlock(), new MineBlock(), new PrintBlock(),
             new DrillBlock(), new PlaceBlock(), new ChangeBatteryBlock());
-        AddGroup("Output", new PrintBlock());
         AddGroup("Lists", new ListAddBlock(), new ListRemoveBlock(), new ListRemoveAtBlock(),
             new ListInsertBlock(), new ListReplaceBlock());
         AddGroup("Expressions",
@@ -30,6 +29,7 @@ public partial class BlockEditorViewModel : ObservableObject
             new ExprBlock("item of", new ValueExpr { Kind = ValueKind.ListItem }),
             new ExprBlock("length of", new ValueExpr { Kind = ValueKind.ListLength }),
             new ExprBlock("contains", new ValueExpr { Kind = ValueKind.ListContains }));
+        AddGroup("Function", new FunctionBlock(), new ArgumentBlock());
     }
 
     private void AddGroup(string title, params BlockNode[] blocks) {

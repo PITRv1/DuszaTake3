@@ -178,6 +178,17 @@
           </views:FoldPanel>
         </DataTemplate>
 
+        <DataTemplate DataType="blocks:ArgumentBlock">
+          <Border Classes="block exprBlock" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel Classes="header">
+              <TextBlock Classes="keyword" Text="argument"/>
+              <TextBox Classes="operand ident" Text="{Binding Value.Leaf.Text}" Classes.invalid="{Binding !Value.Leaf.IsValid}"
+                       ToolTip.Tip="Argument name"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+
         <DataTemplate DataType="blocks:ExprBlock">
           <Border Classes="block exprBlock" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
@@ -187,7 +198,7 @@
 
         <DataTemplate DataType="blocks:ValueExpr">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="expr" Classes.list="{Binding IsListKind}" Background="{Binding Level, Converter={StaticResource ExprDepthBrush}}">
+            <Border Classes="expr" Background="{Binding Level, Converter={StaticResource ExprDepthBrush}}">
               <Panel>
                 <views:ExprWrapPanel IsVisible="{Binding !IsCollapsed}">
                   <TextBlock Classes="keyword exprLabel" Text="{Binding Prefix}" IsVisible="{Binding HasPrefix}"/>
@@ -225,6 +236,31 @@
                   <StackPanel IsVisible="{Binding HasElse}">
                     <TextBlock Classes="keyword" Text="else"/>
                     <views:SlotView DataContext="{Binding Else}"/>
+                  </StackPanel>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </views:FoldPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:FunctionBlock">
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block control function" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel>
+                <StackPanel Classes="header">
+                  <TextBlock Classes="keyword" Text="function"/>
+                  <TextBox Classes="operand ident" Text="{Binding Name.Text}" Classes.invalid="{Binding !Name.IsValid}"
+                           ToolTip.Tip="Function name"/>
+                  <TextBlock Classes="keyword" Text="arguments"/>
+                  <views:SlotView DataContext="{Binding Arguments}" VerticalAlignment="Center"/>
+                  <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+                </StackPanel>
+                <StackPanel IsVisible="{Binding !IsCollapsed}">
+                  <views:SlotView DataContext="{Binding Body}"/>
+                  <StackPanel Classes="header">
+                    <TextBlock Classes="keyword" Text="return"/>
+                    <ContentControl Content="{Binding Return}"/>
                   </StackPanel>
                 </StackPanel>
               </StackPanel>
@@ -447,9 +483,6 @@
         </LinearGradientBrush>
 
         <SolidColorBrush x:Key="ChartGridLineBrush" Color="#331E395B"/>
-
-        <!-- List blocks: one shared reddish orange accent for the statement blocks and the list expressions -->
-        <SolidColorBrush x:Key="ListAccentBrush" Color="#FFB33A16"/>
 
         <!-- Console lines: yellow for the config values of the UI, green for the run messages,
              red for the errors and blue for the prints; the shades stay readable on the dark panel -->

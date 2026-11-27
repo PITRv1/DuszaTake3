@@ -21,6 +21,13 @@ sealed class Program
             return;
         }
 
+        if (args.Length > 0 && args[0] == "-bt") {
+            Global.LoadStartData(args[1], args[2]);
+            var program = DuszaTake3.Blocks.BlockCodec.Parse(Global.CodeData);
+            System.IO.File.WriteAllLines(args[2], DuszaTake3.Blocks.BlockCodec.ToText(program));
+            return;
+        }
+
         // robot.exe input_001.txt output_001.txt  (no arguments: start on the file-picker home page)
         if (args.Length >= 1)
             Global.LoadStartData(args[0], args.Length >= 2 ? args[1] : "output.txt");

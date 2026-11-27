@@ -105,7 +105,7 @@ public class BlockDragController
             }
 
             if (visual is Border { DataContext: ValueExpr expr } && visual.Classes.Contains("expr")) {
-                if (_node.Kind != BlockKind.Expression) continue;
+                if (_node.Kind != BlockKind.Expression && _node.Kind != BlockKind.Argument) continue;
 
                 _hoverExpr = expr;
                 _markedExpr = expr;

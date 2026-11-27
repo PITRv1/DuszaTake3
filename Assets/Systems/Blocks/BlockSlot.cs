@@ -9,14 +9,18 @@ namespace DuszaTake3.Blocks
     {
         public string Name { get; }
         public BlockNode? Owner { get; }
+        public bool ArgumentsOnly { get; }
+        public bool Horizontal { get; }
         public ObservableCollection<BlockNode> Items { get; } = new();
 
         [ObservableProperty]
         public partial bool DropAtEnd { get; set; }
 
-        public BlockSlot(string name, BlockNode? owner) {
+        public BlockSlot(string name, BlockNode? owner, bool argumentsOnly = false, bool horizontal = false) {
             Name = name;
             Owner = owner;
+            ArgumentsOnly = argumentsOnly;
+            Horizontal = horizontal;
         }
 
         public int Depth() {

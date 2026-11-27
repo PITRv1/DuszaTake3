@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DuszaTake3.ViewModels;
 using Minescript;
 
@@ -31,6 +32,15 @@ namespace DuszaTake3.Blocks
                 string[] tokens = trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
                 if (tokens.Length == 0) continue;
+
+                if (tokens[0] == "return") {
+                    BlockNode? owner = target.Owner;
+
+                    while (owner != null && owner is not FunctionBlock) owner = owner.ParentSlot?.Owner;
+                    if (owner is FunctionBlock function) function.Return = ParseExpr(tokens, 1);
+
+                    continue;
+                }
 
                 if (tokens[0] == "else") {
                     if (target.Items.Count > 0 && target.Items[^1] is IfBlock ifBlock) {
@@ -65,6 +75,7 @@ namespace DuszaTake3.Blocks
                 case "removeAt": return new ListRemoveAtBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "");
                 case "insert": return new ListInsertBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "", t.Length > 5 ? t[5] : "");
                 case "replace": return new ListReplaceBlock(t.Length > 1 ? t[1] : "", t.Length > 3 ? t[3] : "", t.Length > 5 ? t[5] : "");
+                case "func": return new FunctionBlock(t.Length > 1 ? t[1] : "", t.Skip(2).ToArray());
                 default: return new WhileBlock(ParseExpr(t, 1));
             }
         }
@@ -103,7 +114,13 @@ namespace DuszaTake3.Blocks
                     if (child.Name == "Else") lines.Add(new CodeLine(lines.Count + 1, pad + "else", node));
                     WriteSlot(child, level + 1, lines);
                 }
+
+                if (node is FunctionBlock function && HasReturn(function))
+                    lines.Add(new CodeLine(lines.Count + 1, pad + new string(' ', IndentSize) + "return " + function.Return.ToText(), node));
             }
         }
+
+        private static bool HasReturn(FunctionBlock function) =>
+            function.Return.Kind != ValueKind.Simple || function.Return.Leaf.Text.Length > 0;
     }
 }
