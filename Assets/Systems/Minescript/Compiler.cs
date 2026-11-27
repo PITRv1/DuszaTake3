@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using Avalonia.Xaml.Interactions.Custom;
 using DuszaTake3.ViewModels;
@@ -16,6 +17,36 @@ namespace Minescript
             RecordStats();
             OnMapChange?.Invoke(_map.GetMap(), _map.GetExplored(), _goldMined, _robot, _variables);
         }
+
+        private record FuncDef(string[] Params, int BodyStart, int BodyEnd);
+        
+        private readonly Dictionary<string, FuncDef> _funcs = new();
+        private readonly Stack<Dictionary<string, M_Object>> _frames = new();
+        private int _mainStart;
+        private bool _returning;
+        private M_Object _returnValue;
+        
+        private static readonly HashSet<string> BinOps = new() { "+", "-", "*", "=", "<>", "<", "<=", ">", ">=", "and", "or" };
+
+        private void ParseFunctions()
+        {
+            _funcs.Clear();
+            int i = 0;
+            while (i < _lines.Length)
+            {
+                if (string.IsNullOrWhiteSpace(_lines[i])) { i++; continue; }
+                var t = Tokenizer.Tokenize(_lines[i]);
+                if (t[0] != "func") break;
+                int end = FindBlockEnd(i);
+                _funcs[t[1]] = new FuncDef(t.Skip(2).ToArray(), i + 1, end);
+                i = end;
+            }
+
+            _mainStart = i;
+        }
+
+        private static bool IsCallExpr(string[] t) =>
+            t.Length >= 5 && t[0] == "set" && t[3] == "call" && !BinOps.Contains(t[4]);
 
         private void RecordStats()
         {
@@ -106,7 +137,13 @@ namespace Minescript
             _logLines?.Clear();
             _run?.Dispose();
             _log?.Close();
-            _variables.Clear(); _currLines = 0; _goldMined = 0; Finished = false; ManualMode = false;
+            _frames.Clear();
+            _variables = new Dictionary<string, M_Object>();
+            _frames.Push(_variables);
+            _returning = false;
+            _returnValue = null;
+            ParseFunctions();
+            _currLines = 0; _goldMined = 0; Finished = false; ManualMode = false;
             Global.statsInstance?.ResetHistory();
 
             _map = new Map((string[])_mapLines.Clone(), _width, _height);
@@ -117,7 +154,7 @@ namespace Minescript
             _log = new StreamWriter(_outputPath);
             _log.AutoFlush = true;
             _log.NewLine = "\n";
-            _run = ExecuteBlock(0, _lines.Length).GetEnumerator();
+            _run = ExecuteBlock(_mainStart, _lines.Length).GetEnumerator();
             NotifyMapChange();
         }
 
@@ -127,7 +164,41 @@ namespace Minescript
             Global.statsInstance?.Reset();
             StartRun();
         }
-        
+
+        private (FuncDef f, Dictionary<string, M_Object> frame) PrepareCall(string[] t, int nameIndex)
+        {
+            if (!_funcs.TryGetValue(t[nameIndex], out FuncDef f)) throw new InvalidOperationException($"no function '{t[nameIndex]}'");
+            var args = t.Skip(nameIndex + 1).ToArray();
+            if (args.Length != f.Params.Length) throw new E_WRONG_ARG_COUNT();
+            
+            var frame = new Dictionary<string, M_Object>();
+            for (int i = 0; i < args.Length; i++)
+            {
+                frame[f.Params[i]] = StringToObject(args[i]);
+            }
+
+            return (f, frame);
+        }
+
+        private IEnumerable<int> RunCall((FuncDef f, Dictionary<string, M_Object> frame) c)
+        {
+            _frames.Push(c.frame);
+            _variables = c.frame;
+            foreach (var x in ExecuteBlock(c.f.BodyStart, c.f.BodyEnd)) yield return x;
+            _returning = false;
+            _frames.Pop();
+            _variables = _frames.Peek();
+        }
+
+        private void StoreResult(string name)
+        {
+            if (_returnValue is null) throw new E_NO_RETURN_VALUE();
+            var value = _returnValue;
+            _returnValue = null;
+            if (_variables.TryGetValue(name, out var old) && old.GetObjectType() != value.GetObjectType())
+                throw new E_TYPE_MISMATCH();
+            _variables[name] = value;
+        }
         
 
         public void Load()
@@ -164,6 +235,10 @@ namespace Minescript
                 StartRun();
                 while (!Finished) Step();
             }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+            }
             finally { _log?.Close(); }
             return 0;
         }
@@ -198,6 +273,7 @@ namespace Minescript
             }
             catch (Exception ex)                     // a bug: don't invent log lines
             {
+                Console.WriteLine(ex);
                 LastError = "INTERNAL: " + ex.Message; Finish();
             }
             NotifyMapChange();                       // outside the try
@@ -384,6 +460,7 @@ namespace Minescript
             while (pc < end)
             {
                 var line = _lines[pc];
+                if (string.IsNullOrWhiteSpace(line)) { pc++; continue; }
                 var tokens = Tokenizer.Tokenize(line);
                 int bodyEnd = FindBlockEnd(pc);
 
@@ -396,7 +473,10 @@ namespace Minescript
                         bool cond = EvalCondition(tokens[1]);
                         EndLine();
                         if (cond)
+                        {
                             foreach (var x in ExecuteBlock(pc + 1, bodyEnd)) yield return x;
+                            if (_returning) yield break;
+                        }
 
                         bool hasElse = bodyEnd < end
                             && GetIndentLevel(_lines[bodyEnd]) == GetIndentLevel(line)
@@ -410,6 +490,7 @@ namespace Minescript
                                 BeginLine(bodyEnd);
                                 EndLine();
                                 foreach (var x in ExecuteBlock(bodyEnd + 1, elseEnd)) yield return x;
+                                if (_returning) yield break;
                             }
                             pc = elseEnd;
                         }
@@ -425,9 +506,44 @@ namespace Minescript
                             EndLine();
                             if (!c) break;
                             foreach (var x in ExecuteBlock(pc + 1, bodyEnd)) yield return x;
+                            if (_returning) yield break;
                         }
                         pc = bodyEnd;
                         break;
+                    case "call":
+                    {
+                        yield return pc;
+                        BeginLine(pc);
+                        var call = PrepareCall(tokens, 1);
+                        EndLine();
+                        foreach (var x in RunCall(call)) yield return x;
+                        _returnValue = null;
+                        pc++;
+                        break;
+                    }
+
+                    case "set" when IsCallExpr(tokens):
+                    {
+                        yield return pc;
+                        BeginLine(pc);
+                        var call = PrepareCall(tokens, 4);
+                        EndLine();
+                        foreach (var x in RunCall(call)) yield return x;
+
+                        yield return pc;
+                        BeginLine(pc);
+                        StoreResult(tokens[1]);
+                        EndLine();
+                        pc++;
+                        break;
+                    }
+                    case "return":
+                        yield return pc;
+                        BeginLine(pc);
+                        _returnValue = tokens.Length > 1 ? Evaluate(tokens.Skip(1).ToArray()) : null;
+                        EndLine();
+                        _returning = true;
+                        yield break;
                     default:
                         yield return pc;
                         BeginLine(pc);

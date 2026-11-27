@@ -25,7 +25,10 @@ public enum M_ERROR
     E_NO_ENERGY,
     E_NO_BATTERIES,
     E_OUT_OF_RANGE,
-    E_LIST_DOES_NOT_CONTAIN
+    E_LIST_DOES_NOT_CONTAIN,
+    E_UNDEFINED_FUNCTION,
+    E_WRONG_ARG_COUNT,
+    E_NO_RETURN_VALUE
 }
 
 public abstract class MineScriptError : Exception
@@ -53,3 +56,6 @@ public class E_NO_ENERGY : MineScriptError { public E_NO_ENERGY()         : base
 public class E_NO_BATTERIES : MineScriptError { public E_NO_BATTERIES()         : base(M_ERROR.E_NO_BATTERIES) {} }
 public class E_OUT_OF_RANGE : MineScriptError { public E_OUT_OF_RANGE()         : base(M_ERROR.E_OUT_OF_RANGE) {} }
 public class E_LIST_DOES_NOT_CONTAIN : MineScriptError { public E_LIST_DOES_NOT_CONTAIN()         : base(M_ERROR.E_LIST_DOES_NOT_CONTAIN) {} }
+public class E_UNDEFINED_FUNCTION : MineScriptError { public E_UNDEFINED_FUNCTION() : base(M_ERROR.E_UNDEFINED_FUNCTION) {} }
+public class E_WRONG_ARG_COUNT    : MineScriptError { public E_WRONG_ARG_COUNT()    : base(M_ERROR.E_WRONG_ARG_COUNT) {} }
+public class E_NO_RETURN_VALUE    : MineScriptError { public E_NO_RETURN_VALUE()    : base(M_ERROR.E_NO_RETURN_VALUE) {} }
