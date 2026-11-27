@@ -8,26 +8,30 @@ namespace DuszaTake3.Blocks
     public static class BlockOps
     {
         public static bool Move(BlockNode node, BlockSlot target, int index) {
-            if (!BlockRules.CanInsert(target, node)) return false;
+            int insert = InsertIndex(node, target, index);
+            if (!BlockRules.CanInsert(target, node, insert)) return false;
 
             BlockSlot? old = node.ParentSlot;
 
-            if (old != null) {
-                int oldIndex = old.Items.IndexOf(node);
-                old.Items.RemoveAt(oldIndex);
-                if (old == target && oldIndex < index) index--;
-            }
+            if (old != null) old.Items.RemoveAt(old.Items.IndexOf(node));
+            if (node is CallBlock call) call.Expression?.ClearCall();
 
-            if (index > target.Items.Count) index = target.Items.Count;
+            if (insert > target.Items.Count) insert = target.Items.Count;
 
-            target.Items.Insert(index, node);
+            target.Items.Insert(insert, node);
             node.ParentSlot = target;
             return true;
+        }
+
+        public static int InsertIndex(BlockNode node, BlockSlot target, int index) {
+            int oldIndex = node.ParentSlot == target ? target.Items.IndexOf(node) : -1;
+            return oldIndex >= 0 && oldIndex < index ? index - 1 : index;
         }
 
         public static void Remove(BlockNode node) {
             node.ParentSlot?.Items.Remove(node);
             node.ParentSlot = null;
+            if (node is CallBlock call) call.Expression?.ClearCall();
         }
     }
 }

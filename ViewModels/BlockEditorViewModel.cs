@@ -29,7 +29,7 @@ public partial class BlockEditorViewModel : ObservableObject
             new ExprBlock("item of", new ValueExpr { Kind = ValueKind.ListItem }),
             new ExprBlock("length of", new ValueExpr { Kind = ValueKind.ListLength }),
             new ExprBlock("contains", new ValueExpr { Kind = ValueKind.ListContains }));
-        AddGroup("Function", new FunctionBlock(), new ArgumentBlock());
+        AddGroup("Function", new FunctionBlock(), new CallBlock(), new ArgumentBlock());
     }
 
     private void AddGroup(string title, params BlockNode[] blocks) {

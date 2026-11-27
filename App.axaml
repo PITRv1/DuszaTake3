@@ -179,11 +179,11 @@
         </DataTemplate>
 
         <DataTemplate DataType="blocks:ArgumentBlock">
-          <Border Classes="block exprBlock" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block exprBlock argument" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <StackPanel Classes="header">
               <TextBlock Classes="keyword" Text="argument"/>
-              <TextBox Classes="operand ident" Text="{Binding Value.Leaf.Text}" Classes.invalid="{Binding !Value.Leaf.IsValid}"
+              <TextBox Classes="operand ident argText" Text="{Binding Value.Leaf.Text}" Classes.invalid="{Binding !Value.Leaf.IsValid}"
                        ToolTip.Tip="Argument name"/>
             </StackPanel>
           </Border>
@@ -201,6 +201,8 @@
             <Border Classes="expr" Background="{Binding Level, Converter={StaticResource ExprDepthBrush}}">
               <Panel>
                 <views:ExprWrapPanel IsVisible="{Binding !IsCollapsed}">
+                  <ContentControl Content="{Binding Call}" IsVisible="{Binding IsCall}"
+                                  VerticalAlignment="Center" HorizontalAlignment="Left"/>
                   <TextBlock Classes="keyword exprLabel" Text="{Binding Prefix}" IsVisible="{Binding HasPrefix}"/>
                   <ComboBox Classes="exprOp vista" ItemsSource="{x:Static blocks:BlockRules.UnaryOperators}"
                             SelectedItem="{Binding Operator}" IsVisible="{Binding IsUnary}"/>
@@ -253,7 +255,7 @@
                   <TextBox Classes="operand ident" Text="{Binding Name.Text}" Classes.invalid="{Binding !Name.IsValid}"
                            ToolTip.Tip="Function name"/>
                   <TextBlock Classes="keyword" Text="arguments"/>
-                  <views:SlotView DataContext="{Binding Arguments}" VerticalAlignment="Center"/>
+                  <views:SlotView DataContext="{Binding Arguments}"/>
                   <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
                 </StackPanel>
                 <StackPanel IsVisible="{Binding !IsCollapsed}">
@@ -266,6 +268,18 @@
               </StackPanel>
             </Border>
           </views:FoldPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:CallBlock">
+          <Border Classes="block call" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel Classes="header">
+              <TextBlock Classes="keyword" Text="call "/>
+              <TextBox Classes="operand ident" Text="{Binding Name.Text}" Classes.invalid="{Binding !Name.IsValid}"
+                       ToolTip.Tip="Function name"/>
+              <views:SlotView DataContext="{Binding Arguments}"/>
+            </StackPanel>
+          </Border>
         </DataTemplate>
 
         <DataTemplate DataType="blocks:WhileBlock">
@@ -536,6 +550,22 @@
             <GradientStop Offset="0.48" Color="#FF8A4DD6"/>
             <GradientStop Offset="0.52" Color="#FF6A2BB8"/>
             <GradientStop Offset="1.00" Color="#FF8F55DC"/>
+        </LinearGradientBrush>
+
+        <!-- Function and call blocks: rose pink glass -->
+        <LinearGradientBrush x:Key="GlassPink" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FFEE85B0"/>
+            <GradientStop Offset="0.48" Color="#FFD64584"/>
+            <GradientStop Offset="0.52" Color="#FFA82161"/>
+            <GradientStop Offset="1.00" Color="#FFC9528C"/>
+        </LinearGradientBrush>
+
+        <!-- Argument blocks: a magenta pink, so they stand apart from the function pink -->
+        <LinearGradientBrush x:Key="GlassArgumentPink" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FFEF8DE4"/>
+            <GradientStop Offset="0.48" Color="#FFD556C8"/>
+            <GradientStop Offset="0.52" Color="#FFA62A9A"/>
+            <GradientStop Offset="1.00" Color="#FFC95FBC"/>
         </LinearGradientBrush>
 
         <!-- Dark blue -->

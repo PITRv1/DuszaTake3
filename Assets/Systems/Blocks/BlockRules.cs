@@ -57,9 +57,12 @@ namespace DuszaTake3.Blocks
             return int.TryParse(text, out int id) && Enum.IsDefined(typeof(DRILL_TYPES), id);
         }
 
-        public static bool CanInsert(BlockSlot target, BlockNode node) {
+        public static bool CanInsert(BlockSlot target, BlockNode node) => CanInsert(target, node, target.Items.Count);
+
+        public static bool CanInsert(BlockSlot target, BlockNode node, int index) {
             if (target.ArgumentsOnly) return node.Kind == BlockKind.Argument;
             if (node.Kind == BlockKind.Expression || node.Kind == BlockKind.Argument) return false;
+            if (node.Kind == BlockKind.Function && target.Owner != null) return false;
 
             BlockNode? owner = target.Owner;
 
@@ -68,7 +71,18 @@ namespace DuszaTake3.Blocks
                 owner = owner.ParentSlot?.Owner;
             }
 
-            return target.Depth() + node.Height() <= MaxDepth;
+            if (target.Depth() + node.Height() > MaxDepth) return false;
+
+            int functions = 0;
+
+            foreach (BlockNode item in target.Items) {
+                if (item == node) continue;
+                if (item.Kind != BlockKind.Function) break;
+                functions++;
+            }
+
+            if (node.Kind == BlockKind.Function) return index <= functions;
+            return index >= functions;
         }
     }
 }

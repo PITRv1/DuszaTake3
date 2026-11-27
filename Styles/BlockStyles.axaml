@@ -1,6 +1,7 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:sys="using:System">
+        xmlns:sys="using:System"
+        xmlns:views="using:DuszaTake3.Views">
   <Styles.Resources>
     <SolidColorBrush x:Key="BlockCommandBrush" Color="#DCE9FB"/>
     <SolidColorBrush x:Key="BlockIfBrush" Color="#E3DBFA"/>
@@ -10,7 +11,7 @@
     <sys:Double x:Key="BlockExpressionHeight">40</sys:Double>
     <sys:Double x:Key="BlockOperandHeight">26</sys:Double>
 
-    <SolidColorBrush x:Key="PaletteScrollThumb" Color="#593CCBD0"/>
+    <SolidColorBrush x:Key="PaletteScrollThumb" Color="#A63CCBD0"/>
     <SolidColorBrush x:Key="PaletteGroupHover" Color="#FF0F6F7A"/>
     <SolidColorBrush x:Key="PaletteGroupPressed" Color="#FF0B4E57"/>
 
@@ -49,6 +50,9 @@
       </Setter>
       <Style Selector="^:pointerover /template/ Thumb">
         <Setter Property="Background" Value="{DynamicResource GlassAqua}"/>
+      </Style>
+      <Style Selector="^ /template/ Thumb:pressed">
+        <Setter Property="Background" Value="{DynamicResource PaletteGroupPressed}"/>
       </Style>
       <Style Selector="^:disabled">
         <Setter Property="Opacity" Value="0.5"/>
@@ -132,6 +136,18 @@
   <Style Selector="StackPanel.header TextBox">
     <Setter Property="VerticalAlignment" Value="Center"/>
   </Style>
+  <!-- Every child of a header row sits on the row's vertical centre, not only the labels and the
+       text boxes: a slot or a wrapped expression would otherwise stretch from the top of the row. -->
+  <Style Selector="StackPanel.header > ContentControl">
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="StackPanel.header > ComboBox">
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="StackPanel.header > UserControl">
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
   <!-- The keyword row stays on the first line when the block's expression wraps onto more lines.
        The child combinators keep the rule on this block and off the blocks nested inside it. -->
   <Style Selector="Border.block.multiline > StackPanel.header > TextBlock.keyword">
@@ -145,6 +161,14 @@
   </Style>
   <Style Selector="Border.block.multiline > StackPanel > StackPanel.header > TextBox">
     <Setter Property="VerticalAlignment" Value="Top"/>
+  </Style>
+  <Style Selector="Border.block.multiline > StackPanel.header > ContentControl">
+    <Setter Property="VerticalAlignment" Value="Top"/>
+    <Setter Property="VerticalContentAlignment" Value="Top"/>
+  </Style>
+  <Style Selector="Border.block.multiline > StackPanel > StackPanel.header > ContentControl">
+    <Setter Property="VerticalAlignment" Value="Top"/>
+    <Setter Property="VerticalContentAlignment" Value="Top"/>
   </Style>
   <Style Selector="Border.block">
     <Setter Property="CornerRadius" Value="6"/>
@@ -183,6 +207,17 @@
   <Style Selector="Border.block.exprBlock TextBlock.keyword">
     <Setter Property="Foreground" Value="White"/>
   </Style>
+  <!-- Argument blocks: a compact magenta chip, smaller than a statement block so several fit in a slot -->
+  <Style Selector="Border.block.argument">
+    <Setter Property="Background" Value="{DynamicResource GlassArgumentPink}"/>
+    <Setter Property="BorderBrush" Value="#B38C1F76"/>
+    <Setter Property="Padding" Value="3"/>
+    <Setter Property="Margin" Value="0"/>
+    <Setter Property="CornerRadius" Value="5"/>
+  </Style>
+  <Style Selector="Border.block.argument TextBlock.keyword">
+    <Setter Property="FontSize" Value="12"/>
+  </Style>
 
 
 
@@ -192,8 +227,20 @@
   <Style Selector="Border.block.control.while">
     <Setter Property="Background" Value="{DynamicResource GlassPurple}"/>
   </Style>
+  <!-- Function definitions and function calls share the same pink -->
   <Style Selector="Border.block.control.function">
-    <Setter Property="Background" Value="{DynamicResource GlassPurple}"/>
+    <Setter Property="Background" Value="{DynamicResource GlassPink}"/>
+    <Setter Property="BorderBrush" Value="#B3861D4C"/>
+  </Style>
+  <Style Selector="Border.block.control.function TextBlock.keyword">
+    <Setter Property="Foreground" Value="White"/>
+  </Style>
+  <Style Selector="Border.block.call">
+    <Setter Property="Background" Value="{DynamicResource GlassPink}"/>
+    <Setter Property="BorderBrush" Value="#B3861D4C"/>
+  </Style>
+  <Style Selector="Border.block.call TextBlock.keyword">
+    <Setter Property="Foreground" Value="White"/>
   </Style>
   <!-- Execution trace: the running block gets a thick bright outline and a glow around it -->
   <Style Selector="Border.block.running">
@@ -292,6 +339,13 @@
   <Style Selector="TextBox.operand.ident">
     <Setter Property="Height" Value="{StaticResource BlockExpressionHeight}"/>
     <Setter Property="HorizontalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="TextBox.operand.ident.argText">
+    <Setter Property="Height" Value="{StaticResource BlockOperandHeight}"/>
+    <Setter Property="MinHeight" Value="{StaticResource BlockOperandHeight}"/>
+    <Setter Property="MinWidth" Value="44"/>
+    <Setter Property="Padding" Value="3,1"/>
+    <Setter Property="FontSize" Value="12"/>
   </Style>
   <Style Selector="Border.expr.dropTarget">
     <Setter Property="BoxShadow" Value="0 0 0 2 #FF00A0C8"/>

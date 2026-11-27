@@ -105,7 +105,9 @@ public class BlockDragController
             }
 
             if (visual is Border { DataContext: ValueExpr expr } && visual.Classes.Contains("expr")) {
-                if (_node.Kind != BlockKind.Expression && _node.Kind != BlockKind.Argument) continue;
+                bool value = _node.Kind == BlockKind.Expression || _node.Kind == BlockKind.Argument;
+                bool call = _node.Kind == BlockKind.Call && expr.AcceptsCall;
+                if (!value && !call) continue;
 
                 _hoverExpr = expr;
                 _markedExpr = expr;
@@ -115,10 +117,11 @@ public class BlockDragController
 
             if (visual is SlotView slotView && slotView.Slot != null) {
                 BlockSlot slot = slotView.Slot;
-                if (!BlockRules.CanInsert(slot, _node)) continue;
+                int index = slotView.IndexAt(point, _root);
+                if (!BlockRules.CanInsert(slot, _node, BlockOps.InsertIndex(_node, slot, index))) continue;
 
                 _hoverSlot = slot;
-                _hoverIndex = slotView.IndexAt(point, _root);
+                _hoverIndex = index;
                 Mark(slot, _hoverIndex);
                 return;
             }
@@ -178,6 +181,14 @@ public class BlockDragController
 
         if (expr != null && node is ExprBlock exprBlock) {
             expr.CopyFrom(exprBlock.Value);
+            Dropped?.Invoke();
+            return;
+        }
+
+        if (expr != null && node is CallBlock call) {
+            CallBlock movedCall = isFresh ? (CallBlock)call.Clone() : call;
+            BlockOps.Remove(movedCall);
+            expr.SetCall(movedCall);
             Dropped?.Invoke();
             return;
         }
