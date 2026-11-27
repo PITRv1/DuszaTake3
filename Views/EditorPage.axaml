@@ -30,7 +30,7 @@
               </Grid>
             </HeaderedContentControl.Header>
 
-            <Grid  ColumnDefinitions="*, Auto">
+            <Grid  ColumnDefinitions="*, Auto" Background="{DynamicResource BlockPanelGradient}">
               <Grid RowDefinitions="Auto, *" HorizontalAlignment="Stretch">
                 <ScrollViewer Grid.Row="1" IsVisible="{Binding BlockMenuVisibility}"
                 HorizontalAlignment="Stretch"  VerticalAlignment="Stretch"
@@ -132,10 +132,8 @@
             </Border>
 
             <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                <ScrollViewer IsVisible="{Binding BlockViewVisibility}">
-                    <Grid ColumnDefinitions="*,*">
-                        <views:SlotView DataContext="{Binding Editor.Program}" MinHeight="400"/>
-                    </Grid>
+                <ScrollViewer IsVisible="{Binding BlockViewVisibility}" HorizontalScrollBarVisibility="Auto">
+                    <views:SlotView DataContext="{Binding Editor.Program}" MinHeight="400"/>
                 </ScrollViewer>
 
                 <ScrollViewer IsVisible="{Binding CodeViewVisibility}">

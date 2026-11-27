@@ -34,6 +34,9 @@ public abstract partial class BlockNode : ObservableObject
     [ObservableProperty]
     public partial bool DropBefore { get; set; }
 
+    [ObservableProperty]
+    public partial bool IsCollapsed { get; set; }
+
     public int Height() {
         int deepest = 0;
 

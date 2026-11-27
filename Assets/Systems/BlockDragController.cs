@@ -47,7 +47,7 @@ public class BlockDragController
         if (e.Source is not Visual source) return;
 
         foreach (Visual visual in source.GetSelfAndVisualAncestors()) {
-            if (visual is TextBox || visual is ComboBox) return;
+            if (visual is TextBox || visual is ComboBox || visual is Button) return;
 
             if (visual is Border border && border.DataContext is BlockNode node) {
                 if (border.Classes.Contains("paletteItem")) Begin(node, true, e);

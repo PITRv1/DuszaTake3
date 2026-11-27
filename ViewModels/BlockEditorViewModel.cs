@@ -18,7 +18,7 @@ public partial class BlockEditorViewModel : ObservableObject
 
         Palette.Add(new SetBlock());
         Palette.Add(new IfBlock());
-        Palette.Add(new IfBlock("", true));
+        Palette.Add(new IfBlock(null, true));
         Palette.Add(new WhileBlock());
         Palette.Add(new StepBlock());
         Palette.Add(new TurnBlock());
@@ -42,13 +42,29 @@ public partial class BlockEditorViewModel : ObservableObject
         if (logLine < 1 || logLine > _lines.Count) return;
 
         _running = _lines[logLine - 1].Node;
+        ExpandAncestors(_running);
         _running.IsRunning = true;
     }
 
     // Marks the block of the given (1-based) program line as the one that raised a runtime error.
     public void MarkError(int logLine) {
         if (logLine < 1 || logLine > _lines.Count) return;
-        _lines[logLine - 1].Node.HasError = true;
+
+        BlockNode node = _lines[logLine - 1].Node;
+        ExpandAncestors(node);
+        node.HasError = true;
+    }
+
+    // A collapsed block would hide the trace or the error, so the block and everything around it expand.
+    private static void ExpandAncestors(BlockNode node) {
+        node.IsCollapsed = false;
+
+        BlockNode? owner = node.ParentSlot?.Owner;
+
+        while (owner != null) {
+            owner.IsCollapsed = false;
+            owner = owner.ParentSlot?.Owner;
+        }
     }
 
     // Removes the running / error highlighting from every block (called before a new run).

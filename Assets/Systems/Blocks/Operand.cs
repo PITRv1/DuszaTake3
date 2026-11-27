@@ -1,6 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace DuszaTake3.Blocks
@@ -8,6 +5,7 @@ namespace DuszaTake3.Blocks
     public partial class Operand : ObservableObject
     {
         public bool IdentOnly { get; init; }
+        public bool DrillOnly { get; init; }
 
         [ObservableProperty]
         public partial string Text { get; set; } = "";
@@ -17,6 +15,7 @@ namespace DuszaTake3.Blocks
 
         partial void OnTextChanged(string value) {
             if (value.Length == 0) IsValid = true;
+            else if (DrillOnly) IsValid = BlockRules.IsValidDrill(value);
             else IsValid = IdentOnly ? BlockRules.IsValidIdent(value) : BlockRules.IsValidOperand(value);
         }
 

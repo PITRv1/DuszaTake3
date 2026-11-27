@@ -11,23 +11,29 @@
         <local:ViewLocator />
 
         <DataTemplate DataType="blocks:StepBlock">
-          <Border Classes="block command step" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
-                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
-            <StackPanel Classes="header">
-              <TextBlock Classes="keyword" Text="step forward"/>
-              <TextBox Classes="operand" Text="{Binding Arg.Text}" Classes.invalid="{Binding !Arg.IsValid}"/>
-            </StackPanel>
-          </Border>
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block command step" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel Classes="header">
+                <TextBlock Classes="keyword" Text="step forward"/>
+                <ContentControl Content="{Binding Arg}" IsVisible="{Binding !IsCollapsed}"/>
+                <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+              </StackPanel>
+            </Border>
+          </views:FoldPanel>
         </DataTemplate>
 
         <DataTemplate DataType="blocks:TurnBlock">
-          <Border Classes="block command turn" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
-                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
-            <StackPanel Classes="header">
-              <TextBlock Classes="keyword" Text="turn by"/>
-              <TextBox Classes="operand" Text="{Binding Arg.Text}" Classes.invalid="{Binding !Arg.IsValid}"/>
-            </StackPanel>
-          </Border>
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block command turn" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel Classes="header">
+                <TextBlock Classes="keyword" Text="turn by"/>
+                <ContentControl Content="{Binding Arg}" IsVisible="{Binding !IsCollapsed}"/>
+                <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+              </StackPanel>
+            </Border>
+          </views:FoldPanel>
         </DataTemplate>
 
         <DataTemplate DataType="blocks:MineBlock">
@@ -41,8 +47,12 @@
           <Border Classes="block command drill" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <StackPanel Classes="header">
-            <TextBlock Classes="keyword" Text="drill forward"/>
-              <TextBox Classes="operand" Text="{Binding Arg.Text}" Classes.invalid="{Binding !Arg.IsValid}"/>
+              <TextBlock Classes="keyword" Text="drill forward"/>
+              <ComboBox Classes="exprOp" SelectedIndex="{Binding DrillIndex, Mode=TwoWay}" MinWidth="96"
+                        ToolTip.Tip="1 = wall drill, 2 = gold drill">
+                <ComboBoxItem Content="Wall drill"/>
+                <ComboBoxItem Content="Gold drill"/>
+              </ComboBox>
             </StackPanel>
           </Border>
         </DataTemplate>
@@ -62,73 +72,103 @@
         </DataTemplate>
 
         <DataTemplate DataType="blocks:PrintBlock">
-          <Border Classes="block command print" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
-                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
-            <StackPanel Classes="header">
-              <TextBlock Classes="keyword" Text="print"/>
-              <TextBox Classes="operand" Text="{Binding Arg.Text}" Classes.invalid="{Binding !Arg.IsValid}"/>
-            </StackPanel>
-          </Border>
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block command print" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel Classes="header">
+                <TextBlock Classes="keyword" Text="print"/>
+                <ContentControl Content="{Binding Arg}" IsVisible="{Binding !IsCollapsed}"/>
+                <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+              </StackPanel>
+            </Border>
+          </views:FoldPanel>
         </DataTemplate>
 
         <DataTemplate DataType="blocks:SetBlock">
-          <Border Classes="block command set" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
-                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
-            <StackPanel Classes="header">
-              <TextBlock Classes="keyword" Text="set"/>
-              <TextBox Classes="operand ident" Text="{Binding Target.Text}" Classes.invalid="{Binding !Target.IsValid}"/>
-              <TextBlock Classes="keyword" Text="to"/>
-              <ContentControl Content="{Binding Value}"/>
-            </StackPanel>
-          </Border>
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block command set" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel Classes="header">
+                <TextBlock Classes="keyword" Text="set"/>
+                <TextBox Classes="operand ident" Text="{Binding Target.Text}" Classes.invalid="{Binding !Target.IsValid}"/>
+                <TextBlock Classes="keyword" Text="to"/>
+                <ContentControl Content="{Binding Value}" IsVisible="{Binding !IsCollapsed}"/>
+                <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+              </StackPanel>
+            </Border>
+          </views:FoldPanel>
         </DataTemplate>
 
         <DataTemplate DataType="blocks:ValueExpr">
-          <StackPanel Classes="header">
-            <ComboBox ItemsSource="{x:Static blocks:ValueExpr.AllKinds}" SelectedItem="{Binding Kind}"/>
-            <TextBlock Classes="keyword" Text="{Binding Prefix}"
-                       IsVisible="{Binding Prefix, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
-            <TextBox Classes="operand" Text="{Binding Left.Text}" Classes.invalid="{Binding !Left.IsValid}"/>
-            <ComboBox ItemsSource="{x:Static blocks:BlockRules.Operators}" SelectedItem="{Binding Operator}"
-                      IsVisible="{Binding IsBinary}"/>
-            <TextBox Classes="operand" Text="{Binding Right.Text}" Classes.invalid="{Binding !Right.IsValid}"
-                     IsVisible="{Binding IsBinary}"/>
-          </StackPanel>
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="expr" Background="{Binding Level, Converter={StaticResource ExprDepthBrush}}">
+              <Panel>
+                <views:ExprWrapPanel IsVisible="{Binding !IsCollapsed}">
+                  <ComboBox Classes="exprKind" ItemsSource="{x:Static blocks:ValueExpr.AllKinds}"
+                            SelectedItem="{Binding Kind}" IsEnabled="{Binding CanNest}"/>
+                  <TextBlock Classes="keyword exprLabel" Text="{Binding Prefix}" IsVisible="{Binding IsUnary}"/>
+                  <TextBox Classes="operand" Text="{Binding Leaf.Text}" Classes.invalid="{Binding !Leaf.IsValid}"
+                           IsVisible="{Binding IsLeaf}"/>
+                  <ContentControl Content="{Binding FirstChild}" HorizontalAlignment="Left"/>
+                  <ComboBox Classes="exprOp" ItemsSource="{x:Static blocks:BlockRules.Operators}"
+                            SelectedItem="{Binding Operator}" IsVisible="{Binding IsBinary}"/>
+                  <ContentControl Content="{Binding SecondChild}" HorizontalAlignment="Left"/>
+                </views:ExprWrapPanel>
+                <WrapPanel IsVisible="{Binding IsCollapsed}" VerticalAlignment="Center">
+                  <TextBlock Classes="keyword exprLabel" Text="{Binding Prefix}"/>
+                  <TextBlock Classes="foldEllipsis keyword" Text="..."/>
+                </WrapPanel>
+              </Panel>
+            </Border>
+          </views:FoldPanel>
         </DataTemplate>
 
         <DataTemplate DataType="blocks:IfBlock">
-          <Border Classes="block control if" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
-                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
-            <StackPanel>
-              <StackPanel Classes="header">
-                <TextBlock Classes="keyword" Text="if"/>
-                <TextBox Classes="operand" Text="{Binding Condition.Text}" Classes.invalid="{Binding !Condition.IsValid}"/>
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block control if" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel>
+                <StackPanel Classes="header">
+                  <TextBlock Classes="keyword" Text="if"/>
+                  <ContentControl Content="{Binding Condition}" IsVisible="{Binding !IsCollapsed}"/>
+                  <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+                </StackPanel>
+                <StackPanel IsVisible="{Binding !IsCollapsed}">
+                  <views:SlotView DataContext="{Binding Then}"/>
+                  <StackPanel IsVisible="{Binding HasElse}">
+                    <TextBlock Classes="keyword" Text="else"/>
+                    <views:SlotView DataContext="{Binding Else}"/>
+                  </StackPanel>
+                </StackPanel>
               </StackPanel>
-              <views:SlotView DataContext="{Binding Then}"/>
-              <StackPanel IsVisible="{Binding HasElse}">
-                <TextBlock Classes="keyword" Text="else"/>
-                <views:SlotView DataContext="{Binding Else}"/>
-              </StackPanel>
-            </StackPanel>
-          </Border>
+            </Border>
+          </views:FoldPanel>
         </DataTemplate>
 
         <DataTemplate DataType="blocks:WhileBlock">
-          <Border Classes="block control while" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
-                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
-            <StackPanel>
-              <StackPanel Classes="header">
-                <TextBlock Classes="keyword" Text="while"/>
-                <TextBox Classes="operand" Text="{Binding Condition.Text}" Classes.invalid="{Binding !Condition.IsValid}"/>
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block control while" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel>
+                <StackPanel Classes="header">
+                  <TextBlock Classes="keyword" Text="while"/>
+                  <ContentControl Content="{Binding Condition}" IsVisible="{Binding !IsCollapsed}"/>
+                  <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+                </StackPanel>
+                <Panel IsVisible="{Binding !IsCollapsed}">
+                  <views:SlotView DataContext="{Binding Body}"/>
+                </Panel>
               </StackPanel>
-              <views:SlotView DataContext="{Binding Body}"/>
-            </StackPanel>
-          </Border>
+            </Border>
+          </views:FoldPanel>
         </DataTemplate>
 
     </Application.DataTemplates>
 
     <Application.Resources>
+        <local:ExprDepthBrushConverter x:Key="ExprDepthBrush"/>
+
+
         <FontFamily x:Key="Segoe UI">
             avares://DuszaTake3/Assets/Fonts#Segoe UI
         </FontFamily>
@@ -219,6 +259,13 @@
             <GradientStop Offset="0.5" Color="#88000000"/>
 
             <GradientStop Offset="1" Color="#88000000"/>
+        </LinearGradientBrush>
+
+        <!-- Blocks tab: white on the left, a darker transparent tone on the right -->
+        <LinearGradientBrush x:Key="BlockPanelGradient" StartPoint="0%,50%" EndPoint="100%,50%">
+            <GradientStop Offset="0.0" Color="#F2FFFFFF"/>
+            <GradientStop Offset="0.6" Color="#C2E4EAF3"/>
+            <GradientStop Offset="1.0" Color="#661E2A3A"/>
         </LinearGradientBrush>
 
         <LinearGradientBrush x:Key="BlueBackGrGradient" StartPoint="0%,0%" EndPoint="100%,100%">
@@ -376,6 +423,30 @@
             <GradientStop Offset="1.00" Color="#FFC21E14"/>
         </LinearGradientBrush>
 
+        <!-- Expression nesting depth: every level is one shade darker than the level around it.
+             Each gradient runs from whitish at the top to gray at the bottom; depth 0 to 3 use
+             the four gradients below and anything deeper uses the darkest one. -->
+        <LinearGradientBrush x:Key="ExprDepth0Brush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#E6FDFEFF"/>
+            <GradientStop Offset="0.55" Color="#DCF4F7FB"/>
+            <GradientStop Offset="1.00" Color="#D2D8DFE8"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="ExprDepth1Brush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#E6F4F7FB"/>
+            <GradientStop Offset="0.55" Color="#DCE7ECF3"/>
+            <GradientStop Offset="1.00" Color="#D2C3CBD7"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="ExprDepth2Brush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#E6EAEFF5"/>
+            <GradientStop Offset="0.55" Color="#DCD8DFE9"/>
+            <GradientStop Offset="1.00" Color="#D2ADB7C6"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="ExprDepth3Brush" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#E6E0E6EE"/>
+            <GradientStop Offset="0.55" Color="#DCC8D0DC"/>
+            <GradientStop Offset="1.00" Color="#D296A2B3"/>
+        </LinearGradientBrush>
+
 
         <LinearGradientBrush x:Key="GlassAqua" StartPoint="0%,0%" EndPoint="0%,100%">
             <GradientStop Offset="0.00" Color="#807FE8E8"/>
@@ -391,6 +462,28 @@
             <GradientStop Offset="0.52" Color="#B8991F1B"/>
             <GradientStop Offset="1.00" Color="#BFD95B52"/>
         </LinearGradientBrush>
+
+        <!-- Wraps a block or an expression: the arrow only shows while the content is longer than one line -->
+        <ControlTheme x:Key="FoldPanel" TargetType="views:FoldPanel">
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid ColumnDefinitions="Auto,Auto">
+                        <ContentPresenter Name="PART_Content"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Left"/>
+                        <ToggleButton Grid.Column="1" Classes="foldToggle"
+                                      IsVisible="{TemplateBinding ShowToggle}"
+                                      IsChecked="{Binding IsCollapsed, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                      ToolTip.Tip="Collapse or expand">
+                            <Path Data="M 0,3 L 4,7 L 8,3"/>
+                        </ToggleButton>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
 
         <ControlTheme x:Key="AeroPanel" TargetType="HeaderedContentControl">
             <Setter Property="Margin" Value="0"/>

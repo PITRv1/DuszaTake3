@@ -407,7 +407,8 @@ public partial class EditorPage : UserControl
     }
 
     private void Drill_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
-        Global.compilerInstance?.ManualDrill(drillType.SelectedIndex == 1 ? 1 : 0);
+        DRILL_TYPES drill = drillType.SelectedIndex == 1 ? DRILL_TYPES.GOLD_DRILL : DRILL_TYPES.WALL_DRILL;
+        Global.compilerInstance?.ManualDrill(drill);
     }
 
     private void Place_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {

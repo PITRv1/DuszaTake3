@@ -284,7 +284,7 @@ namespace Minescript
             NotifyMapChange();
         }
 
-        public void ManualDrill(int drill)
+        public void ManualDrill(DRILL_TYPES drill)
         {
             AbortRun();
             if (_robot == null || _map == null) return;
@@ -393,7 +393,7 @@ namespace Minescript
                     {
                         yield return pc;
                         BeginLine(pc);
-                        bool cond = EvalCondition(tokens[1]);
+                        bool cond = EvalCondition(tokens.Skip(1).ToArray());
                         EndLine();
                         if (cond)
                             foreach (var x in ExecuteBlock(pc + 1, bodyEnd)) yield return x;
@@ -421,7 +421,7 @@ namespace Minescript
                         {
                             yield return pc;
                             BeginLine(pc);
-                            bool c = EvalCondition(tokens[1]);
+                            bool c = EvalCondition(tokens.Skip(1).ToArray());
                             EndLine();
                             if (!c) break;
                             foreach (var x in ExecuteBlock(pc + 1, bodyEnd)) yield return x;
@@ -439,10 +439,10 @@ namespace Minescript
             }
         }	
 
-        private bool EvalCondition(string token)
+        private bool EvalCondition(string[] tokens)
         {
-            var o = StringToObject(token); 
-            if (o.GetObjectType() != M_TYPES.M_BOOLEAN_LIT) throw new E_NON_BOOL_CONDITION(); 
+            var o = Evaluate(tokens);
+            if (o.GetObjectType() != M_TYPES.M_BOOLEAN_LIT) throw new E_NON_BOOL_CONDITION();
             return (bool)o.GetValue();
         }
 
@@ -457,19 +457,19 @@ namespace Minescript
                     Print(tokens.Skip(1).ToArray());
                     break;
                 case "turn":
-                    TurnBy(tokens[2]);
+                    TurnBy(tokens.Skip(2).ToArray());
                     break;
                 case "mine":
                     MineHere();
                     break;
                 case "step":
-                    StepForward(tokens[2]);
+                    StepForward(tokens.Skip(2).ToArray());
                     break;
                 case "place":
                     Place();
                     break;
                 case "drill":
-                    Drill(tokens[2]);
+                    Drill(tokens.Skip(2).ToArray());
                     break;
                 case "change" when tokens.Length > 1 && tokens[1] == "battery":
                     ChangeBattery();
@@ -621,15 +621,16 @@ namespace Minescript
             _robot.ResetBattery();
         }
 
-        private void Drill(string token)
+        private void Drill(string[] tokens)
         {
             var target = _robot.InFront();
             LogAdd("drill forward");
-            var obj = StringToObject(token);
+            var obj = Evaluate(tokens);
             LogAdd(obj.ToString());
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
-            if ((int)obj.GetValue() < 0 ||  (int)obj.GetValue() > 1) throw new E_BAD_ARG();
-            _robot.Drill(_map.GetWallTypeAt(target), (int)obj.GetValue());
+            int drillId = (int)obj.GetValue();
+            if (drillId != (int)DRILL_TYPES.WALL_DRILL && drillId != (int)DRILL_TYPES.GOLD_DRILL) throw new E_BAD_ARG();
+            _robot.Drill(_map.GetWallTypeAt(target), (DRILL_TYPES)drillId);
             _map.Drill(target);
         }
 
@@ -688,11 +689,12 @@ namespace Minescript
         
         private void LogAdd(string s) { _cur += " " + s; }
 
-        public int GetStat(string token)
+        public int GetStat(string token) => GetStat(StringToObject(token));
+
+        private int GetStat(M_Object obj)
         {
             LogAdd("getStat");
             int result;
-            var obj = StringToObject(token);
             LogAdd(obj.ToString());
             var pos = _robot.InFront();
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
@@ -731,11 +733,12 @@ namespace Minescript
             };
         }
         
-        public bool IsThere(string token)
+        public bool IsThere(string token) => IsThere(StringToObject(token));
+
+        private bool IsThere(M_Object obj)
         {
             LogAdd("isThere");
             bool result;
-            var obj = StringToObject(token);
             LogAdd(obj.ToString());
             var pos = _robot.InFront();
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
@@ -776,12 +779,12 @@ namespace Minescript
             }
         }
 
-        public void StepForward(string token)
+        public void StepForward(string[] tokens)
         {
             LogAdd("step forward");
-            var n = StringToObject(token);
+            var n = Evaluate(tokens);
             LogAdd(n.ToString());
-            if (n.GetObjectType() == M_TYPES.M_BOOLEAN_LIT) throw new E_BAD_ARG();
+            if (n.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
             if ((int)n.GetValue() < 0) throw new E_BAD_ARG();
             for (int i = 0; i < (int)n.GetValue(); i++)
             {
@@ -818,10 +821,10 @@ namespace Minescript
             _map.MarkExplored(position);
         }
 
-        public void TurnBy(string token)
+        public void TurnBy(string[] tokens)
         {
             LogAdd("turn by");
-            var obj = StringToObject(token);
+            var obj = Evaluate(tokens);
             LogAdd(obj.ToString());
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
             if ((int)obj.GetValue() < 0) throw new E_BAD_ARG();
@@ -831,163 +834,69 @@ namespace Minescript
             }
         }
 
-        public string ComputeExpression(List<string> tokens)
-        {
-            while (tokens.IndexOf("not") != -1)
-            {
-                var index = tokens.IndexOf("not");
-                var b = StringToObject(tokens[index + 1]);
-                string value = (!b).ToString().ToLower();
-                tokens.RemoveRange(index, 2);
-                tokens.Insert(index, value);
-            }
-        
-            while (tokens.IndexOf("isThere") != -1)
-            {
-                var index = tokens.IndexOf("isThere");
-                
-                var obj = StringToObject(tokens[index + 1]);
-                if (obj.GetObjectType() !=  M_TYPES.M_NUMBER) throw new E_BAD_ARG();
-                tokens.RemoveRange(index, 2);
-                tokens.Insert(index, IsThere(((int)obj.GetValue()).ToString()).ToString());
-            }
-            
-            while (tokens.IndexOf("*") != -1)
-            {
-                var index = tokens.IndexOf("*");
-                if (index == 0 || index == tokens.Count - 1)
-                {
-                    throw new E_BAD_OPERAND();
-                }
-                var l = StringToObject(tokens[index - 1]);
-                var r = StringToObject(tokens[index + 1]);
-                
-                var value = (l * r).ToString();
-                tokens.RemoveRange(index - 1, 3);
-                tokens.Insert(index - 1, value);
-            }
-            
-            while (tokens.IndexOf("+") != -1 ||  tokens.IndexOf("-") != -1)
-            {
-                var indexOfPlus = tokens.IndexOf("+");
-                var indexOfMinus = tokens.IndexOf("-");
-                
-                var index = new List<int> { indexOfMinus, indexOfPlus }.Where(i => i != -1).Order().Take(1).ToList()[0];
-                var operand = tokens[index];
-                if (index == 0 || index == tokens.Count - 1)
-                {
-                    throw new E_BAD_OPERAND();
-                }
-        
-                var l = StringToObject(tokens[index - 1]);
-                var r = StringToObject(tokens[index + 1]);
-                var value = operand == "+" ? (l + r).ToString() : (l - r).ToString();
-                tokens.RemoveRange(index - 1, 3);
-                tokens.Insert(index - 1, value);
-            }
-        
-            while (tokens.IndexOf("=")  != -1  || tokens.IndexOf("<>") != -1 || 
-                   tokens.IndexOf("<")  != -1 || tokens.IndexOf(">")  != -1  ||
-                   tokens.IndexOf("<=") != -1 || tokens.IndexOf(">=") != -1    )
-        
-            {
-                var equals = tokens.IndexOf("=");
-                var notEquals = tokens.IndexOf("<>");
-                var less = tokens.IndexOf("<");
-                var more = tokens.IndexOf(">");
-                var lessEq = tokens.IndexOf("<=");
-                var moreEq = tokens.IndexOf(">=");
-        
-                var index = new List<int> { equals, notEquals, less, more, lessEq, moreEq }.Where(i => i != -1).Order().Take(1).ToList()[0];
-                var operand = tokens[index];
-        
-                var l = StringToObject(tokens[index - 1]);
-                var r = StringToObject(tokens[index + 1]);
-                
-                switch (operand)
-                {
-                    case "=":
-                        tokens.RemoveRange(index - 1, 3);
-                        tokens.Insert(index - 1, (l == r).ToString());
-                        break;
-                    case "<>":
-                        tokens.RemoveRange(index - 1, 3);
-                        tokens.Insert(index - 1, (l != r).ToString());
-                        break;
-                    case "<":
-                        tokens.RemoveRange(index - 1, 3);
-                        tokens.Insert(index - 1, (l < r).ToString());
-                        break;
-                    case ">":
-                        tokens.RemoveRange(index - 1, 3);
-                        tokens.Insert(index - 1, (l > r).ToString());
-                        break;
-                    case "<=":
-                        tokens.RemoveRange(index - 1, 3);
-                        tokens.Insert(index - 1, (l <= r).ToString());
-                        break;
-                    case ">=":
-                        tokens.RemoveRange(index - 1, 3);
-                        tokens.Insert(index - 1, (l >= r).ToString());
-                        break;
-                } 
-            }
-        
-            while (tokens.IndexOf("and") != -1)
-            {
-                var index = tokens.IndexOf("and");
-                var l = StringToObject(tokens[index - 1]);
-                var r = StringToObject(tokens[index + 1]);
-                
-                string value = (l && r).ToString();
-                tokens.RemoveRange(index - 1, 3);
-                tokens.Insert(index - 1, value);
-            }
-        
-            while (tokens.IndexOf("or") != -1)
-            {
-                var index = tokens.IndexOf("or");
-                var l = StringToObject(tokens[index - 1]);
-                var r = StringToObject(tokens[index + 1]);
-                
-                string value = (l || r).ToString();
-                tokens.RemoveRange(index - 1, 3);
-                tokens.Insert(index - 1, value);
-            }
-        
-            return tokens[0].ToLower();
-        }
         private M_Object Evaluate(string[] rhs)
         {
-            if (rhs.Length == 1)
+            if (rhs.Length == 0) return StringToObject("");
+            if (rhs.Length == 1 && rhs[0] == "checkWall") return new M_Object(CheckWall());
+            if (rhs[0] == "item")
             {
-                if (_specialObjects.Contains(rhs[0]))
-                    return new M_Object(rhs[0]);
-                return StringToObject(rhs[0]);
+                if (rhs.Length != 4) throw new E_BAD_ARG();
+                return GetAtList(rhs[3], rhs[1]);
             }
-            if (rhs[0] == "isThere") return new M_Object(IsThere(rhs[1]));
-            if (rhs[0] == "getStat") return new M_Object(GetStat(rhs[1]));
-            if (rhs[0] == "checkWall") return new M_Object(CheckWall());
-            if (rhs[0] == "item") return GetAtList(rhs[3], rhs[1]);
-            if (rhs[0] == "length") return new M_Object(LengthOfList(rhs[2]));
-            if (rhs[1] == "contains") return new M_Object(Contains(rhs[0], rhs[2]));
-            if (rhs[0] == "not")
+            if (rhs[0] == "length")
             {
-                var v = StringToObject(rhs[1]);
-                if (v.GetObjectType() != M_TYPES.M_BOOLEAN_LIT) throw new E_BAD_OPERAND();
-                return new M_Object(!(bool)v.GetValue());
+                if (rhs.Length != 3) throw new E_BAD_ARG();
+                return new M_Object(LengthOfList(rhs[2]));
             }
-        
-            string op = rhs[1];
-            bool isEq   = op == "=" || op == "<>";
+            if (rhs.Length == 3 && rhs[1] == "contains") return new M_Object(Contains(rhs[0], rhs[2]));
+
+            return EvalNode(ExprParser.Parse(rhs, 0));
+        }
+
+        private M_Object EvalNode(ExprNode node)
+        {
+            switch (node)
+            {
+                case LiteralExpr literal:
+                    return _specialObjects.Contains(literal.Text) ? new M_Object(literal.Text) : StringToObject(literal.Text);
+                case UnaryExpr unary:
+                    return EvalUnary(unary);
+                case BinaryExpr binary:
+                    return EvalBinary(binary);
+                default:
+                    throw new E_BAD_OPERAND();
+            }
+        }
+
+        private M_Object EvalUnary(UnaryExpr unary)
+        {
+            switch (unary.Operator)
+            {
+                case "not":
+                    var v = EvalNode(unary.Operand);
+                    if (v.GetObjectType() != M_TYPES.M_BOOLEAN_LIT) throw new E_BAD_OPERAND();
+                    return new M_Object(!(bool)v.GetValue());
+                case "isThere":
+                    return new M_Object(IsThere(EvalNode(unary.Operand)));
+                case "getStat":
+                    return new M_Object(GetStat(EvalNode(unary.Operand)));
+                default:
+                    throw new E_BAD_OPERAND();
+            }
+        }
+
+        private M_Object EvalBinary(BinaryExpr binary)
+        {
+            string op = binary.Operator;
+            bool isEq = op == "=" || op == "<>";
             bool wantInt = op is "+" or "-" or "*" or "<" or "<=" or ">" or ">=";
             var want = wantInt ? M_TYPES.M_NUMBER : M_TYPES.M_BOOLEAN_LIT;
-        
-            var l = StringToObject(rhs[0]);
-            if (!isEq && l.GetObjectType() != want) throw new E_BAD_OPERAND();  // before reading r
-            var r = StringToObject(rhs[2]);
+
+            var l = EvalNode(binary.Left);
+            if (!isEq && l.GetObjectType() != want) throw new E_BAD_OPERAND();
+            var r = EvalNode(binary.Right);
             if (l.GetObjectType() != r.GetObjectType()) throw new E_BAD_OPERAND();
-        
+
             if (wantInt)
             {
                 int a = (int)l.GetValue(), b = (int)r.GetValue();
@@ -1007,6 +916,7 @@ namespace Minescript
                 bool same = l.GetValue().Equals(r.GetValue());
                 return new M_Object(op == "=" ? same : !same);
             }
+            if (l.GetObjectType() != M_TYPES.M_BOOLEAN_LIT) throw new E_BAD_OPERAND();
             bool x = (bool)l.GetValue(), y = (bool)r.GetValue();
             return new M_Object(op == "and" ? x && y : x || y);
         }
