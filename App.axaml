@@ -12,7 +12,7 @@
 
         <DataTemplate DataType="blocks:StepBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block command step" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block command step" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel Classes="header">
                 <TextBlock Classes="keyword" Text="step forward"/>
@@ -25,7 +25,7 @@
 
         <DataTemplate DataType="blocks:TurnBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block command turn" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block command turn" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel Classes="header">
                 <TextBlock Classes="keyword" Text="turn by"/>
@@ -37,14 +37,14 @@
         </DataTemplate>
 
         <DataTemplate DataType="blocks:MineBlock">
-          <Border Classes="block command mine" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block command mine" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <TextBlock Classes="keyword" Text="mine here"/>
           </Border>
         </DataTemplate>
 
         <DataTemplate DataType="blocks:DrillBlock">
-          <Border Classes="block command drill" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block command drill" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <StackPanel Classes="header">
               <TextBlock Classes="keyword" Text="drill forward"/>
@@ -58,14 +58,14 @@
         </DataTemplate>
 
         <DataTemplate DataType="blocks:PlaceBlock">
-          <Border Classes="block command place" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block command place" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <TextBlock Classes="keyword" Text="place support"/>
           </Border>
         </DataTemplate>
 
         <DataTemplate DataType="blocks:ChangeBatteryBlock">
-          <Border Classes="block command changebattery" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block command changebattery" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <TextBlock Classes="keyword" Text="change battery"/>
           </Border>
@@ -73,7 +73,7 @@
 
         <DataTemplate DataType="blocks:PrintBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block command print" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block command print" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel Classes="header">
                 <TextBlock Classes="keyword" Text="print"/>
@@ -86,7 +86,7 @@
 
         <DataTemplate DataType="blocks:SetBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block command set" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block command set" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel Classes="header">
                 <TextBlock Classes="keyword" Text="set"/>
@@ -101,7 +101,7 @@
 
         <DataTemplate DataType="blocks:ListAddBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel Classes="header">
                 <TextBlock Classes="keyword" Text="add"/>
@@ -116,7 +116,7 @@
 
         <DataTemplate DataType="blocks:ListRemoveBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel Classes="header">
                 <TextBlock Classes="keyword" Text="remove"/>
@@ -131,7 +131,7 @@
 
         <DataTemplate DataType="blocks:ListRemoveAtBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel Classes="header">
                 <TextBlock Classes="keyword" Text="removeAt"/>
@@ -146,7 +146,7 @@
 
         <DataTemplate DataType="blocks:ListInsertBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel Classes="header">
                 <TextBlock Classes="keyword" Text="insert"/>
@@ -163,7 +163,7 @@
 
         <DataTemplate DataType="blocks:ListReplaceBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block command list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel Classes="header">
                 <TextBlock Classes="keyword" Text="replace"/>
@@ -179,7 +179,7 @@
         </DataTemplate>
 
         <DataTemplate DataType="blocks:ArgumentBlock">
-          <Border Classes="block exprBlock argument" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block exprBlock argument" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <StackPanel Classes="header">
               <TextBlock Classes="keyword" Text="argument"/>
@@ -190,7 +190,7 @@
         </DataTemplate>
 
         <DataTemplate DataType="blocks:ExprBlock">
-          <Border Classes="block exprBlock" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block exprBlock" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <ContentControl Content="{Binding Value}" VerticalAlignment="Center"/>
           </Border>
@@ -225,7 +225,7 @@
 
         <DataTemplate DataType="blocks:IfBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block control if" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block control if" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel>
                 <StackPanel Classes="header">
@@ -247,7 +247,7 @@
 
         <DataTemplate DataType="blocks:FunctionBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block control function" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block control function" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel>
                 <StackPanel Classes="header">
@@ -271,7 +271,7 @@
         </DataTemplate>
 
         <DataTemplate DataType="blocks:CallBlock">
-          <Border Classes="block call" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+          <Border Classes="block call" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
             <StackPanel Classes="header">
               <TextBlock Classes="keyword" Text="call "/>
@@ -284,7 +284,7 @@
 
         <DataTemplate DataType="blocks:WhileBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="block control while" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+            <Border Classes="block control while" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                     Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
               <StackPanel>
                 <StackPanel Classes="header">

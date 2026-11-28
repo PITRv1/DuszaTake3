@@ -12,6 +12,9 @@
     <sys:Double x:Key="BlockExpressionHeight">40</sys:Double>
     <sys:Double x:Key="BlockOperandHeight">26</sys:Double>
 
+    <SolidColorBrush x:Key="BlockSelectedBorderBrush" Color="#FF0B6BFF"/>
+    <Thickness x:Key="BlockSelectedBorderThickness">2</Thickness>
+
     <SolidColorBrush x:Key="PaletteGroupHover" Color="#26FFFFFF"/>
     <SolidColorBrush x:Key="PaletteGroupPressed" Color="#40FFFFFF"/>
 
@@ -200,6 +203,13 @@
     <Setter Property="BorderThickness" Value="3"/>
     <Setter Property="BoxShadow" Value="0 0 0 2 #FF23E8FF, 0 0 20 7 #CC00A0C8"/>
   </Style>
+  <!-- Selection: a bright blue ring with a blue halo, apart from the white-cyan trace outline
+       and the red error state. A block that raised an error keeps the red ring over it. -->
+  <Style Selector="Border.block.selected">
+    <Setter Property="BorderBrush" Value="{StaticResource BlockSelectedBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="{StaticResource BlockSelectedBorderThickness}"/>
+    <Setter Property="BoxShadow" Value="0 0 10 2 #990B6BFF"/>
+  </Style>
   <!-- Error: the red gradient background wins over the block colours and over the trace outline.
        The ring is inset, so the highlight stays inside the block instead of glowing over its neighbours. -->
   <Style Selector="Border.block.error">
@@ -378,6 +388,64 @@
     <Setter Property="VerticalAlignment" Value="Center"/>
     <Setter Property="Margin" Value="4,0,2,0"/>
     <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+
+  <!-- Floating action island: a small glass tray over the bottom right of the block view -->
+  <Style Selector="Border.actionIsland">
+    <Setter Property="Padding" Value="5"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="#8CFFFFFF"/>
+    <Setter Property="Background" Value="{DynamicResource GlassEffectGradient}"/>
+    <Setter Property="BoxShadow" Value="0 4 14 2 #55000000"/>
+  </Style>
+  <!-- The island buttons carry a light, nearly opaque face so enabled, hovered and disabled read apart -->
+  <Style Selector="Button.islandButton">
+    <Setter Property="Height" Value="30"/>
+    <Setter Property="MinWidth" Value="38"/>
+    <Setter Property="Padding" Value="6,0"/>
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#F2FFFFFF"/>
+        <GradientStop Offset="0.5" Color="#E8F4FAFF"/>
+        <GradientStop Offset="1" Color="#D9E4F0FA"/>
+      </LinearGradientBrush>
+    </Setter>
+    <Setter Property="BorderBrush" Value="#E6FFFFFF"/>
+  </Style>
+  <Style Selector="Button.islandButton:pointerover">
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#EAF6FD"/>
+        <GradientStop Offset="0.5" Color="#BEE6FD"/>
+        <GradientStop Offset="1" Color="#A7D9F5"/>
+      </LinearGradientBrush>
+    </Setter>
+    <Setter Property="BorderBrush" Value="#7DA2CE"/>
+  </Style>
+  <Style Selector="Button.islandButton:pressed">
+    <Setter Property="Background" Value="#98D1EF"/>
+    <Setter Property="BorderBrush" Value="#7DA2CE"/>
+  </Style>
+  <Style Selector="Button.islandButton:disabled">
+    <Setter Property="Background" Value="#66D8DEE6"/>
+    <Setter Property="BorderBrush" Value="#40FFFFFF"/>
+    <Setter Property="Opacity" Value="0.5"/>
+  </Style>
+  <!-- Clear All: the red glass of the warning buttons, twice the width of the undo and redo buttons -->
+  <Style Selector="Button.islandButton.clear">
+    <Setter Property="MinWidth" Value="76"/>
+    <Setter Property="Background" Value="{DynamicResource RedGlassGradient}"/>
+    <Setter Property="BorderBrush" Value="#CCFFFFFF"/>
+  </Style>
+  <Style Selector="Button.islandButton.clear:pointerover">
+    <Setter Property="Background" Value="#CCE86A63"/>
+    <Setter Property="BorderBrush" Value="#CCFFFFFF"/>
+  </Style>
+  <Style Selector="Button.islandButton.clear:disabled">
+    <Setter Property="Background" Value="#66D8DEE6"/>
+    <Setter Property="BorderBrush" Value="#40FFFFFF"/>
+    <Setter Property="Opacity" Value="0.5"/>
   </Style>
 
   <!-- What follows the pointer while a block is dragged: the block itself, lifted off the canvas -->

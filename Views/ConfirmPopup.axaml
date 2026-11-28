@@ -98,9 +98,9 @@
 
           <StackPanel Grid.Row="2" Orientation="Horizontal"
                       HorizontalAlignment="Center" Spacing="12">
-            <Button Classes="cntBtns" Content="Yes" Width="120"
+            <Button x:Name="confirmButton" Classes="cntBtns" Content="Yes" Width="120"
                     IsDefault="True" Click="Yes_Click"/>
-            <Button Classes="cntBtns back" Content="No" Width="120"
+            <Button x:Name="cancelButton" Classes="cntBtns back" Content="No" Width="120"
                     IsCancel="True" Click="No_Click"/>
           </StackPanel>
         </Grid>

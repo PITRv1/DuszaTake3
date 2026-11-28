@@ -32,6 +32,9 @@ public abstract partial class BlockNode : ObservableObject
     public partial bool IsDragging { get; set; }
 
     [ObservableProperty]
+    public partial bool IsSelected { get; set; }
+
+    [ObservableProperty]
     public partial bool DropBefore { get; set; }
 
     [ObservableProperty]
@@ -52,5 +55,31 @@ public abstract partial class BlockNode : ObservableObject
 
     protected static void CloneInto(BlockSlot from, BlockSlot to) {
         foreach (BlockNode child in from.Items) to.Append(child.Clone());
+    }
+
+    public static BlockNode DeepClone(BlockNode node) {
+        BlockNode copy = node.Clone();
+        CopyCollapse(node, copy);
+        return copy;
+    }
+
+    private static void CopyCollapse(BlockNode from, BlockNode to) {
+        to.IsCollapsed = from.IsCollapsed;
+
+        IReadOnlyList<BlockSlot> source = from.Slots;
+        IReadOnlyList<BlockSlot> target = to.Slots;
+
+        for (int i = 0; i < source.Count && i < target.Count; i++) CopyItems(source[i], target[i]);
+
+        if (from is FunctionBlock fromFunction && to is FunctionBlock toFunction)
+            CopyItems(fromFunction.Arguments, toFunction.Arguments);
+        if (from is CallBlock fromCall && to is CallBlock toCall)
+            CopyItems(fromCall.Arguments, toCall.Arguments);
+    }
+
+    private static void CopyItems(BlockSlot from, BlockSlot to) {
+        for (int i = 0; i < from.Items.Count && i < to.Items.Count; i++) {
+            CopyCollapse(from.Items[i], to.Items[i]);
+        }
     }
 }

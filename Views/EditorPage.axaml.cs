@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
@@ -14,6 +15,9 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
+using CommunityToolkit.Mvvm.Input;
+using DuszaTake3.Blocks;
 using DuszaTake3.ViewModels;
 using Minescript;
 
@@ -99,6 +103,15 @@ public partial class EditorPage : UserControl
         DataContext = _viewModel;
 
         _dragController = new BlockDragController(this, DragOverlay, TrashZone);
+        _dragController.Dropped += () => {
+            _viewModel.Editor.PruneSelection();
+            _viewModel.Editor.CommitHistory();
+        };
+        BlockViewArea.AddHandler(InputElement.PointerPressedEvent, OnBlockAreaPressed, RoutingStrategies.Tunnel);
+        BlockViewArea.AddHandler(TextBox.TextChangedEvent, OnBlockTextChanged, RoutingStrategies.Bubble);
+        BlockViewArea.AddHandler(SelectingItemsControl.SelectionChangedEvent, OnBlockSelectionChanged, RoutingStrategies.Bubble);
+        BlockViewArea.AddHandler(InputElement.LostFocusEvent, OnBlockEditingDone, RoutingStrategies.Bubble);
+        AddHandler(InputElement.KeyDownEvent, OnBlockKeyDown, RoutingStrategies.Bubble);
         AddHandler(InputElement.LostFocusEvent, OnOperandLostFocus, RoutingStrategies.Bubble);
 
         Compiler? compiler = Global.compilerInstance;
@@ -128,6 +141,78 @@ public partial class EditorPage : UserControl
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e) {
         base.OnDetachedFromVisualTree(e);
         if (Global.Window != null) Global.Window.SizeChanged -= OnWindowSizeChanged;
+    }
+
+    private void OnBlockAreaPressed(object? sender, PointerPressedEventArgs e) {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        if (e.Source is not Visual source) return;
+
+        foreach (Visual visual in source.GetSelfAndVisualAncestors()) {
+            if (visual is Border { DataContext: BlockNode node } && visual.Classes.Contains("block")) {
+                if (!IsSelectable(node)) continue;
+
+                _viewModel.Editor.Select(node);
+                return;
+            }
+
+            if (visual is FoldPanel { DataContext: BlockNode folded }) {
+                if (!IsSelectable(folded)) continue;
+
+                _viewModel.Editor.Select(folded);
+                return;
+            }
+        }
+
+        _viewModel.Editor.Select(null);
+    }
+
+    private static bool IsSelectable(BlockNode node) =>
+        node.Kind != BlockKind.Expression && node.Kind != BlockKind.Argument &&
+        !(node is CallBlock { Expression: not null });
+
+    private void OnBlockKeyDown(object? sender, KeyEventArgs e) {
+        if (e.Handled) return;
+        if (e.Source is Visual source && IsTextInput(source)) return;
+
+        bool control = e.KeyModifiers.HasFlag(KeyModifiers.Control) || e.KeyModifiers.HasFlag(KeyModifiers.Meta);
+        bool shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
+        bool blockView = _viewModel.BlockViewVisibility;
+
+        IRelayCommand? command = e.Key switch {
+            Key.Delete => _viewModel.Editor.DeleteBlockCommand,
+            Key.Z when control && shift && blockView => _viewModel.Editor.RedoCommand,
+            Key.Z when control && blockView => _viewModel.Editor.UndoCommand,
+            Key.Y when control && blockView => _viewModel.Editor.RedoCommand,
+            Key.C when control => _viewModel.Editor.CopyBlockCommand,
+            Key.V when control => _viewModel.Editor.PasteBlockCommand,
+            Key.D when control => _viewModel.Editor.DuplicateBlockCommand,
+            _ => null
+        };
+
+        if (command == null || !command.CanExecute(null)) return;
+
+        command.Execute(null);
+        e.Handled = true;
+    }
+
+    private void OnBlockTextChanged(object? sender, TextChangedEventArgs e) {
+        _viewModel.Editor.NoteEdit();
+    }
+
+    private void OnBlockSelectionChanged(object? sender, SelectionChangedEventArgs e) {
+        _viewModel.Editor.CommitHistory();
+    }
+
+    private void OnBlockEditingDone(object? sender, RoutedEventArgs e) {
+        if (e.Source is TextBox) _viewModel.Editor.CommitHistory();
+    }
+
+    private static bool IsTextInput(Visual source) {
+        foreach (Visual visual in source.GetSelfAndVisualAncestors()) {
+            if (visual is TextBox || visual is NumericUpDown) return true;
+        }
+
+        return false;
     }
 
     // An operand that does not follow the grammar (keyword as variable name, "9lives", 101, ...) is not kept.

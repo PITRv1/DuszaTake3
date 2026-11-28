@@ -253,7 +253,15 @@ public partial class EditorPageViewModel : ViewModelBase
     public EditorPageViewModel() {
         editorPageViewModelInstance = this;
         Editor = new BlockEditorViewModel(Global.CodeData);
+        Editor.Edited += RefreshBlockCode;
         LoadPowerValues();
+    }
+
+    private void RefreshBlockCode() {
+        if (_stepping || _running) return;
+
+        _programLines = new List<string>(Editor.GetCode());
+        LoadCodeToTextView();
     }
 
     private void LoadPowerValues() {
