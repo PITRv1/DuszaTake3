@@ -11,32 +11,11 @@ namespace DuszaTake3.Blocks
         public static string[] Operators { get; } = ExprText.BinaryOperators;
         public static string[] UnaryOperators { get; } = { "not", "isThere", "getStat" };
 
-        private static readonly string[] Keywords =
-        {
-        "and", "by", "else", "false", "forward", "here", "if", "isThere", "mine",
-        "not", "or", "pick", "print", "random", "set", "step", "to", "true", "turn", "while"
-    };
+        public static bool IsKeyword(string text) => Compiler.IsKeyword(text);
 
-        public static bool IsKeyword(string text) {
-            foreach (string keyword in Keywords) {
-                if (string.Equals(keyword, text, StringComparison.OrdinalIgnoreCase)) return true;
-            }
-
-            return false;
-        }
-
-        private static bool IsLetter(char c) => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
         private static bool IsDigit(char c) => c >= '0' && c <= '9';
 
-        public static bool IsValidIdent(string text) {
-            if (text.Length == 0 || !IsLetter(text[0]) || IsKeyword(text)) return false;
-
-            foreach (char c in text) {
-                if (!IsLetter(c) && !IsDigit(c)) return false;
-            }
-
-            return true;
-        }
+        public static bool IsValidIdent(string text) => Compiler.IsValidIdentifier(text);
 
         public static bool IsValidOperand(string text) {
             if (text == "true" || text == "false") return true;

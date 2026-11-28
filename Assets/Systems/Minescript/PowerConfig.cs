@@ -5,6 +5,9 @@ namespace Minescript;
 
 public class PowerConfig : IEquatable<PowerConfig>
 {
+    public const int SliderMaximum = 20;
+    public const int InputMaximum = 999999;
+
     public int Idle { get; set; }
     public int Movement { get; set; }
     public int Rotation { get; set; }

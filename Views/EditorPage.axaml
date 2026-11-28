@@ -239,7 +239,16 @@
                 </Border>
             </Grid>
         
-            <HeaderedContentControl Grid.Row="2" Theme="{StaticResource AeroPanel}" Margin="0">
+            <Grid Grid.Row="2" RowDefinitions="7,Auto">
+              <Border x:Name="OutputResizeHandle" Classes="outputResizeHandle"
+                      IsVisible="{Binding OutputMenuVisibility}"
+                      ToolTip.Tip="Drag to resize the output window"
+                      PointerPressed="OutputResize_PointerPressed"
+                      PointerMoved="OutputResize_PointerMoved"
+                      PointerReleased="OutputResize_PointerReleased"
+                      PointerCaptureLost="OutputResize_PointerCaptureLost"/>
+
+            <HeaderedContentControl Grid.Row="1" Theme="{StaticResource AeroPanel}" Margin="0">
               <HeaderedContentControl.Resources>
                   <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
                   <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="Transparent"/>
@@ -287,6 +296,7 @@
                 </ScrollViewer>
               </Grid>
             </HeaderedContentControl>
+            </Grid>
 
           </Grid>
 
@@ -496,7 +506,7 @@
               <Button Classes="configFloat"
                       Click="Config_Button_Click"
                       IsVisible="{Binding RobotMenuVisibility}"
-                      Width="{Binding #RobotWindowPanel.Bounds.Width, Converter={StaticResource HalfSize}}"
+                      Width="{Binding #RobotWindowPanel.Bounds.Width, Converter={StaticResource ThirdSize}}"
                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
                       Margin="0,0,12,12">
                 <StackPanel Orientation="Horizontal" Spacing="6">

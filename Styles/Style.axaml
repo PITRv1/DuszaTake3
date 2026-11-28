@@ -120,6 +120,70 @@
         <Setter Property="BorderThickness" Value="1" />
     </Style>
 
+    <!-- Creator import button: light glass, dark readable text -->
+    <Style Selector="Button.importAccent">
+        <Setter Property="Background" Value="{DynamicResource AccentGlassGradient}"/>
+        <Setter Property="Foreground" Value="#1E395B"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="BorderBrush" Value="#CCFFFFFF"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="7"/>
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.importAccent:pointerover">
+        <Setter Property="Background" Value="#F2FFFFFF"/>
+        <Setter Property="BorderBrush" Value="White"/>
+    </Style>
+
+    <Style Selector="Button.importAccent:pressed">
+        <Setter Property="Background" Value="#CCDCEFFA"/>
+    </Style>
+
+    <!-- Creator export button: strong green when enabled, flat grey when not -->
+    <Style Selector="Button.exportAccent">
+        <Setter Property="Background" Value="{DynamicResource ExportEnabledGradient}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="BorderBrush" Value="#CCFFFFFF"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="7"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.exportAccent:pointerover">
+        <Setter Property="Background" Value="#FF6BD394"/>
+        <Setter Property="BorderBrush" Value="White"/>
+    </Style>
+
+    <Style Selector="Button.exportAccent:pressed">
+        <Setter Property="Background" Value="#FF238A50"/>
+    </Style>
+
+    <Style Selector="Button.exportAccent:disabled">
+        <Setter Property="Background" Value="{DynamicResource ExportDisabledBrush}"/>
+        <Setter Property="Foreground" Value="#5A6B7B"/>
+        <Setter Property="BorderBrush" Value="#80FFFFFF"/>
+        <Setter Property="Opacity" Value="0.65"/>
+    </Style>
+
+    <Style Selector="Border.outputResizeHandle">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Cursor" Value="SizeNorthSouth"/>
+        <Setter Property="CornerRadius" Value="3"/>
+    </Style>
+
+    <Style Selector="Border.outputResizeHandle:pointerover">
+        <Setter Property="Background" Value="#B800A0C8"/>
+    </Style>
+
     <Style Selector="Border.carved">
     
         <Setter Property="BorderBrush" Value="{DynamicResource BorderGradient}" />

@@ -306,6 +306,7 @@
         <local:ExprDepthBrushConverter x:Key="ExprDepthBrush"/>
         <local:ConsoleTypeBrushConverter x:Key="ConsoleTypeBrush"/>
         <local:HalfSizeConverter x:Key="HalfSize"/>
+        <local:ThirdSizeConverter x:Key="ThirdSize"/>
 
 
         <FontFamily x:Key="Segoe UI">
@@ -379,6 +380,24 @@
 
             <GradientStop Offset="1.0"  Color="#accbd0"/>
         </LinearGradientBrush>
+
+        <!-- Creator import button: a light glass face so it stands out on the blue window -->
+        <LinearGradientBrush x:Key="AccentGlassGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.0"  Color="#F2FFFFFF"/>
+            <GradientStop Offset="0.45" Color="#E0F4FFFF"/>
+            <GradientStop Offset="0.52" Color="#CFE8F7FF"/>
+            <GradientStop Offset="1.0"  Color="#B8D5ECFF"/>
+        </LinearGradientBrush>
+
+        <!-- Creator export button: a strong green glass when it can be pressed -->
+        <LinearGradientBrush x:Key="ExportEnabledGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.0"  Color="#FF9BE8B5"/>
+            <GradientStop Offset="0.45" Color="#FF4FBE7C"/>
+            <GradientStop Offset="0.52" Color="#FF238A50"/>
+            <GradientStop Offset="1.0"  Color="#FF46A96C"/>
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="ExportDisabledBrush" Color="#FFC3CCD4"/>
 
         <LinearGradientBrush x:Key="GlassEffectGradientDark" StartPoint="0%,0%" EndPoint="0%,100%">
             <GradientStop Offset="0.0"  Color="#1AFFFFFF"/>

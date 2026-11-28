@@ -92,6 +92,9 @@ public partial class EditorPage : UserControl
     // What is currently drawn on the map (map coordinates, not display coordinates)
     private CellState[,] _shown = new CellState[0, 0];
     private BlockDragController? _dragController;
+    private bool _resizingOutput;
+    private double _resizeStartY;
+    private int _resizeStartHeight;
 
     private int _mapRows, _mapCols, _rowOffset, _colOffset;
 
@@ -127,6 +130,34 @@ public partial class EditorPage : UserControl
 
         if (Global.Window != null) Global.Window.SizeChanged += OnWindowSizeChanged;
         UpdateToolbarLabels();
+    }
+
+    private void OutputResize_PointerPressed(object? sender, PointerPressedEventArgs e) {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+
+        _resizingOutput = true;
+        _resizeStartY = e.GetPosition(this).Y;
+        _resizeStartHeight = _viewModel.OutputMenuHeight;
+        e.Pointer.Capture(OutputResizeHandle);
+        e.Handled = true;
+    }
+
+    private void OutputResize_PointerMoved(object? sender, PointerEventArgs e) {
+        if (!_resizingOutput) return;
+
+        int height = (int)Math.Round(_resizeStartHeight + (_resizeStartY - e.GetPosition(this).Y));
+        _viewModel.OutputMenuHeight = Math.Clamp(height,
+            EditorPageViewModel.OutputMenuMinimum, EditorPageViewModel.OutputMenuMaximum);
+        e.Handled = true;
+    }
+
+    private void OutputResize_PointerReleased(object? sender, PointerReleasedEventArgs e) {
+        _resizingOutput = false;
+        e.Pointer.Capture(null);
+    }
+
+    private void OutputResize_PointerCaptureLost(object? sender, PointerCaptureLostEventArgs e) {
+        _resizingOutput = false;
     }
 
     private void OnWindowSizeChanged(object? sender, SizeChangedEventArgs e) {

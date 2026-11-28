@@ -21,7 +21,7 @@ namespace Minescript
         public const int BatterySizeMinimum = 1;
         public const int BatterySizeMaximum = 100000;
         public const int DrillDurabilityMinimum = 1;
-        public const int DrillDurabilityMaximum = 100000;
+        public const int DrillDurabilityMaximum = PowerConfig.InputMaximum;
         public const int DefaultBatterySize = 2000;
         public const int DefaultRockDrillDurability = 100;
         public const int DefaultGoldDrillDurability = 20;

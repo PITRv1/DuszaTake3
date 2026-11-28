@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -22,6 +23,13 @@ public partial class ErrorPopup : Window
             : message;
 
         resetBtn.IsVisible = allowReset;
+    }
+
+    public static async Task Show(Window? owner, string message)
+    {
+        if (owner == null) return;
+
+        await new ErrorPopup(message, false).ShowDialog(owner);
     }
 
     // The window has no OS title bar, so its header does the dragging.

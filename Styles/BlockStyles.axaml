@@ -11,6 +11,7 @@
     <sys:Double x:Key="BlockCallExpressionMaxWidth">4000</sys:Double>
     <sys:Double x:Key="BlockExpressionHeight">40</sys:Double>
     <sys:Double x:Key="BlockOperandHeight">26</sys:Double>
+    <sys:Double x:Key="BlockDefaultHeight">56</sys:Double>
 
     <SolidColorBrush x:Key="BlockSelectedBorderBrush" Color="#FF0B6BFF"/>
     <Thickness x:Key="BlockSelectedBorderThickness">2</Thickness>
@@ -132,6 +133,18 @@
     <Setter Property="HorizontalAlignment" Value="Left"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="BorderBrush" Value="#55000000"/>
+    <Setter Property="MinHeight" Value="{StaticResource BlockDefaultHeight}"/>
+  </Style>
+  <!-- The content of a block sits on the vertical centre of its default height. -->
+  <Style Selector="Border.block > StackPanel">
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Border.block > TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <!-- Control flow and function blocks size themselves from their children. -->
+  <Style Selector="Border.block.control">
+    <Setter Property="MinHeight" Value="0"/>
   </Style>
   <Style Selector="Border.block.command">
     <Setter Property="Background" Value="{DynamicResource GlassOrange}"/>
@@ -169,9 +182,7 @@
     <Setter Property="Padding" Value="3"/>
     <Setter Property="Margin" Value="0"/>
     <Setter Property="CornerRadius" Value="5"/>
-  </Style>
-  <Style Selector="Border.block.argument TextBlock.keyword">
-    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="MinHeight" Value="0"/>
   </Style>
 
 
@@ -313,7 +324,6 @@
     <Setter Property="MinHeight" Value="{StaticResource BlockOperandHeight}"/>
     <Setter Property="MinWidth" Value="44"/>
     <Setter Property="Padding" Value="3,1"/>
-    <Setter Property="FontSize" Value="12"/>
   </Style>
   <Style Selector="Border.expr.dropTarget">
     <Setter Property="BoxShadow" Value="0 0 0 2 #FF00A0C8"/>

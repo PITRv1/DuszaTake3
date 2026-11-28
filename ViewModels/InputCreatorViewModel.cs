@@ -54,6 +54,7 @@ public partial class InputCreatorViewModel : ViewModelBase
     private char[,] _cells = new char[InputFile.MapMaximum, InputFile.MapMaximum];
     private bool _suppressContent;
     private bool _suppressMapResize;
+    private bool _syncingEnergy;
 
     public ObservableCollection<BatteryEntry> Batteries { get; } = new();
     public ObservableCollection<MapBrush> Brushes { get; } = new();
@@ -87,6 +88,27 @@ public partial class InputCreatorViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial int EnergyPlaceSupport { get; set; } = 2;
+
+    [ObservableProperty]
+    public partial int EnergyIdleSlider { get; set; } = 1;
+
+    [ObservableProperty]
+    public partial int EnergyMovementSlider { get; set; } = 3;
+
+    [ObservableProperty]
+    public partial int EnergyRotationSlider { get; set; } = 3;
+
+    [ObservableProperty]
+    public partial int EnergyMiningSlider { get; set; } = 2;
+
+    [ObservableProperty]
+    public partial int EnergyDrillingSlider { get; set; } = 4;
+
+    [ObservableProperty]
+    public partial int EnergyDrillSwitchSlider { get; set; } = 1;
+
+    [ObservableProperty]
+    public partial int EnergyPlaceSupportSlider { get; set; } = 2;
 
     [ObservableProperty]
     public partial int RockDrill { get; set; } = InputFile.DefaultRockDrillDurability;
@@ -123,9 +145,6 @@ public partial class InputCreatorViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial bool CanExport { get; set; }
-
-    [ObservableProperty]
-    public partial string ImportMessage { get; set; } = "";
 
     [ObservableProperty]
     public partial bool IsDirty { get; set; }
@@ -295,6 +314,14 @@ public partial class InputCreatorViewModel : ViewModelBase
         EnergyDrillSwitch = ClampEnergy(config.DrillSwitch);
         EnergyPlaceSupport = ClampEnergy(config.PlaceSupport);
 
+        EnergyIdleSlider = ClampSlider(config.Idle);
+        EnergyMovementSlider = ClampSlider(config.Movement);
+        EnergyRotationSlider = ClampSlider(config.Rotation);
+        EnergyMiningSlider = ClampSlider(config.Mining);
+        EnergyDrillingSlider = ClampSlider(config.Drilling);
+        EnergyDrillSwitchSlider = ClampSlider(config.DrillSwitch);
+        EnergyPlaceSupportSlider = ClampSlider(config.PlaceSupport);
+
         Batteries.Clear();
 
         foreach (int size in file.Batteries.Take(InputFile.MaximumBatteries))
@@ -308,7 +335,10 @@ public partial class InputCreatorViewModel : ViewModelBase
             InputFile.DrillDurabilityMinimum, InputFile.DrillDurabilityMaximum);
     }
 
-    private static int ClampEnergy(int value) => Math.Clamp(value, 0, EditorPageViewModel.PowerSliderMaximum);
+    private static int ClampEnergy(int value) => Math.Clamp(value, 0, EditorPageViewModel.PowerValueMaximum);
+
+    private static int ClampSlider(int value) =>
+        Math.Clamp(value, 0, EditorPageViewModel.PowerSliderMaximum);
 
     private void ResetEnergy() {
         PowerConfig defaults = PowerConfig.CreateDefault();
@@ -320,6 +350,14 @@ public partial class InputCreatorViewModel : ViewModelBase
         EnergyDrilling = defaults.Drilling;
         EnergyDrillSwitch = defaults.DrillSwitch;
         EnergyPlaceSupport = defaults.PlaceSupport;
+
+        EnergyIdleSlider = ClampSlider(defaults.Idle);
+        EnergyMovementSlider = ClampSlider(defaults.Movement);
+        EnergyRotationSlider = ClampSlider(defaults.Rotation);
+        EnergyMiningSlider = ClampSlider(defaults.Mining);
+        EnergyDrillingSlider = ClampSlider(defaults.Drilling);
+        EnergyDrillSwitchSlider = ClampSlider(defaults.DrillSwitch);
+        EnergyPlaceSupportSlider = ClampSlider(defaults.PlaceSupport);
 
         Batteries.Clear();
         AddBatteryEntry(InputFile.DefaultBatterySize);
@@ -402,9 +440,8 @@ public partial class InputCreatorViewModel : ViewModelBase
         try {
             InputFile file = InputFile.Parse(path);
             ApplyDocument(file);
-            ImportMessage = "";
         } catch (Exception) {
-            ImportMessage = LoadErrorText;
+            await ErrorPopup.Show(Global.Window, LoadErrorText);
         }
     }
 
@@ -436,11 +473,10 @@ public partial class InputCreatorViewModel : ViewModelBase
             _suppressContent = true;
             ApplyMap(file);
             _suppressContent = false;
-            ImportMessage = "";
             OnContentChanged();
         } catch (Exception) {
             _suppressContent = false;
-            ImportMessage = LoadErrorText;
+            await ErrorPopup.Show(Global.Window, LoadErrorText);
         }
     }
 
@@ -458,12 +494,11 @@ public partial class InputCreatorViewModel : ViewModelBase
             _suppressContent = true;
             ApplyCode(file);
             _suppressContent = false;
-            ImportMessage = "";
             ValidateCodeNow();
             OnContentChanged();
         } catch (Exception) {
             _suppressContent = false;
-            ImportMessage = LoadErrorText;
+            await ErrorPopup.Show(Global.Window, LoadErrorText);
         }
     }
 
@@ -546,30 +581,66 @@ public partial class InputCreatorViewModel : ViewModelBase
         OnContentChanged();
     }
 
-    partial void OnEnergyIdleChanged(int value) => EnergyChanged(EnergyIdle, clamped => EnergyIdle = clamped, value);
+    partial void OnEnergyIdleChanged(int value) =>
+        EnergyChanged(value, v => EnergyIdle = v, v => EnergyIdleSlider = v);
 
-    partial void OnEnergyMovementChanged(int value) => EnergyChanged(EnergyMovement, clamped => EnergyMovement = clamped, value);
+    partial void OnEnergyMovementChanged(int value) =>
+        EnergyChanged(value, v => EnergyMovement = v, v => EnergyMovementSlider = v);
 
-    partial void OnEnergyRotationChanged(int value) => EnergyChanged(EnergyRotation, clamped => EnergyRotation = clamped, value);
+    partial void OnEnergyRotationChanged(int value) =>
+        EnergyChanged(value, v => EnergyRotation = v, v => EnergyRotationSlider = v);
 
-    partial void OnEnergyMiningChanged(int value) => EnergyChanged(EnergyMining, clamped => EnergyMining = clamped, value);
+    partial void OnEnergyMiningChanged(int value) =>
+        EnergyChanged(value, v => EnergyMining = v, v => EnergyMiningSlider = v);
 
-    partial void OnEnergyDrillingChanged(int value) => EnergyChanged(EnergyDrilling, clamped => EnergyDrilling = clamped, value);
+    partial void OnEnergyDrillingChanged(int value) =>
+        EnergyChanged(value, v => EnergyDrilling = v, v => EnergyDrillingSlider = v);
 
-    partial void OnEnergyDrillSwitchChanged(int value) => EnergyChanged(EnergyDrillSwitch, clamped => EnergyDrillSwitch = clamped, value);
+    partial void OnEnergyDrillSwitchChanged(int value) =>
+        EnergyChanged(value, v => EnergyDrillSwitch = v, v => EnergyDrillSwitchSlider = v);
 
-    partial void OnEnergyPlaceSupportChanged(int value) => EnergyChanged(EnergyPlaceSupport, clamped => EnergyPlaceSupport = clamped, value);
+    partial void OnEnergyPlaceSupportChanged(int value) =>
+        EnergyChanged(value, v => EnergyPlaceSupport = v, v => EnergyPlaceSupportSlider = v);
+
+    partial void OnEnergyIdleSliderChanged(int value) => EnergySliderChanged(value, v => EnergyIdle = v);
+
+    partial void OnEnergyMovementSliderChanged(int value) => EnergySliderChanged(value, v => EnergyMovement = v);
+
+    partial void OnEnergyRotationSliderChanged(int value) => EnergySliderChanged(value, v => EnergyRotation = v);
+
+    partial void OnEnergyMiningSliderChanged(int value) => EnergySliderChanged(value, v => EnergyMining = v);
+
+    partial void OnEnergyDrillingSliderChanged(int value) => EnergySliderChanged(value, v => EnergyDrilling = v);
+
+    partial void OnEnergyDrillSwitchSliderChanged(int value) => EnergySliderChanged(value, v => EnergyDrillSwitch = v);
+
+    partial void OnEnergyPlaceSupportSliderChanged(int value) => EnergySliderChanged(value, v => EnergyPlaceSupport = v);
 
     partial void OnRockDrillChanged(int value) => DrillChanged(RockDrill, clamped => RockDrill = clamped, value);
 
     partial void OnGoldDrillChanged(int value) => DrillChanged(GoldDrill, clamped => GoldDrill = clamped, value);
 
-    private void EnergyChanged(int current, Action<int> apply, int value) {
-        int clamped = ClampEnergy(value);
-        if (clamped != current) {
-            apply(clamped);
+    private void EnergyChanged(int value, Action<int> apply, Action<int> setSlider) {
+        if (_syncingEnergy) return;
+
+        if (value < 0 || value > EditorPageViewModel.PowerValueMaximum) {
+            apply(ClampEnergy(value));
             return;
         }
+
+        _syncingEnergy = true;
+        setSlider(Math.Min(value, EditorPageViewModel.PowerSliderMaximum));
+        _syncingEnergy = false;
+
+        OnContentChanged();
+    }
+
+    private void EnergySliderChanged(int value, Action<int> apply) {
+        if (_syncingEnergy) return;
+
+        _syncingEnergy = true;
+        apply(Math.Clamp(value, 0, EditorPageViewModel.PowerSliderMaximum));
+        _syncingEnergy = false;
 
         OnContentChanged();
     }
@@ -654,7 +725,7 @@ public partial class InputCreatorViewModel : ViewModelBase
                          battery.Size > InputFile.BatterySizeMaximum))
                 reason = "A battery size is outside the supported range.";
             else if (new[] { EnergyIdle, EnergyMovement, EnergyRotation, EnergyMining, EnergyDrilling, EnergyDrillSwitch, EnergyPlaceSupport }
-                     .Any(value => value < 0 || value > EditorPageViewModel.PowerSliderMaximum))
+                     .Any(value => value < 0 || value > EditorPageViewModel.PowerValueMaximum))
                 reason = "An action energy cost is outside the supported range.";
             else if (RockDrill < InputFile.DrillDurabilityMinimum || RockDrill > InputFile.DrillDurabilityMaximum ||
                      GoldDrill < InputFile.DrillDurabilityMinimum || GoldDrill > InputFile.DrillDurabilityMaximum)
