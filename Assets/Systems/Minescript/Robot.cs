@@ -77,7 +77,7 @@ public class Robot
 
     public void DrainGoldDrill(int battery)
     {
-        _wallDrill.DrainDurability(battery);
+        _goldDrill.DrainDurability(battery);
     }
 
     public void PlaceSupport()
@@ -90,7 +90,7 @@ public class Robot
         Drill drill = drillType == DRILL_TYPES.GOLD_DRILL ? _goldDrill : _wallDrill;
         if (drill.IsDrained)
         {
-            throw new E_DRILL_BROKE();
+            throw new E_DRILL_USE_AFTER_BREAKING();
         }
         switch (type)
         {
@@ -101,8 +101,7 @@ public class Robot
                 UseDrill(type, drill);
                 return;
         }
-
-        throw new E_CANNOT_MINE();
+        throw new E_NO_WALL();
     }
 
     private void UseDrill(WALL_TYPES type, Drill drill)

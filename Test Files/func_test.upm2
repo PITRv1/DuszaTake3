@@ -18,18 +18,18 @@
 ...............
 ...........@...
 ...............
-func test a
-    print a
-    
-func test2
-    print true
-    
+func customPrint x
+    print x
+func printTrue
+    print true  
 func add2 a b
-    return a + b
-    
-print 11
-set burger to 13
-call test burger
-call test2
-set buh to call add2 burger 11 + 11 * 13
-print buh
+    return a + b 
+set num1 to 13
+call customPrint num1
+call printTrue
+set num2 to call add2 num1 11
+if (num2 * 12 < 11) or true
+    print true
+else
+    print false
+print num2

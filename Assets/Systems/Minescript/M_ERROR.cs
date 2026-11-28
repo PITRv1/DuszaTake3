@@ -16,7 +16,7 @@ public enum M_ERROR
     E_ELSE_WITHOUT_IF,
     E_BAD_INPUT,
     E_NO_WALL,
-    E_DRILL_BROKE,
+    E_DRILL_USE_AFTER_BREAKING,
     E_CANNOT_BREAK,
     E_WRONG_DRILL,
     E_CANNOT_MINE,
@@ -46,7 +46,7 @@ public class E_NO_GOLD           : MineScriptError { public E_NO_GOLD()         
 public class E_BAD_ARG           : MineScriptError { public E_BAD_ARG()           : base(M_ERROR.E_BAD_ARG) {} }
 public class E_BAD_INPUT         : MineScriptError { public E_BAD_INPUT()         : base(M_ERROR.E_BAD_INPUT) {} }
 public class E_NO_WALL           : MineScriptError { public E_NO_WALL()           : base(M_ERROR.E_NO_WALL) {} }
-public class E_DRILL_BROKE           : MineScriptError { public E_DRILL_BROKE()           : base(M_ERROR.E_DRILL_BROKE) {} }
+public class E_DRILL_USE_AFTER_BREAKING           : MineScriptError { public E_DRILL_USE_AFTER_BREAKING()           : base(M_ERROR.E_DRILL_USE_AFTER_BREAKING) {} }
 public class E_WRONG_DRILL         : MineScriptError { public E_WRONG_DRILL()         : base(M_ERROR.E_WRONG_DRILL) {} }
 public class E_CANNOT_BREAK         : MineScriptError { public E_CANNOT_BREAK()         : base(M_ERROR.E_CANNOT_BREAK) {} }
 public class E_CANNOT_MINE         : MineScriptError { public E_CANNOT_MINE()         : base(M_ERROR.E_CANNOT_MINE) {} }

@@ -21,6 +21,12 @@ namespace Minescript
         public override int Depth => 0;
         public override int Precedence => ExprText.LeafPrecedence;
     }
+    
+    public sealed class CheckWallExpr : ExprNode
+    {
+        public override int Depth => 0;
+        public override int Precedence => ExprText.LeafPrecedence;
+    }
 
     public sealed class UnaryExpr : ExprNode
     {
@@ -128,6 +134,7 @@ namespace Minescript
             ListItemExpr item => "item " + Paren(item.Index) + " of " + Paren(item.List),
             ListLengthExpr length => "length of " + Paren(length.Operand),
             ListContainsExpr contains => Paren(contains.List) + " contains " + Paren(contains.Item),
+            CheckWallExpr => "checkWall",
             _ => node.ToString() ?? ""
         };
 
@@ -239,8 +246,14 @@ namespace Minescript
             }
 
             string token = cursor.Next();
-            if (token == ")") throw new E_BAD_OPERAND();
-            if (token == "item" && TryParseItem(cursor, out ExprNode item)) return item;
+            if (token == ")")
+                throw new E_BAD_OPERAND();
+
+            if (token == "checkWall")
+                return new CheckWallExpr();
+
+            if (token == "item" && TryParseItem(cursor, out ExprNode item))
+                return item;
 
             return new LiteralExpr(token);
         }

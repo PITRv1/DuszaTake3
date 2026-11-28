@@ -167,7 +167,7 @@ namespace Minescript
 
         private (FuncDef f, Dictionary<string, M_Object> frame) PrepareCall(string[] t, int nameIndex)
         {
-            if (!_funcs.TryGetValue(t[nameIndex], out FuncDef f)) throw new InvalidOperationException($"no function '{t[nameIndex]}'");
+            if (!_funcs.TryGetValue(t[nameIndex], out FuncDef f)) throw new E_UNDEFINED_FUNCTION();
             var args = t.Skip(nameIndex + 1).ToArray();
             if (args.Length != f.Params.Length) throw new E_WRONG_ARG_COUNT();
             
@@ -624,7 +624,8 @@ namespace Minescript
         {
             foreach (var x in list)
             {
-                if (x == obj) return true;
+                if (x.GetObjectType() == obj.GetObjectType())
+                    if (x == obj) return true;
             }
             return false;
         }
@@ -639,7 +640,14 @@ namespace Minescript
         {
             ListHelper(tokens[0], tokens[2], out var list, out var obj);
             if (!Contains(list, obj)) throw new E_LIST_DOES_NOT_CONTAIN();
-            list.Remove(obj);
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].GetObjectType() == obj.GetObjectType())
+                {
+                    if (list[i] == obj) list.RemoveAt(i);
+                    return;
+                }
+            }
         }
 
         private void RemoveAt(string[] tokens)
@@ -817,7 +825,6 @@ namespace Minescript
 
         private int GetStat(M_Object obj)
         {
-            LogAdd("getStat");
             int result;
             LogAdd(obj.ToString());
             var pos = _robot.InFront();
@@ -850,9 +857,9 @@ namespace Minescript
             var wall = _map.GetWallTypeAt(_robot.InFront());
             return wall switch
             {
-                WALL_TYPES.NON_MINEABLE_WALL => -1,
                 WALL_TYPES.MINEABLE_WALL => 0,
                 WALL_TYPES.GOLD_WALL => 1,
+                WALL_TYPES.NON_MINEABLE_WALL => 2,
                 _ => -1
             };
         }
@@ -861,7 +868,6 @@ namespace Minescript
 
         private bool IsThere(M_Object obj)
         {
-            LogAdd("isThere");
             bool result;
             LogAdd(obj.ToString());
             var pos = _robot.InFront();
@@ -925,7 +931,7 @@ namespace Minescript
             if (_variables.TryGetValue(str, out var obj)) return obj;
             if (bool.TryParse(str, out bool b)) return new M_Object(b);
             if (int.TryParse(str, out int i)) return new M_Object(i);
-            if (str == "list") return new M_Object("list");
+            if (str == "[]") return new M_Object("list");
             throw new E_UNINITIALIZED();
         }
 
@@ -942,6 +948,7 @@ namespace Minescript
 
             _map.MineAt(position);
             _goldMined++;
+            Global.statsInstance?.IncrementGoldMined();
             _map.MarkExplored(position);
         }
 
@@ -961,7 +968,6 @@ namespace Minescript
         private M_Object Evaluate(string[] rhs)
         {
             if (rhs.Length == 0) return StringToObject("");
-            if (rhs.Length == 1 && rhs[0] == "checkWall") return new M_Object(CheckWall());
             if (rhs[0] == "item" && rhs.Length == 4) return GetAtList(rhs[3], rhs[1]);
             if (rhs[0] == "length" && rhs.Length == 3) return new M_Object(LengthOfList(rhs[2]));
             if (rhs.Length == 3 && rhs[1] == "contains") return new M_Object(Contains(rhs[0], rhs[2]));
@@ -985,6 +991,8 @@ namespace Minescript
                     return new M_Object(LengthOfList(EvalNode(length.Operand)));
                 case ListContainsExpr contains:
                     return new M_Object(Contains(EvalNode(contains.List), EvalNode(contains.Item)));
+                case CheckWallExpr:
+                    return new M_Object(CheckWall());
                 default:
                     throw new E_BAD_OPERAND();
             }
@@ -999,8 +1007,10 @@ namespace Minescript
                     if (v.GetObjectType() != M_TYPES.M_BOOLEAN_LIT) throw new E_BAD_OPERAND();
                     return new M_Object(!(bool)v.GetValue());
                 case "isThere":
+                    LogAdd("isThere");
                     return new M_Object(IsThere(EvalNode(unary.Operand)));
                 case "getStat":
+                    LogAdd("getStat");
                     return new M_Object(GetStat(EvalNode(unary.Operand)));
                 default:
                     throw new E_BAD_OPERAND();

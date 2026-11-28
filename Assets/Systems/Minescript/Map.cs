@@ -24,7 +24,12 @@ public class Map
 
     public bool IsWall(int x, int y)
     {
-        return _map[y][x] == '#' ||  _map[y][x] == '$'  ||  _map[y][x] == '%';
+        if (!IsInBounds(new Vector2(x, y)))
+            return false;
+
+        return _map[y][x] == '#' ||
+               _map[y][x] == '$' ||
+               _map[y][x] == '%';
     }
 
     private int CheckSurrounding(Vector2 position)
@@ -44,12 +49,14 @@ public class Map
 
     public WALL_TYPES GetWallTypeAt(Vector2 position)
     {
-        if (!IsWall(position.x, position.y)) throw new E_NO_WALL();
+        if (!IsInBounds(position))
+            return WALL_TYPES.NON_MINEABLE_WALL;     
         return _map[position.y][position.x] switch
         {
             '#' => WALL_TYPES.NON_MINEABLE_WALL,
             '$' => WALL_TYPES.GOLD_WALL,
             '%' => WALL_TYPES.MINEABLE_WALL,
+            _ => WALL_TYPES.NON_WALL
         };
 
     }
