@@ -246,7 +246,7 @@ public partial class EditorPageViewModel : ViewModelBase
     private PowerConfig? _defaultPowerValues;
     private PowerConfig _savedPowerValues = new();
 
-    private const int PowerSliderMaximum = 20;
+    public const int PowerSliderMaximum = 20;
     private bool _syncingPowerSlider;
 
     public static EditorPageViewModel? editorPageViewModelInstance;

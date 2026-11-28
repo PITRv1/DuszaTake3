@@ -54,11 +54,11 @@ public partial class EditorPage : UserControl
         TileIcons[tile] = new Bitmap(AssetLoader.Open(new Uri(assetPath)));
     }
 
-    private static Bitmap GetTileIcon(char tile) =>
+    public static Bitmap GetTileIcon(char tile) =>
         TileIcons.TryGetValue(tile, out Bitmap? icon) ? icon : FallbackIcon;
 
     // The robot and the supports are separate layers, so they are drawn with their own pictures.
-    private static readonly Bitmap RobotIcon = 
+    public static readonly Bitmap RobotIcon = 
         new(AssetLoader.Open(new Uri("avares://DuszaTake3/Assets/Images/Jaqueen.png")));
     private static readonly Bitmap SupportIcon =
         new(AssetLoader.Open(new Uri("avares://DuszaTake3/Assets/Images/Support.png")));
@@ -476,7 +476,7 @@ public partial class EditorPage : UserControl
     }
 
     // A supported empty cell is drawn greener than a plain empty one; every other type keeps its colour.
-    private static string TileClassFor(char symbol, bool hasSupport) => symbol switch {
+    public static string TileClassFor(char symbol, bool hasSupport) => symbol switch {
         '□' => "frame",
         '■' => "unknown",
         '.' => hasSupport ? "emptysupport" : "empty",

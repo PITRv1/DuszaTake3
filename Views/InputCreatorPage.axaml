@@ -1,0 +1,385 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:DuszaTake3.ViewModels"
+             x:Class="DuszaTake3.Views.InputCreatorPage"
+             x:DataType="vm:InputCreatorViewModel"
+             x:CompileBindings="False"
+             mc:Ignorable="d">
+
+  <UserControl.DataContext>
+    <vm:InputCreatorViewModel/>
+  </UserControl.DataContext>
+
+  <UserControl.Styles>
+    <Style Selector="TextBox.codeEditor">
+      <Setter Property="FontFamily" Value="{DynamicResource Consolas}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="LineHeight" Value="19"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Foreground" Value="#10263A"/>
+      <Setter Property="Padding" Value="4,4"/>
+      <Setter Property="AcceptsReturn" Value="True"/>
+      <Setter Property="AcceptsTab" Value="True"/>
+      <Setter Property="TextWrapping" Value="NoWrap"/>
+    </Style>
+
+    <Style Selector="TextBlock.lineNumbers">
+      <Setter Property="FontFamily" Value="{DynamicResource Consolas}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="LineHeight" Value="19"/>
+      <Setter Property="Foreground" Value="#5A7183"/>
+      <Setter Property="TextAlignment" Value="Right"/>
+      <Setter Property="Padding" Value="4,4,6,4"/>
+      <Setter Property="MinWidth" Value="38"/>
+      <Setter Property="Background" Value="#F3F8FC"/>
+    </Style>
+
+    <Style Selector="Button.brushButton">
+      <Setter Property="Padding" Value="2"/>
+      <Setter Property="Margin" Value="0,0,4,0"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="CornerRadius" Value="3"/>
+      <Setter Property="Background" Value="#40FFFFFF"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.brushButton:pointerover">
+      <Setter Property="Background" Value="#80FFFFFF"/>
+    </Style>
+
+    <Style Selector="Button.brushButton.selected">
+      <Setter Property="BorderBrush" Value="#FF1E5FA8"/>
+      <Setter Property="Background" Value="#B8FFFFFF"/>
+    </Style>
+
+    <Style Selector="Border.brushSwatch">
+      <Setter Property="Width" Value="28"/>
+      <Setter Property="Height" Value="28"/>
+      <Setter Property="CornerRadius" Value="2"/>
+      <Setter Property="BorderBrush" Value="#66FFFFFF"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+
+    <Style Selector="Border.brushSwatch.empty">
+      <Setter Property="Background" Value="{DynamicResource MapCellEmpty}"/>
+    </Style>
+    <Style Selector="Border.brushSwatch.wall">
+      <Setter Property="Background" Value="{DynamicResource MapCellWall}"/>
+    </Style>
+    <Style Selector="Border.brushSwatch.bedrock">
+      <Setter Property="Background" Value="{DynamicResource MapCellBedrock}"/>
+    </Style>
+    <Style Selector="Border.brushSwatch.goldwall">
+      <Setter Property="Background" Value="{DynamicResource MapCellGoldWall}"/>
+    </Style>
+    <Style Selector="Border.brushSwatch.gold">
+      <Setter Property="Background" Value="{DynamicResource MapCellGold}"/>
+    </Style>
+    <Style Selector="Border.brushSwatch.robot">
+      <Setter Property="Background" Value="{DynamicResource MapCellRobot}"/>
+    </Style>
+
+    <Style Selector="StackPanel.energyHeader.disabled">
+      <Setter Property="Opacity" Value="0.6"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid Margin="5" RowDefinitions="Auto,Auto,*" MinWidth="1200" MinHeight="760">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+      <Button Classes="cntBtns back" Width="120" Content="Back" Command="{Binding GoBackCommand}"/>
+
+      <Button Grid.Column="1" Command="{Binding ImportAllFromFileCommand}" HorizontalAlignment="Stretch">
+        <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"/>
+          <TextBlock Text="Import all from file" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Button>
+
+      <Label Grid.Column="2" Classes="textShadowWhite" Content="File version" FontSize="14"
+             VerticalAlignment="Center" VerticalContentAlignment="Center"/>
+
+      <ComboBox x:Name="VersionBox" Grid.Column="3" Classes="vista" Width="200"
+                Theme="{StaticResource VistaComboBox}" SelectionChanged="Version_SelectionChanged">
+        <ComboBoxItem Content="Version 1 (.txt)"/>
+        <ComboBoxItem Content="Version 2 (.upm2)"/>
+      </ComboBox>
+    </Grid>
+
+    <TextBlock Grid.Row="1" Text="{Binding ImportMessage}" Margin="0,4,0,0"
+               IsVisible="{Binding ImportMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+               Foreground="#9E1919" FontSize="13" TextWrapping="Wrap"/>
+
+    <Grid Grid.Row="2" ColumnDefinitions="2*,*" ColumnSpacing="6" Margin="0,5,0,0">
+      <Grid RowDefinitions="Auto,*" RowSpacing="5">
+        <HeaderedContentControl Theme="{StaticResource AeroPanel}">
+          <HeaderedContentControl.Resources>
+            <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+            <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#D5BBE4FF"/>
+          </HeaderedContentControl.Resources>
+
+          <HeaderedContentControl.Header>
+            <Button Click="EnergyTab_Click" Background="Transparent" BorderThickness="0" Padding="0"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                    ToolTip.Tip="Energy definitions belong to version 2 files. Click the tab to convert this file to version 2.">
+              <StackPanel Classes="energyHeader" Classes.disabled="{Binding !IsVersion2}" Orientation="Horizontal" Spacing="4">
+                <Image Source="avares://DuszaTake3/Assets/Images/ConfigsTab.png" Height="30"/>
+                <Label Classes="textShadowWhite" Content="Energy definitions" FontSize="14"
+                       VerticalContentAlignment="Center"/>
+                <Label Classes="textShadowWhite" Content="(v2 only)" FontSize="12"
+                       IsVisible="{Binding !IsVersion2}" VerticalContentAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </HeaderedContentControl.Header>
+
+          <Border Background="{DynamicResource controlBackgrGradient}"
+                  BorderBrush="Gray" BorderThickness="0,0,0,1" Padding="12,8">
+            <Grid>
+              <StackPanel IsVisible="{Binding !IsVersion2}" Spacing="8" HorizontalAlignment="Center"
+                          VerticalAlignment="Center" Margin="0,6">
+                <TextBlock Text="A version 1 file has no energy configuration."
+                           FontSize="13" Foreground="#1E395B" HorizontalAlignment="Center"/>
+                <Button Classes="cntBtns" Content="Enable energy definitions (convert to v2)"
+                        Click="EnergyTab_Click" Width="320"/>
+              </StackPanel>
+
+              <ScrollViewer IsVisible="{Binding IsVersion2}" MaxHeight="310"
+                            HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto"
+                            AllowAutoHide="False">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="22">
+                  <StackPanel Spacing="4">
+                    <Grid ColumnDefinitions="150,*,86" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="3">
+                      <TextBlock Text="Idle run" VerticalAlignment="Center" FontSize="13"/>
+                      <Slider Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding EnergyIdle, Mode=TwoWay}"/>
+                      <NumericUpDown Grid.Column="2" Classes="numInput" Minimum="0" Maximum="20" Margin="8,0,0,0"
+                                     Value="{Binding EnergyIdle, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+
+                      <TextBlock Grid.Row="1" Text="Movement" VerticalAlignment="Center" FontSize="13"/>
+                      <Slider Grid.Row="1" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding EnergyMovement, Mode=TwoWay}"/>
+                      <NumericUpDown Grid.Row="1" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="20" Margin="8,0,0,0"
+                                     Value="{Binding EnergyMovement, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+
+                      <TextBlock Grid.Row="2" Text="Rotation" VerticalAlignment="Center" FontSize="13"/>
+                      <Slider Grid.Row="2" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding EnergyRotation, Mode=TwoWay}"/>
+                      <NumericUpDown Grid.Row="2" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="20" Margin="8,0,0,0"
+                                     Value="{Binding EnergyRotation, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+
+                      <TextBlock Grid.Row="3" Text="Mining" VerticalAlignment="Center" FontSize="13"/>
+                      <Slider Grid.Row="3" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding EnergyMining, Mode=TwoWay}"/>
+                      <NumericUpDown Grid.Row="3" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="20" Margin="8,0,0,0"
+                                     Value="{Binding EnergyMining, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+
+                      <TextBlock Grid.Row="4" Text="Drilling" VerticalAlignment="Center" FontSize="13"/>
+                      <Slider Grid.Row="4" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding EnergyDrilling, Mode=TwoWay}"/>
+                      <NumericUpDown Grid.Row="4" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="20" Margin="8,0,0,0"
+                                     Value="{Binding EnergyDrilling, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+
+                      <TextBlock Grid.Row="5" Text="Drillhead switching" VerticalAlignment="Center" FontSize="13"/>
+                      <Slider Grid.Row="5" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding EnergyDrillSwitch, Mode=TwoWay}"/>
+                      <NumericUpDown Grid.Row="5" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="20" Margin="8,0,0,0"
+                                     Value="{Binding EnergyDrillSwitch, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+
+                      <TextBlock Grid.Row="6" Text="Place support" VerticalAlignment="Center" FontSize="13"/>
+                      <Slider Grid.Row="6" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding EnergyPlaceSupport, Mode=TwoWay}"/>
+                      <NumericUpDown Grid.Row="6" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="20" Margin="8,0,0,0"
+                                     Value="{Binding EnergyPlaceSupport, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                    </Grid>
+                  </StackPanel>
+
+                  <StackPanel Grid.Column="1" Spacing="4">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="Batteries" VerticalAlignment="Center" FontSize="13" FontWeight="Bold"/>
+                      <Button Grid.Column="1" Classes="cntBtns" Content="Add battery" Width="110"
+                              Command="{Binding AddBatteryCommand}"/>
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{Binding Batteries}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,2">
+                            <TextBlock Text="Size" VerticalAlignment="Center" FontSize="13" MinWidth="42"/>
+                            <NumericUpDown Grid.Column="1" Classes="numInput" Minimum="1" Maximum="100000"
+                                           Value="{Binding Size, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                            <Button Grid.Column="2" Classes="cntBtns" Content="Remove" Width="80" Margin="8,0,0,0"
+                                    Command="{Binding $parent[UserControl].DataContext.RemoveBatteryCommand}"
+                                    CommandParameter="{Binding}"/>
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="Drill durability" VerticalAlignment="Center" FontSize="13" FontWeight="Bold"
+                               Margin="0,6,0,0"/>
+
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" RowSpacing="3">
+                      <TextBlock Text="Rock drill" VerticalAlignment="Center" FontSize="13" MinWidth="90"/>
+                      <NumericUpDown Grid.Column="1" Classes="numInput" Minimum="1" Maximum="100000"
+                                     Value="{Binding RockDrill, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+
+                      <TextBlock Grid.Row="1" Text="Gold drill" VerticalAlignment="Center" FontSize="13"/>
+                      <NumericUpDown Grid.Row="1" Grid.Column="1" Classes="numInput" Minimum="1" Maximum="100000"
+                                     Value="{Binding GoldDrill, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                    </Grid>
+                  </StackPanel>
+                </Grid>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+        </HeaderedContentControl>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="6">
+          <HeaderedContentControl Theme="{StaticResource AeroPanel}">
+            <HeaderedContentControl.Resources>
+              <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+              <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#E6F3FAFF"/>
+            </HeaderedContentControl.Resources>
+
+            <HeaderedContentControl.Header>
+              <Grid ColumnDefinitions="Auto,*">
+                <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"/>
+                <Label Grid.Column="1" Classes="textShadowWhite" Content="Map" FontSize="14"
+                       VerticalContentAlignment="Center"/>
+              </Grid>
+            </HeaderedContentControl.Header>
+
+            <Border Padding="6" Background="{DynamicResource controlBackgrGradient}">
+              <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="3">
+                <Button Classes="cntBtns" Content="Load map from existing file"
+                        Command="{Binding LoadMapFromFileCommand}"/>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="X" VerticalAlignment="Center" FontSize="13"/>
+                  <NumericUpDown Classes="numInput" Width="72" Minimum="1" Maximum="15"
+                                 Value="{Binding MapWidth, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                  <TextBlock Text="Y" VerticalAlignment="Center" FontSize="13" Margin="8,0,0,0"/>
+                  <NumericUpDown Classes="numInput" Width="72" Minimum="1" Maximum="15"
+                                 Value="{Binding MapHeight, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                </StackPanel>
+
+                <ItemsControl Grid.Row="2" ItemsSource="{Binding Brushes}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <WrapPanel/>
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Button Classes="brushButton" Classes.selected="{Binding IsSelected}"
+                              ToolTip.Tip="{Binding Label}"
+                              Command="{Binding $parent[UserControl].DataContext.SelectBrushCommand}"
+                              CommandParameter="{Binding}">
+                        <Border Classes="brushSwatch" Classes.empty="{Binding IsEmpty}"
+                                Classes.wall="{Binding IsWall}" Classes.bedrock="{Binding IsBedrock}"
+                                Classes.goldwall="{Binding IsGoldWall}" Classes.gold="{Binding IsGold}"
+                                Classes.robot="{Binding IsRobot}">
+                          <Image Source="{Binding Icon}" Stretch="Uniform" Margin="2"/>
+                        </Border>
+                      </Button>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border Grid.Row="3" BorderThickness="1" BorderBrush="#4DFFFFFF" CornerRadius="5"
+                        Background="{DynamicResource MapWellGradient}" UseLayoutRounding="True">
+                  <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <Grid x:Name="MapGrid" Classes="map" HorizontalAlignment="Center" VerticalAlignment="Center"
+                          UseLayoutRounding="True"
+                          PointerPressed="Map_PointerPressed" PointerMoved="Map_PointerMoved"
+                          PointerReleased="Map_PointerReleased"/>
+                  </ScrollViewer>
+                </Border>
+
+                <TextBlock Grid.Row="4" Text="{Binding MapMessage}" IsVisible="{Binding !MapValid}"
+                           Foreground="#9E1919" FontSize="12" TextWrapping="Wrap"/>
+              </Grid>
+            </Border>
+          </HeaderedContentControl>
+
+          <HeaderedContentControl Grid.Column="1" Theme="{StaticResource AeroPanel}">
+            <HeaderedContentControl.Resources>
+              <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+              <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#E6F3FAFF"/>
+            </HeaderedContentControl.Resources>
+
+            <HeaderedContentControl.Header>
+              <Grid ColumnDefinitions="Auto,*">
+                <Image Source="avares://DuszaTake3/Assets/Images/TextView.png" Height="30"/>
+                <Label Grid.Column="1" Classes="textShadowWhite" Content="Code" FontSize="14"
+                       VerticalContentAlignment="Center"/>
+              </Grid>
+            </HeaderedContentControl.Header>
+
+            <Border Padding="6" Background="{DynamicResource controlBackgrGradient}">
+              <Grid RowDefinitions="Auto,*,Auto" RowSpacing="5">
+                <Button Classes="cntBtns" Content="Load code from existing file"
+                        Command="{Binding LoadCodeFromFileCommand}"/>
+
+                <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ClipToBounds="True">
+                  <ScrollViewer x:Name="LineNumberScroll" VerticalScrollBarVisibility="Hidden"
+                                HorizontalScrollBarVisibility="Disabled" IsHitTestVisible="False"
+                                AllowAutoHide="False">
+                    <TextBlock x:Name="LineNumbers" Classes="lineNumbers"/>
+                  </ScrollViewer>
+                  <TextBox x:Name="CodeBox" Grid.Column="1" Classes="codeEditor"
+                           Text="{Binding CodeText, Mode=TwoWay}"
+                           ScrollViewer.VerticalScrollBarVisibility="Auto"
+                           ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+                </Grid>
+
+                <Border Grid.Row="2" Background="#E6FFFFFF" BorderBrush="#33000000" BorderThickness="1"
+                        CornerRadius="3" Padding="6,4" MinHeight="30">
+                  <Panel>
+                    <TextBlock Text="{Binding CodeStatus}" IsVisible="{Binding CodeValid}"
+                               Foreground="#1F6B33" FontSize="12" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding CodeStatus}" IsVisible="{Binding !CodeValid}"
+                               Foreground="#9E1919" FontSize="12" TextWrapping="Wrap"/>
+                  </Panel>
+                </Border>
+              </Grid>
+            </Border>
+          </HeaderedContentControl>
+        </Grid>
+      </Grid>
+
+      <Grid Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="6">
+        <HeaderedContentControl Theme="{StaticResource AeroPanel}">
+          <HeaderedContentControl.Resources>
+            <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+            <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#F2FFFFFF"/>
+          </HeaderedContentControl.Resources>
+
+          <HeaderedContentControl.Header>
+            <Grid ColumnDefinitions="Auto,*">
+              <Image Source="avares://DuszaTake3/Assets/Images/OutputTab.png" Height="30"/>
+              <Label Grid.Column="1" Classes="textShadowWhite" Content="File preview" FontSize="14"
+                     VerticalContentAlignment="Center"/>
+            </Grid>
+          </HeaderedContentControl.Header>
+
+          <Border Padding="6" Background="{DynamicResource controlBackgrGradient}">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                          AllowAutoHide="False">
+              <SelectableTextBlock Text="{Binding PreviewText}" FontFamily="{DynamicResource Consolas}"
+                                   FontSize="14" Foreground="#10263A"/>
+            </ScrollViewer>
+          </Border>
+        </HeaderedContentControl>
+
+        <Border Grid.Row="1" Background="#E6F3FAFF" BorderBrush="#66FFFFFF" BorderThickness="1"
+                CornerRadius="5" Padding="6">
+          <StackPanel Spacing="4">
+            <Button Classes="cntBtns" Content="Export" Command="{Binding ExportFileCommand}"
+                    Foreground="#1E395B" FontWeight="Bold"
+                    IsEnabled="{Binding CanExport}" ToolTip.Tip="{Binding ExportMessage}"/>
+            <TextBlock Text="{Binding ExportMessage}" FontSize="12" Foreground="#1E395B"
+                       TextWrapping="Wrap" TextAlignment="Center"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>

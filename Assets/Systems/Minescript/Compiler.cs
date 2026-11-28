@@ -48,6 +48,94 @@ namespace Minescript
         private static bool IsCallExpr(string[] t) =>
             t.Length >= 5 && t[0] == "set" && t[3] == "call" && !BinOps.Contains(t[4]);
 
+        public sealed record SyntaxIssue(int Line, string Message);
+
+        public static SyntaxIssue? ValidateSyntax(IReadOnlyList<string> lines)
+        {
+            for (int i = 0; i < lines.Count; i++)
+            {
+                string line = (lines[i] ?? "").Replace('\t', ' ');
+                if (string.IsNullOrWhiteSpace(line)) continue;
+
+                string[] tokens = Tokenizer.Tokenize(line).Where(token => token.Length > 0).ToArray();
+                if (tokens.Length == 0) continue;
+
+                try
+                {
+                    string? error = ValidateStatement(tokens);
+                    if (error != null) return new SyntaxIssue(i + 1, error);
+                }
+                catch (MineScriptError e)
+                {
+                    string message = e.ErrorCode switch
+                    {
+                        M_ERROR.E_BAD_OPERAND => "Invalid expression.",
+                        M_ERROR.E_BAD_ARG => "Invalid argument.",
+                        M_ERROR.E_UNINITIALIZED => "Unknown value.",
+                        _ => e.ErrorCode.ToString()
+                    };
+
+                    return new SyntaxIssue(i + 1, message);
+                }
+            }
+
+            return null;
+        }
+
+        private static string? ValidateStatement(string[] t)
+        {
+            switch (t[0])
+            {
+                case "step":
+                case "turn":
+                    if (t.Length < 3) return t[0] + " needs a keyword and a value.";
+                    ExprParser.Parse(t, 2);
+                    return null;
+                case "print":
+                    if (t.Length < 2) return "print needs a value.";
+                    ExprParser.Parse(t, 1);
+                    return null;
+                case "set":
+                    if (t.Length < 4) return "set needs a variable name and a value.";
+                    if (t[2] != "to") return "set expects 'to' before the value.";
+                    if (t[3] == "call") return t.Length < 5 ? "A call needs a function name." : null;
+                    ExprParser.Parse(t, 3);
+                    return null;
+                case "if":
+                case "while":
+                    if (t.Length < 2) return t[0] + " needs a condition.";
+                    ExprParser.Parse(t, 1);
+                    return null;
+                case "mine":
+                case "place":
+                case "return":
+                case "else":
+                case "change":
+                    return null;
+                case "drill":
+                    if (t.Length < 3 || (t[2] != "1" && t[2] != "2"))
+                        return "drill expects 1 or 2 after 'drill forward'.";
+                    return null;
+                case "func":
+                    if (t.Length < 2) return "A function needs a name.";
+                    return null;
+                case "call":
+                    if (t.Length < 2) return "A call needs a function name.";
+                    return null;
+                case "add":
+                case "remove":
+                    return t.Length < 4 ? t[0] + " needs a value and a list." : null;
+                case "removeAt":
+                    return t.Length < 4 ? "removeAt needs an index and a list." : null;
+                case "insert":
+                    return t.Length < 6 ? "insert needs a value, an index and a list." : null;
+                case "replace":
+                    return t.Length < 6 ? "replace needs an index, a list and a value." : null;
+                default:
+                    return "Unknown statement '" + t[0] + "'.";
+            }
+        }
+
         private void RecordStats()
         {
             if (Global.statsInstance == null || _robot == null) return;

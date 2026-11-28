@@ -21,6 +21,9 @@ public partial class HomePageViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    private void CreateInputFile() => MainViewModel.ChangeToCreator();
+
+    [RelayCommand]
     private async Task SelectFile() {
         LoadErrorMessage = "";                 // a new selection clears the previous message
 
