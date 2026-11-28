@@ -11,6 +11,23 @@ namespace DuszaTake3.Blocks
         public ValueExpr? Left { get; private set; }
         public ValueExpr? Right { get; private set; }
         public Operand Leaf { get; } = new();
+        public bool AcceptsCall { get; set; }
+
+        private CallBlock? _call;
+
+        public CallBlock? Call {
+            get => _call;
+            private set {
+                if (_call == value) return;
+
+                _call = value;
+                OnPropertyChanged(nameof(Call));
+                OnPropertyChanged(nameof(IsCall));
+                OnPropertyChanged(nameof(FirstChild));
+                OnPropertyChanged(nameof(SecondChild));
+                OnPropertyChanged(nameof(Depth));
+            }
+        }
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(Prefix))]
@@ -20,10 +37,10 @@ namespace DuszaTake3.Blocks
         [NotifyPropertyChangedFor(nameof(Depth))]
         [NotifyPropertyChangedFor(nameof(FirstChild))]
         [NotifyPropertyChangedFor(nameof(SecondChild))]
+        [NotifyPropertyChangedFor(nameof(IsCall))]
         [NotifyPropertyChangedFor(nameof(HasPrefix))]
         [NotifyPropertyChangedFor(nameof(HasMiddle))]
         [NotifyPropertyChangedFor(nameof(Middle))]
-        [NotifyPropertyChangedFor(nameof(IsListKind))]
         public partial ValueKind Kind { get; set; } = ValueKind.Simple;
 
         [ObservableProperty]
@@ -49,19 +66,19 @@ namespace DuszaTake3.Blocks
         public bool IsBinary => Kind == ValueKind.Binary;
         public bool IsUnary => Kind == ValueKind.Unary;
         public bool IsLeaf => Kind == ValueKind.Simple;
-        public bool IsListKind => Kind == ValueKind.ListItem || Kind == ValueKind.ListLength || Kind == ValueKind.ListContains;
-        public bool HasPrefix => Kind == ValueKind.ListItem || Kind == ValueKind.ListLength;
-        public bool HasMiddle => Kind == ValueKind.ListItem || Kind == ValueKind.ListContains;
-        public string Middle => Kind == ValueKind.ListItem ? "of" : Kind == ValueKind.ListContains ? "contains" : "";
-        public ValueExpr? FirstChild => IsLeaf ? null : Left;
-        public ValueExpr? SecondChild => IsBinary || Kind == ValueKind.ListItem || Kind == ValueKind.ListContains ? Right : null;
+        public bool IsCall => Kind == ValueKind.Call;
+        public bool HasPrefix => Kind == ValueKind.ListItem || Kind == ValueKind.ListLength || Kind == ValueKind.PickRandom;
+        public bool HasMiddle => Kind == ValueKind.ListItem || Kind == ValueKind.ListContains || Kind == ValueKind.PickRandom;
+        public string Middle => Kind == ValueKind.ListItem ? "of" : Kind == ValueKind.ListContains ? "contains" : Kind == ValueKind.PickRandom ? "to" : "";
+        public ValueExpr? FirstChild => IsLeaf || IsCall ? null : Left;
+        public ValueExpr? SecondChild => IsCall ? null : IsBinary || Kind == ValueKind.ListItem || Kind == ValueKind.ListContains || Kind == ValueKind.PickRandom ? Right : null;
 
         public int Depth {
             get {
-                if (Kind == ValueKind.Simple) return 0;
+                if (Kind == ValueKind.Simple || Kind == ValueKind.Call) return 0;
 
                 int left = Left?.Depth ?? 0;
-                int right = IsBinary || Kind == ValueKind.ListItem || Kind == ValueKind.ListContains ? Right?.Depth ?? 0 : 0;
+                int right = IsBinary || Kind == ValueKind.ListItem || Kind == ValueKind.ListContains || Kind == ValueKind.PickRandom ? Right?.Depth ?? 0 : 0;
                 return 1 + Math.Max(left, right);
             }
         }
@@ -70,6 +87,7 @@ namespace DuszaTake3.Blocks
             ValueKind.Unary => Operator,
             ValueKind.ListItem => "item",
             ValueKind.ListLength => "length of",
+            ValueKind.PickRandom => "pick random",
             _ => ""
         };
 
@@ -85,6 +103,8 @@ namespace DuszaTake3.Blocks
             ValueKind.ListItem => new ListItemExpr(ChildNode(Left), ChildNode(Right)),
             ValueKind.ListLength => new ListLengthExpr(ChildNode(Left)),
             ValueKind.ListContains => new ListContainsExpr(ChildNode(Left), ChildNode(Right)),
+            ValueKind.PickRandom => new PickRandomExpr(ChildNode(Left), ChildNode(Right)),
+            ValueKind.Call => new LiteralExpr(Call?.Header ?? ""),
             _ => new LiteralExpr(Leaf.ToToken())
         };
 
@@ -123,6 +143,11 @@ namespace DuszaTake3.Blocks
                     expr.Left = FromNode(contains.List, level + 1);
                     expr.Right = FromNode(contains.Item, level + 1);
                     break;
+                case PickRandomExpr pick:
+                    expr.Kind = ValueKind.PickRandom;
+                    expr.Left = FromNode(pick.From, level + 1);
+                    expr.Right = FromNode(pick.To, level + 1);
+                    break;
             }
 
             return expr;
@@ -142,13 +167,15 @@ namespace DuszaTake3.Blocks
 
         public ValueExpr Clone(int level) {
             var copy = new ValueExpr(level) {
-                Kind = Kind,
                 Operator = Operator
             };
 
             copy.Leaf.Text = Leaf.Text;
+            if (Call != null) copy.SetCall((CallBlock)Call.Clone());
 
-            if (Kind != ValueKind.Simple) {
+            copy.Kind = Kind;
+
+            if (Kind != ValueKind.Simple && Kind != ValueKind.Call) {
                 copy.Left = Left?.Clone(level + 1);
                 copy.Right = Right?.Clone(level + 1);
             }
@@ -159,14 +186,31 @@ namespace DuszaTake3.Blocks
         public void CopyFrom(ValueExpr source) {
             ValueExpr copy = source.Clone(Level);
 
+            ClearCall();
             Left = copy.Left;
             Right = copy.Right;
             Operator = copy.Operator;
             Leaf.Text = copy.Leaf.Text;
+            if (copy.Call != null) SetCall(copy.Call);
             Kind = copy.Kind;
 
             OnPropertyChanged(nameof(FirstChild));
             OnPropertyChanged(nameof(SecondChild));
+        }
+
+        public void SetCall(CallBlock call) {
+            ClearCall();
+            Call = call;
+            call.Expression = this;
+            Kind = ValueKind.Call;
+        }
+
+        public void ClearCall() {
+            if (_call == null) return;
+
+            _call.Expression = null;
+            Call = null;
+            if (Kind == ValueKind.Call) Kind = ValueKind.Simple;
         }
     }
 }

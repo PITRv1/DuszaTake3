@@ -103,6 +103,21 @@ namespace Minescript
         public override int Precedence => ExprText.ListPrecedence;
     }
 
+    public sealed class PickRandomExpr : ExprNode
+    {
+        public ExprNode From { get; }
+        public ExprNode To { get; }
+
+        public PickRandomExpr(ExprNode from, ExprNode to)
+        {
+            From = from;
+            To = to;
+        }
+
+        public override int Depth => 1 + Math.Max(From.Depth, To.Depth);
+        public override int Precedence => ExprText.UnaryPrecedence;
+    }
+
     public static class ExprText
     {
         public const int ListPrecedence = 0;
@@ -135,6 +150,7 @@ namespace Minescript
             ListLengthExpr length => "length of " + Paren(length.Operand),
             ListContainsExpr contains => Paren(contains.List) + " contains " + Paren(contains.Item),
             CheckWallExpr => "checkWall",
+            PickRandomExpr pick => "pick random " + Paren(pick.From) + " to " + Paren(pick.To),
             _ => node.ToString() ?? ""
         };
 
@@ -246,14 +262,11 @@ namespace Minescript
             }
 
             string token = cursor.Next();
-            if (token == ")")
-                throw new E_BAD_OPERAND();
 
-            if (token == "checkWall")
-                return new CheckWallExpr();
-
-            if (token == "item" && TryParseItem(cursor, out ExprNode item))
-                return item;
+            if (token == ")") throw new E_BAD_OPERAND();
+            if (token == "item" && TryParseItem(cursor, out ExprNode item)) return item;
+            if (token == "pick" && TryParsePick(cursor, out ExprNode pick)) return pick;
+            if (token == "checkWall") return new CheckWallExpr();
 
             return new LiteralExpr(token);
         }
@@ -271,6 +284,31 @@ namespace Minescript
                 }
 
                 node = new ListItemExpr(index, ParseOr(cursor));
+                return true;
+            } catch (MineScriptError) {
+                cursor.Position = start;
+                return false;
+            }
+        }
+
+        private static bool TryParsePick(Cursor cursor, out ExprNode node) {
+            node = new LiteralExpr("pick");
+            int start = cursor.Position;
+
+            try {
+                if (!cursor.Match("random")) {
+                    cursor.Position = start;
+                    return false;
+                }
+
+                ExprNode from = ParseAdditive(cursor);
+
+                if (!cursor.Match("to")) {
+                    cursor.Position = start;
+                    return false;
+                }
+
+                node = new PickRandomExpr(from, ParseAdditive(cursor));
                 return true;
             } catch (MineScriptError) {
                 cursor.Position = start;

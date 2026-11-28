@@ -14,7 +14,7 @@ namespace DuszaTake3.Blocks
         private static readonly string[] Keywords =
         {
         "and", "by", "else", "false", "forward", "here", "if", "isThere", "mine",
-        "not", "or", "print", "set", "step", "to", "true", "turn", "while"
+        "not", "or", "pick", "print", "random", "set", "step", "to", "true", "turn", "while"
     };
 
         public static bool IsKeyword(string text) {
@@ -57,8 +57,12 @@ namespace DuszaTake3.Blocks
             return int.TryParse(text, out int id) && Enum.IsDefined(typeof(DRILL_TYPES), id);
         }
 
-        public static bool CanInsert(BlockSlot target, BlockNode node) {
-            if (node.Kind == BlockKind.Expression) return false;
+        public static bool CanInsert(BlockSlot target, BlockNode node) => CanInsert(target, node, target.Items.Count);
+
+        public static bool CanInsert(BlockSlot target, BlockNode node, int index) {
+            if (target.ArgumentsOnly) return node.Kind == BlockKind.Argument;
+            if (node.Kind == BlockKind.Expression || node.Kind == BlockKind.Argument) return false;
+            if (node.Kind == BlockKind.Function && target.Owner != null) return false;
 
             BlockNode? owner = target.Owner;
 
@@ -67,7 +71,18 @@ namespace DuszaTake3.Blocks
                 owner = owner.ParentSlot?.Owner;
             }
 
-            return target.Depth() + node.Height() <= MaxDepth;
+            if (target.Depth() + node.Height() > MaxDepth) return false;
+
+            int functions = 0;
+
+            foreach (BlockNode item in target.Items) {
+                if (item == node) continue;
+                if (item.Kind != BlockKind.Function) break;
+                functions++;
+            }
+
+            if (node.Kind == BlockKind.Function) return index <= functions;
+            return index >= functions;
         }
     }
 }

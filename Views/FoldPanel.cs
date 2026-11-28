@@ -43,7 +43,7 @@ public class FoldPanel : ContentControl
         bool hasStatements = DataContext is BlockNode node && node.Slots.Any(slot => slot.Items.Count > 0);
         bool longerThanOneLine = wraps || hasStatements;
 
-        if (Content is Control content) content.Classes.Set("multiline", !IsCollapsed && longerThanOneLine);
+        if (Content is Control content) content.Classes.Set("multiline", !IsCollapsed && wraps);
 
         ShowToggle = longerThanOneLine || IsCollapsed;
     }

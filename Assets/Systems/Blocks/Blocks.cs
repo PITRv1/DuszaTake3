@@ -99,6 +99,7 @@ namespace DuszaTake3.Blocks
         public SetBlock(string target = "", ValueExpr? value = null) {
             Target.Text = target;
             Value = value ?? new ValueExpr();
+            Value.AcceptsCall = true;
         }
 
         public override BlockNode Clone() => new SetBlock(Target.Text, Value.Clone());
@@ -254,5 +255,90 @@ namespace DuszaTake3.Blocks
         }
 
         public override BlockNode Clone() => new ExprBlock(_header, Value.Clone());
+    }
+
+    public class ArgumentBlock : ExprBlock
+    {
+        public override BlockKind Kind => BlockKind.Argument;
+        public override string Header => Value.Leaf.Text;
+
+        public ArgumentBlock(string name = "") : base("argument", ValueExpr.Raw(name)) { }
+
+        public override BlockNode Clone() => new ArgumentBlock(Value.Leaf.Text);
+    }
+
+    public class FunctionBlock : BlockNode
+    {
+        private readonly BlockSlot[] _slots;
+
+        public Operand Name { get; } = new() { IdentOnly = true };
+        public BlockSlot Arguments { get; }
+        public BlockSlot Body { get; }
+        public ValueExpr Return { get; set; } = new();
+
+        public override BlockKind Kind => BlockKind.Function;
+        public override IReadOnlyList<BlockSlot> Slots => _slots;
+
+        public override string Header {
+            get {
+                string header = "func " + Name.ToToken();
+
+                foreach (BlockNode argument in Arguments.Items) header += " " + argument.Header;
+                return header;
+            }
+        }
+
+        public FunctionBlock(string name = "", string[]? arguments = null) {
+            Name.Text = name;
+            Arguments = new BlockSlot("Arguments", this, true, true);
+            Body = new BlockSlot("Body", this);
+            _slots = new[] { Body };
+
+            if (arguments == null) return;
+            foreach (string argument in arguments) Arguments.Append(new ArgumentBlock(argument));
+        }
+
+        public override BlockNode Clone() {
+            var copy = new FunctionBlock(Name.Text);
+            foreach (BlockNode argument in Arguments.Items) copy.Arguments.Append(argument.Clone());
+            CloneInto(Body, copy.Body);
+            copy.Return = Return.Clone();
+            return copy;
+        }
+    }
+
+    public class CallBlock : BlockNode
+    {
+        private readonly BlockSlot[] _slots = [];
+
+        public Operand Name { get; } = new() { IdentOnly = true };
+        public BlockSlot Arguments { get; }
+        public ValueExpr? Expression { get; set; }
+
+        public override BlockKind Kind => BlockKind.Call;
+        public override IReadOnlyList<BlockSlot> Slots => _slots;
+
+        public override string Header {
+            get {
+                string header = "call " + Name.ToToken();
+
+                foreach (BlockNode argument in Arguments.Items) header += " " + argument.Header;
+                return header;
+            }
+        }
+
+        public CallBlock(string name = "", string[]? arguments = null) {
+            Name.Text = name;
+            Arguments = new BlockSlot("Arguments", this, true, true);
+
+            if (arguments == null) return;
+            foreach (string argument in arguments) Arguments.Append(new ArgumentBlock(argument));
+        }
+
+        public override BlockNode Clone() {
+            var copy = new CallBlock(Name.Text);
+            foreach (BlockNode argument in Arguments.Items) copy.Arguments.Append(argument.Clone());
+            return copy;
+        }
     }
 }

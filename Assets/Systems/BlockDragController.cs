@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.VisualTree;
 using DuszaTake3.Blocks;
 using DuszaTake3.Views;
@@ -14,7 +15,9 @@ public class BlockDragController
     private const double Threshold = 6;
 
     private readonly Control _root;
-    private readonly TextBlock _ghost;
+    private readonly Border _ghost;
+    private readonly ContentControl _ghostContent;
+    private Point _grab;
 
     private BlockNode? _node;
     private bool _isFresh;
@@ -35,7 +38,8 @@ public class BlockDragController
         _trash = trash;
 
         _root = root;
-        _ghost = new TextBlock { IsVisible = false, IsHitTestVisible = false };
+        _ghostContent = new ContentControl { VerticalAlignment = VerticalAlignment.Center };
+        _ghost = new Border { IsVisible = false, IsHitTestVisible = false, Child = _ghostContent };
         _ghost.Classes.Add("dragGhost");
         overlay.Children.Add(_ghost);
 
@@ -52,19 +56,20 @@ public class BlockDragController
             if (visual is TextBox || visual is ComboBox || visual is Button) return;
 
             if (visual is Border border && border.DataContext is BlockNode node) {
-                if (border.Classes.Contains("paletteItem")) Begin(node, true, e);
-                else if (border.Classes.Contains("block")) Begin(node, false, e);
+                if (border.Classes.Contains("paletteItem")) Begin(node, true, e, border);
+                else if (border.Classes.Contains("block")) Begin(node, false, e, border);
                 else continue;
                 return;
             }
         }
     }
 
-    private void Begin(BlockNode node, bool isFresh, PointerPressedEventArgs e) {
+    private void Begin(BlockNode node, bool isFresh, PointerPressedEventArgs e, Visual source) {
         _node = node;
         _isFresh = isFresh;
         _dragging = false;
         _start = e.GetPosition(_root);
+        _grab = e.GetPosition(source);
         e.Pointer.Capture(_root);
     }
 
@@ -78,13 +83,15 @@ public class BlockDragController
 
             _dragging = true;
             _node.IsDragging = !_isFresh;
-            _ghost.Text = _node.Header;
+            BlockNode preview = _node.Clone();
+            preview.IsCollapsed = _node.IsCollapsed;
+            _ghostContent.Content = preview;
             _ghost.IsVisible = true;
             _trash.IsVisible = true;
         }
 
-        Canvas.SetLeft(_ghost, point.X + 12);
-        Canvas.SetTop(_ghost, point.Y + 12);
+        Canvas.SetLeft(_ghost, point.X - _grab.X);
+        Canvas.SetTop(_ghost, point.Y - _grab.Y);
         UpdateTarget(point);
     }
 
@@ -105,7 +112,9 @@ public class BlockDragController
             }
 
             if (visual is Border { DataContext: ValueExpr expr } && visual.Classes.Contains("expr")) {
-                if (_node.Kind != BlockKind.Expression) continue;
+                bool value = _node.Kind == BlockKind.Expression || _node.Kind == BlockKind.Argument;
+                bool call = _node.Kind == BlockKind.Call && expr.AcceptsCall;
+                if (!value && !call) continue;
 
                 _hoverExpr = expr;
                 _markedExpr = expr;
@@ -115,10 +124,11 @@ public class BlockDragController
 
             if (visual is SlotView slotView && slotView.Slot != null) {
                 BlockSlot slot = slotView.Slot;
-                if (!BlockRules.CanInsert(slot, _node)) continue;
+                int index = slotView.IndexAt(point, _root);
+                if (!BlockRules.CanInsert(slot, _node, BlockOps.InsertIndex(_node, slot, index))) continue;
 
                 _hoverSlot = slot;
-                _hoverIndex = slotView.IndexAt(point, _root);
+                _hoverIndex = index;
                 Mark(slot, _hoverIndex);
                 return;
             }
@@ -157,6 +167,7 @@ public class BlockDragController
         ClearMarker();
         node.IsDragging = false;
         _ghost.IsVisible = false;
+        _ghostContent.Content = null;
         _trash.IsVisible = false;
         _node = null;
         _dragging = false;
@@ -178,6 +189,14 @@ public class BlockDragController
 
         if (expr != null && node is ExprBlock exprBlock) {
             expr.CopyFrom(exprBlock.Value);
+            Dropped?.Invoke();
+            return;
+        }
+
+        if (expr != null && node is CallBlock call) {
+            CallBlock movedCall = isFresh ? (CallBlock)call.Clone() : call;
+            BlockOps.Remove(movedCall);
+            expr.SetCall(movedCall);
             Dropped?.Invoke();
             return;
         }

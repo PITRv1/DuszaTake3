@@ -70,7 +70,7 @@
 
       <HeaderedContentControl.Header>
         <Grid ColumnDefinitions="Auto,*">
-          <Image Source="avares://DuszaTake3/Assets/Images/ErrorTab.png" Height="30"></Image>
+          <Image Source="avares://DuszaTake3/Assets/Images/Confirmation.png" Height="30"></Image>
           <Label Grid.Column="1" Classes="textShadowWhite" Content="Confirm" VerticalContentAlignment="Center"/>
         </Grid>
       </HeaderedContentControl.Header>

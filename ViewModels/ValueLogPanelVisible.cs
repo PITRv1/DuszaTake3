@@ -15,6 +15,7 @@ public partial class EditorPageViewModel : ViewModelBase
 {
     const int MENUMAXSIZE = 350;
     const int MENUMINSIZE = 50;
+    const int OUTPUTMAXSIZE = MENUMAXSIZE / 2;
 
     public BlockEditorViewModel Editor { get; }
 
@@ -31,7 +32,7 @@ public partial class EditorPageViewModel : ViewModelBase
     public partial bool OutputMenuVisibility { get; set; } = true;
 
     [ObservableProperty]
-    public partial int OutputMenuHeight { get; set; } = MENUMAXSIZE;
+    public partial int OutputMenuHeight { get; set; } = OUTPUTMAXSIZE;
 
 
     [ObservableProperty]
@@ -512,7 +513,7 @@ public partial class EditorPageViewModel : ViewModelBase
                 break;
             case "output":
                 OutputMenuVisibility = !OutputMenuVisibility;
-                OutputMenuHeight = OutputMenuVisibility ? MENUMAXSIZE : MENUMINSIZE;
+                OutputMenuHeight = OutputMenuVisibility ? OUTPUTMAXSIZE : MENUMINSIZE;
                 break;
             case "robot":
                 RobotMenuVisibility = !RobotMenuVisibility;

@@ -178,6 +178,17 @@
           </views:FoldPanel>
         </DataTemplate>
 
+        <DataTemplate DataType="blocks:ArgumentBlock">
+          <Border Classes="block exprBlock argument" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel Classes="header">
+              <TextBlock Classes="keyword" Text="argument"/>
+              <TextBox Classes="operand ident argText" Text="{Binding Value.Leaf.Text}" Classes.invalid="{Binding !Value.Leaf.IsValid}"
+                       ToolTip.Tip="Argument name"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+
         <DataTemplate DataType="blocks:ExprBlock">
           <Border Classes="block exprBlock" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
@@ -187,9 +198,11 @@
 
         <DataTemplate DataType="blocks:ValueExpr">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
-            <Border Classes="expr" Classes.list="{Binding IsListKind}" Background="{Binding Level, Converter={StaticResource ExprDepthBrush}}">
+            <Border Classes="expr" Classes.call="{Binding IsCall}" Background="{Binding Level, Converter={StaticResource ExprDepthBrush}}">
               <Panel>
                 <views:ExprWrapPanel IsVisible="{Binding !IsCollapsed}">
+                  <ContentControl Content="{Binding Call}" IsVisible="{Binding IsCall}"
+                                  VerticalAlignment="Center" HorizontalAlignment="Left"/>
                   <TextBlock Classes="keyword exprLabel" Text="{Binding Prefix}" IsVisible="{Binding HasPrefix}"/>
                   <ComboBox Classes="exprOp vista" ItemsSource="{x:Static blocks:BlockRules.UnaryOperators}"
                             SelectedItem="{Binding Operator}" IsVisible="{Binding IsUnary}"/>
@@ -232,6 +245,43 @@
           </views:FoldPanel>
         </DataTemplate>
 
+        <DataTemplate DataType="blocks:FunctionBlock">
+          <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
+            <Border Classes="block control function" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                    Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+              <StackPanel>
+                <StackPanel Classes="header">
+                  <TextBlock Classes="keyword" Text="function"/>
+                  <TextBox Classes="operand ident" Text="{Binding Name.Text}" Classes.invalid="{Binding !Name.IsValid}"
+                           ToolTip.Tip="Function name"/>
+                  <TextBlock Classes="keyword" Text="arguments"/>
+                  <views:SlotView DataContext="{Binding Arguments}"/>
+                  <TextBlock Classes="foldEllipsis" Text="..." IsVisible="{Binding IsCollapsed}"/>
+                </StackPanel>
+                <StackPanel IsVisible="{Binding !IsCollapsed}">
+                  <views:SlotView DataContext="{Binding Body}"/>
+                  <StackPanel Classes="header">
+                    <TextBlock Classes="keyword" Text="return"/>
+                    <ContentControl Content="{Binding Return}"/>
+                  </StackPanel>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </views:FoldPanel>
+        </DataTemplate>
+
+        <DataTemplate DataType="blocks:CallBlock">
+          <Border Classes="block call" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <StackPanel Classes="header">
+              <TextBlock Classes="keyword" Text="call "/>
+              <TextBox Classes="operand ident" Text="{Binding Name.Text}" Classes.invalid="{Binding !Name.IsValid}"
+                       ToolTip.Tip="Function name"/>
+              <views:SlotView DataContext="{Binding Arguments}"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+
         <DataTemplate DataType="blocks:WhileBlock">
           <views:FoldPanel Theme="{StaticResource FoldPanel}" IsCollapsed="{Binding IsCollapsed}">
             <Border Classes="block control while" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}"
@@ -255,6 +305,7 @@
     <Application.Resources>
         <local:ExprDepthBrushConverter x:Key="ExprDepthBrush"/>
         <local:ConsoleTypeBrushConverter x:Key="ConsoleTypeBrush"/>
+        <local:HalfSizeConverter x:Key="HalfSize"/>
 
 
         <FontFamily x:Key="Segoe UI">
@@ -337,6 +388,16 @@
             <GradientStop Offset="1.0"  Color="#26FFFFFF"/>
         </LinearGradientBrush>
 
+        <!-- Blocks tab group headers: the fake glass of the rest of the UI on a dark base,
+             so the white title stays readable -->
+        <LinearGradientBrush x:Key="GlassBlockGroupGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#B86C8CA6"/>
+            <GradientStop Offset="0.18" Color="#A65A7A94"/>
+            <GradientStop Offset="0.48" Color="#99446278"/>
+            <GradientStop Offset="0.52" Color="#8C24394B"/>
+            <GradientStop Offset="1.00" Color="#A63E5A70"/>
+        </LinearGradientBrush>
+
         <LinearGradientBrush x:Key="LeftRightDarkToLight" StartPoint="0%,50%" EndPoint="100%,50%">
                 <GradientStop Offset="0.0"  Color="#550F32BD"/>
                 <GradientStop Offset="1.0"  Color="#1A4DD7E9"/>
@@ -347,13 +408,6 @@
             <GradientStop Offset="0.5" Color="#88000000"/>
 
             <GradientStop Offset="1" Color="#88000000"/>
-        </LinearGradientBrush>
-
-        <!-- Blocks tab: white on the left, a darker transparent tone on the right -->
-        <LinearGradientBrush x:Key="BlockPanelGradient" StartPoint="0%,50%" EndPoint="100%,50%">
-            <GradientStop Offset="0.0" Color="#F2FFFFFF"/>
-            <GradientStop Offset="0.6" Color="#C2E4EAF3"/>
-            <GradientStop Offset="1.0" Color="#661E2A3A"/>
         </LinearGradientBrush>
 
         <LinearGradientBrush x:Key="BlueBackGrGradient" StartPoint="0%,0%" EndPoint="100%,100%">
@@ -448,15 +502,18 @@
 
         <SolidColorBrush x:Key="ChartGridLineBrush" Color="#331E395B"/>
 
-        <!-- List blocks: one shared reddish orange accent for the statement blocks and the list expressions -->
-        <SolidColorBrush x:Key="ListAccentBrush" Color="#FFB33A16"/>
-
         <!-- Console lines: yellow for the config values of the UI, green for the run messages,
              red for the errors and blue for the prints; the shades stay readable on the dark panel -->
         <SolidColorBrush x:Key="ConsoleConfigBrush" Color="#FFFFD65C"/>
         <SolidColorBrush x:Key="ConsoleRunBrush" Color="#FF74E08B"/>
         <SolidColorBrush x:Key="ConsoleErrorBrush" Color="#FFFF7B6E"/>
         <SolidColorBrush x:Key="ConsolePrintBrush" Color="#FF8CCBFF"/>
+
+        <!-- Output window: a deep opaque well so the coloured message lines stand out -->
+        <LinearGradientBrush x:Key="ConsoleBackgroundGradient" StartPoint="0%,0%" EndPoint="100%,0%">
+            <GradientStop Offset="0.0" Color="Black"/>
+            <GradientStop Offset="1.0" Color="#1b1b1b20"/>
+        </LinearGradientBrush>
 
         <LinearGradientBrush x:Key="controlBackgrGradient" StartPoint="50%,0%" EndPoint="50%,100%">
             <GradientStop Offset="0" Color="#6293ca"/>
@@ -503,6 +560,22 @@
             <GradientStop Offset="0.48" Color="#FF8A4DD6"/>
             <GradientStop Offset="0.52" Color="#FF6A2BB8"/>
             <GradientStop Offset="1.00" Color="#FF8F55DC"/>
+        </LinearGradientBrush>
+
+        <!-- Function and call blocks: rose pink glass -->
+        <LinearGradientBrush x:Key="GlassPink" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FFEE85B0"/>
+            <GradientStop Offset="0.48" Color="#FFD64584"/>
+            <GradientStop Offset="0.52" Color="#FFA82161"/>
+            <GradientStop Offset="1.00" Color="#FFC9528C"/>
+        </LinearGradientBrush>
+
+        <!-- Argument blocks: a magenta pink, so they stand apart from the function pink -->
+        <LinearGradientBrush x:Key="GlassArgumentPink" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FFEF8DE4"/>
+            <GradientStop Offset="0.48" Color="#FFD556C8"/>
+            <GradientStop Offset="0.52" Color="#FFA62A9A"/>
+            <GradientStop Offset="1.00" Color="#FFC95FBC"/>
         </LinearGradientBrush>
 
         <!-- Dark blue -->
@@ -967,6 +1040,319 @@
             </Setter>
         </Style>
         <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.6"/></Style>
+    </ControlTheme>
+
+    <!-- Windows 7 style scrollbars: light glassy track, rounded gradient thumb with a grip and
+         Aero arrow buttons with their hover and pressed states. The implicit ScrollBar styles in
+         Styles/Style.axaml apply these everywhere. -->
+    <LinearGradientBrush x:Key="Win7ScrollTrackBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#FFF9F9F9"/>
+        <GradientStop Offset="0.5" Color="#FFF0F0F0"/>
+        <GradientStop Offset="1" Color="#FFE4E4E4"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Win7ScrollThumbBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#FFFFFFFF"/>
+        <GradientStop Offset="0.45" Color="#FFF3F3F3"/>
+        <GradientStop Offset="0.52" Color="#FFE2E2E2"/>
+        <GradientStop Offset="1" Color="#FFC9C9C9"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Win7ScrollThumbHoverBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#FFF3FBFF"/>
+        <GradientStop Offset="0.48" Color="#FFD9F0FC"/>
+        <GradientStop Offset="0.52" Color="#FFBEE6FD"/>
+        <GradientStop Offset="1" Color="#FFA7D9F5"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Win7ScrollThumbPressedBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#FFABDDF3"/>
+        <GradientStop Offset="1" Color="#FF8CCBEB"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Win7ScrollArrowBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#FFF6F6F6"/>
+        <GradientStop Offset="0.5" Color="#FFEBEBEB"/>
+        <GradientStop Offset="0.52" Color="#FFDDDDDD"/>
+        <GradientStop Offset="1" Color="#FFCFCFCF"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Win7ScrollArrowHoverBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#FFEAF6FD"/>
+        <GradientStop Offset="0.5" Color="#FFD9F0FC"/>
+        <GradientStop Offset="0.52" Color="#FFBEE6FD"/>
+        <GradientStop Offset="1" Color="#FFA7D9F5"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Win7ScrollArrowPressedBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#FF9FD6F2"/>
+        <GradientStop Offset="1" Color="#FF86C6E8"/>
+    </LinearGradientBrush>
+
+    <ControlTheme x:Key="Win7ScrollArrowUp" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Name="Frame" CornerRadius="2" BorderThickness="1"
+                            BorderBrush="#FFB8B8B8"
+                            Background="{DynamicResource Win7ScrollArrowBrush}">
+                        <Path Data="M 0,5 L 5,0 L 10,5"
+                              Stroke="#FF2B2B2B" StrokeThickness="1.5"
+                              StrokeLineCap="Round" StrokeJoin="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollArrowHoverBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF3C7FB1"/>
+        </Style>
+        <Style Selector="^:pressed /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollArrowPressedBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF2C628B"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="Win7ScrollArrowDown" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Name="Frame" CornerRadius="2" BorderThickness="1"
+                            BorderBrush="#FFB8B8B8"
+                            Background="{DynamicResource Win7ScrollArrowBrush}">
+                        <Path Data="M 0,0 L 5,5 L 10,0"
+                              Stroke="#FF2B2B2B" StrokeThickness="1.5"
+                              StrokeLineCap="Round" StrokeJoin="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollArrowHoverBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF3C7FB1"/>
+        </Style>
+        <Style Selector="^:pressed /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollArrowPressedBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF2C628B"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="Win7ScrollArrowLeft" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Name="Frame" CornerRadius="2" BorderThickness="1"
+                            BorderBrush="#FFB8B8B8"
+                            Background="{DynamicResource Win7ScrollArrowBrush}">
+                        <Path Data="M 5,0 L 0,5 L 5,10"
+                              Stroke="#FF2B2B2B" StrokeThickness="1.5"
+                              StrokeLineCap="Round" StrokeJoin="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollArrowHoverBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF3C7FB1"/>
+        </Style>
+        <Style Selector="^:pressed /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollArrowPressedBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF2C628B"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="Win7ScrollArrowRight" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Name="Frame" CornerRadius="2" BorderThickness="1"
+                            BorderBrush="#FFB8B8B8"
+                            Background="{DynamicResource Win7ScrollArrowBrush}">
+                        <Path Data="M 0,0 L 5,5 L 0,10"
+                              Stroke="#FF2B2B2B" StrokeThickness="1.5"
+                              StrokeLineCap="Round" StrokeJoin="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollArrowHoverBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF3C7FB1"/>
+        </Style>
+        <Style Selector="^:pressed /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollArrowPressedBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF2C628B"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="Win7ScrollThumbVertical" TargetType="Thumb">
+        <Setter Property="MinHeight" Value="34"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Name="Frame" CornerRadius="3" BorderThickness="1"
+                            BorderBrush="#FFA8A8A8"
+                            Background="{DynamicResource Win7ScrollThumbBrush}">
+                        <StackPanel Spacing="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Border Width="7" Height="1" Background="#FF8C8C8C"/>
+                            <Border Width="7" Height="1" Background="#FF8C8C8C"/>
+                            <Border Width="7" Height="1" Background="#FF8C8C8C"/>
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollThumbHoverBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF3C7FB1"/>
+        </Style>
+        <Style Selector="^:pressed /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollThumbPressedBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF2C628B"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="Win7ScrollThumbHorizontal" TargetType="Thumb">
+        <Setter Property="MinWidth" Value="34"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Name="Frame" CornerRadius="3" BorderThickness="1"
+                            BorderBrush="#FFA8A8A8"
+                            Background="{DynamicResource Win7ScrollThumbBrush}">
+                        <StackPanel Orientation="Horizontal" Spacing="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Border Width="1" Height="7" Background="#FF8C8C8C"/>
+                            <Border Width="1" Height="7" Background="#FF8C8C8C"/>
+                            <Border Width="1" Height="7" Background="#FF8C8C8C"/>
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollThumbHoverBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF3C7FB1"/>
+        </Style>
+        <Style Selector="^:pressed /template/ Border#Frame">
+            <Setter Property="Background" Value="{DynamicResource Win7ScrollThumbPressedBrush}"/>
+            <Setter Property="BorderBrush" Value="#FF2C628B"/>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="Win7ScrollBarVertical" TargetType="ScrollBar">
+        <Setter Property="Width" Value="17"/>
+        <Setter Property="MinWidth" Value="17"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}">
+                        <Grid RowDefinitions="17,*,17">
+                            <RepeatButton Name="PART_LineUpButton" Grid.Row="0" Margin="1,1,1,0"
+                                          Theme="{StaticResource Win7ScrollArrowUp}"/>
+                            <Border Grid.Row="1" Margin="1,1,1,1" CornerRadius="1"
+                                    BorderThickness="1" BorderBrush="#FFC8C8C8"
+                                    Background="{DynamicResource Win7ScrollTrackBrush}">
+                                <Track Name="PART_Track" Orientation="Vertical"
+                                       IsDirectionReversed="True"
+                                       Minimum="{TemplateBinding Minimum}"
+                                       Maximum="{TemplateBinding Maximum}"
+                                       Value="{TemplateBinding Value, Mode=TwoWay}"
+                                       ViewportSize="{TemplateBinding ViewportSize}">
+                                    <Track.DecreaseButton>
+                                        <RepeatButton Name="PART_PageUpButton" Focusable="False">
+                                            <RepeatButton.Template>
+                                                <ControlTemplate>
+                                                    <Border Background="Transparent"/>
+                                                </ControlTemplate>
+                                            </RepeatButton.Template>
+                                        </RepeatButton>
+                                    </Track.DecreaseButton>
+                                    <Track.IncreaseButton>
+                                        <RepeatButton Name="PART_PageDownButton" Focusable="False">
+                                            <RepeatButton.Template>
+                                                <ControlTemplate>
+                                                    <Border Background="Transparent"/>
+                                                </ControlTemplate>
+                                            </RepeatButton.Template>
+                                        </RepeatButton>
+                                    </Track.IncreaseButton>
+                                    <Track.Thumb>
+                                        <Thumb Name="thumb" Theme="{StaticResource Win7ScrollThumbVertical}"/>
+                                    </Track.Thumb>
+                                </Track>
+                            </Border>
+                            <RepeatButton Name="PART_LineDownButton" Grid.Row="2" Margin="1,0,1,1"
+                                          Theme="{StaticResource Win7ScrollArrowDown}"/>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="Win7ScrollBarHorizontal" TargetType="ScrollBar">
+        <Setter Property="Height" Value="17"/>
+        <Setter Property="MinHeight" Value="17"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}">
+                        <Grid ColumnDefinitions="17,*,17">
+                            <RepeatButton Name="PART_LineUpButton" Grid.Column="0" Margin="1,1,0,1"
+                                          Theme="{StaticResource Win7ScrollArrowLeft}"/>
+                            <Border Grid.Column="1" Margin="1,1,1,1" CornerRadius="1"
+                                    BorderThickness="1" BorderBrush="#FFC8C8C8"
+                                    Background="{DynamicResource Win7ScrollTrackBrush}">
+                                <Track Name="PART_Track" Orientation="Horizontal"
+                                       IsDirectionReversed="False"
+                                       Minimum="{TemplateBinding Minimum}"
+                                       Maximum="{TemplateBinding Maximum}"
+                                       Value="{TemplateBinding Value, Mode=TwoWay}"
+                                       ViewportSize="{TemplateBinding ViewportSize}">
+                                    <Track.DecreaseButton>
+                                        <RepeatButton Name="PART_PageUpButton" Focusable="False">
+                                            <RepeatButton.Template>
+                                                <ControlTemplate>
+                                                    <Border Background="Transparent"/>
+                                                </ControlTemplate>
+                                            </RepeatButton.Template>
+                                        </RepeatButton>
+                                    </Track.DecreaseButton>
+                                    <Track.IncreaseButton>
+                                        <RepeatButton Name="PART_PageDownButton" Focusable="False">
+                                            <RepeatButton.Template>
+                                                <ControlTemplate>
+                                                    <Border Background="Transparent"/>
+                                                </ControlTemplate>
+                                            </RepeatButton.Template>
+                                        </RepeatButton>
+                                    </Track.IncreaseButton>
+                                    <Track.Thumb>
+                                        <Thumb Name="thumb" Theme="{StaticResource Win7ScrollThumbHorizontal}"/>
+                                    </Track.Thumb>
+                                </Track>
+                            </Border>
+                            <RepeatButton Name="PART_LineDownButton" Grid.Column="2" Margin="0,1,1,1"
+                                          Theme="{StaticResource Win7ScrollArrowRight}"/>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </ControlTheme>
 
     </Application.Resources>
