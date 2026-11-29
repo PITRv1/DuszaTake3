@@ -168,13 +168,14 @@ public partial class InputCreatorViewModel : ViewModelBase
     }
 
     private void CreateDefaultMap() {
+        List<string> rows = InputFile.CreateEmpty(MapWidth, MapHeight).MapRows;
+
         _cells = new char[MapHeight, MapWidth];
 
         for (int row = 0; row < MapHeight; row++)
             for (int col = 0; col < MapWidth; col++)
-                _cells[row, col] = '.';
+                _cells[row, col] = rows[row][col];
 
-        _cells[0, 0] = '>';
         UpdateMapState();
     }
 

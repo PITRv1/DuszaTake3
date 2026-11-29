@@ -64,6 +64,11 @@ namespace MineScript
                 file.Height = height;
                 file.Width = width;
                 headerLines = 5;
+
+                ValidateEnergyCosts(file.EnergyCosts);
+                ValidateBatteries(file.Batteries);
+                ValidateDrillDurability(file.RockDrillDurability);
+                ValidateDrillDurability(file.GoldDrillDurability);
             }
             else
             {
@@ -109,6 +114,28 @@ namespace MineScript
                 throw new FormatException("The map size is missing or not a number.");
         }
 
+        private static void ValidateEnergyCosts(List<int> values)
+        {
+            if (values.Any(value => value < 0 || value > PowerConfig.InputMaximum))
+                throw new FormatException("An energy cost is outside the supported range.");
+        }
+
+        private static void ValidateBatteries(List<int> values)
+        {
+            if (values.Count == 0)
+                throw new FormatException("The file does not define a battery.");
+            if (values.Any(value => value < BatterySizeMinimum || value > BatterySizeMaximum))
+                throw new FormatException("A battery size is outside the supported range.");
+        }
+
+        private static void ValidateDrillDurability(List<int> values)
+        {
+            if (values.Count == 0)
+                throw new FormatException("The file does not define a drill durability.");
+            if (values.Any(value => value < DrillDurabilityMinimum || value > DrillDurabilityMaximum))
+                throw new FormatException("A drill durability is outside the supported range.");
+        }
+
         private static List<int> ParseInts(string line)
         {
             if (string.IsNullOrWhiteSpace(line)) return new List<int>();
@@ -116,6 +143,30 @@ namespace MineScript
             return line.Replace(" ", "").Split(',', StringSplitOptions.RemoveEmptyEntries)
                 .Select(value => int.Parse(value, CultureInfo.InvariantCulture))
                 .ToList();
+        }
+
+        public static InputFile CreateEmpty(int width = 15, int height = 15)
+        {
+            var file = new InputFile
+            {
+                Version = InputFileVersion.V2,
+                Height = height,
+                Width = width
+            };
+
+            file.EnergyCosts.AddRange(PowerConfig.CreateDefault().ToValues());
+            file.Batteries.Add(DefaultBatterySize);
+            file.RockDrillDurability.Add(DefaultRockDrillDurability);
+            file.GoldDrillDurability.Add(DefaultGoldDrillDurability);
+
+            for (int row = 0; row < height; row++)
+            {
+                char[] cells = Enumerable.Repeat('.', width).ToArray();
+                if (row == 0 && width > 0) cells[0] = '>';
+                file.MapRows.Add(new string(cells));
+            }
+
+            return file;
         }
 
         public string Serialize()

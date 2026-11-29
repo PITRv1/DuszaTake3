@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
@@ -5,6 +7,7 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DuszaTake3.Views;
+using MineScript;
 
 namespace DuszaTake3.ViewModels;
 
@@ -22,6 +25,13 @@ public partial class HomePageViewModel : ViewModelBase
     private void CreateInputFile() => MainViewModel.ChangeToCreator();
 
     [RelayCommand]
+    private async Task OpenEditor() {
+        EditorStartChoice choice = await EditorStartPopup.Show(Global.Window);
+
+        if (choice == EditorStartChoice.SelectFile) await SelectFile();
+        else if (choice == EditorStartChoice.EmptyFile) await StartFromEmptyFile();
+    }
+
     private async Task SelectFile() {
         var storage = Global.Window!.StorageProvider;
         FilePickerOpenOptions options = new() {
@@ -38,10 +48,7 @@ public partial class HomePageViewModel : ViewModelBase
 
         if (files.Count == 0) return;
 
-        // Keep the log file name that was given at startup, if there was one.
-        string outputPath = string.IsNullOrEmpty(Global.globalOutputPath) ? "output.txt" : Global.globalOutputPath;
-
-        Global.LoadStartData(files[0].Path.LocalPath, outputPath);
+        Global.LoadStartData(files[0].Path.LocalPath, OutputPath);
 
         // A broken file keeps the user on this page, with the warning popup.
         if (!Global.HasInput) {
@@ -51,4 +58,28 @@ public partial class HomePageViewModel : ViewModelBase
 
         await Dispatcher.UIThread.InvokeAsync(() => MainViewModel.ChangeToEditor());
     }
+
+    private async Task StartFromEmptyFile() {
+        string path = Path.Combine(Path.GetTempPath(), "programiner_empty.upm2");
+
+        try {
+            File.WriteAllText(path, InputFile.CreateEmpty().Serialize());
+        } catch (Exception) {
+            await ShowLoadError();
+            return;
+        }
+
+        Global.LoadStartData(path, OutputPath);
+
+        if (!Global.HasInput) {
+            await ShowLoadError();
+            return;
+        }
+
+        await Dispatcher.UIThread.InvokeAsync(() => MainViewModel.ChangeToEditor());
+    }
+
+    // Keep the log file name that was given at startup, if there was one.
+    private static string OutputPath =>
+        string.IsNullOrEmpty(Global.globalOutputPath) ? "output.txt" : Global.globalOutputPath;
 }

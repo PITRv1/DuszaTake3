@@ -848,5 +848,66 @@
         </Style>
     </Style>
 
+    <!-- 2008-era file select page: plain flat surfaces, thin solid borders and the classic link
+         blue. The Vista-like window element keeps its own frame around this content. -->
+    <Style Selector="TextBlock.wikiTitle">
+        <Setter Property="FontFamily" Value="{DynamicResource WikiSans}"/>
+        <Setter Property="FontSize" Value="34"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="{DynamicResource WikiText}"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.wiki">
+        <Setter Property="FontFamily" Value="{DynamicResource WikiSans}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{DynamicResource WikiText}"/>
+        <Setter Property="Background" Value="{DynamicResource WikiButtonFace}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource WikiButtonBorder}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="Height" Value="34"/>
+        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.wiki TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource WikiSans}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{DynamicResource WikiText}"/>
+    </Style>
+
+    <Style Selector="Button.wiki:pointerover">
+        <Setter Property="Background" Value="{DynamicResource WikiButtonHoverFace}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource WikiAccent}"/>
+    </Style>
+
+    <Style Selector="Button.wiki:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource WikiButtonHoverFace}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource WikiAccent}"/>
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource WikiAccent}"/>
+    </Style>
+
+    <Style Selector="Button.wiki:pointerover TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource WikiAccent}"/>
+    </Style>
+
+    <Style Selector="Button.wiki:pressed">
+        <Setter Property="Background" Value="{DynamicResource WikiButtonPressedFace}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource WikiAccent}"/>
+    </Style>
+
+    <Style Selector="Button.wiki:pressed /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource WikiButtonPressedFace}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource WikiAccent}"/>
+    </Style>
+
+    <Style Selector="Button.wiki:focus-visible">
+        <Setter Property="BorderBrush" Value="{DynamicResource WikiAccent}"/>
+    </Style>
+
 </Styles>
 

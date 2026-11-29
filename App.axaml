@@ -324,6 +324,8 @@
         <FontFamily x:Key="Consolas">
             avares://DuszaTake3/Assets/Fonts#Consolas Bold
         </FontFamily>
+        <!-- 2008-era file select page: a classic sans-serif body font with a Verdana fallback -->
+        <FontFamily x:Key="WikiSans">Arial, Verdana</FontFamily>
 
 
         <LinearGradientBrush x:Key="FrutigerGradient" StartPoint="50%, 0%" EndPoint="50%, 100%">
@@ -424,6 +426,18 @@
 
         <!-- Vista window headers in their normal state: black text with a white shadow -->
         <SolidColorBrush x:Key="VistaHeaderText" Color="#FF000000"/>
+
+        <!-- 2008-era file select page: an off-white sheet, near-black text, a thin grey rule and
+             the classic link blue for the button borders and their hover state -->
+        <SolidColorBrush x:Key="WikiPageBackground" Color="#FFF2F2EC"/>
+        <SolidColorBrush x:Key="WikiText" Color="#FF1F1F1F"/>
+        <SolidColorBrush x:Key="WikiMutedText" Color="#FF54595D"/>
+        <SolidColorBrush x:Key="WikiRuleBrush" Color="#FFA2A9B1"/>
+        <SolidColorBrush x:Key="WikiAccent" Color="#FF3366CC"/>
+        <SolidColorBrush x:Key="WikiButtonFace" Color="#FFF8F8F8"/>
+        <SolidColorBrush x:Key="WikiButtonBorder" Color="#FFAAAAAA"/>
+        <SolidColorBrush x:Key="WikiButtonHoverFace" Color="#FFEAF3FF"/>
+        <SolidColorBrush x:Key="WikiButtonPressedFace" Color="#FFD8E6FA"/>
 
         <!-- Panel toggle arrows: black on the light tabs, white on the console tab -->
         <SolidColorBrush x:Key="PanelArrowDark" Color="#FF000000"/>
