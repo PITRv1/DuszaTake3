@@ -18,6 +18,9 @@
 ...............
 ...........@...
 ...............
-set item to getStat 1
+set actualBattery to getStat 1
+print actualBattery
+set item to actualBattery
 print item
+
 

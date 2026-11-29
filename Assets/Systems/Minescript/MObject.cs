@@ -150,6 +150,7 @@ namespace MineScript
                      if (leftList.Count != rightList.Count) return false;
                      for (int i = 0; i < leftList.Count; i++)
                      {
+                         if (leftList[i].GetValueType() != rightList[i].GetValueType()) return false;
                          if (leftList[i] !=  rightList[i]) return false;
                      }
 
@@ -176,6 +177,7 @@ namespace MineScript
                     if (leftList.Count != rightList.Count) return true;
                     for (int i = 0; i < leftList.Count; i++)
                     {
+                         if (leftList[i].GetValueType() != rightList[i].GetValueType()) return true;
                         if (leftList[i] !=  rightList[i]) return true;
                     }
 
