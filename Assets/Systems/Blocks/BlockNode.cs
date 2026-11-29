@@ -5,8 +5,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace DuszaTake3.Blocks;
 
-public enum BlockKind { Step, Turn, Mine, Print, Set, If, While, Drill, Change, Place, ChangeBattery, ListAdd, ListRemove, ListRemoveAt, ListInsert, ListReplace, Expression, Argument, Function, Call }
-public enum ValueKind { Simple, Unary, Binary, ListItem, ListLength, ListContains, PickRandom, CheckWall, Call }
+public enum BlockKind { Step, Turn, Mine, Print, Set, If, While, Drill, Change, Place, ChangeBattery, ListAdd, ListRemove, ListRemoveAt, ListInsert, ListReplace, Expression, Argument, Function, Call, List }
+public enum ValueKind { Simple, Unary, Binary, ListItem, ListLength, ListContains, PickRandom, CheckWall, Call, List }
 
 public readonly record struct CodeLine(int Number, string Text, BlockNode Node);
 

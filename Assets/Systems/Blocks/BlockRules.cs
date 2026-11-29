@@ -40,7 +40,7 @@ namespace DuszaTake3.Blocks
 
         public static bool CanInsert(BlockSlot target, BlockNode node, int index) {
             if (target.ArgumentsOnly) return node.Kind == BlockKind.Argument;
-            if (node.Kind == BlockKind.Expression || node.Kind == BlockKind.Argument) return false;
+            if (node.Kind == BlockKind.Expression || node.Kind == BlockKind.Argument || node.Kind == BlockKind.List) return false;
             if (node.Kind == BlockKind.Function && target.Owner != null) return false;
 
             BlockNode? owner = target.Owner;

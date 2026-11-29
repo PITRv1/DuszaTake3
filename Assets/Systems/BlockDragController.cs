@@ -112,7 +112,8 @@ public class BlockDragController
             }
 
             if (visual is Border { DataContext: ValueExpr expr } && visual.Classes.Contains("expr")) {
-                bool value = _node.Kind == BlockKind.Expression || _node.Kind == BlockKind.Argument;
+                bool value = _node.Kind == BlockKind.Expression || _node.Kind == BlockKind.Argument ||
+                             (_node.Kind == BlockKind.List && IsSetValue(expr, visual));
                 bool call = _node.Kind == BlockKind.Call && expr.AcceptsCall;
                 if (!value && !call) continue;
 
@@ -152,6 +153,15 @@ public class BlockDragController
         _markedNode = null;
         _markedSlot = null;
         _markedExpr = null;
+    }
+
+    private static bool IsSetValue(ValueExpr expr, Visual visual) {
+        foreach (Visual ancestor in visual.GetSelfAndVisualAncestors()) {
+            if (ancestor is Border { DataContext: BlockNode node })
+                return node is SetBlock set && ReferenceEquals(set.Value, expr);
+        }
+
+        return false;
     }
 
     private void OnReleased(object? sender, PointerReleasedEventArgs e) {

@@ -189,6 +189,13 @@
           </Border>
         </DataTemplate>
 
+        <DataTemplate DataType="blocks:ListBlock">
+          <Border Classes="block list" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
+                  Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">
+            <TextBlock Classes="keyword" Text="list"/>
+          </Border>
+        </DataTemplate>
+
         <DataTemplate DataType="blocks:ExprBlock">
           <Border Classes="block exprBlock" Classes.running="{Binding IsRunning}" Classes.error="{Binding HasError}" Classes.selected="{Binding IsSelected}"
                   Classes.dragging="{Binding IsDragging}" Classes.dropBefore="{Binding DropBefore}">

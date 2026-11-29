@@ -49,7 +49,7 @@ public partial class BlockEditorViewModel : ObservableObject
             new ExprBlock("checkWall", new ValueExpr { Kind = ValueKind.CheckWall }));
         AddGroup("Movement and actions", new StepBlock(), new TurnBlock(), new MineBlock(), new PrintBlock(),
             new DrillBlock(), new PlaceBlock(), new ChangeBatteryBlock());
-        AddGroup("Lists", new ListAddBlock(), new ListRemoveBlock(), new ListRemoveAtBlock(),
+        AddGroup("Lists", new ListBlock(), new ListAddBlock(), new ListRemoveBlock(), new ListRemoveAtBlock(),
             new ListInsertBlock(), new ListReplaceBlock());
         AddGroup("Function", new FunctionBlock(), new CallBlock(), new ArgumentBlock());
     }

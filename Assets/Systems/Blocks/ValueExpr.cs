@@ -67,10 +67,10 @@ namespace DuszaTake3.Blocks
         public bool IsUnary => Kind == ValueKind.Unary;
         public bool IsLeaf => Kind == ValueKind.Simple;
         public bool IsCall => Kind == ValueKind.Call;
-        public bool HasPrefix => Kind == ValueKind.ListItem || Kind == ValueKind.ListLength || Kind == ValueKind.PickRandom || Kind == ValueKind.CheckWall;
+        public bool HasPrefix => Kind == ValueKind.ListItem || Kind == ValueKind.ListLength || Kind == ValueKind.PickRandom || Kind == ValueKind.CheckWall || Kind == ValueKind.List;
         public bool HasMiddle => Kind == ValueKind.ListItem || Kind == ValueKind.ListContains || Kind == ValueKind.PickRandom;
         public string Middle => Kind == ValueKind.ListItem ? "of" : Kind == ValueKind.ListContains ? "contains" : Kind == ValueKind.PickRandom ? "to" : "";
-        public ValueExpr? FirstChild => IsLeaf || IsCall || Kind == ValueKind.CheckWall ? null : Left;
+        public ValueExpr? FirstChild => IsLeaf || IsCall || Kind == ValueKind.CheckWall || Kind == ValueKind.List ? null : Left;
         public ValueExpr? SecondChild => IsCall ? null : IsBinary || Kind == ValueKind.ListItem || Kind == ValueKind.ListContains || Kind == ValueKind.PickRandom ? Right : null;
 
         public int Depth {
@@ -89,11 +89,12 @@ namespace DuszaTake3.Blocks
             ValueKind.ListLength => "length of",
             ValueKind.PickRandom => "pick random",
             ValueKind.CheckWall => "checkWall",
+            ValueKind.List => "list",
             _ => ""
         };
 
         partial void OnKindChanged(ValueKind value) {
-            if (value != ValueKind.Simple && Left == null) Kind = ValueKind.Simple;
+            if (value != ValueKind.Simple && value != ValueKind.List && Left == null) Kind = ValueKind.Simple;
         }
 
         public string ToText() => ExprText.Write(ToNode());
@@ -107,6 +108,7 @@ namespace DuszaTake3.Blocks
             ValueKind.PickRandom => new PickRandomExpr(ChildNode(Left), ChildNode(Right)),
             ValueKind.CheckWall => new CheckWallExpr(),
             ValueKind.Call => new LiteralExpr(Call?.Header ?? ""),
+            ValueKind.List => new LiteralExpr(Leaf.Text.Length == 0 ? "list" : Leaf.Text),
             _ => new LiteralExpr(Leaf.ToToken())
         };
 
@@ -119,6 +121,7 @@ namespace DuszaTake3.Blocks
             {
                 case LiteralExpr literal:
                     expr.Leaf.Text = literal.Text;
+                    if (literal.Text is "list" or "[]") expr.Kind = ValueKind.List;
                     break;
                 case UnaryExpr unary:
                     expr.Kind = ValueKind.Unary;

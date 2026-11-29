@@ -257,6 +257,16 @@ namespace DuszaTake3.Blocks
         public override BlockNode Clone() => new ExprBlock(_header, Value.Clone());
     }
 
+    public class ListBlock : ExprBlock
+    {
+        public override BlockKind Kind => BlockKind.List;
+        public override string Header => "list";
+
+        public ListBlock() : base("list", new ValueExpr { Kind = ValueKind.List }) { }
+
+        public override BlockNode Clone() => new ListBlock();
+    }
+
     public class ArgumentBlock : ExprBlock
     {
         public override BlockKind Kind => BlockKind.Argument;
