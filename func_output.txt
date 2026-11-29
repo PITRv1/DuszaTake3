@@ -1,10 +1,3 @@
-7
-8
-2 print 13
-9
-4 print true
-10
-6
-10
-11 E_UNINITIALIZED
+1 getStat 1 1998
+2 print 1998
 EOR

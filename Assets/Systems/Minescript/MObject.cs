@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace MineScript
@@ -143,10 +144,16 @@ namespace MineScript
                     break;
                 case MType.Number:
                     return (int)left.GetValue() == (int)right.GetValue();
-                case MType.List:
-                    return ReferenceEquals(
-                        left.GetValue(),
-                        right.GetValue());
+                 case MType.List:
+                     var leftList = (List<MObject>)left.GetValue();
+                     var rightList = (List<MObject>)right.GetValue();
+                     if (leftList.Count != rightList.Count) return false;
+                     for (int i = 0; i < leftList.Count; i++)
+                     {
+                         if (leftList[i] !=  rightList[i]) return false;
+                     }
+
+                     return true;
             }
             throw new BadOperandError();
         }
@@ -164,9 +171,15 @@ namespace MineScript
                 case MType.Number:
                     return (int)left.GetValue() != (int)right.GetValue();
                 case MType.List:
-                    return !ReferenceEquals(
-                        left.GetValue(),
-                        right.GetValue());
+                    var leftList = (List<MObject>)left.GetValue();
+                    var rightList = (List<MObject>)right.GetValue();
+                    if (leftList.Count != rightList.Count) return true;
+                    for (int i = 0; i < leftList.Count; i++)
+                    {
+                        if (leftList[i] !=  rightList[i]) return true;
+                    }
+
+                    return false;
             }
             throw new BadOperandError();
         }
@@ -257,6 +270,10 @@ namespace MineScript
 
         public override string ToString()
         {
+            if (_type == MType.List)
+            {
+                return "[" + string.Join(", ", ((List<MObject>)_value).Select(x => x.ToString()).ToArray()) + "]";
+            }
             return _value.ToString().ToLower();
         }
     }
