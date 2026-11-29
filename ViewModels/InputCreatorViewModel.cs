@@ -664,7 +664,7 @@ public partial class InputCreatorViewModel : ViewModelBase
     }
 
     private void ValidateCodeNow() {
-        Compiler.SyntaxIssue? issue = Compiler.ValidateSyntax(SplitCode(CodeText));
+        Compiler.SyntaxIssue? issue = Compiler.ValidateSyntax(SplitValidationCode(CodeText));
 
         if (issue == null) {
             CodeValid = true;
@@ -713,6 +713,10 @@ public partial class InputCreatorViewModel : ViewModelBase
         while (lines.Count > 0 && lines[^1].Length == 0) lines.RemoveAt(lines.Count - 1);
 
         return lines;
+    }
+
+    private static List<string> SplitValidationCode(string text) {
+        return SplitCode(text.Replace("(", "( ").Replace(")", " )"));
     }
 
     private void EvaluateExport() {

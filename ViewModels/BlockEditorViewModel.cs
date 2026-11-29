@@ -38,10 +38,6 @@ public partial class BlockEditorViewModel : ObservableObject
 
         AddGroup("Control flow", new IfBlock(), new IfBlock(null, true), new WhileBlock());
         AddGroup("Variables", new SetBlock());
-        AddGroup("Movement and actions", new StepBlock(), new TurnBlock(), new MineBlock(), new PrintBlock(),
-            new DrillBlock(), new PlaceBlock(), new ChangeBatteryBlock());
-        AddGroup("Lists", new ListAddBlock(), new ListRemoveBlock(), new ListRemoveAtBlock(),
-            new ListInsertBlock(), new ListReplaceBlock());
         AddGroup("Expressions",
             new ExprBlock("value", ValueExpr.Raw("5")),
             new ExprBlock("not", new ValueExpr { Kind = ValueKind.Unary, Operator = "not" }),
@@ -51,6 +47,10 @@ public partial class BlockEditorViewModel : ObservableObject
             new ExprBlock("contains", new ValueExpr { Kind = ValueKind.ListContains }),
             new ExprBlock("pick random", new ValueExpr { Kind = ValueKind.PickRandom }),
             new ExprBlock("checkWall", new ValueExpr { Kind = ValueKind.CheckWall }));
+        AddGroup("Movement and actions", new StepBlock(), new TurnBlock(), new MineBlock(), new PrintBlock(),
+            new DrillBlock(), new PlaceBlock(), new ChangeBatteryBlock());
+        AddGroup("Lists", new ListBlock(), new ListAddBlock(), new ListRemoveBlock(), new ListRemoveAtBlock(),
+            new ListInsertBlock(), new ListReplaceBlock());
         AddGroup("Function", new FunctionBlock(), new CallBlock(), new ArgumentBlock());
     }
 

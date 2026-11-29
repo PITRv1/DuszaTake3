@@ -9,6 +9,8 @@ namespace DuszaTake3.ViewModels;
 
 public partial class StatisticsViewModel : ViewModelBase
 {
+    private const string BatteriesLeftLabel = "Batteries left";
+
     public ObservableCollection<StatRow> Values { get; } = new();
     public ObservableCollection<double> BatteryHistory { get; } = new();
     public ObservableCollection<double> RockDrillHistory { get; } = new();
@@ -37,6 +39,7 @@ public partial class StatisticsViewModel : ViewModelBase
         foreach (PropertyInfo property in properties)
         {
             if (!IsScalar(property.PropertyType)) continue;
+            if (IsChangeCounter(property.Name)) continue;
 
             string label = ToLabel(property.Name);
             StatRow? row = FindRow(label);
@@ -50,6 +53,21 @@ public partial class StatisticsViewModel : ViewModelBase
             object? value = property.GetValue(stats);
             row.Value = value?.ToString() ?? "";
         }
+
+        RefreshBatteriesLeft();
+    }
+
+    private void RefreshBatteriesLeft()
+    {
+        StatRow? row = FindRow(BatteriesLeftLabel);
+
+        if (row == null)
+        {
+            row = new StatRow(BatteriesLeftLabel);
+            Values.Add(row);
+        }
+
+        row.Value = (Global.compilerInstance?.GetRobot()?.GetBatteryCount() ?? 0).ToString();
     }
 
     private StatRow? FindRow(string label)
@@ -64,6 +82,8 @@ public partial class StatisticsViewModel : ViewModelBase
 
     private static bool IsScalar(Type type) =>
         type == typeof(int) || type == typeof(long) || type == typeof(double);
+
+    private static bool IsChangeCounter(string name) => name.EndsWith("Changed", StringComparison.Ordinal);
 
     private static string ToLabel(string name)
     {
