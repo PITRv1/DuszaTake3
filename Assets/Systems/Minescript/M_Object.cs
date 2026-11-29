@@ -144,9 +144,15 @@ namespace Minescript
                 case M_TYPES.M_NUMBER:
                     return (int)left.GetValue() == (int)right.GetValue();
                 case M_TYPES.M_LIST:
-                    return ReferenceEquals(
-                        left.GetValue(),
-                        right.GetValue());
+                    var leftList = (List<M_Object>)left.GetValue();
+                    var rightList = (List<M_Object>)right.GetValue();
+                    if (leftList.Count != rightList.Count) return false;
+                    for (int i = 0; i < leftList.Count; i++)
+                    {
+                        if (leftList[i] !=  rightList[i]) return false;
+                    }
+
+                    return true;
             }
             throw new E_BAD_OPERAND();
         }
@@ -164,9 +170,14 @@ namespace Minescript
                 case M_TYPES.M_NUMBER:
                     return (int)left.GetValue() != (int)right.GetValue();
                 case M_TYPES.M_LIST:
-                    return !ReferenceEquals(
-                        left.GetValue(),
-                        right.GetValue());
+                    var leftList = (List<M_Object>)left.GetValue();
+                    var rightList = (List<M_Object>)right.GetValue();
+                    if (leftList.Count != rightList.Count) return true;
+                    for (int i = 0; i < leftList.Count; i++)
+                    {
+                        if (leftList[i] != rightList[i]) return true;
+                    }
+                    return false;
             }
             throw new E_BAD_OPERAND();
         }
