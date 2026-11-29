@@ -1,16 +1,17 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Minescript;
+namespace MineScript;
 
 public class Map
 {
     private List<List<char>> _map = new();
     private Vector2 _size;
-    private Vector2 _robotPos;
-    private Rotation _robotRot;
+    private Vector2 _robotPosition;
+    private Rotation _robotRotation;
     private HashSet<(int, int)> _placedSupports = new();
+    private HashSet<(int, int)> _explored = new();
 
     public char GetCharAt(int x, int y)
     {
@@ -32,81 +33,78 @@ public class Map
                _map[y][x] == '%';
     }
 
-    private int CheckSurrounding(Vector2 position)
+    private int CountEmptyNeighbours(Vector2 position)
     {
         var empty = 8;
         for (var i = 0; i < 3; i++)
         {
-            if (IsWall(position.x - 1 + i, position.y - 1) || IsSupport(position.x - 1 + i, position.y - 1)) empty--;
-            if (IsWall(position.x - 1 + i, position.y + 1) || IsSupport(position.x - 1 + i, position.y + 1)) empty--;
+            if (IsWall(position.X - 1 + i, position.Y - 1) || IsSupport(position.X - 1 + i, position.Y - 1)) empty--;
+            if (IsWall(position.X - 1 + i, position.Y + 1) || IsSupport(position.X - 1 + i, position.Y + 1)) empty--;
         }
-        
-        if (IsWall(position.x - 1, position.y) || IsSupport(position.x - 1, position.y)) empty--;
-        if (IsWall(position.x + 1, position.y) || IsSupport(position.x + 1, position.y)) empty--;
-        
+
+        if (IsWall(position.X - 1, position.Y) || IsSupport(position.X - 1, position.Y)) empty--;
+        if (IsWall(position.X + 1, position.Y) || IsSupport(position.X + 1, position.Y)) empty--;
+
         return empty;
     }
 
-    public WALL_TYPES GetWallTypeAt(Vector2 position)
+    public WallType GetWallTypeAt(Vector2 position)
     {
         if (!IsInBounds(position))
-            return WALL_TYPES.NON_MINEABLE_WALL;     
-        return _map[position.y][position.x] switch
+            return WallType.NonMineableWall;
+        return _map[position.Y][position.X] switch
         {
-            '#' => WALL_TYPES.NON_MINEABLE_WALL,
-            '$' => WALL_TYPES.GOLD_WALL,
-            '%' => WALL_TYPES.MINEABLE_WALL,
-            _ => WALL_TYPES.NON_WALL
+            '#' => WallType.NonMineableWall,
+            '$' => WallType.GoldWall,
+            '%' => WallType.MineableWall,
+            _ => WallType.NonWall
         };
-
     }
 
     public void Drill(Vector2 position)
     {
-        if (!IsWall(position.x, position.y))
+        if (!IsWall(position.X, position.Y))
         {
-            throw new E_NO_WALL();
+            throw new NoWallError();
         }
-        if ((GetCharAt(position.x, position.y) == '%' || GetCharAt(position.x, position.y) == '$') && CheckSurrounding(position) >= 6)
+        if ((GetCharAt(position.X, position.Y) == '%' || GetCharAt(position.X, position.Y) == '$') && CountEmptyNeighbours(position) >= 6)
         {
-            throw new E_CAVE_IN();
+            throw new CaveInError();
         }
-        _map[position.y][position.x] = _map[position.y][position.x] == '%' ?  '.' : '@';
+        _map[position.Y][position.X] = _map[position.Y][position.X] == '%' ?  '.' : '@';
     }
-    
+
     public void PlaceSupport(Vector2 position)
     {
-        var coord = (position.x, position.y);
-        if (!_placedSupports.Contains((coord.x, coord.y)))
+        var coordinate = (position.X, position.Y);
+        if (!_placedSupports.Contains(coordinate))
         {
-            _placedSupports.Add((coord.x, coord.y));
+            _placedSupports.Add(coordinate);
             return;
         }
-        throw new E_SUPPORT_ALREADY_EXISTS();
+        throw new SupportAlreadyExistsError();
     }
-    
-    private HashSet<(int, int)> _explored = new HashSet<(int, int)>();
 
-    public void MarkExplored(Vector2 pos)
+    public void MarkExplored(Vector2 position)
     {
-        if (IsInBounds(pos)) _explored.Add((pos.y, pos.x));
+        if (IsInBounds(position)) _explored.Add((position.Y, position.X));
     }
 
     public List<List<char>> GetMap() => _map.ToList();
     public HashSet<(int, int)> GetExplored() => _explored.ToHashSet();
 
-    public bool IsExplored(Vector2 pos) => _explored.Contains((pos.x, pos.y));
-    
+    public bool IsExplored(Vector2 position) => _explored.Contains((position.X, position.Y));
+
     public char GetCharAt(Vector2 position)
     {
-        return _map[position.y][position.x];
+        return _map[position.Y][position.X];
     }
 
     public bool MineAt(Vector2 position)
     {
-        if (_map[position.y][position.x] == '@')
+        if (_map[position.Y][position.X] == '@')
         {
-            _map[position.y][position.x] = '.';
+            _map[position.Y][position.X] = '.';
             return true;
         }
         return false;
@@ -114,34 +112,33 @@ public class Map
 
     public bool IsInBounds(Vector2 position)
     {
-        return position.x >= 0 && position.y >= 0 && position.x < _size.x && position.y < _size.y;
+        return position.X >= 0 && position.Y >= 0 && position.X < _size.X && position.Y < _size.Y;
     }
 
-    public bool ValidPosition(Vector2 position)
+    public bool IsPositionValid(Vector2 position)
     {
-        if (_map[position.y][position.x] == '#' || IsInBounds(position)) return false;
+        if (_map[position.Y][position.X] == '#' || IsInBounds(position)) return false;
         return true;
     }
 
     public Map(string[] map, int width, int height)
     {
-        _map = map.Select(x => x.ToList()).ToList();
+        _map = map.Select(row => row.ToList()).ToList();
         _size = new Vector2(width, height);
-        
-        _robotPos = InitGetRobotPosition();
-        _robotRot = InitGetRobotRotation(_robotPos);
-        _map[_robotPos.y][_robotPos.x] = '.';
-        
+
+        _robotPosition = FindRobotPosition();
+        _robotRotation = ReadRobotRotation(_robotPosition);
+        _map[_robotPosition.Y][_robotPosition.X] = '.';
     }
 
     // public Rotation GetRobotRotation()
     // {
-    //     
+    //
     // }
-    
-    public Vector2 GetRobotRotationVector(Vector2 position)
+
+    public Vector2 GetReverseFacingVector(Vector2 position)
     {
-        return _map[position.y][position.x] switch
+        return _map[position.Y][position.X] switch
         {
             '>' => new Vector2(-1, 0),
             'v' => new Vector2(0, 1),
@@ -149,25 +146,25 @@ public class Map
             '^' => new Vector2(0, -1)
         };
     }
-    
-    public Rotation InitGetRobotRotation(Vector2 position)
+
+    public Rotation ReadRobotRotation(Vector2 position)
     {
-        return _map[position.y][position.x] switch
+        return _map[position.Y][position.X] switch
         {
-            '>' => Rotation.RIGHT,
-            'v' => Rotation.DOWN,
-            '<' => Rotation.LEFT,
-            '^' => Rotation.UP
+            '>' => Rotation.Right,
+            'v' => Rotation.Down,
+            '<' => Rotation.Left,
+            '^' => Rotation.Up
         };
     }
-    
-    public Rotation GetRobotRotation() => _robotRot;
 
-    private Vector2 InitGetRobotPosition()
+    public Rotation GetRobotRotation() => _robotRotation;
+
+    private Vector2 FindRobotPosition()
     {
-        for (int i = 0; i < _size.y; i++)
+        for (int i = 0; i < _size.Y; i++)
         {
-            for (int j = 0; j < _size.x; j++)
+            for (int j = 0; j < _size.X; j++)
             {
                 if (_map[i][j] == '>' || _map[i][j] == 'v' || _map[i][j] == '<' || _map[i][j] == '^')
                 {
@@ -177,6 +174,6 @@ public class Map
         }
         throw new Exception("Invalid robot position");
     }
-    
-    public Vector2 GetRobotPosition() => _robotPos;
+
+    public Vector2 GetRobotPosition() => _robotPosition;
 }

@@ -1,7 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="DuszaTake3.Views.ConfirmPopup"
-        Title="Confirm"
         Icon="/Assets/avalonia-logo.ico"
         Width="460" Height="262"
         CanResize="False" CanMinimize="False" CanMaximize="False"
@@ -47,11 +46,6 @@
       <Border x:Name="DragLayer"
               Background="Transparent"
               PointerPressed="TitleBar_PointerPressed"/>
-
-      <TextBlock Text="Confirm"
-                 VerticalAlignment="Center"
-                 Margin="12,0"
-                 IsHitTestVisible="False"/>
 
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
         <Button Classes="caption close" Content="&#xE8BB;" Click="No_Click"/>

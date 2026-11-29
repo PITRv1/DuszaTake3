@@ -1,13 +1,13 @@
-﻿namespace Minescript;
+namespace MineScript;
 
 public class GoldDrill : Drill
 {
-    public override bool CanMine(WALL_TYPES type)
+    public override bool CanMine(WallType type)
     {
-        return type == WALL_TYPES.GOLD_WALL;
+        return type == WallType.GoldWall;
     }
-    
-    public GoldDrill(int  durability) : base(durability)
+
+    public GoldDrill(int durability) : base(durability)
     {
     }
 }

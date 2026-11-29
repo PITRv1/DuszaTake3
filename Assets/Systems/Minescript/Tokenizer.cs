@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Minescript
+namespace MineScript
 {
     public static class Tokenizer
     {

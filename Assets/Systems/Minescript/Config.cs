@@ -1,53 +1,53 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using Avalonia.Xaml.Interactions.Custom;
+using System.Collections.Generic;
 
-namespace Minescript;
+namespace MineScript;
 
-public enum EnergyValues
+public enum EnergyCost
 {
-    IDLE,
-    MOVE,
-    TURN,
-    MINE,
-    DRILL_GOLD,
-    DRILL_WALL,
-    PLACE,
+    Idle,
+    Move,
+    Rotate,
+    DrillGold,
+    DrillRock,
+    MineHere,
+    PlaceSupport,
 }
-    
-public class Config
-{   
-    public bool UseEnergy { private set; get; } = false;
-    public bool UseDrillDurability { private set; get; } = false;
-    public readonly Dictionary<EnergyValues, int> EnergyValues = new Dictionary<EnergyValues, int>();
-    public readonly List<int> Batteries = new List<int>();
-    public readonly List<int> GoldDrillDurability = new();
-    public readonly List<int> WallDrillDurability = new();
-    public float WrongDrillMultiplier { private set; get; } = 1.25f;
 
-    public Config(List<int> energyValues,  List<int> batteryValues, List<int> goldDrillDurability, List<int> wallDrillValues, int wrongDrillMultiplier = 1)
+public class Config
+{
+    public bool EnergyEnabled { get; private set; }
+    public bool DrillDurabilityEnabled { get; private set; }
+    public readonly Dictionary<EnergyCost, int> EnergyCosts = new();
+    public readonly List<int> Batteries = new();
+    public readonly List<int> GoldDrillDurability = new();
+    public readonly List<int> RockDrillDurability = new();
+    public float WrongDrillMultiplier { get; private set; } = 1.25f;
+
+    public Config(PowerConfig powerConfig, List<int> batteryValues, List<int> goldDrillDurability, List<int> rockDrillValues, float wrongDrillMultiplier = 1)
     {
-        UseEnergy = true;
-        UseDrillDurability = true;
-        EnergyValues.Add(Minescript.EnergyValues.IDLE, energyValues[0]);
-        EnergyValues.Add(Minescript.EnergyValues.MOVE, energyValues[1]);
-        EnergyValues.Add(Minescript.EnergyValues.TURN, energyValues[2]);
-        EnergyValues.Add(Minescript.EnergyValues.MINE, energyValues[3]);
-        EnergyValues.Add(Minescript.EnergyValues.DRILL_GOLD, energyValues[4]);
-        EnergyValues.Add(Minescript.EnergyValues.DRILL_WALL, energyValues[5]);
-        EnergyValues.Add(Minescript.EnergyValues.PLACE, energyValues[6]);
+        EnergyEnabled = true;
+        DrillDurabilityEnabled = true;
+        EnergyCosts[EnergyCost.Idle] = powerConfig.Idle;
+        EnergyCosts[EnergyCost.Move] = powerConfig.Move;
+        EnergyCosts[EnergyCost.Rotate] = powerConfig.Rotate;
+        EnergyCosts[EnergyCost.DrillGold] = powerConfig.DrillGold;
+        EnergyCosts[EnergyCost.DrillRock] = powerConfig.DrillRock;
+        EnergyCosts[EnergyCost.MineHere] = powerConfig.MineHere;
+        EnergyCosts[EnergyCost.PlaceSupport] = powerConfig.PlaceSupport;
         Batteries.AddRange(batteryValues);
         GoldDrillDurability.AddRange(goldDrillDurability);
-        WallDrillDurability.AddRange(wallDrillValues);
+        RockDrillDurability.AddRange(rockDrillValues);
         WrongDrillMultiplier = wrongDrillMultiplier;
     }
 
     public void Apply(PowerConfig powerConfig)
     {
-        EnergyValues[Minescript.EnergyValues.MOVE] = powerConfig.Movement;
-        EnergyValues[Minescript.EnergyValues.DRILL_GOLD] = powerConfig.DrillingGold;
-        EnergyValues[Minescript.EnergyValues.DRILL_WALL] = powerConfig.DrillingWall;
-        EnergyValues[Minescript.EnergyValues.TURN] = powerConfig.Rotation;
-        EnergyValues[Minescript.EnergyValues.PLACE] = powerConfig.PlaceSupport;
+        EnergyCosts[EnergyCost.Idle] = powerConfig.Idle;
+        EnergyCosts[EnergyCost.Move] = powerConfig.Move;
+        EnergyCosts[EnergyCost.Rotate] = powerConfig.Rotate;
+        EnergyCosts[EnergyCost.DrillGold] = powerConfig.DrillGold;
+        EnergyCosts[EnergyCost.DrillRock] = powerConfig.DrillRock;
+        EnergyCosts[EnergyCost.MineHere] = powerConfig.MineHere;
+        EnergyCosts[EnergyCost.PlaceSupport] = powerConfig.PlaceSupport;
     }
 }

@@ -49,8 +49,8 @@
             <StackPanel Classes="header">
               <TextBlock Classes="keyword" Text="drill forward"/>
               <ComboBox Classes="exprOp vista" SelectedIndex="{Binding DrillIndex, Mode=TwoWay}" MinWidth="96"
-                        ToolTip.Tip="1 = wall drill, 2 = gold drill">
-                <ComboBoxItem Content="Wall drill"/>
+                        ToolTip.Tip="1 = rock drill, 2 = gold drill">
+                <ComboBoxItem Content="Rock drill"/>
                 <ComboBoxItem Content="Gold drill"/>
               </ComboBox>
             </StackPanel>
@@ -324,8 +324,6 @@
         <FontFamily x:Key="Consolas">
             avares://DuszaTake3/Assets/Fonts#Consolas Bold
         </FontFamily>
-
-
         <LinearGradientBrush x:Key="FrutigerGradient" StartPoint="50%, 0%" EndPoint="50%, 100%">
             <GradientStop Color="#80eeeeee" Offset="0"></GradientStop>
             <GradientStop Color="#80666666" Offset="0.5"></GradientStop>
@@ -380,6 +378,54 @@
 
             <GradientStop Offset="1.0"  Color="#accbd0"/>
         </LinearGradientBrush>
+
+        <!-- Windows 7 / Vista ribbon glass, used by the Creator tabs and by the Editor controls
+             panel under the map: a light-to-mid blue with a glossy band and a darker seam at 52%.
+             Every stop is dark enough to keep white text and white glyphs readable; the lightest
+             stop (#4B79A8) still reaches a 4.57:1 contrast ratio against white. -->
+        <LinearGradientBrush x:Key="AeroRibbonGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FF4B79A8"/>
+            <GradientStop Offset="0.10" Color="#FF4874A2"/>
+            <GradientStop Offset="0.46" Color="#FF3D6996"/>
+            <GradientStop Offset="0.52" Color="#FF2E5783"/>
+            <GradientStop Offset="0.56" Color="#FF36618D"/>
+            <GradientStop Offset="1.00" Color="#FF43709E"/>
+        </LinearGradientBrush>
+
+        <!-- Shared button states: the same Aero glass on hover, pressed and focused everywhere,
+             light enough to stand out on the panels and on the blue window, and on the console.
+             The hover face is slightly transparent, so the surface behind the button still shows
+             through a little, while the glass itself stays clearly visible. -->
+        <LinearGradientBrush x:Key="ButtonHoverGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#D9EAF6FD"/>
+            <GradientStop Offset="0.45" Color="#D4D9F0FC"/>
+            <GradientStop Offset="0.52" Color="#D2BEE6FD"/>
+            <GradientStop Offset="1.00" Color="#D2A7D9F5"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="ButtonPressedGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FFC4E5F6"/>
+            <GradientStop Offset="0.52" Color="#FF98D1EF"/>
+            <GradientStop Offset="1.00" Color="#FF7BC1E5"/>
+        </LinearGradientBrush>
+
+        <!-- Hover of the toggles that carry a white arrow: it has to stay dark -->
+        <LinearGradientBrush x:Key="ButtonHoverDarkGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Offset="0.00" Color="#FF2F6A9E"/>
+            <GradientStop Offset="0.52" Color="#FF17436B"/>
+            <GradientStop Offset="1.00" Color="#FF2A5C8A"/>
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="ButtonBorderBrush" Color="#66FFFFFF"/>
+        <SolidColorBrush x:Key="ButtonHoverBorderBrush" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="ButtonPressedBorderBrush" Color="#FF2C628B"/>
+
+        <!-- Vista window headers in their normal state: black text with a white shadow -->
+        <SolidColorBrush x:Key="VistaHeaderText" Color="#FF000000"/>
+
+        <!-- Panel toggle arrows: black on the light tabs, white on the console tab -->
+        <SolidColorBrush x:Key="PanelArrowDark" Color="#FF000000"/>
+        <SolidColorBrush x:Key="PanelArrowLight" Color="#FFFFFFFF"/>
 
         <!-- Creator import button: a light glass face so it stands out on the blue window -->
         <LinearGradientBrush x:Key="AccentGlassGradient" StartPoint="0%,0%" EndPoint="0%,100%">
@@ -509,7 +555,7 @@
             <GradientStop Offset="1" Color="#FF6FD8A0"/>
         </LinearGradientBrush>
 
-        <LinearGradientBrush x:Key="ChartWallDrillLine" StartPoint="0%,0%" EndPoint="100%,0%">
+        <LinearGradientBrush x:Key="ChartRockDrillLine" StartPoint="0%,0%" EndPoint="100%,0%">
             <GradientStop Offset="0" Color="#FF1D3F80"/>
             <GradientStop Offset="1" Color="#FF6FA8E8"/>
         </LinearGradientBrush>
@@ -713,6 +759,7 @@
                         <Grid RowDefinitions="Auto,*">
 
                             <ContentPresenter Grid.Row="0"
+                                            Name="PART_HeaderPresenter"
                                             Content="{TemplateBinding Header}"
                                             ContentTemplate="{TemplateBinding HeaderTemplate}"
                                             TextElement.Foreground="Black"

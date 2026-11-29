@@ -19,8 +19,9 @@
     <Thickness x:Key="CreatorPanelPadding">10</Thickness>
     <Thickness x:Key="CreatorPanelSpacing">10,8</Thickness>
     <sys:Double x:Key="CreatorPanelGap">12</sys:Double>
-    <sys:Double x:Key="CreatorEditorHeight">300</sys:Double>
+    <sys:Double x:Key="CreatorColumnGap">28</sys:Double>
     <Thickness x:Key="CreatorHeaderMargin">0,14,0,0</Thickness>
+    <Thickness x:Key="CreatorEnergyTabMargin">0,0,0,12</Thickness>
   </UserControl.Resources>
 
   <UserControl.Styles>
@@ -104,7 +105,8 @@
     </Style>
 
     <Style Selector="Button.brushButton:pointerover">
-      <Setter Property="Background" Value="#80FFFFFF"/>
+      <Setter Property="Background" Value="{DynamicResource ButtonHoverGradient}"/>
+      <Setter Property="BorderBrush" Value="White"/>
     </Style>
 
     <Style Selector="Button.brushButton.selected">
@@ -145,13 +147,13 @@
     <Button Classes="cntBtns back" Width="120" HorizontalAlignment="Left" Content="Back"
             Command="{Binding GoBackCommand}"/>
 
-    <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource CreatorPanelGap}"
+    <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="{StaticResource CreatorColumnGap}"
           Margin="{StaticResource CreatorHeaderMargin}">
-      <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="{StaticResource CreatorPanelGap}">
+      <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="{StaticResource CreatorPanelGap}">
         <Button Classes="importAccent" Command="{Binding ImportAllFromFileCommand}"
                 ToolTip.Tip="Load the energy definitions, the map and the code from a version 1 or version 2 file">
           <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"/>
+            <Image Source="avares://DuszaTake3/Assets/Images/EmptyFolder.png" Height="20"/>
             <TextBlock Text="Import values from file" VerticalAlignment="Center" FontWeight="Bold"/>
           </StackPanel>
         </Button>
@@ -166,27 +168,27 @@
           </ComboBox>
         </Grid>
 
-        <HeaderedContentControl Grid.Row="2" Theme="{StaticResource AeroPanel}">
+        <HeaderedContentControl Grid.Row="2" Theme="{StaticResource AeroPanel}"
+                                Margin="{StaticResource CreatorEnergyTabMargin}">
           <HeaderedContentControl.Resources>
             <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
-            <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#D5BBE4FF"/>
+            <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="Transparent"/>
           </HeaderedContentControl.Resources>
 
           <HeaderedContentControl.Header>
             <Grid ColumnDefinitions="Auto,*">
               <Image Source="avares://DuszaTake3/Assets/Images/ConfigsTab.png" Height="30"/>
-              <Label Grid.Column="1" Content="Energy definitions" FontSize="14" Foreground="Black"
-                     VerticalContentAlignment="Center"/>
+              <Label Grid.Column="1" Content="Energy definitions" VerticalContentAlignment="Center"/>
             </Grid>
           </HeaderedContentControl.Header>
 
-          <Border Background="{DynamicResource controlBackgrGradient}"
+          <Border Classes="creatorBody"
                   BorderBrush="Gray" BorderThickness="0,0,0,1" Padding="{StaticResource CreatorPanelSpacing}">
             <Grid>
               <StackPanel IsVisible="{Binding !IsVersion2}" Spacing="8" HorizontalAlignment="Center"
                           VerticalAlignment="Center" Margin="0,6">
                 <TextBlock Text="A version 1 file has no energy configuration."
-                           FontSize="13" Foreground="#1E395B" HorizontalAlignment="Center"/>
+                           FontSize="13" Foreground="White" HorizontalAlignment="Center"/>
                 <Button Classes="cntBtns" Content="Enable energy definitions (convert to v2)"
                         Click="EnergyTab_Click" Width="320"/>
               </StackPanel>
@@ -196,42 +198,42 @@
                             AllowAutoHide="False">
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="22">
                   <StackPanel Spacing="4">
-                    <Grid ColumnDefinitions="150,*,86" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="3">
-                      <TextBlock Text="Idle run" VerticalAlignment="Center" FontSize="13"/>
+                    <Grid ColumnDefinitions="190,*,86" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="3">
+                      <TextBlock Text="Idle mode" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
                               Value="{Binding EnergyIdleSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
                                      Value="{Binding EnergyIdle, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
-                      <TextBlock Grid.Row="1" Text="Movement" VerticalAlignment="Center" FontSize="13"/>
+                      <TextBlock Grid.Row="1" Text="Move" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="1" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
-                              Value="{Binding EnergyMovementSlider, Mode=TwoWay}"/>
+                              Value="{Binding EnergyMoveSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Row="1" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                                     Value="{Binding EnergyMovement, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                                     Value="{Binding EnergyMove, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
-                      <TextBlock Grid.Row="2" Text="Rotation" VerticalAlignment="Center" FontSize="13"/>
+                      <TextBlock Grid.Row="2" Text="Rotate" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="2" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
-                              Value="{Binding EnergyRotationSlider, Mode=TwoWay}"/>
+                              Value="{Binding EnergyRotateSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Row="2" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                                     Value="{Binding EnergyRotation, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                                     Value="{Binding EnergyRotate, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
-                      <TextBlock Grid.Row="3" Text="Mining" VerticalAlignment="Center" FontSize="13"/>
+                      <TextBlock Grid.Row="3" Text="Rock with gold drilling" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="3" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
-                              Value="{Binding EnergyMiningSlider, Mode=TwoWay}"/>
+                              Value="{Binding EnergyDrillGoldSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Row="3" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                                     Value="{Binding EnergyMining, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                                     Value="{Binding EnergyDrillGold, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
-                      <TextBlock Grid.Row="4" Text="Drilling" VerticalAlignment="Center" FontSize="13"/>
+                      <TextBlock Grid.Row="4" Text="Simple rock drilling" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="4" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
-                              Value="{Binding EnergyDrillingSlider, Mode=TwoWay}"/>
+                              Value="{Binding EnergyDrillRockSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Row="4" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                                     Value="{Binding EnergyDrilling, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                                     Value="{Binding EnergyDrillRock, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
-                      <TextBlock Grid.Row="5" Text="Drillhead switching" VerticalAlignment="Center" FontSize="13"/>
+                      <TextBlock Grid.Row="5" Text="Picking up gold (Mine Here)" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="5" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
-                              Value="{Binding EnergyDrillSwitchSlider, Mode=TwoWay}"/>
+                              Value="{Binding EnergyMineHereSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Row="5" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                                     Value="{Binding EnergyDrillSwitch, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                                     Value="{Binding EnergyMineHere, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
                       <TextBlock Grid.Row="6" Text="Place support" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="6" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
@@ -283,22 +285,21 @@
         </HeaderedContentControl>
 
         <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="{StaticResource CreatorPanelGap}"
-              Height="{StaticResource CreatorEditorHeight}" VerticalAlignment="Top">
+              VerticalAlignment="Stretch">
           <HeaderedContentControl Theme="{StaticResource AeroPanel}">
             <HeaderedContentControl.Resources>
               <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
-              <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#E6F3FAFF"/>
+              <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="Transparent"/>
             </HeaderedContentControl.Resources>
 
             <HeaderedContentControl.Header>
               <Grid ColumnDefinitions="Auto,*">
                 <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"/>
-                <Label Grid.Column="1" Classes="textShadowWhite" Content="Map" FontSize="14"
-                       VerticalContentAlignment="Center"/>
+                <Label Grid.Column="1" Content="Map" VerticalContentAlignment="Center"/>
               </Grid>
             </HeaderedContentControl.Header>
 
-            <Border Padding="{StaticResource CreatorPanelSpacing}" Background="{DynamicResource controlBackgrGradient}">
+            <Border Classes="creatorBody" Padding="{StaticResource CreatorPanelSpacing}">
               <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="3">
                 <Button Classes="cntBtns" Content="Load map from existing file"
                         Command="{Binding LoadMapFromFileCommand}"/>
@@ -354,18 +355,17 @@
           <HeaderedContentControl Grid.Column="1" Theme="{StaticResource AeroPanel}">
             <HeaderedContentControl.Resources>
               <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
-              <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#E6F3FAFF"/>
+              <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="Transparent"/>
             </HeaderedContentControl.Resources>
 
             <HeaderedContentControl.Header>
               <Grid ColumnDefinitions="Auto,*">
                 <Image Source="avares://DuszaTake3/Assets/Images/TextView.png" Height="30"/>
-                <Label Grid.Column="1" Classes="textShadowWhite" Content="Code" FontSize="14"
-                       VerticalContentAlignment="Center"/>
+                <Label Grid.Column="1" Content="Code" VerticalContentAlignment="Center"/>
               </Grid>
             </HeaderedContentControl.Header>
 
-            <Border Padding="{StaticResource CreatorPanelSpacing}" Background="{DynamicResource controlBackgrGradient}">
+            <Border Classes="creatorBody" Padding="{StaticResource CreatorPanelSpacing}">
               <Grid RowDefinitions="Auto,*,Auto" RowSpacing="5">
                 <Button Classes="cntBtns" Content="Load code from existing file"
                         Command="{Binding LoadCodeFromFileCommand}"/>
@@ -396,23 +396,30 @@
         <HeaderedContentControl Theme="{StaticResource AeroPanel}">
           <HeaderedContentControl.Resources>
             <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
-            <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#F2FFFFFF"/>
+            <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="Transparent"/>
           </HeaderedContentControl.Resources>
 
           <HeaderedContentControl.Header>
             <Grid ColumnDefinitions="Auto,*">
               <Image Source="avares://DuszaTake3/Assets/Images/OutputTab.png" Height="30"/>
-              <Label Grid.Column="1" Classes="textShadowWhite" Content="File preview" FontSize="14"
-                     VerticalContentAlignment="Center"/>
+              <Label Grid.Column="1" Content="File preview" VerticalContentAlignment="Center"/>
             </Grid>
           </HeaderedContentControl.Header>
 
-          <Border Padding="{StaticResource CreatorPanelSpacing}" Background="{DynamicResource controlBackgrGradient}">
-            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
-                          AllowAutoHide="False">
-              <SelectableTextBlock Text="{Binding PreviewText}" FontFamily="{DynamicResource Consolas}"
-                                   FontSize="14" Foreground="#10263A"/>
-            </ScrollViewer>
+          <Border Classes="previewBody" Padding="{StaticResource CreatorPanelSpacing}">
+            <Grid ColumnDefinitions="Auto,*" ClipToBounds="True">
+              <ScrollViewer x:Name="PreviewLineScroll" VerticalScrollBarVisibility="Hidden"
+                            HorizontalScrollBarVisibility="Disabled" IsHitTestVisible="False"
+                            AllowAutoHide="False">
+                <TextBlock x:Name="PreviewLineNumbers" Classes="lineNumbers"/>
+              </ScrollViewer>
+              <ScrollViewer x:Name="PreviewScroll" Grid.Column="1"
+                            HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                            AllowAutoHide="False">
+                <SelectableTextBlock Text="{Binding PreviewText}" FontFamily="{DynamicResource Consolas}"
+                                     FontSize="15" LineHeight="19" Padding="4,4" Foreground="Black"/>
+              </ScrollViewer>
+            </Grid>
           </Border>
         </HeaderedContentControl>
 

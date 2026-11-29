@@ -1,33 +1,33 @@
-﻿namespace Minescript;
+namespace MineScript;
 
 public struct Vector2
 {
-    public int x;
-    public int y;
-    
+    public int X;
+    public int Y;
+
     public Vector2(int x, int y)
     {
-        this.x = x;
-        this.y = y;
+        X = x;
+        Y = y;
     }
 
     public static Vector2 operator +(Vector2 left, Vector2 right)
     {
-        return new Vector2(left.x + right.x, left.y + right.y);
+        return new Vector2(left.X + right.X, left.Y + right.Y);
     }
 
     public static bool operator ==(Vector2 left, Vector2 right)
     {
-        return left.x == right.x && left.y == right.y;
+        return left.X == right.X && left.Y == right.Y;
     }
 
     public static bool operator !=(Vector2 left, Vector2 right)
     {
-        return left.x != right.x || left.y != right.y;
+        return left.X != right.X || left.Y != right.Y;
     }
 
     public override string ToString()
     {
-        return "(" + x + ", " + y + ")";
+        return "(" + X + ", " + Y + ")";
     }
 }

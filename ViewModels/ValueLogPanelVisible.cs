@@ -7,7 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Minescript;
+using MineScript;
 
 namespace DuszaTake3.ViewModels;
 
@@ -86,7 +86,7 @@ public partial class EditorPageViewModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
-    public partial int EmptyRunValue { get; set; } = 0;        // Üres járat
+    public partial int IdleValue { get; set; } = 0;        // Üres járat
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
@@ -94,56 +94,56 @@ public partial class EditorPageViewModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
-    public partial int TurnValue { get; set; } = 0;            // Forgás
+    public partial int RotateValue { get; set; } = 0;            // Forgás
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
-    public partial int MiningValue { get; set; } = 0;          // Bányászás
+    public partial int MineHereValue { get; set; } = 0;          // Bányászás
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
-    public partial int DrillingValue { get; set; } = 0;        // Fúrás
+    public partial int DrillGoldValue { get; set; } = 0;        // Fúrás
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
-    public partial int DrillBitReplaceValue { get; set; } = 0; // Fúrófej kicserélése
+    public partial int DrillRockValue { get; set; } = 0; // Fúrófej kicserélése
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveConfigCommand))]
-    public partial int SupportPlaceValue { get; set; } = 0;    // Támaszték lerakása
+    public partial int PlaceSupportValue { get; set; } = 0;    // Támaszték lerakása
 
     [ObservableProperty]
-    public partial int EmptyRunSlider { get; set; } = 0;
+    public partial int IdleSlider { get; set; } = 0;
 
     [ObservableProperty]
     public partial int MoveSlider { get; set; } = 0;
 
     [ObservableProperty]
-    public partial int TurnSlider { get; set; } = 0;
+    public partial int RotateSlider { get; set; } = 0;
 
     [ObservableProperty]
-    public partial int MiningSlider { get; set; } = 0;
+    public partial int MineHereSlider { get; set; } = 0;
 
     [ObservableProperty]
-    public partial int DrillingSlider { get; set; } = 0;
+    public partial int DrillGoldSlider { get; set; } = 0;
 
     [ObservableProperty]
-    public partial int DrillBitReplaceSlider { get; set; } = 0;
+    public partial int DrillRockSlider { get; set; } = 0;
 
     [ObservableProperty]
-    public partial int SupportPlaceSlider { get; set; } = 0;
+    public partial int PlaceSupportSlider { get; set; } = 0;
 
-    partial void OnEmptyRunValueChanged(int value) {
+    partial void OnIdleValueChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        EmptyRunSlider = Math.Min(value, PowerSliderMaximum);
+        IdleSlider = Math.Min(value, PowerSliderMaximum);
         _syncingPowerSlider = false;
     }
 
-    partial void OnEmptyRunSliderChanged(int value) {
+    partial void OnIdleSliderChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        EmptyRunValue = value;
+        IdleValue = value;
         _syncingPowerSlider = false;
     }
 
@@ -161,73 +161,73 @@ public partial class EditorPageViewModel : ViewModelBase
         _syncingPowerSlider = false;
     }
 
-    partial void OnTurnValueChanged(int value) {
+    partial void OnRotateValueChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        TurnSlider = Math.Min(value, PowerSliderMaximum);
+        RotateSlider = Math.Min(value, PowerSliderMaximum);
         _syncingPowerSlider = false;
     }
 
-    partial void OnTurnSliderChanged(int value) {
+    partial void OnRotateSliderChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        TurnValue = value;
+        RotateValue = value;
         _syncingPowerSlider = false;
     }
 
-    partial void OnMiningValueChanged(int value) {
+    partial void OnMineHereValueChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        MiningSlider = Math.Min(value, PowerSliderMaximum);
+        MineHereSlider = Math.Min(value, PowerSliderMaximum);
         _syncingPowerSlider = false;
     }
 
-    partial void OnMiningSliderChanged(int value) {
+    partial void OnMineHereSliderChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        MiningValue = value;
+        MineHereValue = value;
         _syncingPowerSlider = false;
     }
 
-    partial void OnDrillingValueChanged(int value) {
+    partial void OnDrillGoldValueChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        DrillingSlider = Math.Min(value, PowerSliderMaximum);
+        DrillGoldSlider = Math.Min(value, PowerSliderMaximum);
         _syncingPowerSlider = false;
     }
 
-    partial void OnDrillingSliderChanged(int value) {
+    partial void OnDrillGoldSliderChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        DrillingValue = value;
+        DrillGoldValue = value;
         _syncingPowerSlider = false;
     }
 
-    partial void OnDrillBitReplaceValueChanged(int value) {
+    partial void OnDrillRockValueChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        DrillBitReplaceSlider = Math.Min(value, PowerSliderMaximum);
+        DrillRockSlider = Math.Min(value, PowerSliderMaximum);
         _syncingPowerSlider = false;
     }
 
-    partial void OnDrillBitReplaceSliderChanged(int value) {
+    partial void OnDrillRockSliderChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        DrillBitReplaceValue = value;
+        DrillRockValue = value;
         _syncingPowerSlider = false;
     }
 
-    partial void OnSupportPlaceValueChanged(int value) {
+    partial void OnPlaceSupportValueChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        SupportPlaceSlider = Math.Min(value, PowerSliderMaximum);
+        PlaceSupportSlider = Math.Min(value, PowerSliderMaximum);
         _syncingPowerSlider = false;
     }
 
-    partial void OnSupportPlaceSliderChanged(int value) {
+    partial void OnPlaceSupportSliderChanged(int value) {
         if (_syncingPowerSlider) return;
         _syncingPowerSlider = true;
-        SupportPlaceValue = value;
+        PlaceSupportValue = value;
         _syncingPowerSlider = false;
     }
 
@@ -262,6 +262,11 @@ public partial class EditorPageViewModel : ViewModelBase
         LoadPowerValues();
     }
 
+    private bool CanCheckWall() => Global.HasInput && Global.compilerInstance?.GetRobot() != null;
+
+    [RelayCommand(CanExecute = nameof(CanCheckWall))]
+    private void CheckWall() => Global.compilerInstance?.ManualCheckWall();
+
     private void RefreshBlockCode() {
         if (_stepping || _running) return;
 
@@ -280,16 +285,22 @@ public partial class EditorPageViewModel : ViewModelBase
     }
 
     private PowerConfig CurrentPowerValues() => new(
-        EmptyRunValue, MoveValue, TurnValue, MiningValue, DrillingValue, DrillBitReplaceValue, SupportPlaceValue);
+        IdleValue,
+        MoveValue,
+        RotateValue,
+        DrillGoldValue,
+        DrillRockValue,
+        MineHereValue,
+        PlaceSupportValue);
 
     private void ApplyPowerValues(PowerConfig values) {
-        EmptyRunValue = Math.Clamp(values.Idle, 0, PowerValueMaximum);
-        MoveValue = Math.Clamp(values.Movement, 0, PowerValueMaximum);
-        TurnValue = Math.Clamp(values.Rotation, 0, PowerValueMaximum);
-        MiningValue = Math.Clamp(values.Mining, 0, PowerValueMaximum);
-        DrillingValue = Math.Clamp(values.Drilling, 0, PowerValueMaximum);
-        DrillBitReplaceValue = Math.Clamp(values.DrillSwitch, 0, PowerValueMaximum);
-        SupportPlaceValue = Math.Clamp(values.PlaceSupport, 0, PowerValueMaximum);
+        IdleValue = Math.Clamp(values.Idle, 0, PowerValueMaximum);
+        MoveValue = Math.Clamp(values.Move, 0, PowerValueMaximum);
+        RotateValue = Math.Clamp(values.Rotate, 0, PowerValueMaximum);
+        DrillGoldValue = Math.Clamp(values.DrillGold, 0, PowerValueMaximum);
+        DrillRockValue = Math.Clamp(values.DrillRock, 0, PowerValueMaximum);
+        MineHereValue = Math.Clamp(values.MineHere, 0, PowerValueMaximum);
+        PlaceSupportValue = Math.Clamp(values.PlaceSupport, 0, PowerValueMaximum);
     }
 
     // Text view: one numbered row per program line. The code itself is a SelectableTextBlock,
@@ -566,13 +577,13 @@ public partial class EditorPageViewModel : ViewModelBase
         // The saved values are the current ones now, so there is nothing left to save.
         SaveConfigCommand.NotifyCanExecuteChanged();
 
-        PushLogMessage("Idle: " + EmptyRunValue, ConsoleLogType.Config);
-        PushLogMessage("Movement: " + MoveValue, ConsoleLogType.Config);
-        PushLogMessage("Rotattion: " + TurnValue, ConsoleLogType.Config);
-        PushLogMessage("Mining: " + MiningValue, ConsoleLogType.Config);
-        PushLogMessage("Drilling: " + DrillingValue, ConsoleLogType.Config);
-        PushLogMessage("Drillhead: " + DrillBitReplaceValue, ConsoleLogType.Config);
-        PushLogMessage("Support: " + SupportPlaceValue, ConsoleLogType.Config);
+        PushLogMessage("Idle mode: " + IdleValue, ConsoleLogType.Config);
+        PushLogMessage("Move: " + MoveValue, ConsoleLogType.Config);
+        PushLogMessage("Rotate: " + RotateValue, ConsoleLogType.Config);
+        PushLogMessage("Rock with gold drilling: " + DrillGoldValue, ConsoleLogType.Config);
+        PushLogMessage("Simple rock drilling: " + DrillRockValue, ConsoleLogType.Config);
+        PushLogMessage("Picking up gold (Mine Here): " + MineHereValue, ConsoleLogType.Config);
+        PushLogMessage("Place support: " + PlaceSupportValue, ConsoleLogType.Config);
     }
 
     // Saving is only worth it while the menu differs from what was saved last, not from the defaults.

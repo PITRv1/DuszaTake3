@@ -12,7 +12,7 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DuszaTake3.Views;
-using Minescript;
+using MineScript;
 
 namespace DuszaTake3.ViewModels;
 
@@ -72,19 +72,19 @@ public partial class InputCreatorViewModel : ViewModelBase
     public partial int EnergyIdle { get; set; } = 1;
 
     [ObservableProperty]
-    public partial int EnergyMovement { get; set; } = 3;
+    public partial int EnergyMove { get; set; } = 3;
 
     [ObservableProperty]
-    public partial int EnergyRotation { get; set; } = 3;
+    public partial int EnergyRotate { get; set; } = 3;
 
     [ObservableProperty]
-    public partial int EnergyMining { get; set; } = 2;
+    public partial int EnergyMineHere { get; set; } = 2;
 
     [ObservableProperty]
-    public partial int EnergyDrilling { get; set; } = 4;
+    public partial int EnergyDrillGold { get; set; } = 4;
 
     [ObservableProperty]
-    public partial int EnergyDrillSwitch { get; set; } = 1;
+    public partial int EnergyDrillRock { get; set; } = 1;
 
     [ObservableProperty]
     public partial int EnergyPlaceSupport { get; set; } = 2;
@@ -93,19 +93,19 @@ public partial class InputCreatorViewModel : ViewModelBase
     public partial int EnergyIdleSlider { get; set; } = 1;
 
     [ObservableProperty]
-    public partial int EnergyMovementSlider { get; set; } = 3;
+    public partial int EnergyMoveSlider { get; set; } = 3;
 
     [ObservableProperty]
-    public partial int EnergyRotationSlider { get; set; } = 3;
+    public partial int EnergyRotateSlider { get; set; } = 3;
 
     [ObservableProperty]
-    public partial int EnergyMiningSlider { get; set; } = 2;
+    public partial int EnergyMineHereSlider { get; set; } = 2;
 
     [ObservableProperty]
-    public partial int EnergyDrillingSlider { get; set; } = 4;
+    public partial int EnergyDrillGoldSlider { get; set; } = 4;
 
     [ObservableProperty]
-    public partial int EnergyDrillSwitchSlider { get; set; } = 1;
+    public partial int EnergyDrillRockSlider { get; set; } = 1;
 
     [ObservableProperty]
     public partial int EnergyPlaceSupportSlider { get; set; } = 2;
@@ -168,13 +168,14 @@ public partial class InputCreatorViewModel : ViewModelBase
     }
 
     private void CreateDefaultMap() {
+        List<string> rows = InputFile.CreateEmpty(MapWidth, MapHeight).MapRows;
+
         _cells = new char[MapHeight, MapWidth];
 
         for (int row = 0; row < MapHeight; row++)
             for (int col = 0; col < MapWidth; col++)
-                _cells[row, col] = '.';
+                _cells[row, col] = rows[row][col];
 
-        _cells[0, 0] = '>';
         UpdateMapState();
     }
 
@@ -304,22 +305,22 @@ public partial class InputCreatorViewModel : ViewModelBase
     }
 
     private void ApplyEnergy(InputFile file) {
-        PowerConfig config = PowerConfig.FromValues(file.EnergyValues);
+        PowerConfig config = PowerConfig.FromValues(file.EnergyCosts);
 
         EnergyIdle = ClampEnergy(config.Idle);
-        EnergyMovement = ClampEnergy(config.Movement);
-        EnergyRotation = ClampEnergy(config.Rotation);
-        EnergyMining = ClampEnergy(config.Mining);
-        EnergyDrilling = ClampEnergy(config.Drilling);
-        EnergyDrillSwitch = ClampEnergy(config.DrillSwitch);
+        EnergyMove = ClampEnergy(config.Move);
+        EnergyRotate = ClampEnergy(config.Rotate);
+        EnergyMineHere = ClampEnergy(config.MineHere);
+        EnergyDrillGold = ClampEnergy(config.DrillGold);
+        EnergyDrillRock = ClampEnergy(config.DrillRock);
         EnergyPlaceSupport = ClampEnergy(config.PlaceSupport);
 
         EnergyIdleSlider = ClampSlider(config.Idle);
-        EnergyMovementSlider = ClampSlider(config.Movement);
-        EnergyRotationSlider = ClampSlider(config.Rotation);
-        EnergyMiningSlider = ClampSlider(config.Mining);
-        EnergyDrillingSlider = ClampSlider(config.Drilling);
-        EnergyDrillSwitchSlider = ClampSlider(config.DrillSwitch);
+        EnergyMoveSlider = ClampSlider(config.Move);
+        EnergyRotateSlider = ClampSlider(config.Rotate);
+        EnergyMineHereSlider = ClampSlider(config.MineHere);
+        EnergyDrillGoldSlider = ClampSlider(config.DrillGold);
+        EnergyDrillRockSlider = ClampSlider(config.DrillRock);
         EnergyPlaceSupportSlider = ClampSlider(config.PlaceSupport);
 
         Batteries.Clear();
@@ -344,19 +345,19 @@ public partial class InputCreatorViewModel : ViewModelBase
         PowerConfig defaults = PowerConfig.CreateDefault();
 
         EnergyIdle = defaults.Idle;
-        EnergyMovement = defaults.Movement;
-        EnergyRotation = defaults.Rotation;
-        EnergyMining = defaults.Mining;
-        EnergyDrilling = defaults.Drilling;
-        EnergyDrillSwitch = defaults.DrillSwitch;
+        EnergyMove = defaults.Move;
+        EnergyRotate = defaults.Rotate;
+        EnergyMineHere = defaults.MineHere;
+        EnergyDrillGold = defaults.DrillGold;
+        EnergyDrillRock = defaults.DrillRock;
         EnergyPlaceSupport = defaults.PlaceSupport;
 
         EnergyIdleSlider = ClampSlider(defaults.Idle);
-        EnergyMovementSlider = ClampSlider(defaults.Movement);
-        EnergyRotationSlider = ClampSlider(defaults.Rotation);
-        EnergyMiningSlider = ClampSlider(defaults.Mining);
-        EnergyDrillingSlider = ClampSlider(defaults.Drilling);
-        EnergyDrillSwitchSlider = ClampSlider(defaults.DrillSwitch);
+        EnergyMoveSlider = ClampSlider(defaults.Move);
+        EnergyRotateSlider = ClampSlider(defaults.Rotate);
+        EnergyMineHereSlider = ClampSlider(defaults.MineHere);
+        EnergyDrillGoldSlider = ClampSlider(defaults.DrillGold);
+        EnergyDrillRockSlider = ClampSlider(defaults.DrillRock);
         EnergyPlaceSupportSlider = ClampSlider(defaults.PlaceSupport);
 
         Batteries.Clear();
@@ -509,7 +510,7 @@ public partial class InputCreatorViewModel : ViewModelBase
         FilePickerOpenOptions options = new() {
             Title = title,
             FileTypeFilter = [
-                new FilePickerFileType("Minescript files") {
+                new FilePickerFileType("MineScript files") {
                     Patterns = ["*.txt", "*.upm2"],
                     MimeTypes = ["text/plain"]
                 }
@@ -584,35 +585,35 @@ public partial class InputCreatorViewModel : ViewModelBase
     partial void OnEnergyIdleChanged(int value) =>
         EnergyChanged(value, v => EnergyIdle = v, v => EnergyIdleSlider = v);
 
-    partial void OnEnergyMovementChanged(int value) =>
-        EnergyChanged(value, v => EnergyMovement = v, v => EnergyMovementSlider = v);
+    partial void OnEnergyMoveChanged(int value) =>
+        EnergyChanged(value, v => EnergyMove = v, v => EnergyMoveSlider = v);
 
-    partial void OnEnergyRotationChanged(int value) =>
-        EnergyChanged(value, v => EnergyRotation = v, v => EnergyRotationSlider = v);
+    partial void OnEnergyRotateChanged(int value) =>
+        EnergyChanged(value, v => EnergyRotate = v, v => EnergyRotateSlider = v);
 
-    partial void OnEnergyMiningChanged(int value) =>
-        EnergyChanged(value, v => EnergyMining = v, v => EnergyMiningSlider = v);
+    partial void OnEnergyMineHereChanged(int value) =>
+        EnergyChanged(value, v => EnergyMineHere = v, v => EnergyMineHereSlider = v);
 
-    partial void OnEnergyDrillingChanged(int value) =>
-        EnergyChanged(value, v => EnergyDrilling = v, v => EnergyDrillingSlider = v);
+    partial void OnEnergyDrillGoldChanged(int value) =>
+        EnergyChanged(value, v => EnergyDrillGold = v, v => EnergyDrillGoldSlider = v);
 
-    partial void OnEnergyDrillSwitchChanged(int value) =>
-        EnergyChanged(value, v => EnergyDrillSwitch = v, v => EnergyDrillSwitchSlider = v);
+    partial void OnEnergyDrillRockChanged(int value) =>
+        EnergyChanged(value, v => EnergyDrillRock = v, v => EnergyDrillRockSlider = v);
 
     partial void OnEnergyPlaceSupportChanged(int value) =>
         EnergyChanged(value, v => EnergyPlaceSupport = v, v => EnergyPlaceSupportSlider = v);
 
     partial void OnEnergyIdleSliderChanged(int value) => EnergySliderChanged(value, v => EnergyIdle = v);
 
-    partial void OnEnergyMovementSliderChanged(int value) => EnergySliderChanged(value, v => EnergyMovement = v);
+    partial void OnEnergyMoveSliderChanged(int value) => EnergySliderChanged(value, v => EnergyMove = v);
 
-    partial void OnEnergyRotationSliderChanged(int value) => EnergySliderChanged(value, v => EnergyRotation = v);
+    partial void OnEnergyRotateSliderChanged(int value) => EnergySliderChanged(value, v => EnergyRotate = v);
 
-    partial void OnEnergyMiningSliderChanged(int value) => EnergySliderChanged(value, v => EnergyMining = v);
+    partial void OnEnergyMineHereSliderChanged(int value) => EnergySliderChanged(value, v => EnergyMineHere = v);
 
-    partial void OnEnergyDrillingSliderChanged(int value) => EnergySliderChanged(value, v => EnergyDrilling = v);
+    partial void OnEnergyDrillGoldSliderChanged(int value) => EnergySliderChanged(value, v => EnergyDrillGold = v);
 
-    partial void OnEnergyDrillSwitchSliderChanged(int value) => EnergySliderChanged(value, v => EnergyDrillSwitch = v);
+    partial void OnEnergyDrillRockSliderChanged(int value) => EnergySliderChanged(value, v => EnergyDrillRock = v);
 
     partial void OnEnergyPlaceSupportSliderChanged(int value) => EnergySliderChanged(value, v => EnergyPlaceSupport = v);
 
@@ -689,10 +690,10 @@ public partial class InputCreatorViewModel : ViewModelBase
         };
 
         if (Version == InputFileVersion.V2) {
-            file.EnergyValues.AddRange([
-                EnergyIdle, EnergyMovement, EnergyRotation, EnergyMining,
-                EnergyDrilling, EnergyDrillSwitch, EnergyPlaceSupport
-            ]);
+            file.EnergyCosts.AddRange(new PowerConfig(
+                EnergyIdle, EnergyMove, EnergyRotate,
+                EnergyDrillGold, EnergyDrillRock, EnergyMineHere,
+                EnergyPlaceSupport).ToValues());
             file.Batteries.AddRange(Batteries.Select(battery => battery.Size));
             file.RockDrillDurability.Add(RockDrill);
             file.GoldDrillDurability.Add(GoldDrill);
@@ -724,7 +725,7 @@ public partial class InputCreatorViewModel : ViewModelBase
                          battery.Size < InputFile.BatterySizeMinimum ||
                          battery.Size > InputFile.BatterySizeMaximum))
                 reason = "A battery size is outside the supported range.";
-            else if (new[] { EnergyIdle, EnergyMovement, EnergyRotation, EnergyMining, EnergyDrilling, EnergyDrillSwitch, EnergyPlaceSupport }
+            else if (new[] { EnergyIdle, EnergyMove, EnergyRotate, EnergyMineHere, EnergyDrillGold, EnergyDrillRock, EnergyPlaceSupport }
                      .Any(value => value < 0 || value > EditorPageViewModel.PowerValueMaximum))
                 reason = "An action energy cost is outside the supported range.";
             else if (RockDrill < InputFile.DrillDurabilityMinimum || RockDrill > InputFile.DrillDurabilityMaximum ||

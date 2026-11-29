@@ -7,7 +7,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using DuszaTake3.ViewModels;
-using Minescript;
+using MineScript;
 
 namespace DuszaTake3.Views;
 
@@ -35,14 +35,27 @@ public partial class InputCreatorPage : UserControl
         _viewModel = (InputCreatorViewModel)DataContext!;
         _viewModel.MapChanged += RenderMap;
         _viewModel.PropertyChanged += (_, args) => {
-            if (args.PropertyName == nameof(InputCreatorViewModel.Version)) SyncVersionBox();
+            switch (args.PropertyName) {
+                case nameof(InputCreatorViewModel.Version):
+                    SyncVersionBox();
+                    break;
+                case nameof(InputCreatorViewModel.PreviewText):
+                    UpdatePreviewLineNumbers();
+                    break;
+            }
         };
 
         CodeBox.TextChanged += (_, _) => UpdateLineNumbers();
         CodeBox.TemplateApplied += (_, _) => HookCodeScroll();
         CodeBox.LayoutUpdated += (_, _) => HookCodeScroll();
 
+        PreviewScroll.PropertyChanged += (_, args) => {
+            if (args.Property == ScrollViewer.OffsetProperty)
+                PreviewLineScroll.Offset = new Vector(0, PreviewScroll.Offset.Y);
+        };
+
         UpdateLineNumbers();
+        UpdatePreviewLineNumbers();
         RenderMap();
         SyncVersionBox();
     }
@@ -66,9 +79,18 @@ public partial class InputCreatorPage : UserControl
 
     private void UpdateLineNumbers() {
         string text = CodeBox.Text ?? "";
-        int count = text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n').Length;
 
-        LineNumbers.Text = string.Join("\n", Enumerable.Range(1, Math.Max(count, 1)));
+        LineNumbers.Text = string.Join("\n", Enumerable.Range(1, CountLines(text)));
+    }
+
+    private void UpdatePreviewLineNumbers() {
+        PreviewLineNumbers.Text = string.Join("\n", Enumerable.Range(1, CountLines(_viewModel.PreviewText)));
+    }
+
+    private static int CountLines(string? text) {
+        int count = (text ?? "").Replace("\r\n", "\n").Replace('\r', '\n').Split('\n').Length;
+
+        return Math.Max(count, 1);
     }
 
     private void RenderMap() {

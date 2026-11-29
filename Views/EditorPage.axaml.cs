@@ -19,7 +19,7 @@ using Avalonia.VisualTree;
 using CommunityToolkit.Mvvm.Input;
 using DuszaTake3.Blocks;
 using DuszaTake3.ViewModels;
-using Minescript;
+using MineScript;
 
 namespace DuszaTake3.Views;
 
@@ -259,7 +259,7 @@ public partial class EditorPage : UserControl
     }
 
     // Called by the compiler whenever the map, the robot or the variables change
-    private void OnMapChanged(List<List<char>> newMap, HashSet<(int, int)> visitedCoords, int collectedGoldAmount, Minescript.Robot robot, Dictionary<string, M_Object> variables) {
+    private void OnMapChanged(List<List<char>> newMap, HashSet<(int, int)> visitedCoords, int collectedGoldAmount, MineScript.Robot robot, Dictionary<string, MObject> variables) {
         if (!isInitMapLoaded) return;
 
         currentMap = newMap;
@@ -279,7 +279,7 @@ public partial class EditorPage : UserControl
     }
 
     // Battery charge, the drill in use with what is left of it, and the gold collected.
-    private void RefreshRobotStats(Minescript.Robot? robot) {
+    private void RefreshRobotStats(MineScript.Robot? robot) {
         goldDisplay.Text = goldAmount.ToString() + "@";
 
         if (robot == null) {
@@ -288,10 +288,10 @@ public partial class EditorPage : UserControl
             return;
         }
 
-        batteryDisplay.Text = Global.BatteryDefined ? robot.GetBattery().ToString() : "Not defined";
+        batteryDisplay.Text = Global.BatteryDefined ? robot.GetBatteryLevel().ToString() : "Not defined";
 
         int drillIndex = drillType.SelectedIndex == 1 ? 1 : 0;
-        var drill = drillIndex == 1 ? robot.GetGoldDrill() : robot.GetWallDrill();
+        var drill = drillIndex == 1 ? robot.GetGoldDrill() : robot.GetRockDrill();
         string drillName = drillIndex == 1 ? "Gold" : "Wall";
 
         drillDisplay.Text = drill == null
@@ -299,7 +299,7 @@ public partial class EditorPage : UserControl
             : drillName + " " + (int)Math.Round(drill.RemainingPercent) + "%";
     }
 
-    private void LoadVariables(Dictionary<string, M_Object> variables) {
+    private void LoadVariables(Dictionary<string, MObject> variables) {
         variablesTable.ItemsSource = variables
             .Select(p => new VariableEntry(p.Key, TypeName(p.Value), FormatValue(p.Value)))
             .ToList();
@@ -312,20 +312,20 @@ public partial class EditorPage : UserControl
         }
     }
 
-    private static string TypeName(M_Object value) => value.GetObjectType() switch
+    private static string TypeName(MObject value) => value.GetValueType() switch
     {
-        M_TYPES.M_BOOLEAN_LIT => "boolean",
-        M_TYPES.M_LIST => "list",
+        MType.Boolean => "boolean",
+        MType.List => "list",
         _ => "integer"
     };
 
-    private static string FormatValue(M_Object value) =>
+    private static string FormatValue(MObject value) =>
         FormatValue(value, new HashSet<object>(ReferenceEqualityComparer.Instance));
 
-    private static string FormatValue(M_Object value, HashSet<object> seen) {
-        if (value.GetObjectType() != M_TYPES.M_LIST) return value.ToString();
+    private static string FormatValue(MObject value, HashSet<object> seen) {
+        if (value.GetValueType() != MType.List) return value.ToString();
 
-        var list = (List<M_Object>)value.GetValue();
+        var list = (List<MObject>)value.GetValue();
         if (!seen.Add(list)) return "[...]";
 
         string text = "[" + string.Join(", ", list.Select(item => FormatValue(item, seen))) + "]";
@@ -335,7 +335,7 @@ public partial class EditorPage : UserControl
 
     // The starting cell was revealed before this page existed (the run already began), so it is drawn
     // as discovered instead of unknown until the first map change arrives.
-    private void ShowAlreadyExploredCells(Minescript.Map? map) {
+    private void ShowAlreadyExploredCells(MineScript.Map? map) {
         if (map == null) return;
 
         foreach ((int, int) cell in map.GetExplored()) {
@@ -436,8 +436,8 @@ public partial class EditorPage : UserControl
         var mapModel = compiler?.GetMap();
 
         var pos = robot.GetPosition();
-        int robotRow = pos.y, robotCol = pos.x;
-        char arrow = RotationExtensions.RotationToChar(robot.GetRotation());
+        int robotRow = pos.Y, robotCol = pos.X;
+        char arrow = RotationExtensions.ToChar(robot.GetRotation());
 
         (int dr, int dc) = arrow switch {
             '^' => (-1, 0),
@@ -542,7 +542,7 @@ public partial class EditorPage : UserControl
     }
 
     private void Drill_Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) {
-        DRILL_TYPES drill = drillType.SelectedIndex == 1 ? DRILL_TYPES.GOLD_DRILL : DRILL_TYPES.WALL_DRILL;
+        DrillType drill = drillType.SelectedIndex == 1 ? DrillType.Gold : DrillType.Rock;
         Global.compilerInstance?.ManualDrill(drill);
     }
 
@@ -559,7 +559,7 @@ public partial class EditorPage : UserControl
     private void ShowManualError(string message) {
         var popup = new ErrorPopup(message, true, true);
 
-        if (message == M_ERROR.E_CAVE_IN.ToString()) {
+        if (message == MineScriptErrorCode.E_CAVE_IN.ToString()) {
             popup.Closed += (_, _) => Global.compilerInstance?.ResetRun();
         } else {
             popup.Closed += (_, _) => {
@@ -571,7 +571,7 @@ public partial class EditorPage : UserControl
     }
 
     private void ShowCaveInError() {
-        var popup = new ErrorPopup(M_ERROR.E_CAVE_IN.ToString(), false);
+        var popup = new ErrorPopup(MineScriptErrorCode.E_CAVE_IN.ToString(), false);
         popup.Closed += (_, _) => Global.compilerInstance?.ResetRun();
         PopupHost.ShowModal(popup, Global.Window);
     }

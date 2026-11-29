@@ -16,8 +16,8 @@
     <SolidColorBrush x:Key="BlockSelectedBorderBrush" Color="#FF0B6BFF"/>
     <Thickness x:Key="BlockSelectedBorderThickness">2</Thickness>
 
-    <SolidColorBrush x:Key="PaletteGroupHover" Color="#26FFFFFF"/>
-    <SolidColorBrush x:Key="PaletteGroupPressed" Color="#40FFFFFF"/>
+    <SolidColorBrush x:Key="PaletteGroupHover" Color="#40FFFFFF"/>
+    <SolidColorBrush x:Key="PaletteGroupPressed" Color="#59FFFFFF"/>
 
     <ControlTheme x:Key="PaletteGroupButton" TargetType="ToggleButton">
       <Setter Property="CornerRadius" Value="5"/>
@@ -376,7 +376,12 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
   </Style>
   <Style Selector="ToggleButton.foldToggle:pointerover">
-    <Setter Property="Background" Value="{DynamicResource GlassAqua}"/>
+    <Setter Property="Background" Value="{DynamicResource ButtonHoverGradient}"/>
+    <Setter Property="BorderBrush" Value="White"/>
+  </Style>
+  <!-- The arrow is white on the glass face, so it turns dark on the light hover face -->
+  <Style Selector="ToggleButton.foldToggle:pointerover Path">
+    <Setter Property="Stroke" Value="Black"/>
   </Style>
   <!-- Expanded: the arrow points up (fold it away), collapsed: it points down (open it again) -->
   <Style Selector="ToggleButton.foldToggle Path">
@@ -424,14 +429,8 @@
     <Setter Property="BorderBrush" Value="#E6FFFFFF"/>
   </Style>
   <Style Selector="Button.islandButton:pointerover">
-    <Setter Property="Background">
-      <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
-        <GradientStop Offset="0" Color="#EAF6FD"/>
-        <GradientStop Offset="0.5" Color="#BEE6FD"/>
-        <GradientStop Offset="1" Color="#A7D9F5"/>
-      </LinearGradientBrush>
-    </Setter>
-    <Setter Property="BorderBrush" Value="#7DA2CE"/>
+    <Setter Property="Background" Value="{DynamicResource ButtonHoverGradient}"/>
+    <Setter Property="BorderBrush" Value="White"/>
   </Style>
   <Style Selector="Button.islandButton:pressed">
     <Setter Property="Background" Value="#98D1EF"/>
@@ -444,7 +443,7 @@
   </Style>
   <!-- Clear All: the red glass of the warning buttons, twice the width of the undo and redo buttons -->
   <Style Selector="Button.islandButton.clear">
-    <Setter Property="MinWidth" Value="76"/>
+    <Setter Property="MinWidth" Value="92"/>
     <Setter Property="Background" Value="{DynamicResource RedGlassGradient}"/>
     <Setter Property="BorderBrush" Value="#CCFFFFFF"/>
   </Style>

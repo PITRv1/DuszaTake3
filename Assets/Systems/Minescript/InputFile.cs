@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace Minescript
+namespace MineScript
 {
     public enum InputFileVersion
     {
@@ -27,7 +27,7 @@ namespace Minescript
         public const int DefaultGoldDrillDurability = 20;
 
         public InputFileVersion Version { get; set; }
-        public List<int> EnergyValues { get; } = new();
+        public List<int> EnergyCosts { get; } = new();
         public List<int> Batteries { get; } = new();
         public List<int> RockDrillDurability { get; } = new();
         public List<int> GoldDrillDurability { get; } = new();
@@ -56,7 +56,7 @@ namespace Minescript
             {
                 if (lines.Count < 5) throw new FormatException("The file is too short for a version 2 file.");
 
-                file.EnergyValues.AddRange(ParseInts(lines[0]));
+                file.EnergyCosts.AddRange(ParseInts(lines[0]));
                 file.Batteries.AddRange(ParseInts(lines[1]));
                 file.RockDrillDurability.AddRange(ParseInts(lines[2]));
                 file.GoldDrillDurability.AddRange(ParseInts(lines[3]));
@@ -64,6 +64,11 @@ namespace Minescript
                 file.Height = height;
                 file.Width = width;
                 headerLines = 5;
+
+                ValidateEnergyCosts(file.EnergyCosts);
+                ValidateBatteries(file.Batteries);
+                ValidateDrillDurability(file.RockDrillDurability);
+                ValidateDrillDurability(file.GoldDrillDurability);
             }
             else
             {
@@ -109,6 +114,28 @@ namespace Minescript
                 throw new FormatException("The map size is missing or not a number.");
         }
 
+        private static void ValidateEnergyCosts(List<int> values)
+        {
+            if (values.Any(value => value < 0 || value > PowerConfig.InputMaximum))
+                throw new FormatException("An energy cost is outside the supported range.");
+        }
+
+        private static void ValidateBatteries(List<int> values)
+        {
+            if (values.Count == 0)
+                throw new FormatException("The file does not define a battery.");
+            if (values.Any(value => value < BatterySizeMinimum || value > BatterySizeMaximum))
+                throw new FormatException("A battery size is outside the supported range.");
+        }
+
+        private static void ValidateDrillDurability(List<int> values)
+        {
+            if (values.Count == 0)
+                throw new FormatException("The file does not define a drill durability.");
+            if (values.Any(value => value < DrillDurabilityMinimum || value > DrillDurabilityMaximum))
+                throw new FormatException("A drill durability is outside the supported range.");
+        }
+
         private static List<int> ParseInts(string line)
         {
             if (string.IsNullOrWhiteSpace(line)) return new List<int>();
@@ -118,13 +145,37 @@ namespace Minescript
                 .ToList();
         }
 
+        public static InputFile CreateEmpty(int width = 15, int height = 15)
+        {
+            var file = new InputFile
+            {
+                Version = InputFileVersion.V2,
+                Height = height,
+                Width = width
+            };
+
+            file.EnergyCosts.AddRange(PowerConfig.CreateDefault().ToValues());
+            file.Batteries.Add(DefaultBatterySize);
+            file.RockDrillDurability.Add(DefaultRockDrillDurability);
+            file.GoldDrillDurability.Add(DefaultGoldDrillDurability);
+
+            for (int row = 0; row < height; row++)
+            {
+                char[] cells = Enumerable.Repeat('.', width).ToArray();
+                if (row == 0 && width > 0) cells[0] = '>';
+                file.MapRows.Add(new string(cells));
+            }
+
+            return file;
+        }
+
         public string Serialize()
         {
             var text = new StringBuilder();
 
             if (Version == InputFileVersion.V2)
             {
-                text.AppendLine(string.Join(", ", EnergyValues));
+                text.AppendLine(string.Join(", ", EnergyCosts));
                 text.AppendLine(string.Join(", ", Batteries));
                 text.AppendLine(string.Join(", ", RockDrillDurability));
                 text.AppendLine(string.Join(", ", GoldDrillDurability));

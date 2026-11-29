@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Minescript;
+using MineScript;
 
 namespace DuszaTake3.Blocks
 {
@@ -51,13 +51,13 @@ namespace DuszaTake3.Blocks
 
         public int DrillIndex {
             get {
-                if (Arg.Text == ((int)DRILL_TYPES.WALL_DRILL).ToString()) return 0;
-                if (Arg.Text == ((int)DRILL_TYPES.GOLD_DRILL).ToString()) return 1;
+                if (Arg.Text == ((int)DrillType.Rock).ToString()) return 0;
+                if (Arg.Text == ((int)DrillType.Gold).ToString()) return 1;
                 return -1;
             }
             set {
-                if (value == 0) Arg.Text = ((int)DRILL_TYPES.WALL_DRILL).ToString();
-                else if (value == 1) Arg.Text = ((int)DRILL_TYPES.GOLD_DRILL).ToString();
+                if (value == 0) Arg.Text = ((int)DrillType.Rock).ToString();
+                else if (value == 1) Arg.Text = ((int)DrillType.Gold).ToString();
             }
         }
 

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Minescript;
+namespace MineScript;
 
 public static class StepTesting
 {
@@ -15,10 +15,10 @@ public static class StepTesting
         {
             Global.compilerInstance?.Step();
             Console.WriteLine($"Step: {++line}");
-            foreach (var k in Global.compilerInstance.Variables.Keys)
+            foreach (var name in Global.compilerInstance.Variables.Keys)
             {
-                var obj = Global.compilerInstance.Variables[k];
-                Console.WriteLine($"{k}: {obj.ToString()} : {obj.GetObjectType().ToString()}");
+                var obj = Global.compilerInstance.Variables[name];
+                Console.WriteLine($"{name}: {obj.ToString()} : {obj.GetValueType().ToString()}");
             }
             key = Console.ReadKey();
         }
