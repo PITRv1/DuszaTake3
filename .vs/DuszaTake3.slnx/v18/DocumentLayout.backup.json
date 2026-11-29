@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "E:\\Documents\\Github\\New folder\\DuszaTake3\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\new folder\\duszatake3\\test files\\demo.upm2||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:test files\\demo.upm2||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\github\\new folder\\duszatake3\\views\\editorpage.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
       "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:views\\editorpage.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
     },
@@ -38,11 +42,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
+              "Title": "demo.upm2",
+              "DocumentMoniker": "E:\\Documents\\Github\\New folder\\DuszaTake3\\Test Files\\demo.upm2",
+              "RelativeDocumentMoniker": "Test Files\\demo.upm2",
+              "ToolTip": "E:\\Documents\\Github\\New folder\\DuszaTake3\\Test Files\\demo.upm2",
+              "RelativeToolTip": "Test Files\\demo.upm2",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-11-27T23:27:15.308Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "App.axaml",
               "DocumentMoniker": "E:\\Documents\\Github\\New folder\\DuszaTake3\\App.axaml",
               "RelativeDocumentMoniker": "App.axaml",
@@ -54,7 +71,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "MainWindow.axaml.cs",
               "DocumentMoniker": "E:\\Documents\\Github\\New folder\\DuszaTake3\\Views\\MainWindow.axaml.cs",
               "RelativeDocumentMoniker": "Views\\MainWindow.axaml.cs",
@@ -67,7 +84,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "MainWindow.axaml",
               "DocumentMoniker": "E:\\Documents\\Github\\New folder\\DuszaTake3\\Views\\MainWindow.axaml",
               "RelativeDocumentMoniker": "Views\\MainWindow.axaml",
@@ -78,7 +95,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "ViewModelBase.cs",
               "DocumentMoniker": "E:\\Documents\\Github\\New folder\\DuszaTake3\\ViewModels\\ViewModelBase.cs",
               "RelativeDocumentMoniker": "ViewModels\\ViewModelBase.cs",
@@ -90,7 +107,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "list_test.upm2",
               "DocumentMoniker": "E:\\Documents\\Github\\New folder\\DuszaTake3\\Test Files\\list_test.upm2",
               "RelativeDocumentMoniker": "Test Files\\list_test.upm2",
@@ -102,7 +119,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "EditorPage.axaml",
               "DocumentMoniker": "E:\\Documents\\Github\\New folder\\DuszaTake3\\Views\\EditorPage.axaml",
               "RelativeDocumentMoniker": "Views\\EditorPage.axaml",
@@ -114,7 +131,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "new_file.upm2",
               "DocumentMoniker": "E:\\Documents\\Github\\New folder\\DuszaTake3\\Test Files\\new_file.upm2",
               "RelativeDocumentMoniker": "Test Files\\new_file.upm2",

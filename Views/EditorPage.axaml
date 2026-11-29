@@ -157,7 +157,7 @@
             </Border>
 
             <Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                <ScrollViewer IsVisible="{Binding BlockViewVisibility}" HorizontalScrollBarVisibility="Auto">
+                <ScrollViewer x:Name="BlockViewArea" IsVisible="{Binding BlockViewVisibility}" HorizontalScrollBarVisibility="Auto">
                     <views:SlotView DataContext="{Binding Editor.Program}" MinHeight="400"/>
                 </ScrollViewer>
 
@@ -219,9 +219,36 @@
                         Margin="0,10,28,0">
                   <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"/>
                 </Button>
+
+                <!-- Floating action island: drawn above the block view, away from the scrollbars -->
+                <Border Classes="actionIsland" IsVisible="{Binding BlockViewVisibility}"
+                        HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                        Margin="0,0,28,28">
+                  <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Button Classes="cntBtns islandButton" Command="{Binding Editor.UndoCommand}" ToolTip.Tip="Undo (Ctrl+Z)">
+                      <Image Source="avares://DuszaTake3/Assets/Images/ReloadConfig.png" Height="18"
+                             RenderTransformOrigin="50%,50%" RenderTransform="scale(-1,1)"/>
+                    </Button>
+                    <Button Classes="cntBtns islandButton" Command="{Binding Editor.RedoCommand}" ToolTip.Tip="Redo (Ctrl+Y)">
+                      <Image Source="avares://DuszaTake3/Assets/Images/ReloadConfig.png" Height="18"/>
+                    </Button>
+                    <Button Classes="cntBtns islandButton clear" Command="{Binding Editor.ClearAllCommand}" ToolTip.Tip="Clear All">
+                      <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="18"/>
+                    </Button>
+                  </StackPanel>
+                </Border>
             </Grid>
         
-            <HeaderedContentControl Grid.Row="2" Theme="{StaticResource AeroPanel}" Margin="0">
+            <Grid Grid.Row="2" RowDefinitions="7,Auto">
+              <Border x:Name="OutputResizeHandle" Classes="outputResizeHandle"
+                      IsVisible="{Binding OutputMenuVisibility}"
+                      ToolTip.Tip="Drag to resize the output window"
+                      PointerPressed="OutputResize_PointerPressed"
+                      PointerMoved="OutputResize_PointerMoved"
+                      PointerReleased="OutputResize_PointerReleased"
+                      PointerCaptureLost="OutputResize_PointerCaptureLost"/>
+
+            <HeaderedContentControl Grid.Row="1" Theme="{StaticResource AeroPanel}" Margin="0">
               <HeaderedContentControl.Resources>
                   <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
                   <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="Transparent"/>
@@ -269,6 +296,7 @@
                 </ScrollViewer>
               </Grid>
             </HeaderedContentControl>
+            </Grid>
 
           </Grid>
 
@@ -478,7 +506,7 @@
               <Button Classes="configFloat"
                       Click="Config_Button_Click"
                       IsVisible="{Binding RobotMenuVisibility}"
-                      Width="{Binding #RobotWindowPanel.Bounds.Width, Converter={StaticResource HalfSize}}"
+                      Width="{Binding #RobotWindowPanel.Bounds.Width, Converter={StaticResource ThirdSize}}"
                       HorizontalAlignment="Right" VerticalAlignment="Bottom"
                       Margin="0,0,12,12">
                 <StackPanel Orientation="Horizontal" Spacing="6">

@@ -23,6 +23,11 @@ public partial class MainViewModel : ViewModelBase
             mainViewModelInstance.CurrentPage = new EditorPage();
     }
 
+    public static void ChangeToCreator() {
+        if (mainViewModelInstance != null)
+            mainViewModelInstance.CurrentPage = new InputCreatorPage();
+    }
+
     // Back to the file select page after the loaded file was dropped.
     public static void ChangeToHome() {
         if (mainViewModelInstance != null)

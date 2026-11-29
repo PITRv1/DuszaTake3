@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
@@ -14,6 +15,9 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
+using CommunityToolkit.Mvvm.Input;
+using DuszaTake3.Blocks;
 using DuszaTake3.ViewModels;
 using Minescript;
 
@@ -50,11 +54,11 @@ public partial class EditorPage : UserControl
         TileIcons[tile] = new Bitmap(AssetLoader.Open(new Uri(assetPath)));
     }
 
-    private static Bitmap GetTileIcon(char tile) =>
+    public static Bitmap GetTileIcon(char tile) =>
         TileIcons.TryGetValue(tile, out Bitmap? icon) ? icon : FallbackIcon;
 
     // The robot and the supports are separate layers, so they are drawn with their own pictures.
-    private static readonly Bitmap RobotIcon = 
+    public static readonly Bitmap RobotIcon = 
         new(AssetLoader.Open(new Uri("avares://DuszaTake3/Assets/Images/Jaqueen.png")));
     private static readonly Bitmap SupportIcon =
         new(AssetLoader.Open(new Uri("avares://DuszaTake3/Assets/Images/Support.png")));
@@ -88,6 +92,9 @@ public partial class EditorPage : UserControl
     // What is currently drawn on the map (map coordinates, not display coordinates)
     private CellState[,] _shown = new CellState[0, 0];
     private BlockDragController? _dragController;
+    private bool _resizingOutput;
+    private double _resizeStartY;
+    private int _resizeStartHeight;
 
     private int _mapRows, _mapCols, _rowOffset, _colOffset;
 
@@ -99,6 +106,15 @@ public partial class EditorPage : UserControl
         DataContext = _viewModel;
 
         _dragController = new BlockDragController(this, DragOverlay, TrashZone);
+        _dragController.Dropped += () => {
+            _viewModel.Editor.PruneSelection();
+            _viewModel.Editor.CommitHistory();
+        };
+        BlockViewArea.AddHandler(InputElement.PointerPressedEvent, OnBlockAreaPressed, RoutingStrategies.Tunnel);
+        BlockViewArea.AddHandler(TextBox.TextChangedEvent, OnBlockTextChanged, RoutingStrategies.Bubble);
+        BlockViewArea.AddHandler(SelectingItemsControl.SelectionChangedEvent, OnBlockSelectionChanged, RoutingStrategies.Bubble);
+        BlockViewArea.AddHandler(InputElement.LostFocusEvent, OnBlockEditingDone, RoutingStrategies.Bubble);
+        AddHandler(InputElement.KeyDownEvent, OnBlockKeyDown, RoutingStrategies.Bubble);
         AddHandler(InputElement.LostFocusEvent, OnOperandLostFocus, RoutingStrategies.Bubble);
 
         Compiler? compiler = Global.compilerInstance;
@@ -116,6 +132,34 @@ public partial class EditorPage : UserControl
         UpdateToolbarLabels();
     }
 
+    private void OutputResize_PointerPressed(object? sender, PointerPressedEventArgs e) {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+
+        _resizingOutput = true;
+        _resizeStartY = e.GetPosition(this).Y;
+        _resizeStartHeight = _viewModel.OutputMenuHeight;
+        e.Pointer.Capture(OutputResizeHandle);
+        e.Handled = true;
+    }
+
+    private void OutputResize_PointerMoved(object? sender, PointerEventArgs e) {
+        if (!_resizingOutput) return;
+
+        int height = (int)Math.Round(_resizeStartHeight + (_resizeStartY - e.GetPosition(this).Y));
+        _viewModel.OutputMenuHeight = Math.Clamp(height,
+            EditorPageViewModel.OutputMenuMinimum, EditorPageViewModel.OutputMenuMaximum);
+        e.Handled = true;
+    }
+
+    private void OutputResize_PointerReleased(object? sender, PointerReleasedEventArgs e) {
+        _resizingOutput = false;
+        e.Pointer.Capture(null);
+    }
+
+    private void OutputResize_PointerCaptureLost(object? sender, PointerCaptureLostEventArgs e) {
+        _resizingOutput = false;
+    }
+
     private void OnWindowSizeChanged(object? sender, SizeChangedEventArgs e) {
         UpdateToolbarLabels();
     }
@@ -128,6 +172,78 @@ public partial class EditorPage : UserControl
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e) {
         base.OnDetachedFromVisualTree(e);
         if (Global.Window != null) Global.Window.SizeChanged -= OnWindowSizeChanged;
+    }
+
+    private void OnBlockAreaPressed(object? sender, PointerPressedEventArgs e) {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        if (e.Source is not Visual source) return;
+
+        foreach (Visual visual in source.GetSelfAndVisualAncestors()) {
+            if (visual is Border { DataContext: BlockNode node } && visual.Classes.Contains("block")) {
+                if (!IsSelectable(node)) continue;
+
+                _viewModel.Editor.Select(node);
+                return;
+            }
+
+            if (visual is FoldPanel { DataContext: BlockNode folded }) {
+                if (!IsSelectable(folded)) continue;
+
+                _viewModel.Editor.Select(folded);
+                return;
+            }
+        }
+
+        _viewModel.Editor.Select(null);
+    }
+
+    private static bool IsSelectable(BlockNode node) =>
+        node.Kind != BlockKind.Expression && node.Kind != BlockKind.Argument &&
+        !(node is CallBlock { Expression: not null });
+
+    private void OnBlockKeyDown(object? sender, KeyEventArgs e) {
+        if (e.Handled) return;
+        if (e.Source is Visual source && IsTextInput(source)) return;
+
+        bool control = e.KeyModifiers.HasFlag(KeyModifiers.Control) || e.KeyModifiers.HasFlag(KeyModifiers.Meta);
+        bool shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
+        bool blockView = _viewModel.BlockViewVisibility;
+
+        IRelayCommand? command = e.Key switch {
+            Key.Delete => _viewModel.Editor.DeleteBlockCommand,
+            Key.Z when control && shift && blockView => _viewModel.Editor.RedoCommand,
+            Key.Z when control && blockView => _viewModel.Editor.UndoCommand,
+            Key.Y when control && blockView => _viewModel.Editor.RedoCommand,
+            Key.C when control => _viewModel.Editor.CopyBlockCommand,
+            Key.V when control => _viewModel.Editor.PasteBlockCommand,
+            Key.D when control => _viewModel.Editor.DuplicateBlockCommand,
+            _ => null
+        };
+
+        if (command == null || !command.CanExecute(null)) return;
+
+        command.Execute(null);
+        e.Handled = true;
+    }
+
+    private void OnBlockTextChanged(object? sender, TextChangedEventArgs e) {
+        _viewModel.Editor.NoteEdit();
+    }
+
+    private void OnBlockSelectionChanged(object? sender, SelectionChangedEventArgs e) {
+        _viewModel.Editor.CommitHistory();
+    }
+
+    private void OnBlockEditingDone(object? sender, RoutedEventArgs e) {
+        if (e.Source is TextBox) _viewModel.Editor.CommitHistory();
+    }
+
+    private static bool IsTextInput(Visual source) {
+        foreach (Visual visual in source.GetSelfAndVisualAncestors()) {
+            if (visual is TextBox || visual is NumericUpDown) return true;
+        }
+
+        return false;
     }
 
     // An operand that does not follow the grammar (keyword as variable name, "9lives", 101, ...) is not kept.
@@ -391,7 +507,7 @@ public partial class EditorPage : UserControl
     }
 
     // A supported empty cell is drawn greener than a plain empty one; every other type keeps its colour.
-    private static string TileClassFor(char symbol, bool hasSupport) => symbol switch {
+    public static string TileClassFor(char symbol, bool hasSupport) => symbol switch {
         '□' => "frame",
         '■' => "unknown",
         '.' => hasSupport ? "emptysupport" : "empty",

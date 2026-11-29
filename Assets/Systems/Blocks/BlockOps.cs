@@ -28,6 +28,16 @@ namespace DuszaTake3.Blocks
             return oldIndex >= 0 && oldIndex < index ? index - 1 : index;
         }
 
+        public static bool Insert(BlockNode node, BlockSlot target, int index) {
+            if (index < 0) index = 0;
+            if (index > target.Items.Count) index = target.Items.Count;
+            if (!BlockRules.CanInsert(target, node, index)) return false;
+
+            target.Items.Insert(index, node);
+            node.ParentSlot = target;
+            return true;
+        }
+
         public static void Remove(BlockNode node) {
             node.ParentSlot?.Items.Remove(node);
             node.ParentSlot = null;

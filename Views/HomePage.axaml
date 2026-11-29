@@ -17,10 +17,13 @@
     <Image Source="avares://DuszaTake3/Assets/Images/EmptyFolder.png" Height="200"></Image>
     <Button Content="Select file" Command="{Binding SelectFileCommand}" HorizontalAlignment="Center" Margin="0, 10"></Button>
 
-    <!-- Load errors are reported here, so the user can pick another file -->
-    <TextBlock Text="{Binding LoadErrorMessage}"
-               IsVisible="{Binding LoadErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-               MaxWidth="420" TextWrapping="Wrap" TextAlignment="Center"
-               Margin="0,4,0,0" FontSize="14" Foreground="#9E1919"></TextBlock>
+    <Button Command="{Binding CreateInputFileCommand}" HorizontalAlignment="Center" Margin="0,0,0,10">
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"></Image>
+        <TextBlock Text="Create input file" VerticalAlignment="Center"></TextBlock>
+      </StackPanel>
+        </Button>
+
+    <!-- Load errors are reported in a warning popup, so the user can pick another file -->
   </StackPanel>
 </UserControl>

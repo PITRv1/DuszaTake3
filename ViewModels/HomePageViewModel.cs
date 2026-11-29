@@ -1,8 +1,10 @@
 using System.Threading.Tasks;
+using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using DuszaTake3.Views;
 
 namespace DuszaTake3.ViewModels;
 
@@ -11,19 +13,16 @@ public partial class HomePageViewModel : ViewModelBase
     private const string LoadErrorMessageText =
         "Incorrect or corrupted file contents detected. Please select a different file!";
 
-    // Shown under the select button when the chosen file could not be read.
-    [ObservableProperty]
-    public partial string LoadErrorMessage { get; set; } = "";
+    // A broken file is shown in a warning popup, so the user can pick another one.
+    public bool LoadFailed { get; } = Global.LoadFailed;
 
-    public HomePageViewModel() {
-        // A file given on the command line may already have failed before the window was built.
-        if (Global.LoadFailed) LoadErrorMessage = LoadErrorMessageText;
-    }
+    public static Task ShowLoadError() => ErrorPopup.Show(Global.Window, LoadErrorMessageText);
+
+    [RelayCommand]
+    private void CreateInputFile() => MainViewModel.ChangeToCreator();
 
     [RelayCommand]
     private async Task SelectFile() {
-        LoadErrorMessage = "";                 // a new selection clears the previous message
-
         var storage = Global.Window!.StorageProvider;
         FilePickerOpenOptions options = new() {
             Title = "Choose input file",
@@ -44,9 +43,9 @@ public partial class HomePageViewModel : ViewModelBase
 
         Global.LoadStartData(files[0].Path.LocalPath, outputPath);
 
-        // A broken file keeps the user on this page, with the message under the select button.
+        // A broken file keeps the user on this page, with the warning popup.
         if (!Global.HasInput) {
-            LoadErrorMessage = LoadErrorMessageText;
+            await ShowLoadError();
             return;
         }
 

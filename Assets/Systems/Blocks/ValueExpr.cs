@@ -167,7 +167,8 @@ namespace DuszaTake3.Blocks
 
         public ValueExpr Clone(int level) {
             var copy = new ValueExpr(level) {
-                Operator = Operator
+                Operator = Operator,
+                IsCollapsed = IsCollapsed
             };
 
             copy.Leaf.Text = Leaf.Text;

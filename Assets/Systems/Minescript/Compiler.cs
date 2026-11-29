@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -47,6 +48,191 @@ namespace Minescript
 
         private static bool IsCallExpr(string[] t) =>
             t.Length >= 5 && t[0] == "set" && t[3] == "call" && !BinOps.Contains(t[4]);
+
+        public sealed record SyntaxIssue(int Line, string Message);
+
+        private static readonly HashSet<string> ReservedWords = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "+", "-", "*", "/", "<", "<=", ">", ">=", "=", "<>", "!=",
+            "and", "or", "not", "if", "then", "else", "while",
+            "set", "to", "print", "step", "forward", "turn", "by",
+            "mine", "here", "place", "drill", "change", "battery",
+            "add", "remove", "removeAt", "insert", "replace", "from", "at", "in", "with",
+            "call", "func", "function", "return", "contains", "item", "of", "length",
+            "pick", "random", "isThere", "getStat", "checkWall", "true", "false", "list"
+        };
+
+        public static bool IsKeyword(string text) => ReservedWords.Contains(text);
+
+        public static bool IsValidIdentifier(string text)
+        {
+            if (string.IsNullOrEmpty(text) || !IsAsciiLetter(text[0]) || IsKeyword(text)) return false;
+
+            foreach (char c in text)
+                if (!IsAsciiLetter(c) && (c < '0' || c > '9')) return false;
+
+            return true;
+        }
+
+        private static bool IsAsciiLetter(char c) => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+
+        public static SyntaxIssue? ValidateSyntax(IReadOnlyList<string> lines)
+        {
+            for (int i = 0; i < lines.Count; i++)
+            {
+                string line = (lines[i] ?? "").Replace('\t', ' ');
+                if (string.IsNullOrWhiteSpace(line)) continue;
+
+                string[] tokens = Tokenizer.Tokenize(line).Where(token => token.Length > 0).ToArray();
+                if (tokens.Length == 0) continue;
+
+                try
+                {
+                    string? error = ValidateStatement(tokens);
+                    if (error != null) return new SyntaxIssue(i + 1, error);
+                }
+                catch (MineScriptError e)
+                {
+                    string message = e.ErrorCode switch
+                    {
+                        M_ERROR.E_BAD_OPERAND => "Invalid expression.",
+                        M_ERROR.E_BAD_ARG => "Invalid argument.",
+                        M_ERROR.E_UNINITIALIZED => "Unknown value.",
+                        _ => e.ErrorCode.ToString()
+                    };
+
+                    return new SyntaxIssue(i + 1, message);
+                }
+            }
+
+            return null;
+        }
+
+        private static string? ValidateStatement(string[] t)
+        {
+            switch (t[0])
+            {
+                case "step":
+                case "turn":
+                    if (t.Length < 3) return t[0] + " needs a keyword and a value.";
+                    return ValidateExpression(t, 2);
+                case "print":
+                    if (t.Length < 2) return "print needs a value.";
+                    return ValidateExpression(t, 1);
+                case "set":
+                    if (t.Length < 4) return "set needs a variable name and a value.";
+                    if (t[2] != "to") return "set expects 'to' before the value.";
+
+                    string? target = ValidateIdentifier(t[1], "variable name");
+                    if (target != null) return target;
+                    if (t[3] != "call") return ValidateExpression(t, 3);
+                    if (t.Length < 5) return "A call needs a function name.";
+                    return ValidateIdentifier(t[4], "function name") ?? ValidateArguments(t, 5);
+                case "if":
+                case "while":
+                    if (t.Length < 2) return t[0] + " needs a condition.";
+                    return ValidateExpression(t, 1);
+                case "mine":
+                case "place":
+                case "else":
+                case "change":
+                    return null;
+                case "return":
+                    return t.Length > 1 ? ValidateExpression(t, 1) : null;
+                case "drill":
+                    if (t.Length < 3 || (t[2] != "1" && t[2] != "2"))
+                        return "drill expects 1 or 2 after 'drill forward'.";
+                    return null;
+                case "func":
+                    if (t.Length < 2) return "A function needs a name.";
+
+                    string? functionName = ValidateIdentifier(t[1], "function name");
+                    if (functionName != null) return functionName;
+                    return ValidateIdentifiers(t, 2, "argument name");
+                case "call":
+                    if (t.Length < 2) return "A call needs a function name.";
+                    return ValidateIdentifier(t[1], "function name") ?? ValidateArguments(t, 2);
+                case "add":
+                case "remove":
+                    if (t.Length < 4) return t[0] + " needs a value and a list.";
+                    return ValidateLiteral(t[1]) ?? ValidateIdentifier(t[3], "list name");
+                case "removeAt":
+                    if (t.Length < 4) return "removeAt needs an index and a list.";
+                    return (t[1] == "all" ? null : ValidateLiteral(t[1])) ?? ValidateIdentifier(t[3], "list name");
+                case "insert":
+                    if (t.Length < 6) return "insert needs a value, an index and a list.";
+                    return ValidateLiteral(t[1]) ?? ValidateLiteral(t[3]) ?? ValidateIdentifier(t[5], "list name");
+                case "replace":
+                    if (t.Length < 6) return "replace needs an index, a list and a value.";
+                    return ValidateLiteral(t[1]) ?? ValidateIdentifier(t[3], "list name") ?? ValidateLiteral(t[5]);
+                default:
+                    return "Unknown statement '" + t[0] + "'.";
+            }
+        }
+
+        private static string? ValidateExpression(string[] tokens, int start)
+        {
+            return ValidateNode(ExprParser.Parse(tokens, start));
+        }
+
+        private static string? ValidateNode(ExprNode node)
+        {
+            switch (node)
+            {
+                case LiteralExpr literal:
+                    return ValidateLiteral(literal.Text);
+                case UnaryExpr unary:
+                    return ValidateNode(unary.Operand);
+                case BinaryExpr binary:
+                    return ValidateNode(binary.Left) ?? ValidateNode(binary.Right);
+                case ListItemExpr item:
+                    return ValidateNode(item.Index) ?? ValidateNode(item.List);
+                case ListLengthExpr length:
+                    return ValidateNode(length.Operand);
+                case ListContainsExpr contains:
+                    return ValidateNode(contains.List) ?? ValidateNode(contains.Item);
+                case PickRandomExpr pick:
+                    return ValidateNode(pick.From) ?? ValidateNode(pick.To);
+                default:
+                    return null;
+            }
+        }
+
+        private static string? ValidateLiteral(string text)
+        {
+            if (int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out _)) return null;
+            if (text is "true" or "false" or "list" or "[]") return null;
+            if (IsValidIdentifier(text)) return null;
+
+            return "Invalid value '" + text + "'.";
+        }
+
+        private static string? ValidateIdentifier(string text, string role)
+        {
+            return IsValidIdentifier(text) ? null : "Invalid " + role + " '" + text + "'.";
+        }
+
+        private static string? ValidateIdentifiers(string[] tokens, int start, string role)
+        {
+            for (int i = start; i < tokens.Length; i++)
+            {
+                string? error = ValidateIdentifier(tokens[i], role);
+                if (error != null) return error;
+            }
+
+            return null;
+        }
+
+        private static string? ValidateArguments(string[] tokens, int start)
+        {
+            for (int i = start; i < tokens.Length; i++)
+            {
+                string? error = ValidateLiteral(tokens[i]);
+                if (error != null) return error;
+            }
+
+            return null;
+        }
 
         private void RecordStats()
         {

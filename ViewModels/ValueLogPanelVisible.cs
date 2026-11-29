@@ -14,8 +14,12 @@ namespace DuszaTake3.ViewModels;
 public partial class EditorPageViewModel : ViewModelBase
 {
     const int MENUMAXSIZE = 350;
+    const int BLOCKMENUWIDTH = 390;
     const int MENUMINSIZE = 50;
     const int OUTPUTMAXSIZE = MENUMAXSIZE / 2;
+
+    public const int OutputMenuMinimum = 80;
+    public const int OutputMenuMaximum = 420;
 
     public BlockEditorViewModel Editor { get; }
 
@@ -25,7 +29,7 @@ public partial class EditorPageViewModel : ViewModelBase
     public partial bool BlockMenuVisibility { get; set; } = true;
 
     [ObservableProperty]
-    public partial int BlockMenuWidth { get; set; } = MENUMAXSIZE;
+    public partial int BlockMenuWidth { get; set; } = BLOCKMENUWIDTH;
 
 
     [ObservableProperty]
@@ -246,14 +250,23 @@ public partial class EditorPageViewModel : ViewModelBase
     private PowerConfig? _defaultPowerValues;
     private PowerConfig _savedPowerValues = new();
 
-    private const int PowerSliderMaximum = 20;
+    public const int PowerSliderMaximum = PowerConfig.SliderMaximum;
+    public const int PowerValueMaximum = PowerConfig.InputMaximum;
     private bool _syncingPowerSlider;
 
     public static EditorPageViewModel? editorPageViewModelInstance;
     public EditorPageViewModel() {
         editorPageViewModelInstance = this;
         Editor = new BlockEditorViewModel(Global.CodeData);
+        Editor.Edited += RefreshBlockCode;
         LoadPowerValues();
+    }
+
+    private void RefreshBlockCode() {
+        if (_stepping || _running) return;
+
+        _programLines = new List<string>(Editor.GetCode());
+        LoadCodeToTextView();
     }
 
     private void LoadPowerValues() {
@@ -270,13 +283,13 @@ public partial class EditorPageViewModel : ViewModelBase
         EmptyRunValue, MoveValue, TurnValue, MiningValue, DrillingValue, DrillBitReplaceValue, SupportPlaceValue);
 
     private void ApplyPowerValues(PowerConfig values) {
-        EmptyRunValue = values.Idle;
-        MoveValue = values.Movement;
-        TurnValue = values.Rotation;
-        MiningValue = values.Mining;
-        DrillingValue = values.Drilling;
-        DrillBitReplaceValue = values.DrillSwitch;
-        SupportPlaceValue = values.PlaceSupport;
+        EmptyRunValue = Math.Clamp(values.Idle, 0, PowerValueMaximum);
+        MoveValue = Math.Clamp(values.Movement, 0, PowerValueMaximum);
+        TurnValue = Math.Clamp(values.Rotation, 0, PowerValueMaximum);
+        MiningValue = Math.Clamp(values.Mining, 0, PowerValueMaximum);
+        DrillingValue = Math.Clamp(values.Drilling, 0, PowerValueMaximum);
+        DrillBitReplaceValue = Math.Clamp(values.DrillSwitch, 0, PowerValueMaximum);
+        SupportPlaceValue = Math.Clamp(values.PlaceSupport, 0, PowerValueMaximum);
     }
 
     // Text view: one numbered row per program line. The code itself is a SelectableTextBlock,
@@ -509,7 +522,7 @@ public partial class EditorPageViewModel : ViewModelBase
         switch (menuName) {
             case "block":
                 BlockMenuVisibility = !BlockMenuVisibility;
-                BlockMenuWidth = BlockMenuVisibility ? MENUMAXSIZE : MENUMINSIZE;
+                BlockMenuWidth = BlockMenuVisibility ? BLOCKMENUWIDTH : MENUMINSIZE;
                 break;
             case "output":
                 OutputMenuVisibility = !OutputMenuVisibility;
