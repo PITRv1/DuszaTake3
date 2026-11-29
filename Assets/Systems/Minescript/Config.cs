@@ -6,11 +6,13 @@ namespace Minescript;
 
 public enum EnergyValues
 {
+    IDLE,
     MOVE,
-    DRILL,
     TURN,
+    MINE,
+    DRILL_GOLD,
+    DRILL_WALL,
     PLACE,
-    CHANGE
 }
     
 public class Config
@@ -21,17 +23,19 @@ public class Config
     public readonly List<int> Batteries = new List<int>();
     public readonly List<int> GoldDrillDurability = new();
     public readonly List<int> WallDrillDurability = new();
-    public int WrongDrillMultiplier { private set; get; } = 1;
+    public float WrongDrillMultiplier { private set; get; } = 1.25f;
 
     public Config(List<int> energyValues,  List<int> batteryValues, List<int> rockDrillValues, List<int> wallDrillValues, int wrongDrillMultiplier = 1)
     {
         UseEnergy = true;
         UseDrillDurability = true;
-        EnergyValues.Add(Minescript.EnergyValues.MOVE, energyValues[0]);
-        EnergyValues.Add(Minescript.EnergyValues.DRILL, energyValues[1]);
+        EnergyValues.Add(Minescript.EnergyValues.IDLE, energyValues[0]);
+        EnergyValues.Add(Minescript.EnergyValues.MOVE, energyValues[1]);
         EnergyValues.Add(Minescript.EnergyValues.TURN, energyValues[2]);
-        EnergyValues.Add(Minescript.EnergyValues.PLACE, energyValues[3]);
-        EnergyValues.Add(Minescript.EnergyValues.CHANGE, energyValues[4]);
+        EnergyValues.Add(Minescript.EnergyValues.MINE, energyValues[3]);
+        EnergyValues.Add(Minescript.EnergyValues.DRILL_GOLD, energyValues[4]);
+        EnergyValues.Add(Minescript.EnergyValues.DRILL_WALL, energyValues[5]);
+        EnergyValues.Add(Minescript.EnergyValues.PLACE, energyValues[6]);
         Batteries.AddRange(batteryValues);
         GoldDrillDurability.AddRange(rockDrillValues);
         WallDrillDurability.AddRange(wallDrillValues);
@@ -41,9 +45,9 @@ public class Config
     public void Apply(PowerConfig powerConfig)
     {
         EnergyValues[Minescript.EnergyValues.MOVE] = powerConfig.Movement;
-        EnergyValues[Minescript.EnergyValues.DRILL] = powerConfig.Drilling;
+        EnergyValues[Minescript.EnergyValues.DRILL_GOLD] = powerConfig.DrillingGold;
+        EnergyValues[Minescript.EnergyValues.DRILL_WALL] = powerConfig.DrillingWall;
         EnergyValues[Minescript.EnergyValues.TURN] = powerConfig.Rotation;
         EnergyValues[Minescript.EnergyValues.PLACE] = powerConfig.PlaceSupport;
-        EnergyValues[Minescript.EnergyValues.CHANGE] = powerConfig.DrillSwitch;
     }
 }

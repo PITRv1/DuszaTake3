@@ -45,6 +45,11 @@ public class Robot
     {
         _battery -= battery;
     }
+    public void DrainBattery(EnergyValues value)
+    {
+        if (Global.configInstance?.UseEnergy == true)
+            _battery -= Global.configInstance.EnergyValues[value];
+    }
     public void ResetBattery()
     {
         if (Global.configInstance?.UseEnergy == true)
@@ -107,9 +112,9 @@ public class Robot
     private void UseDrill(WALL_TYPES type, Drill drill)
     {
         bool correct = drill.CanMine(type);
-        int multiplier = 1;
+        float multiplier = 1;
         if (!correct && Global.configInstance != null) multiplier = Global.configInstance.WrongDrillMultiplier;
-        DrainBattery(EnergyValues.DRILL, multiplier);
+        DrainBattery(drill is GoldDrill ? EnergyValues.DRILL_GOLD : EnergyValues.DRILL_WALL, multiplier);
 
         double decrease = DrillDurabilityDecrease;
         if (!correct) decrease *= WrongDrillDurabilityMultiplier;
@@ -130,11 +135,11 @@ public class Robot
         _position += RotationExtensions.RotationToVector2(_rotation);
     }
 
-    private void DrainBattery(EnergyValues value, int multiplier = 1)
+    private void DrainBattery(EnergyValues value, float multiplier = 1)
     {
         if (Global.configInstance?.UseEnergy != true) return;
 
-        int cost = Global.configInstance.EnergyValues[value] * multiplier;
+        int cost = (int)(Global.configInstance.EnergyValues[value] * multiplier);
         if (_battery - cost < 0) throw new E_NO_ENERGY();
 
         _battery -= cost;

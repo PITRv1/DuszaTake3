@@ -91,7 +91,7 @@ static class Global
 
             powerConfigInstance = PowerConfig.FromValues(energyConfig);
             configInstance = new(
-                [powerConfigInstance.Movement, powerConfigInstance.Drilling, powerConfigInstance.Rotation, powerConfigInstance.PlaceSupport, powerConfigInstance.DrillSwitch],
+                [powerConfigInstance.Idle, powerConfigInstance.Movement, powerConfigInstance.Rotation, powerConfigInstance.DrillingGold, powerConfigInstance.DrillingWall, powerConfigInstance.PlaceSupport],
                 batteryData, rockDrillData, goldDrillData);
         } else
         {
