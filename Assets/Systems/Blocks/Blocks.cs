@@ -12,6 +12,7 @@ namespace DuszaTake3.Blocks
 
         public StepBlock(ValueExpr? arg = null) {
             Arg = arg ?? new ValueExpr();
+            Arg.AllowNegative = false;
         }
 
         public override BlockNode Clone() => new StepBlock(Arg.Clone());
@@ -25,6 +26,7 @@ namespace DuszaTake3.Blocks
 
         public TurnBlock(ValueExpr? arg = null) {
             Arg = arg ?? new ValueExpr();
+            Arg.AllowNegative = false;
         }
 
         public override BlockNode Clone() => new TurnBlock(Arg.Clone());

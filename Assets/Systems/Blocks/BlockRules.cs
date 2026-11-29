@@ -17,18 +17,25 @@ namespace DuszaTake3.Blocks
 
         public static bool IsValidIdent(string text) => Compiler.IsValidIdentifier(text);
 
-        public static bool IsValidOperand(string text) {
+        public static bool IsValidOperand(string text) => IsValidOperand(text, true);
+
+        public static bool IsValidOperand(string text, bool allowNegative) {
             if (text == "true" || text == "false") return true;
 
-            bool allDigits = text.Length > 0;
-            foreach (char c in text) {
+            bool signed = allowNegative && text.Length > 0 && text[0] == '-';
+            string numeric = signed ? text.Substring(1) : text;
+
+            if (signed && numeric.Length == 0) return true;
+
+            bool allDigits = numeric.Length > 0;
+            foreach (char c in numeric) {
                 if (!IsDigit(c)) {
                     allDigits = false;
                     break;
                 }
             }
 
-            if (allDigits) return text.Length <= 3 && int.Parse(text) <= 100;
+            if (allDigits) return numeric.Length <= 3 && int.Parse(numeric) <= 100;
             return IsValidIdent(text);
         }
 
