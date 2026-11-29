@@ -1,36 +1,36 @@
-﻿namespace Minescript;
+namespace MineScript;
 
 public enum Rotation
 {
-    UP,
-    LEFT,
-    DOWN,
-    RIGHT,
+    Up,
+    Left,
+    Down,
+    Right,
 }
 
 public static class RotationExtensions
 {
-    public static Vector2 RotationToVector2(Rotation rotation)
+    public const int StateCount = 4;
+
+    public static Vector2 ToVector2(Rotation rotation)
     {
         return rotation switch
         {
-            Rotation.DOWN => new Vector2(0, 1),
-            Rotation.UP => new Vector2(0, -1),
-            Rotation.LEFT => new Vector2(-1, 0),
-            Rotation.RIGHT => new Vector2(1, 0),
-        };
-    }
-    
-    public static char RotationToChar(Rotation rotation)
-    {
-        return rotation switch
-        {
-            Rotation.DOWN => 'v',
-            Rotation.UP => '^',
-            Rotation.LEFT => '<',
-            Rotation.RIGHT => '>',
+            Rotation.Down => new Vector2(0, 1),
+            Rotation.Up => new Vector2(0, -1),
+            Rotation.Left => new Vector2(-1, 0),
+            Rotation.Right => new Vector2(1, 0),
         };
     }
 
-    public static int Rotations = 3;
+    public static char ToChar(Rotation rotation)
+    {
+        return rotation switch
+        {
+            Rotation.Down => 'v',
+            Rotation.Up => '^',
+            Rotation.Left => '<',
+            Rotation.Right => '>',
+        };
+    }
 }

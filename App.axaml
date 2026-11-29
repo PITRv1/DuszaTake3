@@ -49,8 +49,8 @@
             <StackPanel Classes="header">
               <TextBlock Classes="keyword" Text="drill forward"/>
               <ComboBox Classes="exprOp vista" SelectedIndex="{Binding DrillIndex, Mode=TwoWay}" MinWidth="96"
-                        ToolTip.Tip="1 = wall drill, 2 = gold drill">
-                <ComboBoxItem Content="Wall drill"/>
+                        ToolTip.Tip="1 = rock drill, 2 = gold drill">
+                <ComboBoxItem Content="Rock drill"/>
                 <ComboBoxItem Content="Gold drill"/>
               </ComboBox>
             </StackPanel>
@@ -557,7 +557,7 @@
             <GradientStop Offset="1" Color="#FF6FD8A0"/>
         </LinearGradientBrush>
 
-        <LinearGradientBrush x:Key="ChartWallDrillLine" StartPoint="0%,0%" EndPoint="100%,0%">
+        <LinearGradientBrush x:Key="ChartRockDrillLine" StartPoint="0%,0%" EndPoint="100%,0%">
             <GradientStop Offset="0" Color="#FF1D3F80"/>
             <GradientStop Offset="1" Color="#FF6FA8E8"/>
         </LinearGradientBrush>

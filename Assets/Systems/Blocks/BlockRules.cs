@@ -1,5 +1,5 @@
 using System;
-using Minescript;
+using MineScript;
 
 namespace DuszaTake3.Blocks
 {
@@ -33,7 +33,7 @@ namespace DuszaTake3.Blocks
         }
 
         public static bool IsValidDrill(string text) {
-            return int.TryParse(text, out int id) && Enum.IsDefined(typeof(DRILL_TYPES), id);
+            return int.TryParse(text, out int id) && Enum.IsDefined(typeof(DrillType), id);
         }
 
         public static bool CanInsert(BlockSlot target, BlockNode node) => CanInsert(target, node, target.Items.Count);

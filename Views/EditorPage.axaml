@@ -25,7 +25,8 @@
                 <Image Source="avares://DuszaTake3/Assets/Images/BlockTab.png" Height="30"></Image>
                 <Label Grid.Column="1" Classes="textShadowWhite" Content="Blocks" IsVisible="{Binding BlockMenuVisibility}" VerticalContentAlignment="Center" />
                 <Button Grid.Column="2" Classes="panelToggle horizontal" Classes.open="{Binding BlockMenuVisibility}"
-                        Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right">
+                        Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right"
+                        ToolTip.Tip="Show or hide blocks">
                   <Path Data="M 0,3 L 4,7 L 8,3"/>
                 </Button>
               </Grid>
@@ -265,7 +266,7 @@
 
                     <Button Classes="panelToggle onDark" Classes.open="{Binding OutputMenuVisibility}"
                             Command="{Binding HideOrShowMenuCommand}" CommandParameter="output"
-                            ToolTip.Tip="Show or hide output">
+                            ToolTip.Tip="Show or hide output" Width="26" Height="26">
                       <Path Data="M 0,3 L 4,7 L 8,3"/>
                     </Button>
                   </StackPanel>
@@ -312,9 +313,10 @@
                     <Grid ColumnDefinitions="Auto,*,Auto">
                         <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"></Image>
                         <Label Grid.Column="1" Classes="textShadowWhite" Content="Robot" IsVisible="{Binding RobotMenuVisibility}" VerticalContentAlignment="Center"/>
-                        <Button Grid.Column="2" Classes="panelToggle horizontal" Classes.open="{Binding RobotMenuVisibility}"
+                        <Button Grid.Column="2" Classes="panelToggle horizontal mirrored" Classes.open="{Binding RobotMenuVisibility}"
                                 Command="{Binding HideOrShowMenuCommand}"
-                                CommandParameter="robot">
+                                CommandParameter="robot"
+                                ToolTip.Tip="Show or hide the robot panel">
                           <Path Data="M 0,3 L 4,7 L 8,3"/>
                         </Button>
                     </Grid>
@@ -415,7 +417,7 @@
                                     Theme="{StaticResource VistaComboBox}"
                                     SelectedIndex="0" HorizontalAlignment="Stretch" MinWidth="0"
                                     SelectionChanged="Drill_Type_Changed">
-                            <ComboBoxItem>Wall drill</ComboBoxItem>
+                            <ComboBoxItem>Rock drill</ComboBoxItem>
                             <ComboBoxItem>Gold drill</ComboBoxItem>
                           </ComboBox>
                         </Grid>
@@ -474,17 +476,17 @@
 
                           <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto">
                             <Border Width="10" Height="10" CornerRadius="2" VerticalAlignment="Center"
-                                    Background="{DynamicResource ChartWallDrillLine}"/>
-                            <TextBlock Grid.Column="1" Text="Wall drill" FontSize="11" Foreground="#1E395B" Margin="4,0,0,0"/>
+                                    Background="{DynamicResource ChartRockDrillLine}"/>
+                            <TextBlock Grid.Column="1" Text="Rock drill" FontSize="11" Foreground="#1E395B" Margin="4,0,0,0"/>
                             <Border Grid.Column="3" Width="10" Height="10" CornerRadius="2" VerticalAlignment="Center"
                                     Background="{DynamicResource ChartGoldDrillLine}"/>
                             <TextBlock Grid.Column="4" Text="Gold drill" FontSize="11" Foreground="#1E395B" Margin="4,0,0,0"/>
                           </Grid>
                           <views:TrendChart Height="90"
-                                            Values="{Binding Statistics.WallDrillHistory}"
+                                            Values="{Binding Statistics.RockDrillHistory}"
                                             SecondaryValues="{Binding Statistics.GoldDrillHistory}"
                                             Fill="{DynamicResource ChartWellGradient}"
-                                            Stroke="{DynamicResource ChartWallDrillLine}"
+                                            Stroke="{DynamicResource ChartRockDrillLine}"
                                             SecondaryStroke="{DynamicResource ChartGoldDrillLine}"
                                             GridLineBrush="{DynamicResource ChartGridLineBrush}"/>
                         </StackPanel>

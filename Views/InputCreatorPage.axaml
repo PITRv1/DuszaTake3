@@ -198,42 +198,42 @@
                             AllowAutoHide="False">
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="22">
                   <StackPanel Spacing="4">
-                    <Grid ColumnDefinitions="150,*,86" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="3">
-                      <TextBlock Text="Idle run" VerticalAlignment="Center" FontSize="13"/>
+                    <Grid ColumnDefinitions="190,*,86" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="3">
+                      <TextBlock Text="Idle mode" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
                               Value="{Binding EnergyIdleSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
                                      Value="{Binding EnergyIdle, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
-                      <TextBlock Grid.Row="1" Text="Movement" VerticalAlignment="Center" FontSize="13"/>
+                      <TextBlock Grid.Row="1" Text="Move" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="1" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
-                              Value="{Binding EnergyMovementSlider, Mode=TwoWay}"/>
+                              Value="{Binding EnergyMoveSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Row="1" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                                     Value="{Binding EnergyMovement, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                                     Value="{Binding EnergyMove, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
-                      <TextBlock Grid.Row="2" Text="Rotation" VerticalAlignment="Center" FontSize="13"/>
+                      <TextBlock Grid.Row="2" Text="Rotate" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="2" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
-                              Value="{Binding EnergyRotationSlider, Mode=TwoWay}"/>
+                              Value="{Binding EnergyRotateSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Row="2" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                                     Value="{Binding EnergyRotation, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                                     Value="{Binding EnergyRotate, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
-                      <TextBlock Grid.Row="3" Text="Mining" VerticalAlignment="Center" FontSize="13"/>
+                      <TextBlock Grid.Row="3" Text="Rock with gold drilling" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="3" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
-                              Value="{Binding EnergyMiningSlider, Mode=TwoWay}"/>
+                              Value="{Binding EnergyDrillGoldSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Row="3" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                                     Value="{Binding EnergyMining, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                                     Value="{Binding EnergyDrillGold, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
-                      <TextBlock Grid.Row="4" Text="Drilling" VerticalAlignment="Center" FontSize="13"/>
+                      <TextBlock Grid.Row="4" Text="Simple rock drilling" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="4" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
-                              Value="{Binding EnergyDrillingSlider, Mode=TwoWay}"/>
+                              Value="{Binding EnergyDrillRockSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Row="4" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                                     Value="{Binding EnergyDrilling, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                                     Value="{Binding EnergyDrillRock, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
-                      <TextBlock Grid.Row="5" Text="Drillhead switching" VerticalAlignment="Center" FontSize="13"/>
+                      <TextBlock Grid.Row="5" Text="Picking up gold (Mine Here)" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="5" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"
-                              Value="{Binding EnergyDrillSwitchSlider, Mode=TwoWay}"/>
+                              Value="{Binding EnergyMineHereSlider, Mode=TwoWay}"/>
                       <NumericUpDown Grid.Row="5" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                                     Value="{Binding EnergyDrillSwitch, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
+                                     Value="{Binding EnergyMineHere, Mode=TwoWay}" ValueChanged="Num_ValueChanged"/>
 
                       <TextBlock Grid.Row="6" Text="Place support" VerticalAlignment="Center" FontSize="13"/>
                       <Slider Grid.Row="6" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20"

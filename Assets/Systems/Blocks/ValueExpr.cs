@@ -1,6 +1,6 @@
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Minescript;
+using MineScript;
 
 namespace DuszaTake3.Blocks
 {

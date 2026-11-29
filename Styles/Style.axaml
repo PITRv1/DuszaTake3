@@ -247,13 +247,21 @@
         <Setter Property="RenderTransform" Value="rotate(0deg)"/>
     </Style>
 
-    <!-- The side panels fold sideways: the same arrow turned left while open and right while
-         closed, still following the open and closed state -->
+    <!-- The side panels fold sideways; the left Blocks panel and the right Robot panel point
+         opposite ways, still following the open and closed state -->
     <Style Selector="Button.panelToggle.horizontal Path">
-        <Setter Property="RenderTransform" Value="rotate(270deg)"/>
+        <Setter Property="RenderTransform" Value="rotate(90deg)"/>
     </Style>
 
     <Style Selector="Button.panelToggle.horizontal.open Path">
+        <Setter Property="RenderTransform" Value="rotate(270deg)"/>
+    </Style>
+
+    <Style Selector="Button.panelToggle.horizontal.mirrored Path">
+        <Setter Property="RenderTransform" Value="rotate(270deg)"/>
+    </Style>
+
+    <Style Selector="Button.panelToggle.horizontal.mirrored.open Path">
         <Setter Property="RenderTransform" Value="rotate(90deg)"/>
     </Style>
 

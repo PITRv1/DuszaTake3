@@ -7,7 +7,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using DuszaTake3.ViewModels;
-using Minescript;
+using MineScript;
 
 namespace DuszaTake3.Views;
 

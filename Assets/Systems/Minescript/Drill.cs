@@ -1,9 +1,9 @@
-﻿namespace Minescript;
+namespace MineScript;
 
 public abstract class Drill
 {
     private int _durability;
-    public abstract bool CanMine(WALL_TYPES type);
+    public abstract bool CanMine(WallType type);
     protected Drill(int durability)
     {
         _durability = durability;
@@ -19,14 +19,14 @@ public abstract class Drill
     {
         _durability--;
     }
-    public void DrainDurability(int durability)
+    public void DrainDurability(int amount)
     {
-        _durability -= durability;
+        _durability -= amount;
     }
 }
 
-public enum DRILL_TYPES
+public enum DrillType
 {
-    WALL_DRILL = 1,
-    GOLD_DRILL = 2
+    Rock = 1,
+    Gold = 2
 }

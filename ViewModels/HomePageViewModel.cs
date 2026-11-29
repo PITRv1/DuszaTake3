@@ -28,7 +28,7 @@ public partial class HomePageViewModel : ViewModelBase
             Title = "Choose input file",
             // Only the two supported input formats can be picked: plain text scripts and saved projects.
             FileTypeFilter = [
-                new FilePickerFileType("Minescript files") {
+                new FilePickerFileType("MineScript files") {
                     Patterns = ["*.txt", "*.upm2"],
                     MimeTypes = ["text/plain"]
                 }

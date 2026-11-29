@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace Minescript
+namespace MineScript
 {
     public enum InputFileVersion
     {
@@ -27,7 +27,7 @@ namespace Minescript
         public const int DefaultGoldDrillDurability = 20;
 
         public InputFileVersion Version { get; set; }
-        public List<int> EnergyValues { get; } = new();
+        public List<int> EnergyCosts { get; } = new();
         public List<int> Batteries { get; } = new();
         public List<int> RockDrillDurability { get; } = new();
         public List<int> GoldDrillDurability { get; } = new();
@@ -56,7 +56,7 @@ namespace Minescript
             {
                 if (lines.Count < 5) throw new FormatException("The file is too short for a version 2 file.");
 
-                file.EnergyValues.AddRange(ParseInts(lines[0]));
+                file.EnergyCosts.AddRange(ParseInts(lines[0]));
                 file.Batteries.AddRange(ParseInts(lines[1]));
                 file.RockDrillDurability.AddRange(ParseInts(lines[2]));
                 file.GoldDrillDurability.AddRange(ParseInts(lines[3]));
@@ -124,7 +124,7 @@ namespace Minescript
 
             if (Version == InputFileVersion.V2)
             {
-                text.AppendLine(string.Join(", ", EnergyValues));
+                text.AppendLine(string.Join(", ", EnergyCosts));
                 text.AppendLine(string.Join(", ", Batteries));
                 text.AppendLine(string.Join(", ", RockDrillDurability));
                 text.AppendLine(string.Join(", ", GoldDrillDurability));

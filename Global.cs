@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Avalonia.Controls;
-using Minescript;
+using MineScript;
 
 static class Global
 {
@@ -67,9 +67,9 @@ static class Global
 
             BatteryDefined = inputFile.Batteries.Count > 0;
 
-            powerConfigInstance = PowerConfig.FromValues(inputFile.EnergyValues);
+            powerConfigInstance = PowerConfig.FromValues(inputFile.EnergyCosts);
             configInstance = new(
-                [powerConfigInstance.Idle, powerConfigInstance.Movement, powerConfigInstance.Rotation, powerConfigInstance.DrillingGold, powerConfigInstance.DrillingWall, powerConfigInstance.PlaceSupport],
+                powerConfigInstance,
                 inputFile.Batteries, inputFile.GoldDrillDurability, inputFile.RockDrillDurability);
         } else
         {

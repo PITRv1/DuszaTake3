@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Minescript;
+using MineScript;
 
 namespace DuszaTake3.ViewModels;
 
@@ -11,7 +11,7 @@ public partial class StatisticsViewModel : ViewModelBase
 {
     public ObservableCollection<StatRow> Values { get; } = new();
     public ObservableCollection<double> BatteryHistory { get; } = new();
-    public ObservableCollection<double> WallDrillHistory { get; } = new();
+    public ObservableCollection<double> RockDrillHistory { get; } = new();
     public ObservableCollection<double> GoldDrillHistory { get; } = new();
 
     public StatisticsViewModel()
@@ -26,7 +26,7 @@ public partial class StatisticsViewModel : ViewModelBase
 
         RefreshValues(stats);
         Synchronize(BatteryHistory, stats.BatteryPercent);
-        Synchronize(WallDrillHistory, stats.WallDrillPercent);
+        Synchronize(RockDrillHistory, stats.RockDrillPercent);
         Synchronize(GoldDrillHistory, stats.GoldDrillPercent);
     }
 

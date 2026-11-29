@@ -8,11 +8,11 @@ using System.Text;
 using Avalonia.Xaml.Interactions.Custom;
 using DuszaTake3.ViewModels;
 
-namespace Minescript
+namespace MineScript
 {
     public class Compiler // even tho it's an interpreter but bruh
     {
-        public event Action<List<List<char>>, HashSet<(int, int)>, int, Robot, Dictionary<string, M_Object>> OnMapChange;
+        public event Action<List<List<char>>, HashSet<(int, int)>, int, Robot, Dictionary<string, MObject>> OnMapChange;
         private void NotifyMapChange()
         {
             RecordStats();
@@ -22,10 +22,10 @@ namespace Minescript
         private record FuncDef(string[] Params, int BodyStart, int BodyEnd);
         
         private readonly Dictionary<string, FuncDef> _funcs = new();
-        private readonly Stack<Dictionary<string, M_Object>> _frames = new();
+        private readonly Stack<Dictionary<string, MObject>> _frames = new();
         private int _mainStart;
         private bool _returning;
-        private M_Object _returnValue;
+        private MObject _returnValue;
         
         private static readonly HashSet<string> BinOps = new() { "+", "-", "*", "=", "<>", "<", "<=", ">", ">=", "and", "or" };
 
@@ -95,9 +95,9 @@ namespace Minescript
                 {
                     string message = e.ErrorCode switch
                     {
-                        M_ERROR.E_BAD_OPERAND => "Invalid expression.",
-                        M_ERROR.E_BAD_ARG => "Invalid argument.",
-                        M_ERROR.E_UNINITIALIZED => "Unknown value.",
+                        MineScriptErrorCode.E_BAD_OPERAND => "Invalid expression.",
+                        MineScriptErrorCode.E_BAD_ARG => "Invalid argument.",
+                        MineScriptErrorCode.E_UNINITIALIZED => "Unknown value.",
                         _ => e.ErrorCode.ToString()
                     };
 
@@ -238,8 +238,8 @@ namespace Minescript
         {
             if (Global.statsInstance == null || _robot == null) return;
 
-            double battery = _batteryMax <= 0 ? 0 : System.Math.Max(0, _robot.GetBattery()) * 100.0 / _batteryMax;
-            double wall = _robot.GetWallDrill()?.RemainingPercent ?? 0;
+            double battery = _batteryMax <= 0 ? 0 : System.Math.Max(0, _robot.GetBatteryLevel()) * 100.0 / _batteryMax;
+            double wall = _robot.GetRockDrill()?.RemainingPercent ?? 0;
             double gold = _robot.GetGoldDrill()?.RemainingPercent ?? 0;
 
             Global.statsInstance.RecordSample(battery, wall, gold);
@@ -257,11 +257,11 @@ namespace Minescript
         }
         
         private int _goldMined = 0;
-        private int _currLines = 0;
-        private const int MAX_LINES = 1000;
+        private int _executedLines = 0;
+        private const int MaxExecutedLines = 1000;
         private string _inputPath;
         private string _outputPath;
-        private string _cur;
+        private string _logLine;
         
         private IEnumerator<int> _run;
         private string[] _lines;
@@ -274,7 +274,7 @@ namespace Minescript
         
         private readonly List<string> _logLines = new();
         private readonly HashSet<int> _breakpoints = new();
-        private Dictionary<string, M_Object> _variables = new Dictionary<string, M_Object>();
+        private Dictionary<string, MObject> _variables = new Dictionary<string, MObject>();
         private List<string> _objectNames = new List<string>();
         
         public IReadOnlyList<string> LogLines => _logLines;
@@ -303,17 +303,17 @@ namespace Minescript
         public int CurrentLine { get; private set; } = -1;
         public bool Finished { get; private set; }
         public string LastError { get; private set; }
-        public IReadOnlyDictionary<string, M_Object> Variables => _variables;
+        public IReadOnlyDictionary<string, MObject> Variables => _variables;
 
         private int _batteryMax = 100;
-        private int _wallDrillMax = 100;
+        private int _rockDrillMax = 100;
         private int _goldDrillMax = 100;
 
         /// <summary>Robot capacities from the input file header (energy, battery, rock drill, gold drill).</summary>
-        public void Configure(int battery, int wallDrill, int goldDrill)
+        public void Configure(int battery, int rockDrill, int goldDrill)
         {
             _batteryMax = battery > 0 ? battery : 100;
-            _wallDrillMax = wallDrill > 0 ? wallDrill : 100;
+            _rockDrillMax = rockDrill > 0 ? rockDrill : 100;
             _goldDrillMax = goldDrill > 0 ? goldDrill : 100;
         }
 
@@ -324,17 +324,17 @@ namespace Minescript
             _run?.Dispose();
             _log?.Close();
             _frames.Clear();
-            _variables = new Dictionary<string, M_Object>();
+            _variables = new Dictionary<string, MObject>();
             _frames.Push(_variables);
             _returning = false;
             _returnValue = null;
             ParseFunctions();
-            _currLines = 0; _goldMined = 0; Finished = false; ManualMode = false;
+            _executedLines = 0; _goldMined = 0; Finished = false; ManualMode = false;
             Global.statsInstance?.ResetHistory();
 
             _map = new Map((string[])_mapLines.Clone(), _width, _height);
             var pos = _map.GetRobotPosition();
-            _robot = new Robot(_map.GetRobotRotation(), pos, new GoldDrill(_goldDrillMax), new WallDrill(_wallDrillMax), Global.configInstance != null ? Global.configInstance.Batteries : new List<int>(_batteryMax));
+            _robot = new Robot(_map.GetRobotRotation(), pos, new GoldDrill(_goldDrillMax), new RockDrill(_rockDrillMax), Global.configInstance != null ? Global.configInstance.Batteries : new List<int>(_batteryMax));
             _map.MarkExplored(pos);
             
             _log = new StreamWriter(_outputPath);
@@ -351,13 +351,13 @@ namespace Minescript
             StartRun();
         }
 
-        private (FuncDef f, Dictionary<string, M_Object> frame) PrepareCall(string[] t, int nameIndex)
+        private (FuncDef f, Dictionary<string, MObject> frame) PrepareCall(string[] t, int nameIndex)
         {
-            if (!_funcs.TryGetValue(t[nameIndex], out FuncDef f)) throw new E_UNDEFINED_FUNCTION();
+            if (!_funcs.TryGetValue(t[nameIndex], out FuncDef f)) throw new UndefinedFunctionError();
             var args = t.Skip(nameIndex + 1).ToArray();
-            if (args.Length < f.Params.Length) throw new E_WRONG_ARG_COUNT();
+            if (args.Length < f.Params.Length) throw new WrongArgumentCountError();
             
-            var frame = new Dictionary<string, M_Object>();
+            var frame = new Dictionary<string, MObject>();
             for (int i = 0; i < f.Params.Length; i++)
             {
                 frame[f.Params[i]] = StringToObject(args[i]);
@@ -366,7 +366,7 @@ namespace Minescript
             return (f, frame);
         }
 
-        private IEnumerable<int> RunCall((FuncDef f, Dictionary<string, M_Object> frame) c)
+        private IEnumerable<int> RunCall((FuncDef f, Dictionary<string, MObject> frame) c)
         {
             _frames.Push(c.frame);
             _variables = c.frame;
@@ -378,11 +378,11 @@ namespace Minescript
 
         private void StoreResult(string name)
         {
-            if (_returnValue is null) throw new E_NO_RETURN_VALUE();
+            if (_returnValue is null) throw new NoReturnValueError();
             var value = _returnValue;
             _returnValue = null;
-            if (_variables.TryGetValue(name, out var old) && old.GetObjectType() != value.GetObjectType())
-                throw new E_TYPE_MISMATCH();
+            if (_variables.TryGetValue(name, out var old) && old.GetValueType() != value.GetValueType())
+                throw new TypeMismatchError();
             _variables[name] = value;
         }
         
@@ -454,8 +454,8 @@ namespace Minescript
             catch (MineScriptError e)
             {
                 LastError = e.ErrorCode.ToString();
-                _cur += " " + LastError; EndLine(); WriteLog("EOR"); Finish();
-                if (e.ErrorCode == M_ERROR.E_CAVE_IN) OnCaveIn?.Invoke();
+                _logLine += " " + LastError; EndLine(); WriteLog("EOR"); Finish();
+                if (e.ErrorCode == MineScriptErrorCode.E_CAVE_IN) OnCaveIn?.Invoke();
             }
             catch (Exception ex)                     // a bug: don't invent log lines
             {
@@ -501,7 +501,7 @@ namespace Minescript
                     var next = _robot.InFront();
                     if (_map.IsInBounds(next) )
                     {
-                        if (!_map.IsWall(next.x, next.y))
+                        if (!_map.IsWall(next.X, next.Y))
                         {
                             _robot.StepForward();
                             _map.MarkExplored(_robot.GetPosition());
@@ -562,7 +562,7 @@ namespace Minescript
             NotifyMapChange();
         }
 
-        public void ManualDrill(DRILL_TYPES drill)
+        public void ManualDrill(DrillType drill)
         {
             AbortRun();
             if (_robot == null || _map == null) return;
@@ -570,7 +570,7 @@ namespace Minescript
             var target = _robot.InFront();
             try
             {
-                if (!_map.IsInBounds(target)) throw new E_NO_WALL();
+                if (!_map.IsInBounds(target)) throw new NoWallError();
                 _robot.Drill(_map.GetWallTypeAt(target), drill);
                 _map.Drill(target);
                 _map.MarkExplored(target);
@@ -604,7 +604,7 @@ namespace Minescript
             var position = _robot.GetPosition();
             try
             {
-                if (_map.IsSupport(position.x, position.y)) throw new E_SUPPORT_ALREADY_EXISTS();
+                if (_map.IsSupport(position.X, position.Y)) throw new SupportAlreadyExistsError();
                 _robot.PlaceSupport();
                 _map.PlaceSupport(position);
             }
@@ -635,7 +635,7 @@ namespace Minescript
 
         private class LimitExceeded : Exception { }
 
-        private static bool IdleExempt(string[] t) =>
+        private static bool IsIdleExempt(string[] t) =>
             t[0] == "step"   ||
             t[0] == "turn"   ||
             t[0] == "mine"   ||
@@ -645,12 +645,12 @@ namespace Minescript
 
         private void BeginLine(int pc)
         {
-            if (_currLines >= MAX_LINES) throw new LimitExceeded();
-            _currLines++;
-            _cur = (pc + 1).ToString();
+            if (_executedLines >= MaxExecutedLines) throw new LimitExceeded();
+            _executedLines++;
+            _logLine = (pc + 1).ToString();
 
-            if (!IdleExempt(Tokenizer.Tokenize(_lines[pc])))
-                BatteryHelper(EnergyValues.IDLE);
+            if (!IsIdleExempt(Tokenizer.Tokenize(_lines[pc])))
+                ChargeEnergy(EnergyCost.Idle);
         }
         private void Finish() 
         { 
@@ -659,7 +659,7 @@ namespace Minescript
             _log?.Close();
         }
         private void WriteLog(string s) { _logLines.Add(s); _log.WriteLine(s); }
-        private void EndLine() => WriteLog(_cur);
+        private void EndLine() => WriteLog(_logLine);
         public Compiler(string inputPath, string outputPath)
         {
             _inputPath = inputPath;
@@ -771,7 +771,7 @@ namespace Minescript
         private bool EvalCondition(string[] tokens)
         {
             var o = Evaluate(tokens);
-            if (o.GetObjectType() != M_TYPES.M_BOOLEAN_LIT) throw new E_NON_BOOL_CONDITION();
+            if (o.GetValueType() != MType.Boolean) throw new NonBooleanConditionError();
             return (bool)o.GetValue();
         }
 
@@ -827,35 +827,35 @@ namespace Minescript
             ListHelper(objName, listName, out var list, out var obj);
             foreach (var x in list)
             {
-                if (x.GetObjectType() == obj.GetObjectType())
+                if (x.GetValueType() == obj.GetValueType())
                     if (x == obj) return true;
             }
             return false;
         }
         
-        private bool Contains(List<M_Object> list, M_Object obj)
+        private bool Contains(List<MObject> list, MObject obj)
         {
             foreach (var x in list)
             {
-                if (x.GetObjectType() == obj.GetObjectType())
+                if (x.GetValueType() == obj.GetValueType())
                     if (x == obj) return true;
             }
             return false;
         }
 
-        private bool Contains(M_Object listObj, M_Object obj)
+        private bool Contains(MObject listObj, MObject obj)
         {
-            if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
-            return Contains((List<M_Object>)listObj.GetValue(), obj);
+            if (listObj.GetValueType() != MType.List) throw new BadArgumentError();
+            return Contains((List<MObject>)listObj.GetValue(), obj);
         }
 
         private void Remove(string[] tokens)
         {
             ListHelper(tokens[0], tokens[2], out var list, out var obj);
-            if (!Contains(list, obj)) throw new E_LIST_DOES_NOT_CONTAIN();
+            if (!Contains(list, obj)) throw new ListItemMissingError();
             for (int i = 0; i < list.Count; i++)
             {
-                if (list[i].GetObjectType() == obj.GetObjectType())
+                if (list[i].GetValueType() == obj.GetValueType())
                 {
                     if (list[i] == obj) list.RemoveAt(i);
                     return;
@@ -866,39 +866,39 @@ namespace Minescript
         private void RemoveAt(string[] tokens)
         {
             var listObj = StringToObject(tokens[2]);
-            if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
-            var list = (List<M_Object>)listObj.GetValue();
+            if (listObj.GetValueType() != MType.List) throw new BadArgumentError();
+            var list = (List<MObject>)listObj.GetValue();
             if (tokens[0] == "all")
             {
                 list.Clear();
                 return;
             }
             var index = StringToObject(tokens[0]);
-            if (index.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            if (index.GetValueType() != MType.Number) throw new BadArgumentError();
             var i = (int)index.GetValue();
-            if (i < 0 || i >= list.Count) throw new E_OUT_OF_RANGE();
+            if (i < 0 || i >= list.Count) throw new OutOfRangeError();
             list.RemoveAt(i);
         }
 
         private int LengthOfList(string listName) => LengthOfList(StringToObject(listName));
 
-        private int LengthOfList(M_Object listObj)
+        private int LengthOfList(MObject listObj)
         {
-            if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
-            var list = (List<M_Object>)listObj.GetValue();
+            if (listObj.GetValueType() != MType.List) throw new BadArgumentError();
+            var list = (List<MObject>)listObj.GetValue();
             return list.Count;
         }
 
-        private M_Object GetAtList(string listName, string rawIndex) =>
+        private MObject GetAtList(string listName, string rawIndex) =>
             GetAtList(StringToObject(listName), StringToObject(rawIndex));
 
-        private M_Object GetAtList(M_Object listObj, M_Object index)
+        private MObject GetAtList(MObject listObj, MObject index)
         {
-            if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
-            var list = (List<M_Object>)listObj.GetValue();
-            if (index.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            if (listObj.GetValueType() != MType.List) throw new BadArgumentError();
+            var list = (List<MObject>)listObj.GetValue();
+            if (index.GetValueType() != MType.Number) throw new BadArgumentError();
             var i = (int)index.GetValue();
-            if (i < 0 || i >= list.Count) throw new E_OUT_OF_RANGE();
+            if (i < 0 || i >= list.Count) throw new OutOfRangeError();
             return list[i];
         }
 
@@ -906,27 +906,27 @@ namespace Minescript
         {
             ListHelper(tokens[0], tokens[4], out var list, out var obj);
             var index = StringToObject(tokens[2]);
-            if (index.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            if (index.GetValueType() != MType.Number) throw new BadArgumentError();
             var i = (int)index.GetValue();
-            if (i < 0 || i > list.Count) throw new E_OUT_OF_RANGE();
+            if (i < 0 || i > list.Count) throw new OutOfRangeError();
             list.Insert(i, obj);
         }
 
-        private void ListHelper(string rawObject, string listName, out List<M_Object> list, out M_Object obj)
+        private void ListHelper(string rawObject, string listName, out List<MObject> list, out MObject obj)
         {
             obj = StringToObject(rawObject);
             var listObj = StringToObject(listName);
-            if (listObj.GetObjectType() != M_TYPES.M_LIST) throw new E_BAD_ARG();
-            list = (List<M_Object>)listObj.GetValue();
+            if (listObj.GetValueType() != MType.List) throw new BadArgumentError();
+            list = (List<MObject>)listObj.GetValue();
         }
 
         private void Replace(string[] tokens)
         {
             ListHelper(tokens[4], tokens[2], out var list, out var obj);
             var index = StringToObject(tokens[0]);
-            if (index.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            if (index.GetValueType() != MType.Number) throw new BadArgumentError();
             var i = (int)index.GetValue();
-            if (i < 0 || i >= list.Count) throw new E_OUT_OF_RANGE();
+            if (i < 0 || i >= list.Count) throw new OutOfRangeError();
             list[i] = obj;
         }
 
@@ -945,28 +945,28 @@ namespace Minescript
 
         private void ChangeBattery()
         {
-            LogAdd("change battery");
+            AppendLog("change battery");
             _robot.ResetBattery();
         }
 
         private void Drill(string[] tokens)
         {
             var target = _robot.InFront();
-            LogAdd("drill forward");
+            AppendLog("drill forward");
             var obj = Evaluate(tokens);
-            LogAdd(obj.ToString());
-            if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            AppendLog(obj.ToString());
+            if (obj.GetValueType() != MType.Number) throw new BadArgumentError();
             int drillId = (int)obj.GetValue();
-            if (drillId != (int)DRILL_TYPES.WALL_DRILL && drillId != (int)DRILL_TYPES.GOLD_DRILL) throw new E_BAD_ARG();
-            _robot.Drill(_map.GetWallTypeAt(target), (DRILL_TYPES)drillId);
+            if (drillId != (int)DrillType.Rock && drillId != (int)DrillType.Gold) throw new BadArgumentError();
+            _robot.Drill(_map.GetWallTypeAt(target), (DrillType)drillId);
             _map.Drill(target);
         }
 
         private void Place()
         {
-            LogAdd("place support");
+            AppendLog("place support");
             var position = _robot.GetPosition();
-            if (_map.IsSupport(position.x, position.y)) throw new E_SUPPORT_ALREADY_EXISTS();
+            if (_map.IsSupport(position.X, position.Y)) throw new SupportAlreadyExistsError();
             _robot.PlaceSupport();
             _map.PlaceSupport(position);
         }
@@ -1000,202 +1000,202 @@ namespace Minescript
             var afterTo = tokens.Skip(2).ToArray();
             var value = Evaluate(afterTo);
             if (_variables.TryGetValue(tokens[0], out var old) &&
-                old.GetObjectType() != value.GetObjectType())
-                throw new E_TYPE_MISMATCH();
+                old.GetValueType() != value.GetValueType())
+                throw new TypeMismatchError();
             _variables[tokens[0]] = value;
         }
 
         public void Print(string[] token)
         {
-            LogAdd("print");
+            AppendLog("print");
             var v = Evaluate(token);
             string s = v.ToString().ToLower();
             Console.WriteLine(s);
             EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(s, ConsoleLogType.Print);
-            LogAdd(s);
+            AppendLog(s);
         }
         
-        private void LogAdd(string s) { _cur += " " + s; }
+        private void AppendLog(string s) { _logLine += " " + s; }
 
         public int GetStat(string token) => GetStat(StringToObject(token));
 
-        private int GetStat(M_Object obj)
+        private int GetStat(MObject obj)
         {
             int result;
-            LogAdd(obj.ToString());
-            BatteryHelper(EnergyValues.IDLE);
+            AppendLog(obj.ToString());
+            ChargeEnergy(EnergyCost.Idle);
             var pos = _robot.InFront();
-            if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            if (obj.GetValueType() != MType.Number) throw new BadArgumentError();
             switch ((int)obj.GetValue())
             {
                 case 0: // batteries left
-                    result = _robot.GetBatteriesAmount();
-                    LogAdd(result.ToString().ToLower());
+                    result = _robot.GetBatteryCount();
+                    AppendLog(result.ToString().ToLower());
                     return result;
                 case 1:  // current battery level
-                    result = _robot.GetBattery();
-                    LogAdd(result.ToString().ToLower());
+                    result = _robot.GetBatteryLevel();
+                    AppendLog(result.ToString().ToLower());
                     return result;
                 case 2: // wall drill durabilty
-                    result = _robot.GetWallDrill().Durability;
-                    LogAdd(result.ToString().ToLower());
+                    result = _robot.GetRockDrill().Durability;
+                    AppendLog(result.ToString().ToLower());
                     return result;
                 case 3: // gold wall drill durabilty
                     result = _robot.GetGoldDrill().Durability;
-                    LogAdd(result.ToString().ToLower());
+                    AppendLog(result.ToString().ToLower());
                     return result;
                 default:
-                    throw new E_BAD_ARG();
+                    throw new BadArgumentError();
             }
         }
 
         public int CheckWall()
         {
-            LogAdd("checkWall");
-            BatteryHelper(EnergyValues.IDLE);
+            AppendLog("checkWall");
+            ChargeEnergy(EnergyCost.Idle);
             var wall = _map.GetWallTypeAt(_robot.InFront());
             switch (wall)
             {
-                case WALL_TYPES.MINEABLE_WALL:
-                    LogAdd("0");
+                case WallType.MineableWall:
+                    AppendLog("0");
                     return 0;
-                case  WALL_TYPES.GOLD_WALL:
-                    LogAdd("1");
+                case  WallType.GoldWall:
+                    AppendLog("1");
                     return 1;
-                case WALL_TYPES.NON_MINEABLE_WALL:
-                    LogAdd("2");
+                case WallType.NonMineableWall:
+                    AppendLog("2");
                     return 2;
                 default:
-                    LogAdd("-1");
+                    AppendLog("-1");
                     return -1;
             }
         }
 
-        private void BatteryHelper(EnergyValues value)
+        private void ChargeEnergy(EnergyCost cost)
         {
-            if (Global.configInstance?.UseEnergy == true)
-                _robot.DrainBattery(Global.configInstance.EnergyValues[value]);
+            if (Global.configInstance?.EnergyEnabled == true)
+                _robot.DrainEnergy(cost);
         }
         
         public bool IsThere(string token) => IsThere(StringToObject(token));
 
-        private bool IsThere(M_Object obj)
+        private bool IsThere(MObject obj)
         {
             bool result;
-            LogAdd(obj.ToString());
-            BatteryHelper(EnergyValues.IDLE);
+            AppendLog(obj.ToString());
+            ChargeEnergy(EnergyCost.Idle);
             var pos = _robot.InFront();
-            if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            if (obj.GetValueType() != MType.Number) throw new BadArgumentError();
             switch ((int)obj.GetValue())
             {
                 case 0: // empty
                     if (!_map.IsInBounds(pos))
                     {
-                        LogAdd("false");
+                        AppendLog("false");
                         return false;
                     }
                     _map.MarkExplored(pos);
                     result = _map.GetCharAt(_robot.InFront()) == '.';
-                    LogAdd(result.ToString().ToLower());
+                    AppendLog(result.ToString().ToLower());
                     return result;
                 case 1:  // wall
                     if (!_map.IsInBounds(pos))
                     {
-                        LogAdd("true");
+                        AppendLog("true");
                         return true;
                     }
                     _map.MarkExplored(pos);
                     result = _map.GetCharAt(_robot.InFront()) == '#';
-                    LogAdd(result.ToString().ToLower());
+                    AppendLog(result.ToString().ToLower());
                     return result;
                 case 2: // gold
                     if (!_map.IsInBounds(pos))
                     {
-                        LogAdd("false");
+                        AppendLog("false");
                         return false;
                     }
                     _map.MarkExplored(pos);
                     result = _map.GetCharAt(_robot.InFront()) == '@';
-                    LogAdd(result.ToString().ToLower());
+                    AppendLog(result.ToString().ToLower());
                     return result;
                 default:
-                    throw new E_BAD_ARG();
+                    throw new BadArgumentError();
             }
         }
 
         public void StepForward(string[] tokens)
         {
-            LogAdd("step forward");
+            AppendLog("step forward");
             var n = Evaluate(tokens);
-            LogAdd(n.ToString());
-            if (n.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
-            if ((int)n.GetValue() < 0) throw new E_BAD_ARG();
+            AppendLog(n.ToString());
+            if (n.GetValueType() != MType.Number) throw new BadArgumentError();
+            if ((int)n.GetValue() < 0) throw new BadArgumentError();
             for (int i = 0; i < (int)n.GetValue(); i++)
             {
                 var next = _robot.InFront();
-                if (!_map.IsInBounds(next) || _map.IsWall(next.x, next.y))
-                    throw new E_BEDROCK_HIT();
+                if (!_map.IsInBounds(next) || _map.IsWall(next.X, next.Y))
+                    throw new BedrockHitError();
                 _robot.StepForward();
                 _map.MarkExplored(_robot.GetPosition());
             }
         }
 
-        private M_Object StringToObject(string str)
+        private MObject StringToObject(string str)
         {
             if (_variables.TryGetValue(str, out var obj)) return obj;
-            if (bool.TryParse(str, out bool b)) return new M_Object(b);
-            if (int.TryParse(str, out int i)) return new M_Object(i);
-            if (str == "[]") return new M_Object("list");
-            throw new E_UNINITIALIZED();
+            if (bool.TryParse(str, out bool b)) return new MObject(b);
+            if (int.TryParse(str, out int i)) return new MObject(i);
+            if (str == "[]") return new MObject("list");
+            throw new UninitializedVariableError();
         }
 
         public void MineHere()
         {
-            LogAdd("mine here");
+            AppendLog("mine here");
             MineHereAction();
         }
 
         private void MineHereAction()
         {
             var position = _robot.GetPosition();
-            if (_map.GetCharAt(position) != '@') throw new E_NO_GOLD();
+            if (_map.GetCharAt(position) != '@') throw new NoGoldError();
 
+            ChargeEnergy(EnergyCost.MineHere);
             _map.MineAt(position);
             _goldMined++;
-            BatteryHelper(EnergyValues.MOVE);
             Global.statsInstance?.IncrementGoldMined();
             _map.MarkExplored(position);
         }
 
         public void TurnBy(string[] tokens)
         {
-            LogAdd("turn by");
+            AppendLog("turn by");
             var obj = Evaluate(tokens);
-            LogAdd(obj.ToString());
-            if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
-            if ((int)obj.GetValue() < 0) throw new E_BAD_ARG();
+            AppendLog(obj.ToString());
+            if (obj.GetValueType() != MType.Number) throw new BadArgumentError();
+            if ((int)obj.GetValue() < 0) throw new BadArgumentError();
             for (int i = 0; i < (int)obj.GetValue(); i++)
             {
                 _robot.Rotate();
             }
         }
 
-        private M_Object Evaluate(string[] rhs)
+        private MObject Evaluate(string[] rhs)
         {
             if (rhs.Length == 0) return StringToObject("");
             if (rhs[0] == "item" && rhs.Length == 4) return GetAtList(rhs[3], rhs[1]);
-            if (rhs[0] == "length" && rhs.Length == 3) return new M_Object(LengthOfList(rhs[2]));
-            if (rhs.Length == 3 && rhs[1] == "contains") return new M_Object(Contains(rhs[0], rhs[2]));
+            if (rhs[0] == "length" && rhs.Length == 3) return new MObject(LengthOfList(rhs[2]));
+            if (rhs.Length == 3 && rhs[1] == "contains") return new MObject(Contains(rhs[0], rhs[2]));
 
             return EvalNode(ExprParser.Parse(rhs, 0));
         }
 
-        private M_Object EvalNode(ExprNode node)
+        private MObject EvalNode(ExprNode node)
         {
             switch (node)
             {
                 case LiteralExpr literal:
-                    return _specialObjects.Contains(literal.Text) ? new M_Object(literal.Text) : StringToObject(literal.Text);
+                    return _specialObjects.Contains(literal.Text) ? new MObject(literal.Text) : StringToObject(literal.Text);
                 case UnaryExpr unary:
                     return EvalUnary(unary);
                 case BinaryExpr binary:
@@ -1203,83 +1203,83 @@ namespace Minescript
                 case ListItemExpr item:
                     return GetAtList(EvalNode(item.List), EvalNode(item.Index));
                 case ListLengthExpr length:
-                    return new M_Object(LengthOfList(EvalNode(length.Operand)));
+                    return new MObject(LengthOfList(EvalNode(length.Operand)));
                 case ListContainsExpr contains:
-                    return new M_Object(Contains(EvalNode(contains.List), EvalNode(contains.Item)));
+                    return new MObject(Contains(EvalNode(contains.List), EvalNode(contains.Item)));
                 case CheckWallExpr:
-                    return new M_Object(CheckWall());
+                    return new MObject(CheckWall());
                 case PickRandomExpr pick:
                     return PickRandom(EvalNode(pick.From), EvalNode(pick.To));
                 default:
-                    throw new E_BAD_OPERAND();
+                    throw new BadOperandError();
             }
         }
 
         // Inclusive on both ends: "pick random 1 to 6" returns 1, 2, 3, 4, 5 or 6.
-        private M_Object PickRandom(M_Object from, M_Object to)
+        private MObject PickRandom(MObject from, MObject to)
         {
-            if (from.GetObjectType() != M_TYPES.M_NUMBER || to.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
+            if (from.GetValueType() != MType.Number || to.GetValueType() != MType.Number) throw new BadArgumentError();
 
             int first = (int)from.GetValue();
             int last = (int)to.GetValue();
-            if (first > last) throw new E_BAD_ARG();
+            if (first > last) throw new BadArgumentError();
 
-            return new M_Object(Random.Shared.Next(first, last + 1));
+            return new MObject(Random.Shared.Next(first, last + 1));
         }
 
-        private M_Object EvalUnary(UnaryExpr unary)
+        private MObject EvalUnary(UnaryExpr unary)
         {
             switch (unary.Operator)
             {
                 case "not":
                     var v = EvalNode(unary.Operand);
-                    if (v.GetObjectType() != M_TYPES.M_BOOLEAN_LIT) throw new E_BAD_OPERAND();
-                    return new M_Object(!(bool)v.GetValue());
+                    if (v.GetValueType() != MType.Boolean) throw new BadOperandError();
+                    return new MObject(!(bool)v.GetValue());
                 case "isThere":
-                    LogAdd("isThere");
-                    return new M_Object(IsThere(EvalNode(unary.Operand)));
+                    AppendLog("isThere");
+                    return new MObject(IsThere(EvalNode(unary.Operand)));
                 case "getStat":
-                    LogAdd("getStat");
-                    return new M_Object(GetStat(EvalNode(unary.Operand)));
+                    AppendLog("getStat");
+                    return new MObject(GetStat(EvalNode(unary.Operand)));
                 default:
-                    throw new E_BAD_OPERAND();
+                    throw new BadOperandError();
             }
         }
 
-        private M_Object EvalBinary(BinaryExpr binary)
+        private MObject EvalBinary(BinaryExpr binary)
         {
             string op = binary.Operator;
             bool isEq = op == "=" || op == "<>";
             bool wantInt = op is "+" or "-" or "*" or "<" or "<=" or ">" or ">=";
-            var want = wantInt ? M_TYPES.M_NUMBER : M_TYPES.M_BOOLEAN_LIT;
+            var want = wantInt ? MType.Number : MType.Boolean;
 
             var l = EvalNode(binary.Left);
-            if (!isEq && l.GetObjectType() != want) throw new E_BAD_OPERAND();
+            if (!isEq && l.GetValueType() != want) throw new BadOperandError();
             var r = EvalNode(binary.Right);
-            if (l.GetObjectType() != r.GetObjectType()) throw new E_BAD_OPERAND();
+            if (l.GetValueType() != r.GetValueType()) throw new BadOperandError();
 
             if (wantInt)
             {
                 int a = (int)l.GetValue(), b = (int)r.GetValue();
                 return op switch
                 {
-                    "+" => new M_Object(a + b),
-                    "-" => new M_Object(a - b),
-                    "*" => new M_Object(a * b),
-                    "<" => new M_Object(a < b),
-                    "<=" => new M_Object(a <= b),
-                    ">" => new M_Object(a > b),
-                    _ => new M_Object(a >= b),
+                    "+" => new MObject(a + b),
+                    "-" => new MObject(a - b),
+                    "*" => new MObject(a * b),
+                    "<" => new MObject(a < b),
+                    "<=" => new MObject(a <= b),
+                    ">" => new MObject(a > b),
+                    _ => new MObject(a >= b),
                 };
             }
             if (isEq)
             {
                 bool same = l.GetValue().Equals(r.GetValue());
-                return new M_Object(op == "=" ? same : !same);
+                return new MObject(op == "=" ? same : !same);
             }
-            if (l.GetObjectType() != M_TYPES.M_BOOLEAN_LIT) throw new E_BAD_OPERAND();
+            if (l.GetValueType() != MType.Boolean) throw new BadOperandError();
             bool x = (bool)l.GetValue(), y = (bool)r.GetValue();
-            return new M_Object(op == "and" ? x && y : x || y);
+            return new MObject(op == "and" ? x && y : x || y);
         }
     }
 }

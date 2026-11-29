@@ -143,42 +143,42 @@
             </Border>
 
             <ScrollViewer MaxHeight="260" HorizontalScrollBarVisibility="Disabled">
-              <Grid ColumnDefinitions="150,*,86" RowSpacing="4"
+              <Grid ColumnDefinitions="190,*,86" RowSpacing="4"
                     RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
-                <Label Content="Idle run"/>
-                <Slider Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding EmptyRunSlider}"/>
+                <Label Content="Idle mode"/>
+                <Slider Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding IdleSlider}"/>
                 <NumericUpDown Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                               Value="{Binding EmptyRunValue}" ValueChanged="Num_ValueChanged"/>
+                               Value="{Binding IdleValue}" ValueChanged="Num_ValueChanged"/>
 
-                <Label Grid.Row="1" Content="Movement"/>
+                <Label Grid.Row="1" Content="Move"/>
                 <Slider Grid.Row="1" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding MoveSlider}"/>
                 <NumericUpDown Grid.Row="1" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
                                Value="{Binding MoveValue}" ValueChanged="Num_ValueChanged"/>
 
-                <Label Grid.Row="2" Content="Rotation"/>
-                <Slider Grid.Row="2" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding TurnSlider}"/>
+                <Label Grid.Row="2" Content="Rotate"/>
+                <Slider Grid.Row="2" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding RotateSlider}"/>
                 <NumericUpDown Grid.Row="2" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                               Value="{Binding TurnValue}" ValueChanged="Num_ValueChanged"/>
+                               Value="{Binding RotateValue}" ValueChanged="Num_ValueChanged"/>
 
-                <Label Grid.Row="3" Content="Mining"/>
-                <Slider Grid.Row="3" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding MiningSlider}"/>
+                <Label Grid.Row="3" Content="Rock with gold drilling"/>
+                <Slider Grid.Row="3" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding DrillGoldSlider}"/>
                 <NumericUpDown Grid.Row="3" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                               Value="{Binding MiningValue}" ValueChanged="Num_ValueChanged"/>
+                               Value="{Binding DrillGoldValue}" ValueChanged="Num_ValueChanged"/>
 
-                <Label Grid.Row="4" Content="Drilling"/>
-                <Slider Grid.Row="4" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding DrillingSlider}"/>
+                <Label Grid.Row="4" Content="Simple rock drilling"/>
+                <Slider Grid.Row="4" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding DrillRockSlider}"/>
                 <NumericUpDown Grid.Row="4" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                               Value="{Binding DrillingValue}" ValueChanged="Num_ValueChanged"/>
+                               Value="{Binding DrillRockValue}" ValueChanged="Num_ValueChanged"/>
 
-                <Label Grid.Row="5" Content="Drillhead switching"/>
-                <Slider Grid.Row="5" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding DrillBitReplaceSlider}"/>
+                <Label Grid.Row="5" Content="Picking up gold (Mine Here)"/>
+                <Slider Grid.Row="5" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding MineHereSlider}"/>
                 <NumericUpDown Grid.Row="5" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                               Value="{Binding DrillBitReplaceValue}" ValueChanged="Num_ValueChanged"/>
+                               Value="{Binding MineHereValue}" ValueChanged="Num_ValueChanged"/>
 
                 <Label Grid.Row="6" Content="Place support"/>
-                <Slider Grid.Row="6" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding SupportPlaceSlider}"/>
+                <Slider Grid.Row="6" Grid.Column="1" Classes="aero" Minimum="0" Maximum="20" Value="{Binding PlaceSupportSlider}"/>
                 <NumericUpDown Grid.Row="6" Grid.Column="2" Classes="numInput" Minimum="0" Maximum="999999" Margin="8,0,0,0"
-                               Value="{Binding SupportPlaceValue}" ValueChanged="Num_ValueChanged"/>
+                               Value="{Binding PlaceSupportValue}" ValueChanged="Num_ValueChanged"/>
               </Grid>
             </ScrollViewer>
           </StackPanel>

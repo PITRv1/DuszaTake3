@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using DuszaTake3.ViewModels;
-using Minescript;
+using MineScript;
 
 namespace DuszaTake3.Blocks
 {

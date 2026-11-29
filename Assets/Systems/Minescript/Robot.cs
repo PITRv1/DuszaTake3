@@ -1,6 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
-namespace Minescript;
+namespace MineScript;
 
 public class Robot
 {
@@ -9,22 +9,22 @@ public class Robot
     private Rotation _rotation;
     private Vector2 _position;
     private GoldDrill _goldDrill;
-    private WallDrill _wallDrill;
+    private RockDrill _rockDrill;
     private Stack<int> _batteries = new();
     private int _battery;
-    
+
     public Robot(Rotation rotation, Vector2 position)
     {
         _rotation = rotation;
         _position = position;
     }
 
-    public Robot(Rotation rotation, Vector2 position, GoldDrill goldDrill, WallDrill wallDrill, List<int> batteries)
+    public Robot(Rotation rotation, Vector2 position, GoldDrill goldDrill, RockDrill rockDrill, List<int> batteries)
     {
         _rotation = rotation;
         _position = position;
         _goldDrill = goldDrill;
-        _wallDrill = wallDrill;
+        _rockDrill = rockDrill;
         for (var i = batteries.Count - 1; i >= 0; i--)
         {
             _batteries.Push(batteries[i]);
@@ -32,31 +32,29 @@ public class Robot
 
         ResetBattery();
     }
-    
-    public int GetBatteriesAmount() => _batteries.Count;
-    public int GetBattery() => _battery;
+
+    public int GetBatteryCount() => _batteries.Count;
+    public int GetBatteryLevel() => _battery;
     public Drill GetGoldDrill() => _goldDrill;
-    public Drill GetWallDrill() => _wallDrill;
-    public void DrainBattery()
+    public Drill GetRockDrill() => _rockDrill;
+
+    public void DrainEnergy(EnergyCost cost, float multiplier = 1)
     {
-        _battery--;
+        if (Global.configInstance?.EnergyEnabled != true) return;
+
+        int amount = (int)(Global.configInstance.EnergyCosts[cost] * multiplier);
+        if (_battery - amount < 0) throw new NoEnergyError();
+
+        _battery -= amount;
     }
-    public void DrainBattery(int battery)
-    {
-        _battery -= battery;
-    }
-    public void DrainBattery(EnergyValues value)
-    {
-        if (Global.configInstance?.UseEnergy == true)
-            _battery -= Global.configInstance.EnergyValues[value];
-    }
+
     public void ResetBattery()
     {
-        if (Global.configInstance?.UseEnergy == true)
+        if (Global.configInstance?.EnergyEnabled == true)
             if (_batteries.Count > 0)
                 _battery = _batteries.Pop();
             else
-                throw new E_NO_BATTERIES();
+                throw new NoBatteriesError();
         Global.statsInstance?.IncrementBatteryChanged();
     }
 
@@ -65,91 +63,81 @@ public class Robot
         _goldDrill.DrainDurability();
     }
 
-    public void DrainWallDrill()
+    public void DrainRockDrill()
     {
-        _wallDrill.DrainDurability();
+        _rockDrill.DrainDurability();
     }
 
     // public void ChangeDrill(int value)
     // {
-    //     DrainBattery(EnergyValues.CHANGE);
+    //     DrainEnergy(EnergyCost.DrillRock);
     // }
 
-    public void DrainWallDrill(int battery)
+    public void DrainRockDrill(int amount)
     {
-        _wallDrill.DrainDurability(battery);
+        _rockDrill.DrainDurability(amount);
     }
 
-    public void DrainGoldDrill(int battery)
+    public void DrainGoldDrill(int amount)
     {
-        _goldDrill.DrainDurability(battery);
+        _goldDrill.DrainDurability(amount);
     }
 
     public void PlaceSupport()
     {
-        DrainBattery(EnergyValues.PLACE);
-    } 
+        DrainEnergy(EnergyCost.PlaceSupport);
+    }
 
-    public void Drill(WALL_TYPES type, DRILL_TYPES drillType)
+    public void Drill(WallType type, DrillType drillType)
     {
-        Drill drill = drillType == DRILL_TYPES.GOLD_DRILL ? _goldDrill : _wallDrill;
+        Drill drill = drillType == DrillType.Gold ? _goldDrill : _rockDrill;
         if (drill.IsDrained)
         {
-            throw new E_DRILL_USE_AFTER_BREAKING();
+            throw new DrillBrokeError();
         }
         switch (type)
         {
-            case WALL_TYPES.NON_MINEABLE_WALL:
-                throw new E_CANNOT_BREAK();
-            case WALL_TYPES.MINEABLE_WALL:
-            case WALL_TYPES.GOLD_WALL:
+            case WallType.NonMineableWall:
+                throw new CannotBreakError();
+            case WallType.MineableWall:
+            case WallType.GoldWall:
                 UseDrill(type, drill);
                 return;
         }
-        throw new E_NO_WALL();
+        throw new NoWallError();
     }
 
-    private void UseDrill(WALL_TYPES type, Drill drill)
+    private void UseDrill(WallType type, Drill drill)
     {
         bool correct = drill.CanMine(type);
         float multiplier = 1;
         if (!correct && Global.configInstance != null) multiplier = Global.configInstance.WrongDrillMultiplier;
-        DrainBattery(drill is GoldDrill ? EnergyValues.DRILL_GOLD : EnergyValues.DRILL_WALL, multiplier);
+        DrainEnergy(type == WallType.GoldWall ? EnergyCost.DrillGold : EnergyCost.DrillRock, multiplier);
 
         double decrease = DrillDurabilityDecrease;
         if (!correct) decrease *= WrongDrillDurabilityMultiplier;
         drill.DrainDurability((int)System.Math.Ceiling(decrease));
     }
-    
+
     public Vector2 GetPosition() => _position;
     public Rotation GetRotation() => _rotation;
 
     public Vector2 InFront()
     {
-        return _position + RotationExtensions.RotationToVector2(_rotation);
+        return _position + RotationExtensions.ToVector2(_rotation);
     }
-    
+
     public void StepForward()
     {
-        DrainBattery(EnergyValues.MOVE);
-        _position += RotationExtensions.RotationToVector2(_rotation);
-    }
-
-    private void DrainBattery(EnergyValues value, float multiplier = 1)
-    {
-        if (Global.configInstance?.UseEnergy != true) return;
-
-        int cost = (int)(Global.configInstance.EnergyValues[value] * multiplier);
-        if (_battery - cost < 0) throw new E_NO_ENERGY();
-
-        _battery -= cost;
+        DrainEnergy(EnergyCost.Move);
+        _position += RotationExtensions.ToVector2(_rotation);
     }
 
     public void Rotate()
     {
-        DrainBattery(EnergyValues.TURN);
+        DrainEnergy(EnergyCost.Rotate);
         _rotation += 1;
-        if ((int)_rotation == 4)
+        if ((int)_rotation == RotationExtensions.StateCount)
         {
             _rotation = 0;
         }
@@ -157,6 +145,6 @@ public class Robot
 
     // public void MineHere()
     // {
-    //     Drill(WALL_TYPES.GOLD_WALL);
+    //     Drill(WallType.GoldWall, DrillType.Gold);
     // }
 }

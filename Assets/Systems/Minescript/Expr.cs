@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Minescript
+namespace MineScript
 {
     public abstract class ExprNode
     {
@@ -175,8 +175,8 @@ namespace Minescript
             var cursor = new Cursor(tokens, start);
             ExprNode node = ParseOr(cursor);
 
-            if (!cursor.AtEnd) throw new E_BAD_OPERAND();
-            if (node.Depth > maxDepth) throw new E_BAD_INPUT();
+            if (!cursor.AtEnd) throw new BadOperandError();
+            if (node.Depth > maxDepth) throw new BadInputError();
 
             return node;
         }
@@ -253,17 +253,17 @@ namespace Minescript
         }
 
         private static ExprNode ParsePrimary(Cursor cursor) {
-            if (cursor.AtEnd) throw new E_BAD_OPERAND();
+            if (cursor.AtEnd) throw new BadOperandError();
 
             if (cursor.Match("(")) {
                 ExprNode node = ParseOr(cursor);
-                if (!cursor.Match(")")) throw new E_BAD_OPERAND();
+                if (!cursor.Match(")")) throw new BadOperandError();
                 return node;
             }
 
             string token = cursor.Next();
 
-            if (token == ")") throw new E_BAD_OPERAND();
+            if (token == ")") throw new BadOperandError();
             if (token == "item" && TryParseItem(cursor, out ExprNode item)) return item;
             if (token == "pick" && TryParsePick(cursor, out ExprNode pick)) return pick;
             if (token == "checkWall") return new CheckWallExpr();
@@ -338,12 +338,12 @@ namespace Minescript
             public bool PeekIs(int offset, string token) => _index + offset < _tokens.Count && _tokens[_index + offset] == token;
 
             public string Next() {
-                if (AtEnd) throw new E_BAD_OPERAND();
+                if (AtEnd) throw new BadOperandError();
                 return _tokens[_index++];
             }
 
             public void Advance() {
-                if (AtEnd) throw new E_BAD_OPERAND();
+                if (AtEnd) throw new BadOperandError();
                 _index++;
             }
 
