@@ -39,6 +39,7 @@ public partial class StatisticsViewModel : ViewModelBase
         foreach (PropertyInfo property in properties)
         {
             if (!IsScalar(property.PropertyType)) continue;
+            if (IsChangeCounter(property.Name)) continue;
 
             string label = ToLabel(property.Name);
             StatRow? row = FindRow(label);
@@ -63,10 +64,7 @@ public partial class StatisticsViewModel : ViewModelBase
         if (row == null)
         {
             row = new StatRow(BatteriesLeftLabel);
-
-            StatRow? drillRow = FindRow("Rock drill changed");
-            int index = drillRow == null ? Values.Count : Values.IndexOf(drillRow) + 1;
-            Values.Insert(index, row);
+            Values.Add(row);
         }
 
         row.Value = (Global.compilerInstance?.GetRobot()?.GetBatteryCount() ?? 0).ToString();
@@ -84,6 +82,8 @@ public partial class StatisticsViewModel : ViewModelBase
 
     private static bool IsScalar(Type type) =>
         type == typeof(int) || type == typeof(long) || type == typeof(double);
+
+    private static bool IsChangeCounter(string name) => name.EndsWith("Changed", StringComparison.Ordinal);
 
     private static string ToLabel(string name)
     {
