@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Assets\Systems\Minescript\M_Object.cs" />
     <Folder Include="Models\" />
     <AvaloniaResource Include="Assets\**" />
     <None Include="Assets\**">

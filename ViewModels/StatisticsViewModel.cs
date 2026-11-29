@@ -9,6 +9,8 @@ namespace DuszaTake3.ViewModels;
 
 public partial class StatisticsViewModel : ViewModelBase
 {
+    private const string BatteriesLeftLabel = "Batteries left";
+
     public ObservableCollection<StatRow> Values { get; } = new();
     public ObservableCollection<double> BatteryHistory { get; } = new();
     public ObservableCollection<double> RockDrillHistory { get; } = new();
@@ -50,6 +52,24 @@ public partial class StatisticsViewModel : ViewModelBase
             object? value = property.GetValue(stats);
             row.Value = value?.ToString() ?? "";
         }
+
+        RefreshBatteriesLeft();
+    }
+
+    private void RefreshBatteriesLeft()
+    {
+        StatRow? row = FindRow(BatteriesLeftLabel);
+
+        if (row == null)
+        {
+            row = new StatRow(BatteriesLeftLabel);
+
+            StatRow? drillRow = FindRow("Rock drill changed");
+            int index = drillRow == null ? Values.Count : Values.IndexOf(drillRow) + 1;
+            Values.Insert(index, row);
+        }
+
+        row.Value = (Global.compilerInstance?.GetRobot()?.GetBatteryCount() ?? 0).ToString();
     }
 
     private StatRow? FindRow(string label)
