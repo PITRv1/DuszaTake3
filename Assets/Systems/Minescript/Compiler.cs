@@ -1007,6 +1007,7 @@ namespace Minescript
         {
             int result;
             LogAdd(obj.ToString());
+            BatteryHelper(EnergyValues.IDLE);
             var pos = _robot.InFront();
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
             switch ((int)obj.GetValue())
@@ -1035,6 +1036,7 @@ namespace Minescript
         public int CheckWall()
         {
             LogAdd("checkWall");
+            BatteryHelper(EnergyValues.IDLE);
             var wall = _map.GetWallTypeAt(_robot.InFront());
             switch (wall)
             {
@@ -1065,6 +1067,7 @@ namespace Minescript
         {
             bool result;
             LogAdd(obj.ToString());
+            BatteryHelper(EnergyValues.IDLE);
             var pos = _robot.InFront();
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
             switch ((int)obj.GetValue())

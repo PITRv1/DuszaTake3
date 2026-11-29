@@ -25,7 +25,7 @@ public class Config
     public readonly List<int> WallDrillDurability = new();
     public float WrongDrillMultiplier { private set; get; } = 1.25f;
 
-    public Config(List<int> energyValues,  List<int> batteryValues, List<int> rockDrillValues, List<int> wallDrillValues, int wrongDrillMultiplier = 1)
+    public Config(List<int> energyValues,  List<int> batteryValues, List<int> goldDrillDurability, List<int> wallDrillValues, int wrongDrillMultiplier = 1)
     {
         UseEnergy = true;
         UseDrillDurability = true;
@@ -37,7 +37,7 @@ public class Config
         EnergyValues.Add(Minescript.EnergyValues.DRILL_WALL, energyValues[5]);
         EnergyValues.Add(Minescript.EnergyValues.PLACE, energyValues[6]);
         Batteries.AddRange(batteryValues);
-        GoldDrillDurability.AddRange(rockDrillValues);
+        GoldDrillDurability.AddRange(goldDrillDurability);
         WallDrillDurability.AddRange(wallDrillValues);
         WrongDrillMultiplier = wrongDrillMultiplier;
     }
