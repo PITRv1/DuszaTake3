@@ -18,18 +18,9 @@
 ...............
 ...........@...
 ...............
-func customPrint x
-    print x
-func printTrue
-    print true  
-func add2 a b
-    return a + b 
-set num1 to 13
-call customPrint num1
-call printTrue
-set num2 to call add2 num1 11
-if (num2 * 12 < 11) or true
-    print true
-else
-    print false
-print num2
+set actualBattery to getStat 1
+print actualBattery
+set item to actualBattery
+print item
+
+

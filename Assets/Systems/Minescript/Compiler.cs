@@ -353,9 +353,11 @@ namespace MineScript
 
         private (FuncDef f, Dictionary<string, MObject> frame) PrepareCall(string[] t, int nameIndex)
         {
-            if (!_funcs.TryGetValue(t[nameIndex], out FuncDef f)) throw new UndefinedFunctionError();
+            if (!_funcs.TryGetValue(t[nameIndex], out FuncDef f)) 
+                throw new UndefinedFunctionError();
             var args = t.Skip(nameIndex + 1).ToArray();
-            if (args.Length < f.Params.Length) throw new WrongArgumentCountError();
+            if (args.Length != f.Params.Length)
+                throw new WrongArgumentCountError();
             
             var frame = new Dictionary<string, MObject>();
             for (int i = 0; i < f.Params.Length; i++)
@@ -857,8 +859,11 @@ namespace MineScript
             {
                 if (list[i].GetValueType() == obj.GetValueType())
                 {
-                    if (list[i] == obj) list.RemoveAt(i);
-                    return;
+                    if (list[i] == obj)
+                    {
+                        list.RemoveAt(i);
+                        return;
+                    }
                 }
             }
         }
@@ -1274,7 +1279,7 @@ namespace MineScript
             }
             if (isEq)
             {
-                bool same = l.GetValue().Equals(r.GetValue());
+                bool same = l == r;
                 return new MObject(op == "=" ? same : !same);
             }
             if (l.GetValueType() != MType.Boolean) throw new BadOperandError();

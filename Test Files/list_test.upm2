@@ -18,9 +18,11 @@
 ...............
 ...........@...
 ...............
-set xs to list
-add list to xs
-set aura to item 0 of xs
-add 11 to aura
-set bah to item 0 of xs
-print bah contains 11
+set a to []
+add 13 to a
+add 15 to a
+add 72 to a
+set b to a
+print a
+replace 1 of b with 90
+print a
