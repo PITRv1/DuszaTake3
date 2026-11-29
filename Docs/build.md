@@ -29,7 +29,7 @@ A csapat mindhárom tagja Windows operációs rendszert használt, a programot m
 
 ---
 - A projektet Rideren vagy Visual Studio Code-on belül fordítottuk (Release konfiguráció).
-- A futtatható állomány (`robot.exe`) a projekt mappájából a következő paranccsal is előállítható:
+- A futtatható állomány a projekt mappájából a következő paranccsal is előállítható:
 
 ```
 dotnet publish -c Release -r win-x64
@@ -39,9 +39,4 @@ dotnet publish -c Release -r win-x64
 
 ---
 ## FUTTATÁS
-
----
-```
-robot.exe input_001.txt output_001.txt
-robot.exe -q input_001.txt output_001.txt
-```
+- Dupla kattintással meg tudja nyitni a programot.
