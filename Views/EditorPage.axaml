@@ -24,13 +24,9 @@
               <Grid ColumnDefinitions="Auto, *, Auto" HorizontalAlignment="Stretch">
                 <Image Source="avares://DuszaTake3/Assets/Images/BlockTab.png" Height="30"></Image>
                 <Label Grid.Column="1" Classes="textShadowWhite" Content="Blocks" IsVisible="{Binding BlockMenuVisibility}" VerticalContentAlignment="Center" />
-                <Button Grid.Column="2" Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right">
-                  <Panel>
-                    <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"
-                          IsVisible="{Binding BlockMenuVisibility}"/>
-                    <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"
-                          IsVisible="{Binding !BlockMenuVisibility}"/>
-                  </Panel>
+                <Button Grid.Column="2" Classes="panelToggle horizontal" Classes.open="{Binding BlockMenuVisibility}"
+                        Command="{Binding HideOrShowMenuCommand}" CommandParameter="block" HorizontalAlignment="Right">
+                  <Path Data="M 0,3 L 4,7 L 8,3"/>
                 </Button>
               </Grid>
             </HeaderedContentControl.Header>
@@ -76,8 +72,8 @@
               </Grid>
 
               <Border x:Name="TrashZone" Grid.ColumnSpan="2" Classes="trash" IsVisible="False">
-                <TextBlock Text="Drop here to delete" HorizontalAlignment="Center" VerticalAlignment="Center"
-                           Foreground="White" FontSize="16" FontWeight="Bold"/>
+                <Image Source="avares://DuszaTake3/Assets/Images/Trash.png" Width="72" Height="72"
+                       Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
               </Border>
             
             </Grid>
@@ -226,14 +222,16 @@
                         Margin="0,0,28,28">
                   <StackPanel Orientation="Horizontal" Spacing="4">
                     <Button Classes="cntBtns islandButton" Command="{Binding Editor.UndoCommand}" ToolTip.Tip="Undo (Ctrl+Z)">
-                      <Image Source="avares://DuszaTake3/Assets/Images/ReloadConfig.png" Height="18"
-                             RenderTransformOrigin="50%,50%" RenderTransform="scale(-1,1)"/>
+                      <Image Source="avares://DuszaTake3/Assets/Images/ArrowLeft.png" Height="18"/>
                     </Button>
                     <Button Classes="cntBtns islandButton" Command="{Binding Editor.RedoCommand}" ToolTip.Tip="Redo (Ctrl+Y)">
-                      <Image Source="avares://DuszaTake3/Assets/Images/ReloadConfig.png" Height="18"/>
+                      <Image Source="avares://DuszaTake3/Assets/Images/ArrowRight.png" Height="18"/>
                     </Button>
                     <Button Classes="cntBtns islandButton clear" Command="{Binding Editor.ClearAllCommand}" ToolTip.Tip="Clear All">
-                      <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="18"/>
+                      <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                        <Image Source="avares://DuszaTake3/Assets/Images/Trash.png" Height="18" Width="18" Stretch="Uniform"/>
+                        <TextBlock Text="Clear" VerticalAlignment="Center"/>
+                      </StackPanel>
                     </Button>
                   </StackPanel>
                 </Border>
@@ -259,20 +257,18 @@
                   <Image Source="avares://DuszaTake3/Assets/Images/OutputTab.png" Height="30" HorizontalAlignment="Left"></Image>
                   <Label Grid.Column="1" Classes="textShadowWhite" Content="Output" VerticalContentAlignment="Center"></Label>
 
-                  <Grid Grid.Column="2" ColumnDefinitions="Auto, Auto">
-                    <Button Margin="0,0,10,0" FontSize="12" Height="30" Content="Clear Output" Command="{Binding RunClearConsoleCommand}">
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10"
+                              VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <Button FontSize="12" Height="26" Content="Clear Output" Command="{Binding RunClearConsoleCommand}"
+                            VerticalAlignment="Center">
                     </Button>
-                
 
-                    <Button Grid.Column="1" Command="{Binding HideOrShowMenuCommand}" CommandParameter="output">
-                      <Panel>
-                        <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"
-                              IsVisible="{Binding OutputMenuVisibility}"/>
-                        <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"
-                              IsVisible="{Binding !OutputMenuVisibility}"/>
-                      </Panel>
+                    <Button Classes="panelToggle onDark" Classes.open="{Binding OutputMenuVisibility}"
+                            Command="{Binding HideOrShowMenuCommand}" CommandParameter="output"
+                            ToolTip.Tip="Show or hide output">
+                      <Path Data="M 0,3 L 4,7 L 8,3"/>
                     </Button>
-                  </Grid>
+                  </StackPanel>
 
 
                 </Grid>
@@ -316,17 +312,11 @@
                     <Grid ColumnDefinitions="Auto,*,Auto">
                         <Image Source="avares://DuszaTake3/Assets/Images/MapTab.png" Height="30"></Image>
                         <Label Grid.Column="1" Classes="textShadowWhite" Content="Robot" IsVisible="{Binding RobotMenuVisibility}" VerticalContentAlignment="Center"/>
-                        <Button Grid.Column="2"
+                        <Button Grid.Column="2" Classes="panelToggle horizontal" Classes.open="{Binding RobotMenuVisibility}"
                                 Command="{Binding HideOrShowMenuCommand}"
                                 CommandParameter="robot">
-                          
-                                <Panel>
-                                  <Image Source="avares://DuszaTake3/Assets/Images/eyeOpen.png" Height="20"
-                                        IsVisible="{Binding RobotMenuVisibility}"/>
-                                  <Image Source="avares://DuszaTake3/Assets/Images/eye.png" Height="20"
-                                        IsVisible="{Binding !RobotMenuVisibility}"/>
-                                </Panel>
-                              </Button>
+                          <Path Data="M 0,3 L 4,7 L 8,3"/>
+                        </Button>
                     </Grid>
                 </HeaderedContentControl.Header>
 
@@ -393,7 +383,7 @@
                     <Border x:Name="robotControlPanel"
                             IsVisible="True"
                             Grid.Row="1"
-                            Background="{DynamicResource controlBackgrGradient}"
+                            Classes="controlsPanel"
                             BorderBrush="Gray"
                             BorderThickness="0,0,0,1"
                             Padding="10,5,10,5">
@@ -406,7 +396,7 @@
                       </Border.Effect>
                   
 
-                      <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                      <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto"
                             ColumnDefinitions="*,*" RowSpacing="5" ColumnSpacing="6">
                         <Button Classes="cntBtns" x:Name="checkBtn" Click="Check_Button_Click" Content="Is There"/>
                         <ComboBox x:Name="checkType" Classes="vista"
@@ -443,6 +433,8 @@
 
                         <Button Classes="cntBtns" Grid.Row="3" x:Name="supportBtn" Click="Place_Button_Click" Content="Place Support"/>
                         <Button Classes="cntBtns" Grid.Row="3" Grid.Column="1" x:Name="changeBatteryBtn" Click="ChangeBattery_Button_Click" Content="Change Battery"/>
+                        <Button Classes="cntBtns" Grid.Row="4" Grid.ColumnSpan="2"
+                                Command="{Binding CheckWallCommand}" Content="Check wall"/>
                       </Grid>
                     </Border>
 

@@ -262,6 +262,11 @@ public partial class EditorPageViewModel : ViewModelBase
         LoadPowerValues();
     }
 
+    private bool CanCheckWall() => Global.HasInput && Global.compilerInstance?.GetRobot() != null;
+
+    [RelayCommand(CanExecute = nameof(CanCheckWall))]
+    private void CheckWall() => Global.compilerInstance?.ManualCheckWall();
+
     private void RefreshBlockCode() {
         if (_stepping || _running) return;
 

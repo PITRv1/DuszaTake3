@@ -102,9 +102,185 @@
     <Style Selector="Button">
         <Setter Property="FontFamily" Value="{DynamicResource Segoe UI}" />
         <Setter Property="Background" Value="{DynamicResource GlassEffectGradient}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="CornerRadius" Value="3"/>
+    </Style>
+
+    <!-- Every button picks up the same visible Aero glass on hover, a pressed blue and a clear
+         border, so it stands out on the light panels, on the blue window and on the black console.
+         The class styles below only adjust the colours of their own button. -->
+    <Style Selector="Button:pointerover">
+        <Setter Property="Background" Value="{DynamicResource ButtonHoverGradient}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonHoverBorderBrush}"/>
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+
+    <Style Selector="Button:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource ButtonHoverGradient}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonHoverBorderBrush}"/>
+        <Setter Property="TextElement.Foreground" Value="Black"/>
+    </Style>
+
+    <!-- The light hover face needs black text and black glyphs, even when the button itself sets
+         a white foreground for its normal state: a setter on the text element always wins over
+         the inherited value of the button, so no per-button override is needed. -->
+    <Style Selector="Button:pointerover TextBlock">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+
+    <Style Selector="Button:pointerover SelectableTextBlock">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+
+    <Style Selector="Button:pointerover Label">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+
+    <Style Selector="Button:pressed">
+        <Setter Property="Background" Value="{DynamicResource ButtonPressedGradient}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonPressedBorderBrush}"/>
+    </Style>
+
+    <Style Selector="Button:pressed /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource ButtonPressedGradient}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonPressedBorderBrush}"/>
+    </Style>
+
+    <Style Selector="Button:disabled">
+        <Setter Property="Background" Value="#66D8DEE6"/>
+        <Setter Property="BorderBrush" Value="#40FFFFFF"/>
+        <Setter Property="Opacity" Value="0.6"/>
+    </Style>
+
+    <!-- A disabled button keeps its flat grey face under the pointer, never the hover glass -->
+    <Style Selector="Button:disabled:pointerover">
+        <Setter Property="Background" Value="#66D8DEE6"/>
+        <Setter Property="BorderBrush" Value="#40FFFFFF"/>
+    </Style>
+
+    <Style Selector="Button:disabled:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#66D8DEE6"/>
+        <Setter Property="BorderBrush" Value="#40FFFFFF"/>
+    </Style>
+
+    <Style Selector="Button:disabled:pointerover TextBlock">
+        <Setter Property="Foreground" Value="#FF5A6B7B"/>
+    </Style>
+
+    <Style Selector="Button:disabled:pointerover Label">
+        <Setter Property="Foreground" Value="#FF5A6B7B"/>
+    </Style>
+
+    <Style Selector="Button:focus-visible">
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonPressedBorderBrush}"/>
+    </Style>
+
+    <Style Selector="Button:focus-visible /template/ ContentPresenter">
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonPressedBorderBrush}"/>
+    </Style>
+
+    <!-- Windows 7 ribbon glass behind the inner body of the Creator tabs: the header keeps the
+         panel look, only the area the tab content sits on carries the ribbon -->
+    <Style Selector="Border.creatorBody">
+        <Setter Property="Background" Value="{DynamicResource AeroRibbonGradient}"/>
+    </Style>
+
+    <!-- The inner text on the ribbon is white, so it stays readable on the glass; the text of a
+         button keeps its own dark colour -->
+    <Style Selector="Border.creatorBody TextBlock">
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style Selector="Border.creatorBody Button TextBlock">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+
+    <Style Selector="Border.creatorBody Button:pointerover /template/ ContentPresenter">
+        <Setter Property="TextElement.Foreground" Value="Black"/>
+    </Style>
+
+    <Style Selector="Border.creatorBody Button:pointerover TextBlock">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+
+    <!-- File preview: a white sheet with black monospaced text and the line number gutter -->
+    <Style Selector="Border.previewBody">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="#FFB8C8D8"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- Same ribbon glass behind the Editor controls panel under the map -->
+    <Style Selector="Border.controlsPanel">
+        <Setter Property="Background" Value="{DynamicResource AeroRibbonGradient}"/>
+    </Style>
+
+    <!-- Panel toggles of the Editor: the same small arrow and the same rotation as the block
+         group headers (open is the base chevron, closed is the rotated one), one colour per tab -->
+    <Style Selector="Button.panelToggle">
+        <Setter Property="Width" Value="26"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource AccentGlassGradient}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.panelToggle Path">
+        <Setter Property="Stroke" Value="{DynamicResource PanelArrowDark}"/>
+        <Setter Property="StrokeThickness" Value="2"/>
+        <Setter Property="StrokeLineCap" Value="Round"/>
+        <Setter Property="StrokeJoin" Value="Round"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="RenderTransformOrigin" Value="50%,50%"/>
+        <Setter Property="RenderTransform" Value="rotate(180deg)"/>
+    </Style>
+
+    <Style Selector="Button.panelToggle.open Path">
+        <Setter Property="RenderTransform" Value="rotate(0deg)"/>
+    </Style>
+
+    <!-- The side panels fold sideways: the same arrow turned left while open and right while
+         closed, still following the open and closed state -->
+    <Style Selector="Button.panelToggle.horizontal Path">
+        <Setter Property="RenderTransform" Value="rotate(270deg)"/>
+    </Style>
+
+    <Style Selector="Button.panelToggle.horizontal.open Path">
+        <Setter Property="RenderTransform" Value="rotate(90deg)"/>
+    </Style>
+
+    <!-- Same toggle on the dark console header: white arrow on a dark blue face, so it stays
+         visible over the ribbon hover as well -->
+    <Style Selector="Button.panelToggle.onDark">
+        <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"/>
+        <Setter Property="BorderBrush" Value="#99FFFFFF"/>
+    </Style>
+
+    <Style Selector="Button.panelToggle.onDark Path">
+        <Setter Property="Stroke" Value="{DynamicResource PanelArrowLight}"/>
+    </Style>
+
+    <Style Selector="Button.panelToggle.onDark:pointerover">
+        <Setter Property="Background" Value="{DynamicResource ButtonHoverDarkGradient}"/>
+        <Setter Property="BorderBrush" Value="White"/>
+    </Style>
+
+    <Style Selector="Button.panelToggle.onDark:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource ButtonHoverDarkGradient}"/>
+        <Setter Property="BorderBrush" Value="White"/>
+    </Style>
+
+    <Style Selector="Button.panelToggle.onDark:pressed">
+        <Setter Property="Background" Value="{DynamicResource GlassDarkBlue}"/>
+        <Setter Property="BorderBrush" Value="White"/>
     </Style>
 
     <!-- View buttons (text / block): the selected one is the pressed radio button of the pair -->
@@ -135,7 +311,7 @@
     </Style>
 
     <Style Selector="Button.importAccent:pointerover">
-        <Setter Property="Background" Value="#F2FFFFFF"/>
+        <Setter Property="Background" Value="#D9FFFFFF"/>
         <Setter Property="BorderBrush" Value="White"/>
     </Style>
 
@@ -159,7 +335,7 @@
     </Style>
 
     <Style Selector="Button.exportAccent:pointerover">
-        <Setter Property="Background" Value="#FF6BD394"/>
+        <Setter Property="Background" Value="#D96BD394"/>
         <Setter Property="BorderBrush" Value="White"/>
     </Style>
 
@@ -295,7 +471,8 @@
     </Style>
 
     <Style Selector="Button.configFloat:pointerover">
-        <Setter Property="Background" Value="{DynamicResource GlassAqua}"/>
+        <Setter Property="Background" Value="{DynamicResource ButtonHoverGradient}"/>
+        <Setter Property="BorderBrush" Value="White"/>
     </Style>
 
     <Style Selector="NumericUpDown.numInput">
@@ -324,7 +501,8 @@
     </Style>
 
     <Style Selector="Button.aero:pointerover">
-        <Setter Property="Background" Value="#9C33BEFF"/>
+        <Setter Property="Background" Value="{DynamicResource ButtonHoverGradient}"/>
+        <Setter Property="BorderBrush" Value="White"/>
     </Style>
 
     <Style Selector="Label.textShadowBlack">
@@ -335,7 +513,28 @@
 
     <Style Selector="Label.textShadowWhite">
         <Setter Property="Effect">
-            <DropShadowEffect OffsetX="1" OffsetY="1" BlurRadius="2" Color="White" Opacity="0.6"/>
+            <DropShadowEffect OffsetX="1" OffsetY="1" BlurRadius="1" Color="White" Opacity="1"/>
+        </Setter>
+    </Style>
+
+    <!-- The header of the Vista-like window element in its normal state: black text, bigger and
+         heavier than the body text, with a white shadow that really shows behind it. A label that
+         sets its own foreground (the white-text variant) keeps it, because a local value wins. -->
+    <Style Selector="HeaderedContentControl /template/ ContentPresenter#PART_HeaderPresenter Label">
+        <Setter Property="FontSize" Value="17"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{DynamicResource VistaHeaderText}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Effect">
+            <DropShadowEffect OffsetX="1" OffsetY="1" BlurRadius="1" Color="White" Opacity="1"/>
+        </Setter>
+    </Style>
+
+    <!-- The shadow also goes on the text itself, so it renders whichever layer the label draws -->
+    <Style Selector="HeaderedContentControl /template/ ContentPresenter#PART_HeaderPresenter Label TextBlock">
+        <Setter Property="Effect">
+            <DropShadowEffect OffsetX="1" OffsetY="1" BlurRadius="1" Color="White" Opacity="1"/>
         </Setter>
     </Style>
 
@@ -389,8 +588,8 @@
     </Style>
 
     <Style Selector="Button.cntBtns:pointerover">
-        <Setter Property="Background" Value="#4F98D0EF"/>
-        <Setter Property="BorderBrush" Value="#EBEBEB"/>
+        <Setter Property="Background" Value="{DynamicResource ButtonHoverGradient}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonHoverBorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
 
     </Style>
@@ -423,7 +622,8 @@
     </Style>
 
     <Style Selector="Button.configLoadDefault:pointerover">
-        <Setter Property="Background" Value="{DynamicResource GlassAqua}"/>
+        <Setter Property="Background" Value="{DynamicResource ButtonHoverGradient}"/>
+        <Setter Property="BorderBrush" Value="White"/>
     </Style>
 
     <!-- Config sliders: whole steps only, the value label next to them shows what is set.
@@ -581,6 +781,51 @@
         <Setter Property="Theme" Value="{StaticResource Win7ScrollBarHorizontal}"/>
         <Setter Property="Height" Value="17"/>
         <Setter Property="MinHeight" Value="17"/>
+    </Style>
+
+    <Style Selector="ToolTip">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderBrush" Value="#FF8C8C8C"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="6,4"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="MaxWidth" Value="360"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}"
+                        CornerRadius="3"
+                        BoxShadow="0 2 5 0 #40000000">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                            <GradientStop Offset="0" Color="#FFFFFFFF"/>
+                            <GradientStop Offset="1" Color="#FFF5F5F0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      MaxWidth="{TemplateBinding MaxWidth}"
+                                      TextElement.Foreground="{TemplateBinding Foreground}"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="ToolTip TextBlock">
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <Style Selector="ToolTip /template/ ContentPresenter TextBlock">
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <Style Selector="Control">
+        <Setter Property="ToolTip.ShowOnDisabled" Value="True"/>
     </Style>
 
     <Style Selector="ItemsControl.CodeView StackPanel">

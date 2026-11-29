@@ -67,15 +67,15 @@ namespace DuszaTake3.Blocks
         public bool IsUnary => Kind == ValueKind.Unary;
         public bool IsLeaf => Kind == ValueKind.Simple;
         public bool IsCall => Kind == ValueKind.Call;
-        public bool HasPrefix => Kind == ValueKind.ListItem || Kind == ValueKind.ListLength || Kind == ValueKind.PickRandom;
+        public bool HasPrefix => Kind == ValueKind.ListItem || Kind == ValueKind.ListLength || Kind == ValueKind.PickRandom || Kind == ValueKind.CheckWall;
         public bool HasMiddle => Kind == ValueKind.ListItem || Kind == ValueKind.ListContains || Kind == ValueKind.PickRandom;
         public string Middle => Kind == ValueKind.ListItem ? "of" : Kind == ValueKind.ListContains ? "contains" : Kind == ValueKind.PickRandom ? "to" : "";
-        public ValueExpr? FirstChild => IsLeaf || IsCall ? null : Left;
+        public ValueExpr? FirstChild => IsLeaf || IsCall || Kind == ValueKind.CheckWall ? null : Left;
         public ValueExpr? SecondChild => IsCall ? null : IsBinary || Kind == ValueKind.ListItem || Kind == ValueKind.ListContains || Kind == ValueKind.PickRandom ? Right : null;
 
         public int Depth {
             get {
-                if (Kind == ValueKind.Simple || Kind == ValueKind.Call) return 0;
+                if (Kind == ValueKind.Simple || Kind == ValueKind.Call || Kind == ValueKind.CheckWall) return 0;
 
                 int left = Left?.Depth ?? 0;
                 int right = IsBinary || Kind == ValueKind.ListItem || Kind == ValueKind.ListContains || Kind == ValueKind.PickRandom ? Right?.Depth ?? 0 : 0;
@@ -88,6 +88,7 @@ namespace DuszaTake3.Blocks
             ValueKind.ListItem => "item",
             ValueKind.ListLength => "length of",
             ValueKind.PickRandom => "pick random",
+            ValueKind.CheckWall => "checkWall",
             _ => ""
         };
 
@@ -104,6 +105,7 @@ namespace DuszaTake3.Blocks
             ValueKind.ListLength => new ListLengthExpr(ChildNode(Left)),
             ValueKind.ListContains => new ListContainsExpr(ChildNode(Left), ChildNode(Right)),
             ValueKind.PickRandom => new PickRandomExpr(ChildNode(Left), ChildNode(Right)),
+            ValueKind.CheckWall => new CheckWallExpr(),
             ValueKind.Call => new LiteralExpr(Call?.Header ?? ""),
             _ => new LiteralExpr(Leaf.ToToken())
         };
@@ -147,6 +149,9 @@ namespace DuszaTake3.Blocks
                     expr.Kind = ValueKind.PickRandom;
                     expr.Left = FromNode(pick.From, level + 1);
                     expr.Right = FromNode(pick.To, level + 1);
+                    break;
+                case CheckWallExpr:
+                    expr.Kind = ValueKind.CheckWall;
                     break;
             }
 

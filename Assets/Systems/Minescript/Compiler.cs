@@ -529,6 +529,22 @@ namespace Minescript
             }
             NotifyMapChange();
         }
+
+        public void ManualCheckWall()
+        {
+            AbortRun();
+            if (_robot == null || _map == null) return;
+
+            try
+            {
+                EditorPageViewModel.editorPageViewModelInstance?.PushLogMessage(CheckWall().ToString(), ConsoleLogType.Config);
+            }
+            catch (MineScriptError e)
+            {
+                ReportManualError(e);
+            }
+            NotifyMapChange();
+        }
         
         public void ManualMine()
         {

@@ -23,6 +23,7 @@ sealed class Program
 
         if (args.Length > 0 && args[0] == "-bt") {
             Global.LoadStartData(args[1], args[2]);
+            Global.compilerInstance?.Stop();
             var program = DuszaTake3.Blocks.BlockCodec.Parse(Global.CodeData);
             System.IO.File.WriteAllLines(args[2], DuszaTake3.Blocks.BlockCodec.ToText(program));
             return;
