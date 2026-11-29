@@ -69,8 +69,8 @@ static class Global
 
             powerConfigInstance = PowerConfig.FromValues(inputFile.EnergyValues);
             configInstance = new(
-                [powerConfigInstance.Movement, powerConfigInstance.Drilling, powerConfigInstance.Rotation, powerConfigInstance.PlaceSupport, powerConfigInstance.DrillSwitch],
-                inputFile.Batteries, inputFile.RockDrillDurability, inputFile.GoldDrillDurability);
+                [powerConfigInstance.Idle, powerConfigInstance.Movement, powerConfigInstance.Rotation, powerConfigInstance.DrillingGold, powerConfigInstance.DrillingWall, powerConfigInstance.PlaceSupport],
+                inputFile.Batteries, inputFile.GoldDrillDurability, inputFile.RockDrillDurability);
         } else
         {
             // File version 1.0 (fallback): no battery and no drill capacities in the file

@@ -26,7 +26,7 @@ namespace Minescript
                     return (int)left.GetValue() <= (int)right.GetValue();
             }
 
-            throw new Exception();
+            throw new E_BAD_OPERAND();
         }
         public static bool operator >=(M_Object left, M_Object right) 
         {
@@ -44,7 +44,7 @@ namespace Minescript
                 case M_TYPES.M_NUMBER:
                     return (int)left.GetValue() >= (int)right.GetValue();
             }
-            throw new Exception();
+            throw new E_BAD_OPERAND();
         }
         public static bool operator >(M_Object left, M_Object right) 
         {
@@ -62,7 +62,7 @@ namespace Minescript
                 case M_TYPES.M_NUMBER:
                     return (int)left.GetValue() > (int)right.GetValue();
             }
-            throw new Exception();
+            throw new E_BAD_OPERAND();
         }
         public static bool operator <(M_Object left, M_Object right) 
         {
@@ -80,7 +80,7 @@ namespace Minescript
                 case M_TYPES.M_NUMBER:
                     return (int)left.GetValue() < (int)right.GetValue();
             }
-            throw new Exception();
+            throw new E_BAD_OPERAND();
         }
         public static M_Object operator &(M_Object left, M_Object right) 
         {
@@ -148,7 +148,7 @@ namespace Minescript
                         left.GetValue(),
                         right.GetValue());
             }
-            throw new Exception();
+            throw new E_BAD_OPERAND();
         }
         public static bool operator !=(M_Object left, M_Object right) 
         {
@@ -168,7 +168,7 @@ namespace Minescript
                         left.GetValue(),
                         right.GetValue());
             }
-            throw new Exception();
+            throw new E_BAD_OPERAND();
         }
         
         public static bool operator !(M_Object obj)

@@ -9,7 +9,8 @@ namespace Minescript
         M_BOOLEAN_LIT,
         M_IDENT,
         M_NUMBER,
-        M_LIST
+        M_LIST,
+        M_STRING
     }
     
     public static class M_TYPES_CONVERTER
@@ -20,7 +21,7 @@ namespace Minescript
             {
                 M_TYPES.M_BOOLEAN_LIT => TypeCode.Boolean,
                 M_TYPES.M_NUMBER => TypeCode.Int32,
-                M_TYPES.M_IDENT => TypeCode.String,
+                M_TYPES.M_STRING => TypeCode.String,
             };
         }
 
@@ -30,7 +31,7 @@ namespace Minescript
             {
                 TypeCode.Boolean => M_TYPES.M_BOOLEAN_LIT,
                 TypeCode.Int32 => M_TYPES.M_NUMBER,
-                TypeCode.String => M_TYPES.M_IDENT
+                TypeCode.String => M_TYPES.M_STRING
             };
         }
 
@@ -46,7 +47,7 @@ namespace Minescript
             }
             else
             {
-                return M_TYPES.M_IDENT;
+                return M_TYPES.M_STRING;
             }
         }
     }

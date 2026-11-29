@@ -635,11 +635,22 @@ namespace Minescript
 
         private class LimitExceeded : Exception { }
 
+        private static bool IdleExempt(string[] t) =>
+            t[0] == "step"   ||
+            t[0] == "turn"   ||
+            t[0] == "mine"   ||
+            t[0] == "drill"  ||
+            t[0] == "change" ||
+            t[0] == "place";
+
         private void BeginLine(int pc)
         {
             if (_currLines >= MAX_LINES) throw new LimitExceeded();
             _currLines++;
             _cur = (pc + 1).ToString();
+
+            if (!IdleExempt(Tokenizer.Tokenize(_lines[pc])))
+                BatteryHelper(EnergyValues.IDLE);
         }
         private void Finish() 
         { 
@@ -931,23 +942,6 @@ namespace Minescript
         // {
         //     
         // }
-        
-        // private int Check()
-        // {
-        //     LogAdd("checkWall");
-        //     var wall = _map.GetWallTypeAt(_robot.InFront());
-        //     var result = -1;
-        //     if (wall == WALL_TYPES.MINEABLE_WALL)
-        //     {
-        //         result = 0;
-        //     }
-        //     else if (wall == WALL_TYPES.GOLD_WALL)
-        //     {
-        //         result = 1;
-        //     }
-        //     LogAdd(result.ToString());
-        //     return result;
-        // } 
 
         private void ChangeBattery()
         {
@@ -1029,6 +1023,7 @@ namespace Minescript
         {
             int result;
             LogAdd(obj.ToString());
+            BatteryHelper(EnergyValues.IDLE);
             var pos = _robot.InFront();
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
             switch ((int)obj.GetValue())
@@ -1056,14 +1051,30 @@ namespace Minescript
 
         public int CheckWall()
         {
+            LogAdd("checkWall");
+            BatteryHelper(EnergyValues.IDLE);
             var wall = _map.GetWallTypeAt(_robot.InFront());
-            return wall switch
+            switch (wall)
             {
-                WALL_TYPES.MINEABLE_WALL => 0,
-                WALL_TYPES.GOLD_WALL => 1,
-                WALL_TYPES.NON_MINEABLE_WALL => 2,
-                _ => -1
-            };
+                case WALL_TYPES.MINEABLE_WALL:
+                    LogAdd("0");
+                    return 0;
+                case  WALL_TYPES.GOLD_WALL:
+                    LogAdd("1");
+                    return 1;
+                case WALL_TYPES.NON_MINEABLE_WALL:
+                    LogAdd("2");
+                    return 2;
+                default:
+                    LogAdd("-1");
+                    return -1;
+            }
+        }
+
+        private void BatteryHelper(EnergyValues value)
+        {
+            if (Global.configInstance?.UseEnergy == true)
+                _robot.DrainBattery(Global.configInstance.EnergyValues[value]);
         }
         
         public bool IsThere(string token) => IsThere(StringToObject(token));
@@ -1072,6 +1083,7 @@ namespace Minescript
         {
             bool result;
             LogAdd(obj.ToString());
+            BatteryHelper(EnergyValues.IDLE);
             var pos = _robot.InFront();
             if (obj.GetObjectType() != M_TYPES.M_NUMBER) throw new E_BAD_ARG();
             switch ((int)obj.GetValue())
@@ -1150,6 +1162,7 @@ namespace Minescript
 
             _map.MineAt(position);
             _goldMined++;
+            BatteryHelper(EnergyValues.MOVE);
             Global.statsInstance?.IncrementGoldMined();
             _map.MarkExplored(position);
         }

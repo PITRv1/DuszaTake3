@@ -12,20 +12,20 @@ public class PowerConfig : IEquatable<PowerConfig>
     public int Movement { get; set; }
     public int Rotation { get; set; }
     public int Mining { get; set; }
-    public int Drilling { get; set; }
-    public int DrillSwitch { get; set; }
+    public int DrillingGold { get; set; }
+    public int DrillingWall { get; set; }
     public int PlaceSupport { get; set; }
 
     public PowerConfig() { }
 
-    public PowerConfig(int idle, int movement, int rotation, int mining, int drilling, int drillSwitch, int placeSupport)
+    public PowerConfig(int idle, int movement, int rotation, int mining, int drillingGold, int drillingWall, int placeSupport)
     {
         Idle = idle;
         Movement = movement;
         Rotation = rotation;
         Mining = mining;
-        Drilling = drilling;
-        DrillSwitch = drillSwitch;
+        DrillingGold = drillingGold;
+        DrillingWall = drillingWall;
         PlaceSupport = placeSupport;
     }
 
@@ -41,15 +41,15 @@ public class PowerConfig : IEquatable<PowerConfig>
         if (values.Count > 1) config.Movement = values[1];
         if (values.Count > 2) config.Rotation = values[2];
         if (values.Count > 3) config.Mining = values[3];
-        if (values.Count > 4) config.Drilling = values[4];
-        if (values.Count > 5) config.DrillSwitch = values[5];
+        if (values.Count > 4) config.DrillingGold = values[4];
+        if (values.Count > 5) config.DrillingWall = values[5];
         if (values.Count > 6) config.PlaceSupport = values[6];
 
         return config;
     }
 
     public PowerConfig Copy() =>
-        new(Idle, Movement, Rotation, Mining, Drilling, DrillSwitch, PlaceSupport);
+        new(Idle, Movement, Rotation, Mining, DrillingGold, DrillingWall, PlaceSupport);
 
     public bool Equals(PowerConfig? other)
     {
@@ -60,13 +60,13 @@ public class PowerConfig : IEquatable<PowerConfig>
             && Movement == other.Movement
             && Rotation == other.Rotation
             && Mining == other.Mining
-            && Drilling == other.Drilling
-            && DrillSwitch == other.DrillSwitch
+            && DrillingGold == other.DrillingGold
+            && DrillingWall == other.DrillingWall
             && PlaceSupport == other.PlaceSupport;
     }
 
     public override bool Equals(object? obj) => Equals(obj as PowerConfig);
 
     public override int GetHashCode() =>
-        HashCode.Combine(Idle, Movement, Rotation, Mining, Drilling, DrillSwitch, PlaceSupport);
+        HashCode.Combine(Idle, Movement, Rotation, Mining, DrillingGold, DrillingWall, PlaceSupport);
 }
