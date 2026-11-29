@@ -11,6 +11,7 @@ public static class PopupHost
     // Applies the shared popup look and behaviour to a window.
     public static void Apply(Window popup)
     {
+        popup.Title = string.Empty;
         popup.ShowInTaskbar = false;
         popup.Topmost = true;
         popup.CanResize = false;

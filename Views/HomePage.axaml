@@ -6,45 +6,61 @@
              x:Class="DuszaTake3.Views.HomePage"
              x:DataType="vm:HomePageViewModel"
              x:CompileBindings="False"
-             Background="{DynamicResource WikiPageBackground}"
+             Background="Transparent"
              mc:Ignorable="d">
 
   <UserControl.DataContext>
     <vm:HomePageViewModel/>
   </UserControl.DataContext>
 
-  <Grid Margin="24">
-    <HeaderedContentControl Theme="{StaticResource AeroPanel}"
-                            HorizontalAlignment="Center" VerticalAlignment="Center"
-                            Width="660">
-      <HeaderedContentControl.Resources>
-        <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
-        <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="#FFFFFFFF"/>
-      </HeaderedContentControl.Resources>
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <Grid Margin="24">
+      <HeaderedContentControl Theme="{StaticResource AeroPanel}"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Width="680">
+        <HeaderedContentControl.Resources>
+          <Thickness x:Key="AeroPanelBodyPadding">0</Thickness>
+          <SolidColorBrush x:Key="AeroPanelBodyBackground" Color="Transparent"/>
+          <SolidColorBrush x:Key="AeroPanelBodyBorderBrush" Color="#FFFFFFFF"/>
+        </HeaderedContentControl.Resources>
 
-      <HeaderedContentControl.Header>
-        <Label Content="Start" VerticalContentAlignment="Center"/>
-      </HeaderedContentControl.Header>
+        <HeaderedContentControl.Header>
+          <Grid ColumnDefinitions="Auto,*">
+            <Image Source="avares://DuszaTake3/Assets/Images/StepProgram.png" Height="30"/>
+            <Label Grid.Column="1" Content="Start" VerticalContentAlignment="Center"/>
+          </Grid>
+        </HeaderedContentControl.Header>
 
-      <Border Padding="34,28" MinHeight="340">
-        <Grid RowDefinitions="*,Auto,*">
-          <TextBlock Classes="wikiTitle" Text="PrograMiner 2.0" Grid.Row="0"
-                     VerticalAlignment="Center"/>
+        <Border Padding="32,26" Background="{DynamicResource AeroRibbonGradient}">
+          <StackPanel Spacing="16" VerticalAlignment="Center">
+            <TextBlock Text="PrograMiner 2.0"
+                       FontSize="48" FontWeight="Normal" Foreground="White"
+                       HorizontalAlignment="Center" TextAlignment="Center"/>
 
-          <Border Grid.Row="1" Height="1" Margin="0,16"
-                  Background="{DynamicResource WikiRuleBrush}"/>
+            <Border Height="1" Margin="0,2" Background="{DynamicResource SeparatorTopBrush}"/>
 
-          <StackPanel Grid.Row="2" Width="300" Spacing="10"
-                      HorizontalAlignment="Center" VerticalAlignment="Top">
-            <Button Classes="wiki" Command="{Binding OpenEditorCommand}">
-              <TextBlock Text="Open editor"/>
-            </Button>
-            <Button Classes="wiki" Command="{Binding CreateInputFileCommand}">
-              <TextBlock Text="Open file creator"/>
-            </Button>
+            <StackPanel Spacing="10" HorizontalAlignment="Center">
+              <Button Width="300" Height="46" HorizontalContentAlignment="Center"
+                      Command="{Binding OpenEditorCommand}"
+                      ToolTip.Tip="Select an input file to start from, or start from an empty one">
+                <StackPanel Orientation="Horizontal">
+                  <Image Source="avares://DuszaTake3/Assets/Images/BlockView.png" Height="30"/>
+                  <Label Content="Open editor" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+
+              <Button Width="300" Height="46" HorizontalContentAlignment="Center"
+                      Command="{Binding CreateInputFileCommand}"
+                      ToolTip.Tip="Create a new input file">
+                <StackPanel Orientation="Horizontal">
+                  <Image Source="avares://DuszaTake3/Assets/Images/TextView.png" Height="30"/>
+                  <Label Content="Open file creator" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
           </StackPanel>
-        </Grid>
-      </Border>
-    </HeaderedContentControl>
-  </Grid>
+        </Border>
+      </HeaderedContentControl>
+    </Grid>
+  </ScrollViewer>
 </UserControl>
