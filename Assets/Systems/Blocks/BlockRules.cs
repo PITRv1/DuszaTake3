@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using MineScript;
 
 namespace DuszaTake3.Blocks
@@ -13,29 +14,13 @@ namespace DuszaTake3.Blocks
 
         public static bool IsKeyword(string text) => Compiler.IsKeyword(text);
 
-        private static bool IsDigit(char c) => c >= '0' && c <= '9';
-
         public static bool IsValidIdent(string text) => Compiler.IsValidIdentifier(text);
 
-        public static bool IsValidOperand(string text) => IsValidOperand(text, true);
-
-        public static bool IsValidOperand(string text, bool allowNegative) {
+        public static bool IsValidOperand(string text) {
             if (text == "true" || text == "false") return true;
+            if (text == "-") return true;
+            if (int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out _)) return true;
 
-            bool signed = allowNegative && text.Length > 0 && text[0] == '-';
-            string numeric = signed ? text.Substring(1) : text;
-
-            if (signed && numeric.Length == 0) return true;
-
-            bool allDigits = numeric.Length > 0;
-            foreach (char c in numeric) {
-                if (!IsDigit(c)) {
-                    allDigits = false;
-                    break;
-                }
-            }
-
-            if (allDigits) return numeric.Length <= 3 && int.Parse(numeric) <= 100;
             return IsValidIdent(text);
         }
 

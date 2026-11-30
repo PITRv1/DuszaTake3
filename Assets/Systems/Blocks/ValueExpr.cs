@@ -63,15 +63,6 @@ namespace DuszaTake3.Blocks
             }
         }
 
-        public bool AllowNegative {
-            get => Leaf.AllowNegative;
-            set {
-                Leaf.AllowNegative = value;
-                Left?.AllowNegative = value;
-                Right?.AllowNegative = value;
-            }
-        }
-
         public bool IsBinary => Kind == ValueKind.Binary;
         public bool IsUnary => Kind == ValueKind.Unary;
         public bool IsLeaf => Kind == ValueKind.Simple;
@@ -211,11 +202,6 @@ namespace DuszaTake3.Blocks
             Leaf.Text = copy.Leaf.Text;
             if (copy.Call != null) SetCall(copy.Call);
             Kind = copy.Kind;
-
-            if (!AllowNegative) {
-                Left?.AllowNegative = false;
-                Right?.AllowNegative = false;
-            }
 
             OnPropertyChanged(nameof(FirstChild));
             OnPropertyChanged(nameof(SecondChild));

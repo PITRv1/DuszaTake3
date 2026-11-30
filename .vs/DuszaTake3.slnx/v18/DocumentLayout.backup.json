@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "E:\\Documents\\Coding\\C#\\DuszaTake3\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\coding\\c#\\duszatake3\\docs\\ai.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:docs\\ai.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|e:\\documents\\coding\\c#\\duszatake3\\views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
       "RelativeMoniker": "D:0:0:{E873E2A3-4D08-69AF-74A0-489ED6D6F11C}|DuszaTake3.csproj|solutionrelative:views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
     },
@@ -42,11 +46,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
+              "Title": "ai.md",
+              "DocumentMoniker": "E:\\Documents\\Coding\\C#\\DuszaTake3\\Docs\\ai.md",
+              "RelativeDocumentMoniker": "Docs\\ai.md",
+              "ToolTip": "E:\\Documents\\Coding\\C#\\DuszaTake3\\Docs\\ai.md",
+              "RelativeToolTip": "Docs\\ai.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD0AAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-11-29T10:35:06.077Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "demo.upm2",
               "DocumentMoniker": "E:\\Documents\\Coding\\C#\\DuszaTake3\\Test Files\\demo.upm2",
               "RelativeDocumentMoniker": "Test Files\\demo.upm2",
@@ -54,12 +71,11 @@
               "RelativeToolTip": "Test Files\\demo.upm2",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-11-27T23:27:15.308Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-27T23:27:15.308Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "App.axaml",
               "DocumentMoniker": "E:\\Documents\\Coding\\C#\\DuszaTake3\\App.axaml",
               "RelativeDocumentMoniker": "App.axaml",
@@ -70,7 +86,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "MainWindow.axaml.cs",
               "DocumentMoniker": "E:\\Documents\\Coding\\C#\\DuszaTake3\\Views\\MainWindow.axaml.cs",
               "RelativeDocumentMoniker": "Views\\MainWindow.axaml.cs",
@@ -82,7 +98,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "MainWindow.axaml",
               "DocumentMoniker": "E:\\Documents\\Coding\\C#\\DuszaTake3\\Views\\MainWindow.axaml",
               "RelativeDocumentMoniker": "Views\\MainWindow.axaml",
@@ -94,7 +110,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "ViewModelBase.cs",
               "DocumentMoniker": "E:\\Documents\\Coding\\C#\\DuszaTake3\\ViewModels\\ViewModelBase.cs",
               "RelativeDocumentMoniker": "ViewModels\\ViewModelBase.cs",
@@ -106,7 +122,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "list_test.upm2",
               "DocumentMoniker": "E:\\Documents\\Coding\\C#\\DuszaTake3\\Test Files\\list_test.upm2",
               "RelativeDocumentMoniker": "Test Files\\list_test.upm2",
@@ -118,7 +134,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "EditorPage.axaml",
               "DocumentMoniker": "E:\\Documents\\Coding\\C#\\DuszaTake3\\Views\\EditorPage.axaml",
               "RelativeDocumentMoniker": "Views\\EditorPage.axaml",
@@ -129,7 +145,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "new_file.upm2",
               "DocumentMoniker": "E:\\Documents\\Coding\\C#\\DuszaTake3\\Test Files\\new_file.upm2",
               "RelativeDocumentMoniker": "Test Files\\new_file.upm2",
